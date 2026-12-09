@@ -19,27 +19,27 @@ public sealed class AkechiDRG(RotationModuleManager manager, Actor player) : Ake
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Akechi DRG", "Standard Rotation Module", "Standard rotation (Akechi)|DPS", "Akechi", RotationModuleQuality.Good, BitMask.Build(Class.LNC, Class.DRG), 100);
+        var res = new RotationModuleDefinition("Akechi DRG", "标准循环模块", "标准循环 (Akechi)|DPS", "Akechi", RotationModuleQuality.Good, BitMask.Build(Class.LNC, Class.DRG), 100);
 
         res.DefineTargeting();
         res.DefineHold();
         res.DefinePotion(ActionDefinitions.IDPotionStr);
 
-        res.Define(Track.AOE).As<AOEStrategy>("ST/AOE", "Single-Target & AoE Rotations", 300)
-            .AddOption(AOEStrategy.AutoFinish, "Automatically use best rotation based on targets nearby - finishes current combo loop if possible")
-            .AddOption(AOEStrategy.ForceSTFinish, "Force full single-target combo loop focusing on player's Power Surge buff or target's Chaotic Spring debuff, regardless of targets nearby - finishes current combo loop if possible")
-            .AddOption(AOEStrategy.ForceSTFinishPS, "Force full single-target combo loop focusing on player's Power Surge buff, regardless of targets nearby - finishes current combo loop if possible")
-            .AddOption(AOEStrategy.ForceSTFinishCS, "Force full single-target combo loop focusing on target's Chaotic Spring debuff, regardless of targets nearby - finishes current combo loop if possible")
-            .AddOption(AOEStrategy.ForceNormalFinish, "Force damage combo loop (TrueThrust->VorpalThrust->FullThrust->FangAndClaw->Drakesbane) regardless of targets nearby - finishes current combo loop if possible")
-            .AddOption(AOEStrategy.ForceBuffsFinish, "Force buffs combo loop (TrueThrust->Disembowel->ChaosThrust->WheelingThrust->Drakesbane) regardless of targets nearby - finishes current combo loop if possible")
-            .AddOption(AOEStrategy.ForceAOEFinish, "Force AoE rotation (DoomSpike->SonicThrust->CoerthanTorment) regardless of targets nearby - finishes current combo loop if possible")
-            .AddOption(AOEStrategy.AutoBreak, "Automatically use best rotation depending on targets nearby - will break current combo loop if in one")
-            .AddOption(AOEStrategy.ForceSTBreak, "Force full single-target combo loop focusing on player's Power Surge buff or target's Chaotic Spring debuff, regardless of targets nearby - will break current combo loop if in one")
-            .AddOption(AOEStrategy.ForceSTBreakPS, "Force full single-target combo loop focusing on player's Power Surge buff, regardless of targets nearby - will break current combo loop if in one")
-            .AddOption(AOEStrategy.ForceSTBreakCS, "Force full single-target combo loop focusing on target's Chaotic Spring debuff, regardless of targets nearby - will break current combo loop if in one")
-            .AddOption(AOEStrategy.ForceNormalBreak, "Force damage combo loop (TrueThrust->VorpalThrust->FullThrust->FangAndClaw->Drakesbane) regardless of targets nearby - will break current combo loop if in one")
-            .AddOption(AOEStrategy.ForceBuffsBreak, "Force buffs combo loop (TrueThrust->Disembowel->ChaosThrust->WheelingThrust->Drakesbane) regardless of targets nearby - will break current combo loop if in one")
-            .AddOption(AOEStrategy.ForceAOEBreak, "Force AoE rotation (DoomSpike->SonicThrust->CoerthanTorment) regardless of targets nearby - will break current combo loop if in one")
+        res.Define(Track.AOE).As<AOEStrategy>("ST/AOE", "单体与 AOE 循环", 300)
+            .AddOption(AOEStrategy.AutoFinish, "根据附近目标自动选用最佳循环，尽可能打完当前连击")
+            .AddOption(AOEStrategy.ForceSTFinish, "强制使用完整单体连击，优先维持自身的增益或目标身上的樱花缭乱 DoT，尽可能打完当前连击")
+            .AddOption(AOEStrategy.ForceSTFinishPS, "强制使用完整单体连击，优先维持自身增益，尽可能打完当前连击")
+            .AddOption(AOEStrategy.ForceSTFinishCS, "强制使用完整单体连击，优先维持目标身上的樱花缭乱 DoT，尽可能打完当前连击")
+            .AddOption(AOEStrategy.ForceNormalFinish, "无视附近目标数量，强制使用输出连击（直刺 → 贯通刺 → 直刺 → 龙牙龙爪 → 云蒸龙变），尽可能打完当前连击")
+            .AddOption(AOEStrategy.ForceBuffsFinish, "无视附近目标数量，强制使用增益连击（直刺 → 开膛枪 → 樱花怒放 → 龙尾大回旋 → 云蒸龙变），尽可能打完当前连击")
+            .AddOption(AOEStrategy.ForceAOEFinish, "无视目标数量，强制打死天枪 → 音速刺 → 山境酷刑的 AOE 循环，尽可能打完当前连击")
+            .AddOption(AOEStrategy.AutoBreak, "根据附近目标自动选择最佳循环，必要时打断当前连击")
+            .AddOption(AOEStrategy.ForceSTBreak, "强制使用完整单体连击，优先维持自身的增益或目标身上的樱花缭乱 DoT，必要时打断当前连击")
+            .AddOption(AOEStrategy.ForceSTBreakPS, "强制使用完整单体连击，优先维持自身增益，必要时打断当前连击")
+            .AddOption(AOEStrategy.ForceSTBreakCS, "强制使用完整单体连击，优先维持目标身上的樱花缭乱 DoT，必要时打断当前连击")
+            .AddOption(AOEStrategy.ForceNormalBreak, "无视附近目标数量，强制使用输出连击（直刺 → 贯通刺 → 直刺 → 龙牙龙爪 → 云蒸龙变），必要时打断当前连击")
+            .AddOption(AOEStrategy.ForceBuffsBreak, "无视附近目标数量，强制使用增益连击（直刺 → 开膛枪 → 樱花怒放 → 龙尾大回旋 → 云蒸龙变），必要时打断当前连击")
+            .AddOption(AOEStrategy.ForceAOEBreak, "无视目标数量，强制打死天枪 → 音速刺 → 山境酷刑的 AOE 循环，必要时打断当前连击")
             .AddAssociatedActions(
                 AID.TrueThrust, AID.RaidenThrust, AID.DoomSpike, AID.DraconianFury, //1
                 AID.VorpalThrust, AID.LanceBarrage, AID.Disembowel, AID.SpiralBlow, AID.SonicThrust, //2
@@ -47,125 +47,125 @@ public sealed class AkechiDRG(RotationModuleManager manager, Actor player) : Ake
                 AID.WheelingThrust, AID.FangAndClaw, //4
                 AID.Drakesbane); //5
 
-        res.Define(Track.Dives).As<DivesStrategy>("Dives", "Dive Action Range", 199)
-            .AddOption(DivesStrategy.InMelee, "Allow Stardiver & Dragonfire Dive when in melee range of target")
-            .AddOption(DivesStrategy.InMeleeNotMoving, "Allow Stardiver & Dragonfire Dive when in melee range of target and not moving")
-            .AddOption(DivesStrategy.InAny, "Allow Stardiver & Dragonfire Dive at any range of target")
-            .AddOption(DivesStrategy.InAnyNotMoving, "Allow Stardiver & Dragonfire Dive at any range of target but only when not moving")
-            .AddOption(DivesStrategy.Forbid, "Forbid Stardiver & Dragonfire Dive")
+        res.Define(Track.Dives).As<DivesStrategy>("Dives", "跳跃技能距离", 199)
+            .AddOption(DivesStrategy.InMelee, "允许在近战范围内使用坠星冲和龙炎冲")
+            .AddOption(DivesStrategy.InMeleeNotMoving, "静止且在目标近战范围内时允许使用坠星冲和龙炎冲")
+            .AddOption(DivesStrategy.InAny, "允许在任意距离使用坠星冲和龙炎冲")
+            .AddOption(DivesStrategy.InAnyNotMoving, "静止时允许在任意距离使用坠星冲和龙炎冲")
+            .AddOption(DivesStrategy.Forbid, "禁用坠星冲和龙炎冲")
             .AddAssociatedActions(AID.DragonfireDive, AID.Stardiver);
 
-        res.Define(Track.ElusiveJump).As<ElusiveDirection>("E.Jump", "Elusive Jump", -1)
-            .AddOption(ElusiveDirection.None, "Do not use Elusive Jump")
-            .AddOption(ElusiveDirection.CharacterForward, "Jump into the direction forward of the character", 30, 15, ActionTargets.Self, 35)
-            .AddOption(ElusiveDirection.CharacterBackward, "Jump into the direction backward of the character (default)", 30, 15, ActionTargets.Self, 35)
-            .AddOption(ElusiveDirection.CameraForward, "Jump into the direction forward of the camera", 30, 15, ActionTargets.Self, 35)
-            .AddOption(ElusiveDirection.CameraBackward, "Jump into the direction backward of the camera", 30, 15, ActionTargets.Self, 35)
+        res.Define(Track.ElusiveJump).As<ElusiveDirection>("E.Jump", "回避跳跃", -1)
+            .AddOption(ElusiveDirection.None, "禁用回避跳跃")
+            .AddOption(ElusiveDirection.CharacterForward, "向角色前方跳跃", 30, 15, ActionTargets.Self, 35)
+            .AddOption(ElusiveDirection.CharacterBackward, "向角色后方跳跃（默认）", 30, 15, ActionTargets.Self, 35)
+            .AddOption(ElusiveDirection.CameraForward, "向镜头前方跳跃", 30, 15, ActionTargets.Self, 35)
+            .AddOption(ElusiveDirection.CameraBackward, "向镜头后方跳跃", 30, 15, ActionTargets.Self, 35)
             .AddAssociatedActions(AID.ElusiveJump);
 
-        res.Define(Track.LanceCharge).As<BuffsStrategy>("L.Charge", "Lance Charge", 198)
-            .AddOption(BuffsStrategy.Automatic, "Automatically use Lance Charge")
-            .AddOption(BuffsStrategy.Together, "Automatically use Lance Charge with Battle Litany - will delay if necessary (up to 30s)")
-            .AddOption(BuffsStrategy.Force, "Force Lance Charge ASAP", 60, 20, ActionTargets.Self, 30)
-            .AddOption(BuffsStrategy.ForceWeave, "Force Lance Charge in next possible weave slot", 60, 20, ActionTargets.Self, 30)
-            .AddOption(BuffsStrategy.Delay, "Delay Lance Charge", 0, 0, ActionTargets.None, 30)
+        res.Define(Track.LanceCharge).As<BuffsStrategy>("L.Charge", "猛枪", 198)
+            .AddOption(BuffsStrategy.Automatic, "自动使用猛枪")
+            .AddOption(BuffsStrategy.Together, "自动将猛枪与战斗连祷对齐，必要时最多延后 30 秒")
+            .AddOption(BuffsStrategy.Force, "尽快强制使用猛枪", 60, 20, ActionTargets.Self, 30)
+            .AddOption(BuffsStrategy.ForceWeave, "在下一次可插能力技时强制使用猛枪", 60, 20, ActionTargets.Self, 30)
+            .AddOption(BuffsStrategy.Delay, "延后猛枪", 0, 0, ActionTargets.None, 30)
             .AddAssociatedActions(AID.LanceCharge);
 
-        res.Define(Track.BattleLitany).As<BuffsStrategy>("B.Litany", "Battle Litany", 198)
-            .AddOption(BuffsStrategy.Automatic, "Automatically use Battle Litany")
-            .AddOption(BuffsStrategy.Together, "Automatically use Battle Litany with Lance Charge - will delay if necessary")
-            .AddOption(BuffsStrategy.Force, "Force Battle Litany ASAP", 120, 20, ActionTargets.Self, 52)
-            .AddOption(BuffsStrategy.ForceWeave, "Force Battle Litany in next possible weave slot", 120, 20, ActionTargets.Self, 52)
-            .AddOption(BuffsStrategy.Delay, "Delay Battle Litany", 0, 0, ActionTargets.None, 52)
+        res.Define(Track.BattleLitany).As<BuffsStrategy>("B.Litany", "战斗连祷", 198)
+            .AddOption(BuffsStrategy.Automatic, "自动使用战斗连祷")
+            .AddOption(BuffsStrategy.Together, "自动将战斗连祷与猛枪对齐，必要时延后")
+            .AddOption(BuffsStrategy.Force, "尽快强制使用战斗连祷", 120, 20, ActionTargets.Self, 52)
+            .AddOption(BuffsStrategy.ForceWeave, "在下一次可插能力技时强制使用战斗连祷", 120, 20, ActionTargets.Self, 52)
+            .AddOption(BuffsStrategy.Delay, "延后战斗连祷", 0, 0, ActionTargets.None, 52)
             .AddAssociatedActions(AID.BattleLitany);
 
-        res.Define(Track.LifeSurge).As<SurgeStrategy>("L.Surge", "Life Surge", 197)
-            .AddOption(SurgeStrategy.Automatic, "Automatically use Life Surge")
-            .AddOption(SurgeStrategy.WhenBuffed, "Automatically use Life Surge - will clip GCD if needed")
-            .AddOption(SurgeStrategy.Force, "Force Life Surge ASAP", 40, 5, ActionTargets.Self, 6)
-            .AddOption(SurgeStrategy.ForceWeave, "Force Life Surge in next possible weave slot", 40, 5, ActionTargets.Self, 6)
-            .AddOption(SurgeStrategy.ForceNextOpti, "Force Life Surge in next possible optimal window", 40, 5, ActionTargets.Self, 6)
-            .AddOption(SurgeStrategy.ForceNextOptiWeave, "Force Life Surge optimally in next possible weave slot", 40, 5, ActionTargets.Self, 6)
-            .AddOption(SurgeStrategy.Delay, "Delay Life Surge", 0, 0, ActionTargets.None, 6)
+        res.Define(Track.LifeSurge).As<SurgeStrategy>("L.Surge", "龙剑", 197)
+            .AddOption(SurgeStrategy.Automatic, "自动使用龙剑")
+            .AddOption(SurgeStrategy.WhenBuffed, "自动使用龙剑，必要时允许卡 GCD")
+            .AddOption(SurgeStrategy.Force, "尽快强制使用龙剑", 40, 5, ActionTargets.Self, 6)
+            .AddOption(SurgeStrategy.ForceWeave, "在下一次可插能力技时强制使用龙剑", 40, 5, ActionTargets.Self, 6)
+            .AddOption(SurgeStrategy.ForceNextOpti, "在下一个合适的窗口强制使用龙剑", 40, 5, ActionTargets.Self, 6)
+            .AddOption(SurgeStrategy.ForceNextOptiWeave, "在下一次可插能力技时机按最优策略强制使用龙剑", 40, 5, ActionTargets.Self, 6)
+            .AddOption(SurgeStrategy.Delay, "延后龙剑", 0, 0, ActionTargets.None, 6)
             .AddAssociatedActions(AID.LifeSurge);
 
-        res.Define(Track.MirageDive).As<FlexStrategy>("M.Dive", "Mirage Dive", 192)
-            .AddOption(FlexStrategy.ASAP, "Automatically use Mirage Dive when under Dive Ready buff", 0, 0, ActionTargets.Hostile, 68)
-            .AddOption(FlexStrategy.Late, "Automatically use Mirage Dive as late as possible - will clip GCD if needed to avoid waste", 0, 0, ActionTargets.Hostile, 68)
-            .AddOption(FlexStrategy.LateOrBuffed, "Automatically use Mirage Dive as late as possible or when under any buffs - will clip GCD if needed to avoid waste", 0, 0, ActionTargets.Hostile, 68)
-            .AddOption(FlexStrategy.Delay, "Delay Mirage Dive", 0, 0, ActionTargets.None, 68)
+        res.Define(Track.MirageDive).As<FlexStrategy>("M.Dive", "幻象冲", 192)
+            .AddOption(FlexStrategy.ASAP, "幻象冲预备生效时自动使用幻象冲", 0, 0, ActionTargets.Hostile, 68)
+            .AddOption(FlexStrategy.Late, "尽可能晚地使用幻象冲，必要时允许卡 GCD 以免丢失触发", 0, 0, ActionTargets.Hostile, 68)
+            .AddOption(FlexStrategy.LateOrBuffed, "尽可能晚地使用幻象冲，有任意增益时也可使用，必要时允许卡 GCD 以免丢失触发", 0, 0, ActionTargets.Hostile, 68)
+            .AddOption(FlexStrategy.Delay, "延后幻象冲", 0, 0, ActionTargets.None, 68)
             .AddAssociatedActions(AID.MirageDive);
 
-        res.Define(Track.WyrmwindThrust).As<FlexStrategy>("W.Thrust", "Wyrmwind Thrust", 192)
-            .AddOption(FlexStrategy.ASAP, "Automatically use Wyrmwind Thrust ASAP", 0, 0, ActionTargets.Hostile, 90)
-            .AddOption(FlexStrategy.Late, "Automatically use Wyrmwind Thrust as late as possible - will clip GCD if needed to avoid waste", 0, 0, ActionTargets.Hostile, 90)
-            .AddOption(FlexStrategy.LateOrBuffed, "Automatically use Wyrmwind Thrust as late as possible or when under any buffs - will clip GCD if needed to avoid waste", 0, 0, ActionTargets.Hostile, 90)
-            .AddOption(FlexStrategy.Delay, "Delay Wyrmwind Thrust", 0, 0, ActionTargets.None, 90)
+        res.Define(Track.WyrmwindThrust).As<FlexStrategy>("W.Thrust", "天龙点睛", 192)
+            .AddOption(FlexStrategy.ASAP, "尽快自动使用天龙点睛", 0, 0, ActionTargets.Hostile, 90)
+            .AddOption(FlexStrategy.Late, "尽可能晚地使用天龙点睛，必要时允许卡 GCD 以免浪费", 0, 0, ActionTargets.Hostile, 90)
+            .AddOption(FlexStrategy.LateOrBuffed, "尽可能晚地使用天龙点睛，有任意增益时也可使用，必要时允许卡 GCD 以免浪费", 0, 0, ActionTargets.Hostile, 90)
+            .AddOption(FlexStrategy.Delay, "延后天龙点睛", 0, 0, ActionTargets.None, 90)
             .AddAssociatedActions(AID.WyrmwindThrust);
 
-        res.Define(Track.PiercingTalon).As<PiercingTalonStrategy>("P.Talon", "Piercing Talon", 100)
-            .AddOption(PiercingTalonStrategy.AllowEX, "Automatically use Enhanced Piercing Talon if in combat & outside melee range of target")
-            .AddOption(PiercingTalonStrategy.Allow, "Automatically use normal Piercing Talon if in combat & outside melee range of target")
-            .AddOption(PiercingTalonStrategy.Allow5, "Automatically use normal Piercing Talon if in combat & 5+ yalms of target")
-            .AddOption(PiercingTalonStrategy.Allow10, "Automatically use normal Piercing Talon if in combat & 10+ yalms of target")
-            .AddOption(PiercingTalonStrategy.Force, "Force normal Piercing Talon ASAP")
-            .AddOption(PiercingTalonStrategy.ForceEX, "Force Enhanced Piercing Talon ASAP")
-            .AddOption(PiercingTalonStrategy.Forbid, "Forbid Piercing Talon")
+        res.Define(Track.PiercingTalon).As<PiercingTalonStrategy>("P.Talon", "贯穿尖", 100)
+            .AddOption(PiercingTalonStrategy.AllowEX, "战斗中超出近战范围时自动使用已强化的贯穿尖")
+            .AddOption(PiercingTalonStrategy.Allow, "战斗中超出近战范围时自动使用普通贯穿尖")
+            .AddOption(PiercingTalonStrategy.Allow5, "战斗中与目标相距至少 5 码时自动使用普通贯穿尖")
+            .AddOption(PiercingTalonStrategy.Allow10, "战斗中与目标相距至少 10 码时自动使用普通贯穿尖")
+            .AddOption(PiercingTalonStrategy.Force, "尽快强制使用普通贯穿尖")
+            .AddOption(PiercingTalonStrategy.ForceEX, "尽快强制使用强化后的贯穿尖")
+            .AddOption(PiercingTalonStrategy.Forbid, "禁用贯穿尖")
             .AddAssociatedActions(AID.PiercingTalon);
 
-        res.Define(Track.TrueNorth).As<TrueNorthStrategy>("T.North", "True North", 95)
-            .AddOption(TrueNorthStrategy.Automatic, "Automatically late-weaves True North when out of positional")
-            .AddOption(TrueNorthStrategy.Send, "Automatically late-weaves True North when out of positional - will clip GCD if needed")
-            .AddOption(TrueNorthStrategy.ASAP, "Automatically use True North as soon as possible when out of positional", 45, 10, ActionTargets.Self, 50)
-            .AddOption(TrueNorthStrategy.Rear, "Automatically use True North for saving rear positionals only", 45, 10, ActionTargets.Self, 50)
-            .AddOption(TrueNorthStrategy.Flank, "Automatically use True North for saving flank positionals only", 45, 10, ActionTargets.Self, 50)
-            .AddOption(TrueNorthStrategy.Force, "Force True North ASAP", 45, 10, ActionTargets.Self, 50)
-            .AddOption(TrueNorthStrategy.Delay, "Delay True North", 0, 0, ActionTargets.None, 50)
+        res.Define(Track.TrueNorth).As<TrueNorthStrategy>("T.North", "真北", 95)
+            .AddOption(TrueNorthStrategy.Automatic, "身位不对时自动在 GCD 后半段插入真北")
+            .AddOption(TrueNorthStrategy.Send, "身位不对时自动在 GCD 后半段插入真北，必要时允许卡 GCD")
+            .AddOption(TrueNorthStrategy.ASAP, "身位不对时尽快使用真北", 45, 10, ActionTargets.Self, 50)
+            .AddOption(TrueNorthStrategy.Rear, "仅在需要补背面身位时自动使用真北", 45, 10, ActionTargets.Self, 50)
+            .AddOption(TrueNorthStrategy.Flank, "仅在需要补侧面身位时自动使用真北", 45, 10, ActionTargets.Self, 50)
+            .AddOption(TrueNorthStrategy.Force, "尽快强制使用真北", 45, 10, ActionTargets.Self, 50)
+            .AddOption(TrueNorthStrategy.Delay, "延后真北", 0, 0, ActionTargets.None, 50)
             .AddAssociatedActions(ClassShared.AID.TrueNorth);
 
-        res.Define(Track.DragonfireDive).As<CommonStrategy>("D.Dive", "Dragonfire Dive", 195)
-            .AddOption(CommonStrategy.Automatic, "Automatically use Dragonfire Dive")
-            .AddOption(CommonStrategy.HasLC, "Automatically use Dragonfire Dive if Lance Charge buff is currently active", 120, 0, ActionTargets.Hostile)
-            .AddOption(CommonStrategy.HasBL, "Automatically use Dragonfire Dive if Battle Litany buff is currently active", 120, 0, ActionTargets.Hostile)
-            .AddOption(CommonStrategy.HasAll, "Automatically use Dragonfire Dive if all buffs are currently active (Lance Charge, Battle Litany, & Life of the Dragon)", 120, 0, ActionTargets.Hostile)
-            .AddOption(CommonStrategy.Force, "Force Dragonfire Dive", 120, 0, ActionTargets.Hostile, 50)
-            .AddOption(CommonStrategy.ForceWeave, "Force Dragonfire Dive in next possible weave slot", 120, 0, ActionTargets.Hostile, 50)
-            .AddOption(CommonStrategy.Delay, "Delay Dragonfire Dive", 0, 0, ActionTargets.None, 50)
+        res.Define(Track.DragonfireDive).As<CommonStrategy>("D.Dive", "龙炎冲", 195)
+            .AddOption(CommonStrategy.Automatic, "自动使用龙炎冲")
+            .AddOption(CommonStrategy.HasLC, "猛枪生效时自动使用龙炎冲", 120, 0, ActionTargets.Hostile)
+            .AddOption(CommonStrategy.HasBL, "战斗连祷生效时自动使用龙炎冲", 120, 0, ActionTargets.Hostile)
+            .AddOption(CommonStrategy.HasAll, "猛枪、战斗连祷和红龙状态均生效时自动使用龙炎冲", 120, 0, ActionTargets.Hostile)
+            .AddOption(CommonStrategy.Force, "强制使用龙炎冲", 120, 0, ActionTargets.Hostile, 50)
+            .AddOption(CommonStrategy.ForceWeave, "在下一次可插能力技时强制使用龙炎冲", 120, 0, ActionTargets.Hostile, 50)
+            .AddOption(CommonStrategy.Delay, "延后龙炎冲", 0, 0, ActionTargets.None, 50)
             .AddAssociatedActions(AID.DragonfireDive);
 
-        res.Define(Track.Geirskogul).As<CommonStrategy>("Gsk.", "Geirskogul", 196)
-            .AddOption(CommonStrategy.Automatic, "Automatically use Geirskogul")
-            .AddOption(CommonStrategy.HasLC, "Automatically use Geirskogul if Lance Charge buff is currently active", 60, 0, ActionTargets.Hostile)
-            .AddOption(CommonStrategy.HasBL, "Automatically use Geirskogul if Battle Litany buff is currently active", 60, 0, ActionTargets.Hostile)
-            .AddOption(CommonStrategy.HasAll, "Automatically use Geirskogul if both Lance Charge & Battle Litany buffs are currently active", 60, 0, ActionTargets.Hostile)
-            .AddOption(CommonStrategy.Force, "Force Geirskogul", 60, 0, ActionTargets.Hostile, 60)
-            .AddOption(CommonStrategy.ForceWeave, "Force Geirskogul in next possible weave slot", 60, 20, ActionTargets.Hostile, 60)
-            .AddOption(CommonStrategy.Delay, "Delay Geirskogul", 0, 0, ActionTargets.None, 60)
+        res.Define(Track.Geirskogul).As<CommonStrategy>("Gsk.", "武神枪", 196)
+            .AddOption(CommonStrategy.Automatic, "自动使用武神枪")
+            .AddOption(CommonStrategy.HasLC, "猛枪生效时自动使用武神枪", 60, 0, ActionTargets.Hostile)
+            .AddOption(CommonStrategy.HasBL, "战斗连祷生效时自动使用武神枪", 60, 0, ActionTargets.Hostile)
+            .AddOption(CommonStrategy.HasAll, "猛枪和战斗连祷均生效时自动使用武神枪", 60, 0, ActionTargets.Hostile)
+            .AddOption(CommonStrategy.Force, "强制使用武神枪", 60, 0, ActionTargets.Hostile, 60)
+            .AddOption(CommonStrategy.ForceWeave, "在下一次可插能力技时强制使用武神枪", 60, 20, ActionTargets.Hostile, 60)
+            .AddOption(CommonStrategy.Delay, "延后武神枪", 0, 0, ActionTargets.None, 60)
             .AddAssociatedActions(AID.Geirskogul);
 
-        res.Define(Track.Stardiver).As<CommonStrategy>("S.diver", "Stardiver", 194)
-            .AddOption(CommonStrategy.Automatic, "Automatically use Stardiver")
-            .AddOption(CommonStrategy.HasLC, "Automatically use Stardiver if Lance Charge buff is currently active", 30, 0, ActionTargets.Hostile)
-            .AddOption(CommonStrategy.HasBL, "Automatically use Stardiver if Battle Litany buff is currently active", 50, 0, ActionTargets.Hostile)
-            .AddOption(CommonStrategy.HasAll, "Automatically use Stardiver if all buffs are currently active (Lance Charge, Battle Litany, & Life of the Dragon)", 30, 0, ActionTargets.Hostile)
-            .AddOption(CommonStrategy.Force, "Force Stardiver (Grants Starcross Ready)", 20, 0, ActionTargets.Hostile, 80)
-            .AddOption(CommonStrategy.ForceWeave, "Force Stardiver in next possible weave slot (Grants Starcross Ready)", 20, 0, ActionTargets.Hostile, 80)
-            .AddOption(CommonStrategy.Delay, "Delay Stardiver", 0, 0, ActionTargets.None, 80)
+        res.Define(Track.Stardiver).As<CommonStrategy>("S.diver", "坠星冲", 194)
+            .AddOption(CommonStrategy.Automatic, "自动使用坠星冲")
+            .AddOption(CommonStrategy.HasLC, "猛枪生效时自动使用坠星冲", 30, 0, ActionTargets.Hostile)
+            .AddOption(CommonStrategy.HasBL, "战斗连祷生效时自动使用坠星冲", 50, 0, ActionTargets.Hostile)
+            .AddOption(CommonStrategy.HasAll, "猛枪、战斗连祷和红龙状态均生效时自动使用坠星冲", 30, 0, ActionTargets.Hostile)
+            .AddOption(CommonStrategy.Force, "强制使用坠星冲，获得渡星冲预备", 20, 0, ActionTargets.Hostile, 80)
+            .AddOption(CommonStrategy.ForceWeave, "在下一次可插能力技时强制使用坠星冲，获得渡星冲预备", 20, 0, ActionTargets.Hostile, 80)
+            .AddOption(CommonStrategy.Delay, "延后坠星冲", 0, 0, ActionTargets.None, 80)
             .AddAssociatedActions(AID.Stardiver);
 
-        res.Define(Track.Jump).As<CommonStrategy>("Jump", uiPriority: 193)
-            .AddOption(CommonStrategy.Automatic, "Automatically use Jump")
-            .AddOption(CommonStrategy.HasLC, "Automatically use Jump if Lance Charge buff is currently active", 30, 0, ActionTargets.Hostile)
-            .AddOption(CommonStrategy.HasBL, "Automatically use Jump if Battle Litany buff is currently active", 30, 0, ActionTargets.Hostile)
-            .AddOption(CommonStrategy.HasAll, "Automatically use Jump if all buffs are currently active (Lance Charge, Battle Litany, & Life of the Dragon)", 30, 0, ActionTargets.Hostile)
-            .AddOption(CommonStrategy.Force, "Force Jump (Grants Dive Ready buff)", 30, 15, ActionTargets.Hostile, 30)
-            .AddOption(CommonStrategy.ForceWeave, "Force Jump in next possible weave slot (Grants Dive Ready buff)", 30, 15, ActionTargets.Hostile, 30)
-            .AddOption(CommonStrategy.Delay, "Delay Jump", 0, 0, ActionTargets.None, 30)
+        res.Define(Track.Jump).As<CommonStrategy>("Jump", "跳跃", uiPriority: 193)
+            .AddOption(CommonStrategy.Automatic, "自动使用跳跃")
+            .AddOption(CommonStrategy.HasLC, "猛枪生效时自动使用跳跃", 30, 0, ActionTargets.Hostile)
+            .AddOption(CommonStrategy.HasBL, "战斗连祷生效时自动使用跳跃", 30, 0, ActionTargets.Hostile)
+            .AddOption(CommonStrategy.HasAll, "猛枪、战斗连祷和红龙状态均生效时自动使用跳跃", 30, 0, ActionTargets.Hostile)
+            .AddOption(CommonStrategy.Force, "强制使用跳跃，获得幻象冲预备", 30, 15, ActionTargets.Hostile, 30)
+            .AddOption(CommonStrategy.ForceWeave, "在下一次可插能力技时强制使用跳跃，获得幻象冲预备", 30, 15, ActionTargets.Hostile, 30)
+            .AddOption(CommonStrategy.Delay, "延后跳跃", 0, 0, ActionTargets.None, 30)
             .AddAssociatedActions(AID.Jump, AID.HighJump);
 
-        res.DefineOGCD(Track.Nastrond, AID.Nastrond, "Nast.", "Nastrond", 196, 0, 0, ActionTargets.Hostile, 70);
-        res.DefineOGCD(Track.RiseOfTheDragon, AID.RiseOfTheDragon, "RotD", "Rise Of The Dragon", 195, 0, 0, ActionTargets.Hostile, 92);
-        res.DefineOGCD(Track.Starcross, AID.Starcross, "S.cross", "Starcross", 194, 0, 0, ActionTargets.Hostile, 100);
+        res.DefineOGCD(Track.Nastrond, AID.Nastrond, "Nast.", "死者之岸", 196, 0, 0, ActionTargets.Hostile, 70);
+        res.DefineOGCD(Track.RiseOfTheDragon, AID.RiseOfTheDragon, "RotD", "龙炎升", 195, 0, 0, ActionTargets.Hostile, 92);
+        res.DefineOGCD(Track.Starcross, AID.Starcross, "S.cross", "渡星冲", 194, 0, 0, ActionTargets.Hostile, 100);
 
         return res;
     }

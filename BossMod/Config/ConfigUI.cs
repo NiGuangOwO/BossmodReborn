@@ -41,11 +41,11 @@ public sealed class ConfigUI : IDisposable
         _mv = new(rotationDB?.Plans, ws);
         _presets = rotationDB != null ? new(rotationDB) : null;
 
-        _tabs.Add("Settings", DrawSettings);
-        _tabs.Add("Supported fights", () => _mv.Draw(_tree, _ws));
-        _tabs.Add("Autorotation presets", () => _presets?.Draw());
-        _tabs.Add("Slash commands", DrawAvailableCommands);
-        _tabs.Add("About", _about.Draw);
+        _tabs.Add("设置", DrawSettings);
+        _tabs.Add("支持的战斗", () => _mv.Draw(_tree, _ws));
+        _tabs.Add("自动循环预设", () => _presets?.Draw());
+        _tabs.Add("斜杠命令", DrawAvailableCommands);
+        _tabs.Add("关于", _about.Draw);
 
         Dictionary<Type, UINode> nodes = [];
 
@@ -116,7 +116,7 @@ public sealed class ConfigUI : IDisposable
     private void DrawSettings()
     {
         ImGui.SetNextItemWidth(300f);
-        if (ImGui.InputTextEx("##ConfigSearch", "Search for a setting...", ref _searchText))
+        if (ImGui.InputTextEx("##ConfigSearch", "搜索设置项...", ref _searchText))
         {
             FilterNodes();
         }
@@ -124,7 +124,7 @@ public sealed class ConfigUI : IDisposable
         ImGui.SameLine();
         using (ImRaii.Disabled(_searchText.Length == 0))
         {
-            if (ImGui.Button("Clear"))
+            if (ImGui.Button("清除"))
             {
                 _searchText = "";
                 FilterNodes();
@@ -136,32 +136,32 @@ public sealed class ConfigUI : IDisposable
 
     private static readonly (string, string)[] _autorotationCommands =
     [
-        ( "ar clear", "Clear current preset; autorotation will do nothing unless plan is active" ),
-        ( "ar disable", "Force disable autorotation; no actions will be executed automatically even if plan is active." ),
-        ( "ar set Preset", "Start executing specified preset." ),
-        ( "ar toggle", "Force disable autorotation if not already; otherwise clear overrides." ),
-        ( "ar toggle Preset", "Start executing specified preset unless it's already active; clear otherwise" ),
-        ( "ar ui", "Toggle autorotation ui." ),
+        ( "ar clear", "清除当前预设；自动循环不会执行任何操作，除非有计划处于活动状态" ),
+        ( "ar disable", "强制关闭自动循环；即使有计划处于活动状态也不会自动执行任何操作。" ),
+        ( "ar set Preset", "开始执行指定预设。" ),
+        ( "ar toggle", "如果尚未强制关闭则强制关闭自动循环；否则清除覆盖。" ),
+        ( "ar toggle Preset", "如果指定预设尚未激活则开始执行它；否则清除。" ),
+        ( "ar ui", "切换自动循环界面。" ),
     ];
 
     private static readonly (string, string)[] _availableOtherCommands =
     [
-        ( "restorerotation", "Toggle restore character orientation after action use setting." ),
-        ( "resetcolors", "Resets all colors to their default values." ),
-        ( "d", "Opens the debug menu." ),
-        ( "r", "Opens the replay menu." ),
-        ( "r on/off", "Starts/stops recording a replay." ),
-        ( "gc", "Triggers the garbage collection." ),
-        ( "radar", "toggles radar display" ),
-        ( "radar on/off", "Sets radar display to on or off." ),
-        ( "cfg", "Lists all configs." )
+        ( "restorerotation", "切换技能使用后恢复角色面向设置。" ),
+        ( "resetcolors", "将所有颜色重置为默认值。" ),
+        ( "d", "打开调试菜单。" ),
+        ( "r", "打开回放菜单。" ),
+        ( "r on/off", "开始/停止录制回放。" ),
+        ( "gc", "触发垃圾回收。" ),
+        ( "radar", "切换雷达显示。" ),
+        ( "radar on/off", "设置雷达显示为开或关。" ),
+        ( "cfg", "列出所有配置。" )
     ];
 
     private static void DrawAvailableCommands()
     {
-        ImGui.Text("Available Commands:");
+        ImGui.Text("可用命令：");
         ImGui.Separator();
-        ImGui.Text("Automovement:");
+        ImGui.Text("自动移动：");
         ImGui.Separator();
         var aiCommands = AI.AIManager.Commands;
         for (var i = 0; i < aiCommands.Length; ++i)
@@ -170,7 +170,7 @@ public sealed class ConfigUI : IDisposable
             ImGui.Text($"/bmrai {text.Item1}: {text.Item2}");
         }
         ImGui.Separator();
-        ImGui.Text("Autorotation commands:");
+        ImGui.Text("自动循环命令：");
         ImGui.Separator();
         for (var i = 0; i < 6; ++i)
         {
@@ -178,7 +178,7 @@ public sealed class ConfigUI : IDisposable
             ImGui.Text($"/bmr {text.Item1}: {text.Item2}");
         }
         ImGui.Separator();
-        ImGui.Text("Other commands:");
+        ImGui.Text("其他命令：");
         ImGui.Separator();
         for (var i = 0; i < 9; ++i)
         {
@@ -373,7 +373,7 @@ public sealed class ConfigUI : IDisposable
     private static PropertyRenderer GetPropertyRenderer(Type type)
         => _propertyRenderers.TryGetValue(type, out var renderer) ? renderer : (_propertyRenderers[type] = GeneratedFactories.CreatePropertyRenderer(type));
 
-    internal static void DrawPrePullHintSetting(BossModuleRegistry.Info info, string label = "Show pre-fight hint popup for this encounter")
+    internal static void DrawPrePullHintSetting(BossModuleRegistry.Info info, string label = "显示本场战斗的开怪前提示弹窗")
     {
         var show = BossModuleManager.Config.ShowPrePullHintsFor(info.PrimaryActorOID);
         if (ImGui.Checkbox($"{label}##PrePullHints{info.PrimaryActorOID:X8}", ref show))
@@ -384,12 +384,12 @@ public sealed class ConfigUI : IDisposable
         if (!BossModuleManager.Config.ShowPrePullHints)
         {
             ImGui.SameLine();
-            ImGui.TextDisabled("(globally disabled)");
+            ImGui.TextDisabled("（已在全局设置中关闭）");
         }
     }
 
     private static string PrePullHintSettingLabel(BossModuleRegistry.Info info, bool disambiguate)
-        => disambiguate ? $"Show pre-fight hint popup for {GenerateNodeName(info.ModuleType)}" : "Show pre-fight hint popup for this encounter";
+        => disambiguate ? $"显示 {GenerateNodeName(info.ModuleType)} 的开怪前提示弹窗" : "显示本场战斗的开怪前提示弹窗";
 
     private static Type ExpansionConfigType(BossModuleInfo.Expansion expansion) => expansion switch
     {
@@ -703,7 +703,7 @@ public sealed class ConfigUI : IDisposable
         }
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip("Select a preset");
+            ImGui.SetTooltip("选择预设");
         }
 
         ImGui.SameLine();
@@ -760,7 +760,7 @@ public sealed class ConfigUI : IDisposable
             }
 
             ImGui.TableSetupColumn("----");
-            ImGui.TableSetupColumn("Name");
+            ImGui.TableSetupColumn("名称");
             ImGui.TableHeadersRow();
 
             var assignments = root.Get<PartyRolesConfig>().SlotsPerAssignment(ws.Party);

@@ -10,7 +10,7 @@ public sealed class GNB(RotationModuleManager manager, Actor player) : Attackxan
     {
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
-        [Track("Bloodfest", MinLevel = 76, Actions = [AID.Bloodfest, AID.NoMercy])]
+        [Track("血壤", MinLevel = 76, Actions = [AID.Bloodfest, AID.NoMercy])]
         public Track<OffensiveStrategy> Buffs;
 
         readonly Targeting IStrategyCommon.Targeting => Targeting.Value;
@@ -19,7 +19,7 @@ public sealed class GNB(RotationModuleManager manager, Actor player) : Attackxan
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan GNB", "Gunbreaker", "Standard rotation (xan)|Tanks", "xan", RotationModuleQuality.WIP, BitMask.Build(Class.GNB), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan GNB", "绝枪战士", "标准循环 (xan)|坦克", "xan", RotationModuleQuality.WIP, BitMask.Build(Class.GNB), 100).WithStrategies<Strategy>();
     }
 
     public int Ammo;

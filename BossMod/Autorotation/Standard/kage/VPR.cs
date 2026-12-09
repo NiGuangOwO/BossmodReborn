@@ -13,112 +13,112 @@ public sealed class KageVPR(RotationModuleManager manager, Actor player) : KageS
         [Track(UiPriority = 499)]
         public Track<AOEStrategy> AOE;
 
-        [Track("Serpent's Ire", MinLevel = 86, Action = AID.SerpentsIre, UiPriority = 100)]
+        [Track("蛇灵气", MinLevel = 86, Action = AID.SerpentsIre, UiPriority = 100)]
         public Track<OffensiveStrategy> Ire;
 
-        [Track("Reawaken", MinLevel = 90, Actions = [AID.Reawaken, AID.FirstGeneration, AID.SecondGeneration, AID.ThirdGeneration, AID.FourthGeneration, AID.Ouroboros], UiPriority = 99)]
+        [Track("祖灵降临", MinLevel = 90, Actions = [AID.Reawaken, AID.FirstGeneration, AID.SecondGeneration, AID.ThirdGeneration, AID.FourthGeneration, AID.Ouroboros], UiPriority = 99)]
         public Track<OffensiveStrategy> Reawaken;
 
-        [Track("Vicewinder / Vicepit", MinLevel = 65, Actions = [AID.Vicewinder, AID.Vicepit], UiPriority = 98)]
+        [Track("蛇尾击／蛇尾范围技", MinLevel = 65, Actions = [AID.Vicewinder, AID.Vicepit], UiPriority = 98)]
         public Track<OffensiveStrategy> Twinblade;
 
-        [Track("Uncoiled Fury", MinLevel = 82, Action = AID.UncoiledFury, UiPriority = 97)]
+        [Track("飞蛇之牙", MinLevel = 82, Action = AID.UncoiledFury, UiPriority = 97)]
         public Track<UncoiledStrategy> Uncoiled;
 
-        [Track("Writhing Snap", MinLevel = 15, Action = AID.WrithingSnap, UiPriority = 96)]
+        [Track("蛇矛", MinLevel = 15, Action = AID.WrithingSnap, UiPriority = 96)]
         public Track<SnapStrategy> Snap;
 
-        [Track("True North", MinLevel = 50, Action = ClassShared.AID.TrueNorth, UiPriority = 95)]
+        [Track("真北", MinLevel = 50, Action = ClassShared.AID.TrueNorth, UiPriority = 95)]
         public Track<OffensiveStrategy> TrueNorth;
 
-        [Track("Slither", MinLevel = 40, Action = AID.Slither, UiPriority = 94)]
+        [Track("蛇行", MinLevel = 40, Action = AID.Slither, UiPriority = 94)]
         public Track<SlitherStrategy> Slither;
 
-        [Track("Engage", UiPriority = 93)]
+        [Track("接敌", UiPriority = 93)]
         public Track<EngageStrategy> Engage;
 
-        [Track("Potion", Item = 1049235, UiPriority = 92)]
+        [Track("爆发药", Item = 1049235, UiPriority = 92)]
         public Track<PotionStrategy> Potion;
 
-        [Track("Opener", MinLevel = 96, UiPriority = -10)]
+        [Track("起手", MinLevel = 96, UiPriority = -10)]
         public Track<OpenerStrategy> Opener;
     }
 
     public enum UncoiledStrategy
     {
-        [Option("Spend between combos, keep one", Targets = ActionTargets.Hostile)]
+        [Option("连击之间消耗，保留一层", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Always keep one for movement", Targets = ActionTargets.Hostile)]
+        [Option("始终保留一层用于移动", Targets = ActionTargets.Hostile)]
         HoldOne,
-        [Option("Out of melee, or to avoid overcapping", Targets = ActionTargets.Hostile)]
+        [Option("远离近战范围或防止溢出时使用", Targets = ActionTargets.Hostile)]
         Overcap,
-        [Option("Use ASAP (outside combos)", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用（连击之外）", Targets = ActionTargets.Hostile)]
         ASAP,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum SnapStrategy
     {
-        [Option("Use out of melee without Rattling Coils", Targets = ActionTargets.Hostile)]
+        [Option("远离近战范围且没有飞蛇层数时使用", Targets = ActionTargets.Hostile)]
         Ranged,
-        [Option("Do not use")]
+        [Option("禁用")]
         Never
     }
 
     public enum SlitherStrategy
     {
-        [Option("Do not use")]
+        [Option("禁用")]
         None,
-        [Option("Use when out of melee range", Targets = ActionTargets.Hostile)]
+        [Option("超出近战距离时使用", Targets = ActionTargets.Hostile)]
         GapClose,
-        [Option("Use to cancel knockback", Targets = ActionTargets.Party | ActionTargets.Hostile)]
+        [Option("用于抵消击退", Targets = ActionTargets.Party | ActionTargets.Hostile)]
         Knockback,
-        [Option("Close gaps and cancel knockback", Targets = ActionTargets.Hostile)]
+        [Option("接近目标并抵消击退", Targets = ActionTargets.Hostile)]
         Both
     }
 
     public enum EngageStrategy
     {
-        [Option("Slither to target")]
+        [Option("蛇行至目标")]
         Slither,
-        [Option("Sprint into melee range")]
+        [Option("冲刺进入近战距离")]
         Sprint,
-        [Option("Walk in and open at the pull")]
+        [Option("走近并在开怪时起手")]
         Facepull,
-        [Option("Do not move before the pull")]
+        [Option("开怪前不移动")]
         Manual
     }
 
     public enum PotionStrategy
     {
-        [Option("Do not use automatically")]
+        [Option("不自动使用")]
         Manual,
-        [Option("Optimal: with Serpent's Ire")]
+        [Option("最优：配合蛇灵气")]
         AlignWithBurst,
-        [Option("Follow party raid buffs")]
+        [Option("配合队伍团辅")]
         AlignWithRaidBuffs,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Immediate
     }
 
     public enum OpenerStrategy
     {
-        [Option("Pick by fight (FRU / DMU openers)")]
+        [Option("按副本选择（伊甸绝境／神域绝境）")]
         Automatic,
-        [Option("Standard opener")]
+        [Option("标准起手")]
         Standard,
-        [Option("FRU: Swiftskin's Coil first")]
+        [Option("伊甸绝境：先用疾速蛇连击")]
         FRU,
-        [Option("DMU: Hunter's Coil first")]
+        [Option("神域绝境：先用猛袭蛇连击")]
         DMU,
-        [Option("No opener-specific rules")]
+        [Option("不使用专用起手规则")]
         None
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Kage VPR", "Viper", "Standard rotation (Kage)|Melee", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.VPR), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Kage 蝰蛇", "蝰蛇剑士", "标准循环（Kage）|近战", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.VPR), 100).WithStrategies<Strategy>();
     }
 
     private DreadCombo Dread;

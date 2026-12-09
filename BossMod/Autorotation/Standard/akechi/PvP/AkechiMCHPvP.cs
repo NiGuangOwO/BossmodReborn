@@ -16,66 +16,66 @@ public sealed class AkechiMCHPvP(RotationModuleManager manager, Actor player) : 
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Akechi MCH (PvP)", "PvP Rotation Module", "PvP", "Akechi", RotationModuleQuality.Basic, BitMask.Build((int)Class.MCH), 100, 30, PvP: PvPCompatibility.PvPOnly);
-        res.Define(Track.Targeting).As<TargetingStrategy>("Targeting", "", 300)
-            .AddOption(TargetingStrategy.Auto, "Automatically select best target")
-            .AddOption(TargetingStrategy.FocusTargetsTarget, "Automatically target your current Focus Target's target - if no Focus Target or if Focus Target is hostile, then automatically select best target")
-            .AddOption(TargetingStrategy.Manual, "Manually select target");
+        var res = new RotationModuleDefinition("Akechi MCH (PvP)", "PvP 循环模块", "PvP", "Akechi", RotationModuleQuality.Basic, BitMask.Build((int)Class.MCH), 100, 30, PvP: PvPCompatibility.PvPOnly);
+        res.Define(Track.Targeting).As<TargetingStrategy>("Targeting", "目标选择", 300)
+            .AddOption(TargetingStrategy.Auto, "自动选择最佳目标")
+            .AddOption(TargetingStrategy.FocusTargetsTarget, "优先选择焦点目标的目标。焦点为空或是敌方时自动选择最佳目标")
+            .AddOption(TargetingStrategy.Manual, "手动选择目标");
 
-        res.Define(Track.RoleActions).As<RoleActionStrategy>("Role Actions", "", 300)
-            .AddOption(RoleActionStrategy.Forbid, "Do not use any role actions")
-            .AddOption(RoleActionStrategy.Dervish, "Use Dervish when available")
-            .AddOption(RoleActionStrategy.Bravery, "Use Bravery when available")
-            .AddOption(RoleActionStrategy.EagleEyeShot, "Use Eagle Eye Shot when available")
+        res.Define(Track.RoleActions).As<RoleActionStrategy>("Role Actions", "职能技能", 300)
+            .AddOption(RoleActionStrategy.Forbid, "禁用所有职能技能")
+            .AddOption(RoleActionStrategy.Dervish, "速度之星可用时使用")
+            .AddOption(RoleActionStrategy.Bravery, "勇气可用时使用")
+            .AddOption(RoleActionStrategy.EagleEyeShot, "多变锐眼追击可用时使用")
             .AddAssociatedActions(AID.DervishPvP, AID.BraveryPvP, AID.EagleEyeShotPvP);
 
-        res.Define(Track.LimitBreak).As<LBStrategy>("Limit Break", "", 300)
-            .AddOption(LBStrategy.ASAP, "Use Limit Break as soon as it is available")
-            .AddOption(LBStrategy.LessThan70, "Use Limit Break when target's HP is less than 70%")
-            .AddOption(LBStrategy.LessThan60, "Use Limit Break when target's HP is less than 60%")
-            .AddOption(LBStrategy.LessThan50, "Use Limit Break when target's HP is less than 50%")
-            .AddOption(LBStrategy.LessThan40, "Use Limit Break when target's HP is less than 40%")
-            .AddOption(LBStrategy.Forbid, "Forbid use of Limit Break entirely")
+        res.Define(Track.LimitBreak).As<LBStrategy>("Limit Break", "LB", 300)
+            .AddOption(LBStrategy.ASAP, "LB 可用时立即使用")
+            .AddOption(LBStrategy.LessThan70, "目标 HP 低于 70% 时使用 LB")
+            .AddOption(LBStrategy.LessThan60, "目标 HP 低于 60% 时使用 LB")
+            .AddOption(LBStrategy.LessThan50, "目标 HP 低于 50% 时使用 LB")
+            .AddOption(LBStrategy.LessThan40, "目标 HP 低于 40% 时使用 LB")
+            .AddOption(LBStrategy.Forbid, "禁用 LB")
             .AddAssociatedActions(AID.MarksmansSpitePvP);
 
-        res.Define(Track.Analysis).As<AnalysisStrategy>("Analysis", "", 300)
-            .AddOption(AnalysisStrategy.Any, "Use Analysis to buff any tool")
-            .AddOption(AnalysisStrategy.DrillAA, "Use Analysis to buff Drill and Air Anchor only")
-            .AddOption(AnalysisStrategy.BBCS, "Use Analysis to buff Bioblaster and ChainSaw only")
-            .AddOption(AnalysisStrategy.Forbid, "Do not use Analysis")
+        res.Define(Track.Analysis).As<AnalysisStrategy>("Analysis", "分析", 300)
+            .AddOption(AnalysisStrategy.Any, "用分析强化任意工具技能")
+            .AddOption(AnalysisStrategy.DrillAA, "仅用分析强化钻头和空气锚")
+            .AddOption(AnalysisStrategy.BBCS, "仅用分析强化毒菌冲击和回转飞锯")
+            .AddOption(AnalysisStrategy.Forbid, "禁用分析")
             .AddAssociatedActions(AID.AnalysisPvP);
 
-        res.Define(Track.Tools).As<ToolsStrategy>("Tools", "", 300)
-            .AddOption(ToolsStrategy.ASAP, "Use Tools as soon as it is available")
-            .AddOption(ToolsStrategy.BuffOrOvercap, "Use Tools when buffed by Analysis or about to overcap on charges")
-            .AddOption(ToolsStrategy.Forbid, "Do not use Tools")
+        res.Define(Track.Tools).As<ToolsStrategy>("Tools", "工具技能", 300)
+            .AddOption(ToolsStrategy.ASAP, "工具技能可用时立即使用")
+            .AddOption(ToolsStrategy.BuffOrOvercap, "分析生效或充能即将溢出时使用工具技能")
+            .AddOption(ToolsStrategy.Forbid, "禁用工具技能")
             .AddAssociatedActions(AID.DrillPvP, AID.BioblasterPvP, AID.AirAnchorPvP, AID.ChainSawPvP);
 
-        res.Define(Track.Scattergun).As<CommonStrategy>("Scattergun", "", 300)
-            .AddOption(CommonStrategy.Allow, "Use Scattergun when available")
-            .AddOption(CommonStrategy.Forbid, "Do not use Scattergun")
+        res.Define(Track.Scattergun).As<CommonStrategy>("Scattergun", "霰弹枪", 300)
+            .AddOption(CommonStrategy.Allow, "霰弹枪可用时使用")
+            .AddOption(CommonStrategy.Forbid, "禁用霰弹枪")
             .AddAssociatedActions(AID.ScattergunPvP);
 
-        res.Define(Track.FullMetalField).As<CommonStrategy>("Full Metal Field", "", 300)
-            .AddOption(CommonStrategy.Allow, "Use Full Metal Field when available and not Overheated")
-            .AddOption(CommonStrategy.Forbid, "Do not use Full Metal Field")
+        res.Define(Track.FullMetalField).As<CommonStrategy>("Full Metal Field", "全金属爆发", 300)
+            .AddOption(CommonStrategy.Allow, "未过热且全金属爆发可用时使用")
+            .AddOption(CommonStrategy.Forbid, "禁用全金属爆发")
             .AddAssociatedActions(AID.FullMetalFieldPvP);
 
-        res.Define(Track.Wildfire).As<CommonStrategy>("Wildfire", "", 300)
-            .AddOption(CommonStrategy.Allow, "Use Wildfire when available")
-            .AddOption(CommonStrategy.Forbid, "Do not use Wildfire")
+        res.Define(Track.Wildfire).As<CommonStrategy>("Wildfire", "野火", 300)
+            .AddOption(CommonStrategy.Allow, "野火可用时使用")
+            .AddOption(CommonStrategy.Forbid, "禁用野火")
             .AddAssociatedActions(AID.WildfirePvP);
 
-        res.Define(Track.BishopAutoturret).As<CommonStrategy>("Bishop Autoturret", "", 300)
-            .AddOption(CommonStrategy.Allow, "Use Bishop Autoturret on target's location when available")
-            .AddOption(CommonStrategy.Forbid, "Do not use Bishop Autoturret")
+        res.Define(Track.BishopAutoturret).As<CommonStrategy>("Bishop Autoturret", "象式浮空炮塔", 300)
+            .AddOption(CommonStrategy.Allow, "象式浮空炮塔可用时放在目标位置")
+            .AddOption(CommonStrategy.Forbid, "禁用象式浮空炮塔")
             .AddAssociatedActions(AID.BishopAutoturretPvP);
 
-        res.Define(Track.TurretPlacement).As<TurretPlacement>("Turret Placement", "", 300)
-            .AddOption(TurretPlacement.Self, "Place turret on self")
-            .AddOption(TurretPlacement.Target, "Place turret on target's location")
-            .AddOption(TurretPlacement.Crystal, "Place turret on crystal only; will hold turret until near the crystal (only works for Crystalline Conflict)")
-            .AddOption(TurretPlacement.CrystalOrTarget, "Place turret on crystal or target if crystal is unavailable (intended for Crystalline Conflict, but works in others too)");
+        res.Define(Track.TurretPlacement).As<TurretPlacement>("Turret Placement", "炮塔放置位置", 300)
+            .AddOption(TurretPlacement.Self, "将炮塔放到自己脚下")
+            .AddOption(TurretPlacement.Target, "将炮塔放到目标位置")
+            .AddOption(TurretPlacement.Crystal, "仅将炮塔放到水晶处，靠近水晶后才使用（仅水晶冲突）")
+            .AddOption(TurretPlacement.CrystalOrTarget, "优先将炮塔放到水晶处，水晶不可用则改放到目标处");
 
         return res;
     }

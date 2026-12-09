@@ -7,18 +7,18 @@ public sealed class HealerAI(RotationModuleManager manager, Actor player) : AIBa
 {
     public enum HealMode
     {
-        [Option("Heal everyone")]
+        [Option("治疗所有队员")]
         Enabled,
-        [Option("Babysit main tank (i.e. target-of-target)")]
+        [Option("优先照看 MT（敌方目标当前选中的队员）")]
         Babysit,
-        [Option("Don't heal")]
+        [Option("禁用治疗")]
         Disabled
     }
 
     public struct Strategy
     {
         public Track<RaiseStrategy> Raise;
-        [Track("Raise targets")]
+        [Track("复活对象")]
         public Track<RaiseUtil.Targets> RaiseTargets;
         [Track(Actions = [
             BossMod.WHM.AID.CureII, BossMod.WHM.AID.DivineBenison, BossMod.WHM.AID.Tetragrammaton, BossMod.WHM.AID.Benediction, BossMod.WHM.AID.AfflatusSolace, BossMod.WHM.AID.Regen,
@@ -30,12 +30,12 @@ public sealed class HealerAI(RotationModuleManager manager, Actor player) : AIBa
             BossMod.SGE.AID.Soteria, BossMod.SGE.AID.Taurochole, BossMod.SGE.AID.Haima, BossMod.SGE.AID.Krasis, BossMod.SGE.AID.Diagnosis, BossMod.SGE.AID.EukrasianDiagnosis, BossMod.SGE.AID.Druochole
         ])]
         public Track<HealMode> Heal;
-        [Track(InternalName = "Esuna2", Action = ClassShared.AID.Esuna)]
+        [Track("康复", InternalName = "Esuna2", Action = ClassShared.AID.Esuna)]
         public Track<HintedStrategy> Esuna;
 
-        [Track("Stay near party", InternalName = "Stay near party")]
+        [Track("保持靠近队友", InternalName = "Stay near party")]
         public Track<EnabledByDefault> StayNearParty;
-        [Track("Allow generic out-of-combat predictive heals on tank (Excogitation, Divine Benison, etc)")]
+        [Track("允许脱战时对坦克使用预防性治疗（深谋远虑、神祝祷等）")]
         public Track<EnabledByDefault> OutOfCombat;
     }
 
@@ -43,13 +43,13 @@ public sealed class HealerAI(RotationModuleManager manager, Actor player) : AIBa
 
     public enum RaiseStrategy
     {
-        [Option("Don't automatically raise")]
+        [Option("禁用自动复活")]
         None,
-        [Option("Raise using Swiftcast only")]
+        [Option("仅在可用即刻咏唱时复活")]
         Swiftcast,
-        [Option("Raise without requiring Swiftcast")]
+        [Option("无需即刻咏唱也可复活")]
         Slowcast,
-        [Option("Raise without using Swiftcast")]
+        [Option("读条复活，不使用即刻咏唱")]
         Hardcast,
     }
 
@@ -64,7 +64,7 @@ public sealed class HealerAI(RotationModuleManager manager, Actor player) : AIBa
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Healer AI", "Auto-healer", "AI (xan)", "xan", RotationModuleQuality.WIP, BitMask.Build(Class.CNJ, Class.WHM, Class.SCH, Class.SGE, Class.AST), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("治疗 AI", "自动治疗", "AI (xan)", "xan", RotationModuleQuality.WIP, BitMask.Build(Class.CNJ, Class.WHM, Class.SCH, Class.SGE, Class.AST), 100).WithStrategies<Strategy>();
     }
 
     private void HealSingleSoon(in Strategy strategy, Action<Actor, float> healFun)

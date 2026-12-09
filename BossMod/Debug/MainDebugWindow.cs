@@ -57,7 +57,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
             ImGui.TextUnformatted($"Director address: 0x{(nint)instanceDirector:X}");
         }
 
-        if (ImGui.Button("Perform full dump"))
+        if (ImGui.Button("生成完整转储"))
         {
             DebugObjects.DumpObjectTable();
             DebugGraphics.DumpScene();
@@ -222,7 +222,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
             _debugCastMovement.Draw();
         }
 
-        if (ImGui.CollapsingHeader("Arena vertex recorder"))
+        if (ImGui.CollapsingHeader("场地顶点记录器"))
         {
             _debugArenaRecorder.Draw();
         }
@@ -236,13 +236,13 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
             return;
         }
 
-        if (ImGui.Button("Pause (NoCasting)"))
+        if (ImGui.Button("暂停（NoCasting）"))
         {
             rsr.PauseRSR();
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Unpause (EndSpecial)"))
+        if (ImGui.Button("解除暂停（EndSpecial）"))
         {
             rsr.UnPauseRSR();
         }
@@ -279,24 +279,24 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
 
         ImGui.TextUnformatted($"Forced movement direction: {MovementOverride.ForcedMovementDirection->Radians()}");
         ImGui.SameLine();
-        if (ImGui.Button("Add misdirection"))
+        if (ImGui.Button("施加移动方向异常"))
         {
             player->GetStatusManager()->SetStatus(20, 3909, 20.0f, 100, (GameObjectId)0xE0000000, true);
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Add thin ice"))
+        if (ImGui.Button("施加薄冰"))
         {
             player->GetStatusManager()->SetStatus(20, 911, 20.0f, 50, (GameObjectId)0xE0000000, true); // param = distance * 10
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Add spinning"))
+        if (ImGui.Button("施加旋转"))
         {
             player->GetStatusManager()->SetStatus(20, 2973, 20.0f, 7, (GameObjectId)0xE0000000, true);
         }
 
-        if (ImGui.Button("Clear temp status"))
+        if (ImGui.Button("清除临时状态"))
         {
             player->GetStatusManager()->RemoveStatus(20);
         }
@@ -327,13 +327,13 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
     private void DrawCastingEnemiesList()
     {
         ImGui.BeginTable("enemies", 7, ImGuiTableFlags.Resizable);
-        ImGui.TableSetupColumn("Caster");
-        ImGui.TableSetupColumn("Target");
-        ImGui.TableSetupColumn("Action");
-        ImGui.TableSetupColumn("Time");
-        ImGui.TableSetupColumn("Location");
-        ImGui.TableSetupColumn("Position");
-        ImGui.TableSetupColumn("Rotation");
+        ImGui.TableSetupColumn("施法者");
+        ImGui.TableSetupColumn("目标");
+        ImGui.TableSetupColumn("技能");
+        ImGui.TableSetupColumn("时间");
+        ImGui.TableSetupColumn("地点");
+        ImGui.TableSetupColumn("坐标");
+        ImGui.TableSetupColumn("朝向");
         ImGui.TableHeadersRow();
         foreach (var elem in ws.Actors)
         {
@@ -372,7 +372,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         ImGui.BeginTable("items", 3, ImGuiTableFlags.Resizable | ImGuiTableFlags.RowBg);
         ImGui.TableSetupColumn("ID", ImGuiTableColumnFlags.WidthFixed, 30);
         ImGui.TableSetupColumn("Quant", ImGuiTableColumnFlags.WidthFixed, 30);
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("名称");
         ImGui.TableHeadersRow();
         foreach (var (k, i) in ws.Client.Inventory)
         {
@@ -407,11 +407,11 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
 
         ImGui.BeginTable("effects", 6, ImGuiTableFlags.Resizable | ImGuiTableFlags.RowBg);
         ImGui.TableSetupColumn("Seq", ImGuiTableColumnFlags.WidthFixed, 30);
-        ImGui.TableSetupColumn("Index", ImGuiTableColumnFlags.WidthFixed, 30);
-        ImGui.TableSetupColumn("Action");
-        ImGui.TableSetupColumn("Source");
-        ImGui.TableSetupColumn("Target");
-        ImGui.TableSetupColumn("Effects");
+        ImGui.TableSetupColumn("索引", ImGuiTableColumnFlags.WidthFixed, 30);
+        ImGui.TableSetupColumn("技能");
+        ImGui.TableSetupColumn("来源");
+        ImGui.TableSetupColumn("目标");
+        ImGui.TableSetupColumn("效果");
         ImGui.TableHeadersRow();
         foreach (var entry in aeh->IncomingEffects)
         {
@@ -455,9 +455,9 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         ImGui.TextUnformatted($"StD: {overall.StdDevCurrent:f3} (current) / {overall.StdDevCurrent:f3} (predicted)");
 
         ImGui.BeginTable("partyhealth", 4, ImGuiTableFlags.Resizable);
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("名称");
         ImGui.TableSetupColumn("HP");
-        ImGui.TableSetupColumn("Type");
+        ImGui.TableSetupColumn("类型");
         ImGui.TableHeadersRow();
         foreach (var (_, actor) in _partyHealth.TrackedMembers)
         {
@@ -490,7 +490,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         var mouseover = FFXIVClientStructs.FFXIV.Client.UI.Misc.PronounModule.Instance()->UiMouseOverTarget;
         ImGui.TextUnformatted($"UI Mouseover: {Utils.ObjectString(mouseover != null ? mouseover->EntityId : 0)}");
 
-        if (ImGui.Button("Target closest enemy"))
+        if (ImGui.Button("选中最近的敌人"))
         {
             IGameObject? closest = null;
             var closestDist = float.MaxValue;
@@ -561,7 +561,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
 
     private unsafe void DrawPlayerAttributes()
     {
-        if (ImGui.Button("Clear trial"))
+        if (ImGui.Button("清除试验"))
         {
             Utils.WriteField((void*)Service.Condition.Address, (int)Dalamud.Game.ClientState.Conditions.ConditionFlag.OnFreeTrial, false);
         }
@@ -583,8 +583,8 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         }
 
         ImGui.BeginTable("attrs", 2);
-        ImGui.TableSetupColumn("Index");
-        ImGui.TableSetupColumn("Value");
+        ImGui.TableSetupColumn("索引");
+        ImGui.TableSetupColumn("数值");
         ImGui.TableHeadersRow();
         for (var i = 0; i < 74; ++i)
         {

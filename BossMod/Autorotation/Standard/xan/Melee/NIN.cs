@@ -12,16 +12,16 @@ public sealed class NIN(RotationModuleManager manager, Actor player) : Attackxan
     {
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
-        [Track("Mug/Dokumori", Actions = [AID.Mug, AID.Dokumori])]
+        [Track("夺取／介毒之术", Actions = [AID.Mug, AID.Dokumori])]
         public Track<OffensiveStrategy> Buffs;
 
-        [Track("Out of combat Hide")]
+        [Track("脱战后隐遁")]
         public Track<EnabledByDefault> Hide;
 
-        [Track("Forked Raiju", MinLevel = 90, Action = AID.ForkedRaiju)]
+        [Track("月影雷兽爪", MinLevel = 90, Action = AID.ForkedRaiju)]
         public Track<EnabledByDefault> ForkedRaiju;
 
-        [Track("Phantom Cannoneer: Use cannons on cooldown", InternalName = "PCAN", UiPriority = -10, MinLevel = 100, Targets = ActionTargets.Hostile, Actions = [PhantomID.PhantomFire, PhantomID.HolyCannon, PhantomID.DarkCannon, PhantomID.ShockCannon, PhantomID.SilverCannon])]
+        [Track("辅助炮术师：火炮技能转好就用", InternalName = "PCAN", UiPriority = -10, MinLevel = 100, Targets = ActionTargets.Hostile, Actions = [PhantomID.PhantomFire, PhantomID.HolyCannon, PhantomID.DarkCannon, PhantomID.ShockCannon, PhantomID.SilverCannon])]
         public Track<EnabledByDefault> PhantomCannon;
 
         readonly Targeting IStrategyCommon.Targeting => Targeting.Value;
@@ -30,7 +30,7 @@ public sealed class NIN(RotationModuleManager manager, Actor player) : Attackxan
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan NIN", "Ninja", "Standard rotation (xan)|Melee", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.ROG, Class.NIN), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan NIN", "忍者", "标准循环 (xan)|近战", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.ROG, Class.NIN), 100).WithStrategies<Strategy>();
     }
 
     public int Ninki;

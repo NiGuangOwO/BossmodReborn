@@ -10,13 +10,13 @@ public sealed class SAM(RotationModuleManager manager, Actor player) : Attackxan
     {
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
-        [Track("Ikishoten/Ogi", Actions = [AID.Ikishoten, AID.HissatsuSenei], MinLevel = 72)]
+        [Track("意气冲天／奥义斩浪", Actions = [AID.Ikishoten, AID.HissatsuSenei], MinLevel = 72)]
         public Track<OffensiveStrategy> Buffs;
 
-        [Track(Action = AID.Higanbana)]
+        [Track("彼岸花", Action = AID.Higanbana)]
         public Track<BanaStrategy> Higanbana;
 
-        [Track(Action = AID.Enpi)]
+        [Track("燕飞", Action = AID.Enpi)]
         public Track<EnpiStrategy> Enpi;
 
         [Track(Action = AID.MeikyoShisui)]
@@ -30,51 +30,51 @@ public sealed class SAM(RotationModuleManager manager, Actor player) : Attackxan
 
     public enum BanaStrategy
     {
-        [Option("Refresh every 60s according to standard rotation", Targets = ActionTargets.Hostile)]
+        [Option("按标准循环每 60 秒刷新", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Don't apply")]
+        [Option("不施加")]
         Delay,
-        [Option("Apply to target ASAP, regardless of remaining duration", Targets = ActionTargets.Hostile)]
+        [Option("无视剩余时间，尽快对目标施加", Targets = ActionTargets.Hostile)]
         Force
     }
 
     public enum EnpiStrategy
     {
-        [Option("Use if Enhanced Enpi is active", Targets = ActionTargets.Hostile)]
+        [Option("燕飞获得强化时使用", Targets = ActionTargets.Hostile)]
         Enhanced,
-        [Option("Do not use")]
+        [Option("禁用")]
         None,
-        [Option("Use when out of range", Targets = ActionTargets.Hostile)]
+        [Option("超出范围时使用", Targets = ActionTargets.Hostile)]
         Ranged
     }
 
     public enum MeikyoStrategy
     {
-        [Option("Use every minute or so")]
+        [Option("大约每分钟使用一次")]
         Auto,
-        [Option("Don't use")]
+        [Option("禁用")]
         Delay,
-        [Option("Use ASAP, unless already active")]
+        [Option("尚未生效时尽快使用")]
         Force,
-        [Option("Use if charges are capped")]
+        [Option("充能满时使用")]
         HoldOne
     }
 
     public enum OpenerStrategy
     {
-        [Option("Standard opener: Gekko (damage), Kasha (haste), Midare, Higanbana, Ogi")]
+        [Option("标准开场：月光（伤害）→ 花车（加速）→ 纷乱雪月花 → 彼岸花 → 奥义斩浪")]
         Standard,
-        [Option("Standard opener, with haste buff before damage buff")]
+        [Option("标准开场，先获得加速增益，再获得伤害增益")]
         KashaStandard,
-        [Option("Gekko (damage) -> immediate Higanbana")]
+        [Option("月光（伤害）→ 立即使用彼岸花")]
         GekkoBana,
-        [Option("Kasha (haste) -> immediate Higanbana")]
+        [Option("花车（加速）→ 立即使用彼岸花")]
         KashaBana
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan SAM", "Samurai", "Standard rotation (xan)|Melee", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.SAM), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan SAM", "武士", "标准循环 (xan)|近战", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.SAM), 100).WithStrategies<Strategy>();
     }
 
     public enum IaiRepeat

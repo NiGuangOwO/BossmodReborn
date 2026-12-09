@@ -10,10 +10,10 @@ public sealed class DNC(RotationModuleManager manager, Actor player) : Attackxan
     {
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
-        [Track("Tech Step", Actions = [AID.TechnicalStep, AID.SingleTechnicalFinish, AID.DoubleTechnicalFinish, AID.TripleTechnicalFinish, AID.QuadrupleTechnicalFinish, AID.SingleTechnicalFinish2, AID.DoubleTechnicalFinish2, AID.TripleTechnicalFinish2, AID.QuadrupleTechnicalFinish2], MinLevel = 70)]
+        [Track("技巧舞步", Actions = [AID.TechnicalStep, AID.SingleTechnicalFinish, AID.DoubleTechnicalFinish, AID.TripleTechnicalFinish, AID.QuadrupleTechnicalFinish, AID.SingleTechnicalFinish2, AID.DoubleTechnicalFinish2, AID.TripleTechnicalFinish2, AID.QuadrupleTechnicalFinish2], MinLevel = 70)]
         public Track<OffensiveStrategy> Buffs;
 
-        [Track("Dance Partner", Action = AID.ClosedPosition, MinLevel = 60)]
+        [Track("舞伴", Action = AID.ClosedPosition, MinLevel = 60)]
         public Track<PartnerStrategy> Partner;
 
         readonly Targeting IStrategyCommon.Targeting => Targeting.Value;
@@ -22,16 +22,16 @@ public sealed class DNC(RotationModuleManager manager, Actor player) : Attackxan
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan DNC", "Dancer", "Standard rotation (xan)|Ranged", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.DNC), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan DNC", "舞者", "标准循环 (xan)|物理远程", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.DNC), 100).WithStrategies<Strategy>();
     }
 
     public enum PartnerStrategy
     {
-        [Option("Choose based on job DPS")]
+        [Option("根据职业 DPS 选择")]
         Automatic,
-        [Option("Do not automatically choose")]
+        [Option("禁用自动选择")]
         Manual,
-        [Option("Use on a specific party member", Targets = ActionTargets.Party, Context = StrategyContext.Plan)]
+        [Option("对指定队员使用", Targets = ActionTargets.Party, Context = StrategyContext.Plan)]
         SelectTarget
     }
 

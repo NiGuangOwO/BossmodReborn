@@ -580,26 +580,26 @@ public abstract class AkechiTools<AID, TraitID>(RotationModuleManager manager, A
 static class ToolsExtensions
 {
     public static RotationModuleDefinition.ConfigRef<SoftTargetStrategy> DefineTargeting(this RotationModuleDefinition res)
-        => res.Define(SharedTrack.Targeting).As<SoftTargetStrategy>("Targeting", "", 295)
-            .AddOption(SoftTargetStrategy.Automatic, "Allow auto-selecting best target for maximum optimal DPS output - does not change hard target")
-            .AddOption(SoftTargetStrategy.AutoHard, "Allow auto-selecting best target for maximum optimal DPS output - will change hard target")
-            .AddOption(SoftTargetStrategy.Manual, "Forbid auto-selecting best target, instead executing only on whichever target is currently selected");
+        => res.Define(SharedTrack.Targeting).As<SoftTargetStrategy>("Targeting", "目标选择", 295)
+            .AddOption(SoftTargetStrategy.Automatic, "自动选择可获得最高 DPS 的目标，保留当前选中的目标")
+            .AddOption(SoftTargetStrategy.AutoHard, "自动切换到可获得最高 DPS 的目标")
+            .AddOption(SoftTargetStrategy.Manual, "禁止自动选择目标，仅对当前选中的目标使用技能");
 
     public static RotationModuleDefinition.ConfigRef<HoldStrategy> DefineHold(this RotationModuleDefinition res)
-        => res.Define(SharedTrack.Hold).As<HoldStrategy>("Hold", "Allow or Forbid Abilities", 290)
-            .AddOption(HoldStrategy.DontHold, "Allow use of all cooldowns, buffs, or gauge abilities")
-            .AddOption(HoldStrategy.HoldCooldowns, "Forbid use of all cooldowns")
-            .AddOption(HoldStrategy.HoldGauge, "Forbid use of all gauge abilities")
-            .AddOption(HoldStrategy.HoldBuffs, "Forbid use of all raidbuffs or buff-related abilities")
-            .AddOption(HoldStrategy.HoldAbilities, "Forbid use of all cooldowns, buffs, and gauge abilities")
-            .AddOption(HoldStrategy.HoldEverything, "Forbid complete use of ALL actions - standard rotations included");
+        => res.Define(SharedTrack.Hold).As<HoldStrategy>("Hold", "能力技使用策略", 290)
+            .AddOption(HoldStrategy.DontHold, "允许使用所有冷却技能、增益和量谱技能")
+            .AddOption(HoldStrategy.HoldCooldowns, "禁用所有冷却技能")
+            .AddOption(HoldStrategy.HoldGauge, "禁用所有量谱技能")
+            .AddOption(HoldStrategy.HoldBuffs, "禁用所有团辅及增益类技能")
+            .AddOption(HoldStrategy.HoldAbilities, "禁用所有冷却技能、增益和量谱技能")
+            .AddOption(HoldStrategy.HoldEverything, "停止使用所有技能，包括标准循环");
 
     public static RotationModuleDefinition.ConfigRef<PotionStrategy> DefinePotion(this RotationModuleDefinition res, ActionID pot)
-        => res.Define(SharedTrack.Potion).As<PotionStrategy>("Pots", "Potion Usage (Tinctures, Gemdraughts, etc.)", 280)
-            .AddOption(PotionStrategy.Manual, "Do not use potion automatically")
-            .AddOption(PotionStrategy.AlignWithBuffs, "Automatically use potion when personal buffs are imminent or active")
-            .AddOption(PotionStrategy.AlignWithRaidBuffs, "Automatically use potion when party raid buffs are imminent or active")
-            .AddOption(PotionStrategy.Immediate, "Force potion ASAP", 270, 30)
+        => res.Define(SharedTrack.Potion).As<PotionStrategy>("Pots", "爆发药使用策略", 280)
+            .AddOption(PotionStrategy.Manual, "禁用自动用爆发药")
+            .AddOption(PotionStrategy.AlignWithBuffs, "个人增益即将开始或已生效时自动用爆发药")
+            .AddOption(PotionStrategy.AlignWithRaidBuffs, "团辅即将开始或已生效时自动用爆发药")
+            .AddOption(PotionStrategy.Immediate, "尽快强制使用爆发药", 270, 30)
             .AddAssociatedAction(pot);
 
     public static RotationModuleDefinition.ConfigRef<GCDStrategy> DefineGCD<Index, AID>

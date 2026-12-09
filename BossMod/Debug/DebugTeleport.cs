@@ -24,7 +24,7 @@ sealed partial class DebugTeleport : IDisposable
 
         ImGui.BeginGroup();
 
-        ImGui.Checkbox("No clip", ref _enableNoClip);
+        ImGui.Checkbox("关闭碰撞", ref _enableNoClip);
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(180f);
@@ -37,7 +37,7 @@ sealed partial class DebugTeleport : IDisposable
         ImGui.EndGroup();
 
         ImGui.BeginGroup();
-        ImGui.Text("Current player coordinates:");
+        ImGui.Text("当前玩家坐标");
         ImGui.Text($"X: {pos.X:F3}");
         ImGui.Text($"Y: {pos.Y:F3}");
         ImGui.Text($"Z: {pos.Z:F3}");
@@ -46,8 +46,8 @@ sealed partial class DebugTeleport : IDisposable
         ImGui.Separator();
 
         ImGui.BeginGroup();
-        ImGui.Text("Enter target coordinates:");
-        if (ImGui.Button("Set position"))
+        ImGui.Text("输入目标坐标");
+        if (ImGui.Button("设置位置"))
         {
             SetPlayerPosition(_inputCoordinates);
         }

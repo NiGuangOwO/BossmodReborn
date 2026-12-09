@@ -8,7 +8,7 @@ namespace BossMod;
 public sealed class BossModulePrePullHintsWindow : RebornUI.RebornWindow
 {
     private const string WindowID = "###Boss module pre-pull hints";
-    private const string NeverShowTooltip = "You can turn this popup back on in this encounter's settings.";
+    private const string NeverShowTooltip = "可在本场战斗的配置窗口中重新启用该弹窗。";
 
     private readonly BossModuleManager _mgr;
     private BossModule? _displayedModule;
@@ -66,7 +66,7 @@ public sealed class BossModulePrePullHintsWindow : RebornUI.RebornWindow
 
     private void DrawThemed(BossModule module)
     {
-        M3Text.Draw("Before the pull", M3TextStyle.Heading);
+        M3Text.Draw("开怪前", M3TextStyle.Heading);
         ImGui.Dummy(new(0f, M3.Space1));
         using (ImRaii.TextWrapPos(0f))
         {
@@ -80,13 +80,13 @@ public sealed class BossModulePrePullHintsWindow : RebornUI.RebornWindow
 
         M3Widgets.Divider(6f);
 
-        if (M3Widgets.Button("##dismiss", "Dismiss for now", M3ButtonStyle.Filled, FontAwesomeIcon.Check))
+        if (M3Widgets.Button("##dismiss", "暂时关闭", M3ButtonStyle.Filled, FontAwesomeIcon.Check))
         {
             Dismiss(module);
         }
 
         ImGui.SameLine(0f, M3.Space2);
-        if (M3Widgets.Button("##never", "Never show again", M3ButtonStyle.Text, FontAwesomeIcon.EyeSlash, tooltip: NeverShowTooltip))
+        if (M3Widgets.Button("##never", "不再显示", M3ButtonStyle.Text, FontAwesomeIcon.EyeSlash, tooltip: NeverShowTooltip))
         {
             NeverShowAgain(module);
         }
@@ -94,7 +94,7 @@ public sealed class BossModulePrePullHintsWindow : RebornUI.RebornWindow
 
     private void DrawClassic(BossModule module)
     {
-        ImGui.TextWrapped("Before the pull:");
+        ImGui.TextWrapped("开怪前：");
         ImGui.Separator();
         using (ImRaii.TextWrapPos(0f))
         {
@@ -111,13 +111,13 @@ public sealed class BossModulePrePullHintsWindow : RebornUI.RebornWindow
         ImGui.Spacing();
         ImGui.Separator();
 
-        if (ImGui.Button("Dismiss for now"))
+        if (ImGui.Button("暂时关闭"))
         {
             Dismiss(module);
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Never show again"))
+        if (ImGui.Button("不再显示"))
         {
             NeverShowAgain(module);
         }

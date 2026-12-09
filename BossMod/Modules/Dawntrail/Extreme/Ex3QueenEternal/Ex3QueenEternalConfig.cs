@@ -3,10 +3,10 @@
 [ConfigDisplay(Order = 0x010, Parent = typeof(DawntrailConfig))]
 sealed class Ex3QueenEternalConfig() : ConfigNode()
 {
-    [PropertyDisplay("Absolute Authority: ignore flares, stack together")]
+    [PropertyDisplay("绝对君权：忽略火柱，集中分摊")]
     public bool AbsoluteAuthorityIgnoreFlares = true;
 
-    [PropertyDisplay("Fixed bridge spots for West/East tethers", tooltip: "West/East stretch tethers without crossing is typically used on EU/NA partyfinder, the other option is usually used by JP")]
+    [PropertyDisplay("西/东侧锁链的固定桥位", tooltip: "西/东不交叉的拉伸锁链通常用于 EU/NA 集合石，另一选项通常由 JP 使用")]
     [PropertyCombo("No crossing", "Cross (JP)")]
     public bool SideTethersCrossStrategy = false;
 }

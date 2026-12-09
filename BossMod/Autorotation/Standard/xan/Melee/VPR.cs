@@ -10,10 +10,10 @@ public sealed class VPR(RotationModuleManager manager, Actor player) : Attackxan
     {
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
-        [Track("Reawaken", Action = AID.Reawaken, MinLevel = 90)]
+        [Track("祖灵降临", Action = AID.Reawaken, MinLevel = 90)]
         public Track<OffensiveStrategy> Buffs;
 
-        [Track("Writhing Snap", InternalName = "WrithingSnap", Action = AID.WrithingSnap)]
+        [Track("飞蛇之牙", InternalName = "WrithingSnap", Action = AID.WrithingSnap)]
         public Track<SnapStrategy> Snap;
 
         readonly Targeting IStrategyCommon.Targeting => Targeting.Value;
@@ -22,15 +22,15 @@ public sealed class VPR(RotationModuleManager manager, Actor player) : Attackxan
 
     public enum SnapStrategy
     {
-        [Option("Don't use")]
+        [Option("禁用")]
         None,
-        [Option("Use outside melee range, if out of Coil stacks", Targets = ActionTargets.Hostile)]
+        [Option("超出近战范围且没有蛇魂层数时使用", Targets = ActionTargets.Hostile)]
         Ranged
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan VPR", "Viper", "Standard rotation (xan)|Melee", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.VPR), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan VPR", "蝰蛇剑士", "标准循环 (xan)|近战", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.VPR), 100).WithStrategies<Strategy>();
     }
 
     public enum TwinType

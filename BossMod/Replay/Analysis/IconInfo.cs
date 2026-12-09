@@ -60,17 +60,17 @@ sealed class IconInfo : CommonEnumInfo
 
     public void DrawContextMenu()
     {
-        if (ImGui.MenuItem("Generate enum for boss module"))
+        if (ImGui.MenuItem("为 Boss 模块生成枚举"))
         {
             ImGui.SetClipboardText(EnumText("IconID", EnumMembers(false)));
         }
 
-        if (ImGui.MenuItem("Generate merged enum for boss module (keeps existing values)"))
+        if (ImGui.MenuItem("生成首领模块的合并枚举（保留已有成员）"))
         {
             ImGui.SetClipboardText(EnumText("IconID", EnumMembers(false), _iidType, SeenValues(_data.Keys)));
         }
 
-        if (ImGui.MenuItem("Generate missing enum values for boss module"))
+        if (ImGui.MenuItem("为 Boss 模块生成缺失的枚举值"))
         {
             ImGui.SetClipboardText(MemberLinesText(EnumMembers(true)));
         }

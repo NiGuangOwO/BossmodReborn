@@ -18,71 +18,71 @@ public sealed class AkechiSMNPvP(RotationModuleManager manager, Actor player) : 
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Akechi SMN (PvP)", "PvP Rotation Module", "PvP", "Akechi", RotationModuleQuality.Basic, BitMask.Build((int)Class.SMN), 100, 30, PvP: PvPCompatibility.PvPOnly);
-        res.Define(Track.Targeting).As<TargetingStrategy>("Targeting", "", 300)
-            .AddOption(TargetingStrategy.Auto, "Automatically select best target")
-            .AddOption(TargetingStrategy.FocusTargetsTarget, "Automatically target your current Focus Target's target - if no Focus Target or if Focus Target is hostile, then automatically select best target")
-            .AddOption(TargetingStrategy.Manual, "Manually select target");
+        var res = new RotationModuleDefinition("Akechi SMN (PvP)", "PvP 循环模块", "PvP", "Akechi", RotationModuleQuality.Basic, BitMask.Build((int)Class.SMN), 100, 30, PvP: PvPCompatibility.PvPOnly);
+        res.Define(Track.Targeting).As<TargetingStrategy>("Targeting", "目标选择", 300)
+            .AddOption(TargetingStrategy.Auto, "自动选择最佳目标")
+            .AddOption(TargetingStrategy.FocusTargetsTarget, "优先选择焦点目标的目标。焦点为空或是敌方时自动选择最佳目标")
+            .AddOption(TargetingStrategy.Manual, "手动选择目标");
 
-        res.Define(Track.RoleActions).As<RoleActionStrategy>("Role Actions", "", 300)
-            .AddOption(RoleActionStrategy.Forbid, "Do not use any role actions")
-            .AddOption(RoleActionStrategy.Comet, "Use Comet when available")
-            .AddOption(RoleActionStrategy.PhantomDart, "Use Phantom Dart when available")
-            .AddOption(RoleActionStrategy.Rust, "Use Rust when available")
+        res.Define(Track.RoleActions).As<RoleActionStrategy>("Role Actions", "职能技能", 300)
+            .AddOption(RoleActionStrategy.Forbid, "禁用所有职能技能")
+            .AddOption(RoleActionStrategy.Comet, "彗星可用时使用")
+            .AddOption(RoleActionStrategy.PhantomDart, "幻影弹可用时使用")
+            .AddOption(RoleActionStrategy.Rust, "武装削弱可用时使用")
             .AddAssociatedActions(AID.CometPvP, AID.PhantomDartPvP, AID.RustPvP);
 
-        res.Define(Track.LimitBreak).As<LBStrategy>("LB Summon", "", 300)
-            .AddOption(LBStrategy.Bahamut, "Allow use of Bahamut only for Limit Break when available")
-            .AddOption(LBStrategy.Phoenix, "Allow use of Phoenix only for Limit Break when available")
-            .AddOption(LBStrategy.Forbid, "Do not use Limit Break")
+        res.Define(Track.LimitBreak).As<LBStrategy>("LB Summon", "LB 召唤", 300)
+            .AddOption(LBStrategy.Bahamut, "LB 可用时仅使用巴哈姆特")
+            .AddOption(LBStrategy.Phoenix, "LB 可用时仅使用菲尼克斯")
+            .AddOption(LBStrategy.Forbid, "禁用 LB")
             .AddAssociatedActions(AID.SummonBahamutPvP, AID.SummonPhoenixPvP);
 
-        res.Define(Track.Placement).As<LBPlacement>("LB Placement", "", 300)
-            .AddOption(LBPlacement.Self, "Place Limit Break summon on self")
-            .AddOption(LBPlacement.Target, "Place Limit Break summon on current target")
-            .AddOption(LBPlacement.Crystal, "Place Limit Break summon on crystal only; will hold LB until near the crystal (only works for Crystalline Conflict)")
-            .AddOption(LBPlacement.CrystalOrTarget, "Place Limit Break summon on crystal or target if crystal is unavailable (intended for Crystalline Conflict, but works in others too)");
+        res.Define(Track.Placement).As<LBPlacement>("LB Placement", "LB 放置位置", 300)
+            .AddOption(LBPlacement.Self, "将 LB 召唤物放到自己脚下")
+            .AddOption(LBPlacement.Target, "将 LB 召唤物放到当前目标处")
+            .AddOption(LBPlacement.Crystal, "仅将 LB 召唤物放在水晶处，靠近水晶后才使用（仅水晶冲突）")
+            .AddOption(LBPlacement.CrystalOrTarget, "优先将 LB 召唤物放在水晶处，水晶不可用则改放到目标处");
 
-        res.Define(Track.RadiantAegis).As<AegisStrategy>("Radiant Aegis", "", 300)
-            .AddOption(AegisStrategy.Auto, "Use Radiant Aegis when HP is less than 75% and two or more targets are targeting you, or when HP is below 33%")
-            .AddOption(AegisStrategy.Two, "Use Radiant Aegis when HP is not full and two or more targets are targeting you")
-            .AddOption(AegisStrategy.Three, "Use Radiant Aegis when HP is not full and three or more targets are targeting you")
-            .AddOption(AegisStrategy.Four, "Use Radiant Aegis when HP is not full and four or more targets are targeting you")
-            .AddOption(AegisStrategy.LessThanFull, "Use Radiant Aegis when HP is less than 100%")
-            .AddOption(AegisStrategy.LessThan75, "Use Radiant Aegis when HP is less than 75%")
-            .AddOption(AegisStrategy.LessThan50, "Use Radiant Aegis when HP is less than 50%")
-            .AddOption(AegisStrategy.Forbid, "Do not use Radiant Aegis")
+        res.Define(Track.RadiantAegis).As<AegisStrategy>("Radiant Aegis", "守护之光", 300)
+            .AddOption(AegisStrategy.Auto, "HP 低于 75% 且被至少 2 个目标选中时使用守护之光，HP 低于 33% 时也使用")
+            .AddOption(AegisStrategy.Two, "HP 未满且被至少 2 个目标选中时使用守护之光")
+            .AddOption(AegisStrategy.Three, "HP 未满且被至少 3 个目标选中时使用守护之光")
+            .AddOption(AegisStrategy.Four, "HP 未满且被至少 4 个目标选中时使用守护之光")
+            .AddOption(AegisStrategy.LessThanFull, "HP 低于 100% 时使用守护之光")
+            .AddOption(AegisStrategy.LessThan75, "HP 低于 75% 时使用守护之光")
+            .AddOption(AegisStrategy.LessThan50, "HP 低于 50% 时使用守护之光")
+            .AddOption(AegisStrategy.Forbid, "禁用守护之光")
             .AddAssociatedActions(AID.RadiantAegisPvP);
 
-        res.Define(Track.RuinIV).As<Ruin4Strategy>("Ruin IV", "", 300)
-            .AddOption(Ruin4Strategy.Early, "Use Ruin IV as soon as it is available")
-            .AddOption(Ruin4Strategy.Late, "Use Ruin IV as late as possible")
-            .AddOption(Ruin4Strategy.Forbid, "Do not use Ruin IV")
+        res.Define(Track.RuinIV).As<Ruin4Strategy>("Ruin IV", "毁绝", 300)
+            .AddOption(Ruin4Strategy.Early, "毁绝可用时立即使用")
+            .AddOption(Ruin4Strategy.Late, "尽可能晚地使用毁绝")
+            .AddOption(Ruin4Strategy.Forbid, "禁用毁绝")
             .AddAssociatedActions(AID.Ruin4PvP);
 
-        res.Define(Track.CrimsonCyclone).As<CycloneStrategy>("Crimson Cyclone", "", 300)
-            .AddOption(CycloneStrategy.Five, "Use Crimson Cyclone only within 5 yalms of target")
-            .AddOption(CycloneStrategy.Ten, "Use Crimson Cyclone only within 10 yalms of target")
-            .AddOption(CycloneStrategy.Fifteen, "Use Crimson Cyclone only within 15 yalms of target")
-            .AddOption(CycloneStrategy.Twenty, "Use Crimson Cyclone only within 20 yalms of target")
-            .AddOption(CycloneStrategy.Allow, "Use Crimson Cyclone when available at any range")
-            .AddOption(CycloneStrategy.Forbid, "Do not use Crimson Cyclone")
+        res.Define(Track.CrimsonCyclone).As<CycloneStrategy>("Crimson Cyclone", "深红旋风", 300)
+            .AddOption(CycloneStrategy.Five, "仅在距目标不超过 5 码时使用深红旋风")
+            .AddOption(CycloneStrategy.Ten, "仅在距目标不超过 10 码时使用深红旋风")
+            .AddOption(CycloneStrategy.Fifteen, "仅在距目标不超过 15 码时使用深红旋风")
+            .AddOption(CycloneStrategy.Twenty, "仅在距目标不超过 20 码时使用深红旋风")
+            .AddOption(CycloneStrategy.Allow, "深红旋风可用时使用，无视距离")
+            .AddOption(CycloneStrategy.Forbid, "禁用深红旋风")
             .AddAssociatedActions(AID.CrimsonCyclonePvP);
 
-        res.Define(Track.MountainBuster).As<BusterStrategy>("Mountain Buster", "", 300)
-            .AddOption(BusterStrategy.Allow, "Use Mountain Buster on the best suitable target nearby when available")
-            .AddOption(BusterStrategy.HighestHPP, "Use Mountain Buster on the highest HP% target nearby when available")
-            .AddOption(BusterStrategy.Forbid, "Do not use Mountain Buster")
+        res.Define(Track.MountainBuster).As<BusterStrategy>("Mountain Buster", "山崩", 300)
+            .AddOption(BusterStrategy.Allow, "山崩可用时对附近最合适的目标使用")
+            .AddOption(BusterStrategy.HighestHPP, "山崩可用时对附近 HP 百分比最高的目标使用")
+            .AddOption(BusterStrategy.Forbid, "禁用山崩")
             .AddAssociatedActions(AID.MountainBusterPvP);
 
-        res.Define(Track.Slipstream).As<CommonStrategy>("Slipstream", "", 300)
-            .AddOption(CommonStrategy.Allow, "Use Slipstream when available")
-            .AddOption(CommonStrategy.Forbid, "Do not use Slipstream")
+        res.Define(Track.Slipstream).As<CommonStrategy>("Slipstream", "螺旋气流", 300)
+            .AddOption(CommonStrategy.Allow, "螺旋气流可用时使用")
+            .AddOption(CommonStrategy.Forbid, "禁用螺旋气流")
             .AddAssociatedActions(AID.SlipstreamPvP);
 
-        res.Define(Track.Necrotize).As<CommonStrategy>("Necrotize", "", 300)
-            .AddOption(CommonStrategy.Allow, "Use Necrotize when available")
-            .AddOption(CommonStrategy.Forbid, "Do not use Necrotize")
+        res.Define(Track.Necrotize).As<CommonStrategy>("Necrotize", "坏死爆发", 300)
+            .AddOption(CommonStrategy.Allow, "坏死爆发可用时使用")
+            .AddOption(CommonStrategy.Forbid, "禁用坏死爆发")
             .AddAssociatedActions(AID.NecrotizePvP);
 
         return res;

@@ -18,95 +18,95 @@ public sealed class AkechiPLD(RotationModuleManager manager, Actor player) : Ake
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Akechi PLD", "Standard Rotation Module", "Standard rotation (Akechi)|Tank", "Akechi", RotationModuleQuality.Good, BitMask.Build((int)Class.GLA, (int)Class.PLD), 100);
+        var res = new RotationModuleDefinition("Akechi PLD", "标准循环模块", "标准循环 (Akechi)|坦克", "Akechi", RotationModuleQuality.Good, BitMask.Build((int)Class.GLA, (int)Class.PLD), 100);
 
         res.DefineTargeting();
         res.DefineHold();
         res.DefinePotion(ActionDefinitions.IDPotionStr);
 
-        res.Define(Track.AOE).As<AOEStrategy>("ST/AOE", "Single-Target & AoE Rotations", 300)
-            .AddOption(AOEStrategy.AutoFinish, "Automatically select best rotation based on targets nearby - finishes current combo if possible")
-            .AddOption(AOEStrategy.ForceSTFinish, "Force Single-Target rotation, regardless of targets nearby - finishes current combo if possible")
-            .AddOption(AOEStrategy.ForceAOEFinish, "Force AoE rotation, regardless of targets nearby - finishes current combo if possible")
-            .AddOption(AOEStrategy.AutoBreak, "Automatically select best rotation based on targets nearby - will break current combo if in one")
-            .AddOption(AOEStrategy.ForceSTBreak, "Force Single-Target rotation, regardless of targets nearby - will break current combo if in one")
-            .AddOption(AOEStrategy.ForceAOEBreak, "Force AoE rotation, regardless of targets nearby - will break current combo if in one")
+        res.Define(Track.AOE).As<AOEStrategy>("ST/AOE", "单体与 AOE 循环", 300)
+            .AddOption(AOEStrategy.AutoFinish, "根据附近目标自动选择最佳循环，尽可能打完当前连击")
+            .AddOption(AOEStrategy.ForceSTFinish, "无视目标数量，强制使用单体循环，尽可能打完当前连击")
+            .AddOption(AOEStrategy.ForceAOEFinish, "无视目标数量，强制使用 AOE 循环，尽可能打完当前连击")
+            .AddOption(AOEStrategy.AutoBreak, "根据附近目标自动选择最佳循环，必要时打断当前连击")
+            .AddOption(AOEStrategy.ForceSTBreak, "无视目标数量，强制使用单体循环，必要时打断当前连击")
+            .AddOption(AOEStrategy.ForceAOEBreak, "无视目标数量，强制使用 AOE 循环，必要时打断当前连击")
             .AddAssociatedActions(AID.FastBlade, AID.RiotBlade, AID.RageOfHalone, AID.RoyalAuthority, AID.Prominence, AID.TotalEclipse);
 
-        res.Define(Track.Atonement).As<AtonementStrategy>("Atones", "Atonement Combo", 155)
-            .AddOption(AtonementStrategy.Automatic, "Automatically use full Atonement combo - will hold if Fight or Flight is imminent (unless Fight or Flight is user disabled)")
-            .AddOption(AtonementStrategy.Delay, "Do not use Atonement combo", 0, 0, ActionTargets.None, 60)
+        res.Define(Track.Atonement).As<AtonementStrategy>("Atones", "赎罪剑连击", 155)
+            .AddOption(AtonementStrategy.Automatic, "自动打完赎罪剑连击，战逃反应即将开始时暂缓；战逃反应已禁用时照常使用")
+            .AddOption(AtonementStrategy.Delay, "禁用赎罪剑连击", 0, 0, ActionTargets.None, 60)
             .AddAssociatedActions(AID.Atonement, AID.Supplication, AID.Sepulchre);
 
-        res.Define(Track.BladeCombo).As<BladeComboStrategy>("Blades", "Confiteor + Blade Combo", 160)
-            .AddOption(BladeComboStrategy.Automatic, "Automatically use full Blades combo - if no blades, will use best Holy action")
-            .AddOption(BladeComboStrategy.Delay, "Do not use Confiteor or any Blades", 0, 0, ActionTargets.None, 80)
+        res.Define(Track.BladeCombo).As<BladeComboStrategy>("Blades", "悔罪与圣剑连击", 160)
+            .AddOption(BladeComboStrategy.Automatic, "自动打完整套圣剑连击，无法使用圣剑时选择最合适的神圣魔法")
+            .AddOption(BladeComboStrategy.Delay, "禁用悔罪和圣剑连击", 0, 0, ActionTargets.None, 80)
             .AddAssociatedActions(AID.Confiteor, AID.BladeOfFaith, AID.BladeOfTruth, AID.BladeOfValor);
 
-        res.Define(Track.FightOrFlight).As<BuffsStrategy>("FoF", "Fight or Flight", 170)
-            .AddOption(BuffsStrategy.Automatic, "Automatically use Fight or Flight on cooldown")
-            .AddOption(BuffsStrategy.Together, "Automatically use Fight or Flight only with Requiescat - will delay in attempt to align itself with Requiescat if misaligned", 60, 20, ActionTargets.Self, 2)
-            .AddOption(BuffsStrategy.Force, "Force Fight or Flight (if available)", 60, 20, ActionTargets.Self, 2)
-            .AddOption(BuffsStrategy.ForceWeave, "Force Fight or Flight inside the next possible weave window (if available)", 60, 20, ActionTargets.Self, 2)
-            .AddOption(BuffsStrategy.Delay, "Do not use Fight or Flight", 0, 0, ActionTargets.None, 2)
+        res.Define(Track.FightOrFlight).As<BuffsStrategy>("FoF", "战逃反应", 170)
+            .AddOption(BuffsStrategy.Automatic, "自动使用战逃反应，转好就用")
+            .AddOption(BuffsStrategy.Together, "将战逃反应和安魂祈祷一起使用，时间错开时尝试延后战逃反应", 60, 20, ActionTargets.Self, 2)
+            .AddOption(BuffsStrategy.Force, "战逃反应可用时强制使用", 60, 20, ActionTargets.Self, 2)
+            .AddOption(BuffsStrategy.ForceWeave, "战逃反应可用时在下一次可插能力技时强制使用", 60, 20, ActionTargets.Self, 2)
+            .AddOption(BuffsStrategy.Delay, "禁用战逃反应", 0, 0, ActionTargets.None, 2)
             .AddAssociatedActions(AID.FightOrFlight);
 
-        res.Define(Track.Requiescat).As<BuffsStrategy>("Req.", "Requiescat", 165)
-            .AddOption(BuffsStrategy.Automatic, "Automatically use Requiescat on cooldown")
-            .AddOption(BuffsStrategy.Together, "Automatically use Requiescat only with Fight or Flight - will delay in attempt to align itself with Fight or Flight if misaligned", 60, 20, ActionTargets.Self, 68)
-            .AddOption(BuffsStrategy.Force, "Force Requiescat (if available)", 60, 20, ActionTargets.Self, 68)
-            .AddOption(BuffsStrategy.ForceWeave, "Force Requiescat inside the next possible weave window (if available)", 60, 20, ActionTargets.Self, 68)
-            .AddOption(BuffsStrategy.Delay, "Do not use Requiescat", 0, 0, ActionTargets.None, 68)
+        res.Define(Track.Requiescat).As<BuffsStrategy>("Req.", "安魂祈祷", 165)
+            .AddOption(BuffsStrategy.Automatic, "自动使用安魂祈祷，转好就用")
+            .AddOption(BuffsStrategy.Together, "将安魂祈祷和战逃反应一起使用，时间错开时尝试延后安魂祈祷", 60, 20, ActionTargets.Self, 68)
+            .AddOption(BuffsStrategy.Force, "安魂祈祷可用时强制使用", 60, 20, ActionTargets.Self, 68)
+            .AddOption(BuffsStrategy.ForceWeave, "安魂祈祷可用时在下一次可插能力技时强制使用", 60, 20, ActionTargets.Self, 68)
+            .AddOption(BuffsStrategy.Delay, "禁用安魂祈祷", 0, 0, ActionTargets.None, 68)
             .AddAssociatedActions(AID.Requiescat, AID.Imperator);
 
-        res.Define(Track.GoringBlade).As<GoringBladeStrategy>("GB", "Goring Blade", 135)
-            .AddOption(GoringBladeStrategy.Automatic, "Automatically use Goring Blade as soon as possible when in burst")
-            .AddOption(GoringBladeStrategy.Late, "Automatically use Goring Blade after spending Requiescat stacks in burst (or if status is expiring)", 0, 0, ActionTargets.Hostile, 68)
-            .AddOption(GoringBladeStrategy.Force, "Force Goring Blade (if available)", 0, 0, ActionTargets.Hostile, 54)
-            .AddOption(GoringBladeStrategy.Delay, "Do not use Goring Blade", 0, 0, ActionTargets.None, 54)
+        res.Define(Track.GoringBlade).As<GoringBladeStrategy>("GB", "沥血剑", 135)
+            .AddOption(GoringBladeStrategy.Automatic, "在爆发期尽快使用沥血剑")
+            .AddOption(GoringBladeStrategy.Late, "爆发期用完安魂祈祷层数后使用沥血剑，触发即将到期时提前使用", 0, 0, ActionTargets.Hostile, 68)
+            .AddOption(GoringBladeStrategy.Force, "沥血剑可用时强制使用", 0, 0, ActionTargets.Hostile, 54)
+            .AddOption(GoringBladeStrategy.Delay, "禁用沥血剑", 0, 0, ActionTargets.None, 54)
             .AddAssociatedActions(AID.GoringBlade);
 
-        res.Define(Track.Holy).As<HolyStrategy>("Holy", "Holy Spirit/Circle", 150)
-            .AddOption(HolyStrategy.Automatic, "Automatically use best Holy action based on targets")
-            .AddOption(HolyStrategy.Early, "Automatically use best Holy action as soon as possible", 0, 0, ActionTargets.Hostile, 68)
-            .AddOption(HolyStrategy.Late, "Automatically use best Holy action after Atonement combo (or if nothing else left to use)", 0, 0, ActionTargets.Hostile, 68)
-            .AddOption(HolyStrategy.VeryLate, "Automatically use best Holy action at the very last possible moment (right before next Atonement)", 0, 0, ActionTargets.Hostile, 68)
-            .AddOption(HolyStrategy.OnlySpirit, "Only use Holy Spirit as best Holy action", 0, 0, ActionTargets.Hostile, 64)
-            .AddOption(HolyStrategy.OnlyCircle, "Only use Holy Circle as best Holy action", 0, 0, ActionTargets.Hostile, 72)
-            .AddOption(HolyStrategy.ForceSpirit, "Force raw or buffed Holy Spirit (if available)", 0, 0, ActionTargets.Hostile, 64)
-            .AddOption(HolyStrategy.ForceCircle, "Force raw or buffed Holy Circle (if available)", 0, 0, ActionTargets.Hostile, 72)
-            .AddOption(HolyStrategy.Delay, "Do not use any Holy actions", 0, 0, ActionTargets.None, 64)
+        res.Define(Track.Holy).As<HolyStrategy>("Holy", "圣灵／圣环", 150)
+            .AddOption(HolyStrategy.Automatic, "根据目标选择最合适的神圣魔法")
+            .AddOption(HolyStrategy.Early, "尽快使用最合适的神圣魔法", 0, 0, ActionTargets.Hostile, 68)
+            .AddOption(HolyStrategy.Late, "赎罪剑连击完成后或无其他技能可用时，选择最合适的神圣魔法", 0, 0, ActionTargets.Hostile, 68)
+            .AddOption(HolyStrategy.VeryLate, "尽可能晚地使用最合适的神圣魔法，留到下次赎罪剑之前", 0, 0, ActionTargets.Hostile, 68)
+            .AddOption(HolyStrategy.OnlySpirit, "神圣魔法只选圣灵", 0, 0, ActionTargets.Hostile, 64)
+            .AddOption(HolyStrategy.OnlyCircle, "神圣魔法只选圣环", 0, 0, ActionTargets.Hostile, 72)
+            .AddOption(HolyStrategy.ForceSpirit, "圣灵可用时强制使用，无视强化状态", 0, 0, ActionTargets.Hostile, 64)
+            .AddOption(HolyStrategy.ForceCircle, "圣环可用时强制使用，无视强化状态", 0, 0, ActionTargets.Hostile, 72)
+            .AddOption(HolyStrategy.Delay, "禁用所有神圣魔法", 0, 0, ActionTargets.None, 64)
             .AddAssociatedActions(AID.HolySpirit, AID.HolyCircle);
 
-        res.Define(Track.Dash).As<DashStrategy>("Dash", "Intervene", 95)
-            .AddOption(DashStrategy.Automatic, "Automatically use both Intervene charges when in burst - will only use if in melee range and not moving")
-            .AddOption(DashStrategy.GapClose, "Automatically use Intervene as gap closer if outside melee range", 30, 0, ActionTargets.Hostile, 66)
-            .AddOption(DashStrategy.GapClose5, "Automatically use Intervene as gap closer if further than five yalms", 30, 0, ActionTargets.Hostile, 66)
-            .AddOption(DashStrategy.GapClose10, "Automatically use Intervene as gap closer if further than ten yalms", 30, 0, ActionTargets.Hostile, 66)
-            .AddOption(DashStrategy.GapCloseOpener, "Automatically use Intervene as gap closer at the start of combat if out of melee range", 30, 0, ActionTargets.Hostile, 66)
-            .AddOption(DashStrategy.Opener, "Automatically use Intervene at the start of combat, regardless of range", 30, 0, ActionTargets.Hostile, 66)
-            .AddOption(DashStrategy.OvercapSafe, "Automatically use Intervene if close to overcapping on charges - will only use if in melee range and not moving", 30, 0, ActionTargets.Hostile, 66)
-            .AddOption(DashStrategy.OvercapUnsafe, "Automatically use Intervene if close to overcapping on charges, regardless of any conditions (UNSAFE)", 30, 0, ActionTargets.Hostile, 66)
-            .AddOption(DashStrategy.Force, "Force Intervene", 30, 0, ActionTargets.Hostile, 66)
-            .AddOption(DashStrategy.Delay, "Do not use Intervene", 0, 0, ActionTargets.None, 66)
+        res.Define(Track.Dash).As<DashStrategy>("Dash", "调停", 95)
+            .AddOption(DashStrategy.Automatic, "仅静止且在近战范围内时，在爆发期用完两层调停")
+            .AddOption(DashStrategy.GapClose, "超出近战范围时自动使用调停接近目标", 30, 0, ActionTargets.Hostile, 66)
+            .AddOption(DashStrategy.GapClose5, "距离超过 5 码时自动使用调停接近目标", 30, 0, ActionTargets.Hostile, 66)
+            .AddOption(DashStrategy.GapClose10, "距离超过 10 码时自动使用调停接近目标", 30, 0, ActionTargets.Hostile, 66)
+            .AddOption(DashStrategy.GapCloseOpener, "开战时若超出近战范围，自动用调停接近目标", 30, 0, ActionTargets.Hostile, 66)
+            .AddOption(DashStrategy.Opener, "开战时自动使用调停，无视距离", 30, 0, ActionTargets.Hostile, 66)
+            .AddOption(DashStrategy.OvercapSafe, "充能即将溢出时自动使用调停，仅限静止且在近战范围内", 30, 0, ActionTargets.Hostile, 66)
+            .AddOption(DashStrategy.OvercapUnsafe, "充能即将溢出时强制使用调停，无视其他条件（可能有风险）", 30, 0, ActionTargets.Hostile, 66)
+            .AddOption(DashStrategy.Force, "强制使用调停", 30, 0, ActionTargets.Hostile, 66)
+            .AddOption(DashStrategy.Delay, "禁用调停", 0, 0, ActionTargets.None, 66)
             .AddAssociatedActions(AID.Intervene);
 
-        res.Define(Track.Ranged).As<RangedStrategy>("Ranged", "Ranged Options", 100)
-            .AddOption(RangedStrategy.Automatic, "Automatically use best ranged attack if outside of melee range - Holy Spirit first, then Shield Lob as fallback")
-            .AddOption(RangedStrategy.OpenerRangedCast, "Automatically use Holy Spirit at the start of combat if outside melee range - will use Shield Lob as fallback", 0, 0, ActionTargets.Hostile, 64)
-            .AddOption(RangedStrategy.OpenerCast, "Automatically use Holy Spirit at the start of combat, regardless of range - will use Shield Lob as fallback", 0, 0, ActionTargets.Hostile, 64)
-            .AddOption(RangedStrategy.RangedCast, "Automatically use Holy Spirit as ranged attack if outside melee range - will use Shield Lob as fallback", 0, 0, ActionTargets.Hostile, 64)
-            .AddOption(RangedStrategy.RangedCastStationary, "Automatically use Holy Spirit as ranged attack if outside melee range and stationary - will use Shield Lob as fallback", 0, 0, ActionTargets.Hostile, 64)
-            .AddOption(RangedStrategy.OpenerRanged, "Automatically use Shield Lob at the start of combat if outside melee range", 0, 0, ActionTargets.Hostile, 15)
-            .AddOption(RangedStrategy.Opener, "Automatically use Shield Lob at the start of combat regardless of range", 0, 0, ActionTargets.Hostile, 15)
-            .AddOption(RangedStrategy.Ranged, "Automatically use Shield Lob as ranged attack if outside melee range", 0, 0, ActionTargets.Hostile, 15)
-            .AddOption(RangedStrategy.Force, "Force Shield Lob", 0, 0, ActionTargets.Hostile, 15)
-            .AddOption(RangedStrategy.Forbid, "Do not use any ranged attacks", 0, 0, ActionTargets.Hostile, 15)
+        res.Define(Track.Ranged).As<RangedStrategy>("Ranged", "远程攻击选项", 100)
+            .AddOption(RangedStrategy.Automatic, "超出近战范围时优先使用圣灵，无法使用时改用投盾")
+            .AddOption(RangedStrategy.OpenerRangedCast, "开战时若超出近战范围，自动使用圣灵，可回退为投盾", 0, 0, ActionTargets.Hostile, 64)
+            .AddOption(RangedStrategy.OpenerCast, "开战时自动使用圣灵，无视距离，可回退为投盾", 0, 0, ActionTargets.Hostile, 64)
+            .AddOption(RangedStrategy.RangedCast, "超出近战范围时自动用圣灵远程攻击，可回退为投盾", 0, 0, ActionTargets.Hostile, 64)
+            .AddOption(RangedStrategy.RangedCastStationary, "静止且超出近战范围时自动用圣灵远程攻击，可回退为投盾", 0, 0, ActionTargets.Hostile, 64)
+            .AddOption(RangedStrategy.OpenerRanged, "开战时若超出近战范围，自动使用投盾", 0, 0, ActionTargets.Hostile, 15)
+            .AddOption(RangedStrategy.Opener, "开战时自动使用投盾，无视距离", 0, 0, ActionTargets.Hostile, 15)
+            .AddOption(RangedStrategy.Ranged, "超出近战范围时自动使用投盾远程攻击", 0, 0, ActionTargets.Hostile, 15)
+            .AddOption(RangedStrategy.Force, "强制使用投盾", 0, 0, ActionTargets.Hostile, 15)
+            .AddOption(RangedStrategy.Forbid, "禁用远程攻击", 0, 0, ActionTargets.Hostile, 15)
             .AddAssociatedActions(AID.ShieldLob, AID.HolySpirit);
 
-        res.DefineOGCD(Track.SpiritsWithin, AID.SpiritsWithin, "SW", "Spirits Within", 145, 30, 0, ActionTargets.Hostile, 30).AddAssociatedActions(AID.SpiritsWithin, AID.Expiacion);
-        res.DefineOGCD(Track.CircleOfScorn, AID.CircleOfScorn, "CoS", "Circle of Scorn", 140, 30, 15, ActionTargets.Self, 50).AddAssociatedActions(AID.CircleOfScorn);
-        res.DefineOGCD(Track.BladeOfHonor, AID.BladeOfHonor, "BoH", "Blade of Honor", 130, 0, 0, ActionTargets.Hostile, 100).AddAssociatedActions(AID.BladeOfHonor);
+        res.DefineOGCD(Track.SpiritsWithin, AID.SpiritsWithin, "SW", "深奥之灵", 145, 30, 0, ActionTargets.Hostile, 30).AddAssociatedActions(AID.SpiritsWithin, AID.Expiacion);
+        res.DefineOGCD(Track.CircleOfScorn, AID.CircleOfScorn, "CoS", "厄运流转", 140, 30, 15, ActionTargets.Self, 50).AddAssociatedActions(AID.CircleOfScorn);
+        res.DefineOGCD(Track.BladeOfHonor, AID.BladeOfHonor, "BoH", "荣耀之剑", 130, 0, 0, ActionTargets.Hostile, 100).AddAssociatedActions(AID.BladeOfHonor);
 
         return res;
     }

@@ -121,8 +121,10 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         Customize(BossModuleInfo.Expansion.Shadowbringers, 61878u, exVersion.GetRow(3u).Name);
         Customize(BossModuleInfo.Expansion.Endwalker, 61879u, exVersion.GetRow(4u).Name);
         Customize(BossModuleInfo.Expansion.Dawntrail, 61880u, exVersion.GetRow(5u).Name);
+        Customize(BossModuleInfo.Expansion.Global, defaultIcon, "通用");
 
         var contentType = Service.LuminaSheet<ContentType>()!;
+        Categories[(int)BossModuleInfo.Category.Uncategorized].name = "未分类";
         Customize(BossModuleInfo.Category.Dungeon, contentType.GetRow(2u));
         Customize(BossModuleInfo.Category.Trial, contentType.GetRow(4u));
         Customize(BossModuleInfo.Category.Raid, contentType.GetRow(5u));
@@ -133,21 +135,21 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         Customize(BossModuleInfo.Category.TreasureHunt, contentType.GetRow(9u));
         Customize(BossModuleInfo.Category.GoldSaucer, contentType.GetRow(19u));
         Customize(BossModuleInfo.Category.DeepDungeon, contentType.GetRow(21u));
-        Customize(BossModuleInfo.Category.Quantum, contentType.GetRow(21u), "Quantum");
+        Customize(BossModuleInfo.Category.Quantum, contentType.GetRow(21u), "深想战");
         Customize(BossModuleInfo.Category.Ultimate, contentType.GetRow(28u));
         Customize(BossModuleInfo.Category.VariantCriterion, contentType.GetRow(30u));
-        Customize(BossModuleInfo.Category.HallOfTheNovice, contentType.GetRow(20u), "Hall of the Novice");
-        Customize(BossModuleInfo.Category.CrucibleOfTheUnbroken, contentType.GetRow(40u), "Beastmaster");
+        Customize(BossModuleInfo.Category.HallOfTheNovice, contentType.GetRow(20u), "初学者学堂");
+        Customize(BossModuleInfo.Category.CrucibleOfTheUnbroken, contentType.GetRow(40u), "斗兽奇弈");
 
         var playStyle = Service.LuminaSheet<CharaCardPlayStyle>()!;
         Customize(BossModuleInfo.Category.Foray, playStyle.GetRow(6u));
         Customize(BossModuleInfo.Category.MaskedCarnivale, playStyle.GetRow(8u));
         Customize(BossModuleInfo.Category.Hunt, playStyle.GetRow(10u));
 
-        Categories[(int)BossModuleInfo.Category.Extreme].icon = Categories[(int)BossModuleInfo.Category.Trial].icon;
-        Categories[(int)BossModuleInfo.Category.Unreal].icon = Categories[(int)BossModuleInfo.Category.Trial].icon;
-        Categories[(int)BossModuleInfo.Category.Savage].icon = Categories[(int)BossModuleInfo.Category.Raid].icon;
-        Categories[(int)BossModuleInfo.Category.Alliance].icon = Categories[(int)BossModuleInfo.Category.Raid].icon;
+        Categories[(int)BossModuleInfo.Category.Extreme] = ("极神", Categories[(int)BossModuleInfo.Category.Trial].icon);
+        Categories[(int)BossModuleInfo.Category.Unreal] = ("幻巧战", Categories[(int)BossModuleInfo.Category.Trial].icon);
+        Categories[(int)BossModuleInfo.Category.Savage] = ("零式大型任务", Categories[(int)BossModuleInfo.Category.Raid].icon);
+        Categories[(int)BossModuleInfo.Category.Alliance] = ("团队任务", Categories[(int)BossModuleInfo.Category.Raid].icon);
         //Categories[(int)BossModuleInfo.Category.Event].icon = GetIcon(61757);
 
         _iconFATE = contentType.GetRow(8u).Icon;
@@ -267,7 +269,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
     private void DrawFilters()
     {
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted("Search:");
+        ImGui.TextUnformatted("搜索：");
         ImGui.SameLine();
         ImGui.SetNextItemWidth(-1f);
         DrawSearchBar();
@@ -281,12 +283,12 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
 
     private void DrawSearchBar()
     {
-        ImGui.InputTextWithHint("##search", "e.g. \"Ultimate\"", ref _searchText, 100, ImGuiInputTextFlags.CallbackCompletion);
+        ImGui.InputTextWithHint("##search", "例如 \"绝境战\"", ref _searchText, 100, ImGuiInputTextFlags.CallbackCompletion);
 
         if (ImGui.IsItemHovered() && !ImGui.IsItemFocused())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Type here to search for any specific instance by its respective title.");
+            ImGui.Text("在此输入以按标题搜索特定副本。");
             ImGui.EndTooltip();
         }
     }
@@ -294,7 +296,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
     private static float EnabledColumnWidth()
     {
         var style = ImGui.GetStyle();
-        return ImGui.CalcTextSize("Enabled").X + style.CellPadding.X * 2f + style.FramePadding.X * 2f;
+        return ImGui.CalcTextSize("启用").X + style.CellPadding.X * 2f + style.FramePadding.X * 2f;
     }
 
     private static void CenterEnableCheckbox()
@@ -315,7 +317,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             return;
         }
 
-        ImGui.TableSetupColumn("Enabled", ImGuiTableColumnFlags.WidthFixed, EnabledColumnWidth());
+        ImGui.TableSetupColumn("启用", ImGuiTableColumnFlags.WidthFixed, EnabledColumnWidth());
         ImGui.TableSetupColumn("##showExpac", ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableHeadersRow();
 
@@ -343,7 +345,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             }
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(anyEnabled != allEnabled ? "Some modules in this expansion are disabled. Click to enable all." : enabled ? "Disable all modules in this expansion." : "Enable all modules in this expansion.");
+                ImGui.SetTooltip(anyEnabled != allEnabled ? "该资料片下部分模块已被禁用。点击可全部启用。" : enabled ? "禁用该资料片下的全部模块。" : "启用该资料片下的全部模块。");
             }
 
             ImGui.TableNextColumn();
@@ -369,7 +371,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             return;
         }
 
-        ImGui.TableSetupColumn("Enabled", ImGuiTableColumnFlags.WidthFixed, EnabledColumnWidth());
+        ImGui.TableSetupColumn("启用", ImGuiTableColumnFlags.WidthFixed, EnabledColumnWidth());
         ImGui.TableSetupColumn("##showType", ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableHeadersRow();
 
@@ -397,7 +399,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             }
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(anyEnabled != allEnabled ? "Some modules in this category are disabled. Click to enable all." : enabled ? "Disable all modules in this category." : "Enable all modules in this category.");
+                ImGui.SetTooltip(anyEnabled != allEnabled ? "该内容类型下部分模块已被禁用。点击可全部启用。" : enabled ? "禁用该内容类型下的全部模块。" : "启用该内容类型下的全部模块。");
             }
 
             ImGui.TableNextColumn();
@@ -424,7 +426,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         }
 
         ImGui.TableSetupColumn("##type", ImGuiTableColumnFlags.WidthFixed, 80f);
-        ImGui.TableSetupColumn("Enabled", ImGuiTableColumnFlags.WidthFixed, EnabledColumnWidth());
+        ImGui.TableSetupColumn("启用", ImGuiTableColumnFlags.WidthFixed, EnabledColumnWidth());
         ImGui.TableSetupColumn("##fight", ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableHeadersRow();
 
@@ -491,7 +493,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
                     }
                     if (ImGui.IsItemHovered())
                     {
-                        ImGui.SetTooltip(groupAnyEnabled != groupAllEnabled ? "Some modules in this group are disabled. Click to enable all." : groupEnabled ? "Disable all modules in this group." : "Enable all modules in this group.");
+                        ImGui.SetTooltip(groupAnyEnabled != groupAllEnabled ? "该分组下部分模块已被禁用。点击可全部启用。" : groupEnabled ? "禁用该分组下的全部模块。" : "启用该分组下的全部模块。");
                     }
 
                     ImGui.TableNextColumn();
@@ -520,7 +522,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
                             }
                             if (ImGui.IsItemHovered())
                             {
-                                ImGui.SetTooltip(moduleEnabled ? "Disable this module." : "Enable this module.");
+                                ImGui.SetTooltip(moduleEnabled ? "禁用该模块。" : "启用该模块。");
                             }
 
                             ImGui.TableNextColumn();
@@ -605,57 +607,51 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
                 groupId |= module.GroupID;
                 var mcRow = Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value;
                 var mcSort = uint.Parse(mcRow.ShortCode.ToString().AsSpan(3), CultureInfo.InvariantCulture); // 'aozNNN'
-                return new($"Stage {mcSort}: {FixCase(mcRow.Name)}", groupId, mcSort);
+                return new($"第{mcSort}关: {FixCase(mcRow.Name)}", groupId, mcSort);
             case BossModuleInfo.GroupType.CrucibleOfTheUnbroken:
                 groupId |= module.GroupID;
                 var bmRow = Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value;
                 var bmSort = uint.Parse(bmRow.ShortCode.ToString().AsSpan(3), CultureInfo.InvariantCulture);
-                var bmName = $"Crucible of the Unbroken: {FixCase(bmRow.Name)}";
-                const string suffix = " Of the Unbroken";
-                if (bmName.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
-                {
-                    bmName = bmName[..^suffix.Length];
-                }
-                return new(bmName, groupId, bmSort);
+                return new(FixCase(bmRow.Name), groupId, bmSort);
             case BossModuleInfo.GroupType.RemovedUnreal:
-                return new("Removed Content", groupId, groupId);
+                return new("已移除内容", groupId, groupId);
             case BossModuleInfo.GroupType.BaldesionArsenal:
-                return new("Baldesion Arsenal", groupId, groupId);
+                return new("兵武塔", groupId, groupId);
             case BossModuleInfo.GroupType.CastrumLacusLitore:
-                return new("Castrum Lacus Litore", groupId, groupId);
+                return new("帝国湖岸堡攻城战", groupId, groupId);
             case BossModuleInfo.GroupType.TheDalriada:
-                return new("The Dalriada", groupId, groupId);
+                return new("旗舰达尔里阿达号攻略战", groupId, groupId);
             case BossModuleInfo.GroupType.TheForkedTowerBlood:
-                return new("The Forked Tower: Blood", groupId, groupId);
+                return new("两歧塔 力之塔", groupId, groupId);
             case BossModuleInfo.GroupType.TheForkedTowerMagicNormal:
-                return new("The Forked Tower: Magic (Normal)", groupId, groupId);
+                return new("两歧塔 魔之塔", groupId, groupId);
             case BossModuleInfo.GroupType.TheForkedTowerMagicExtreme:
-                return new("The Forked Tower: Magic (Extreme)", groupId, groupId);
+                return new("两歧塔 超魔之塔", groupId, groupId);
             case BossModuleInfo.GroupType.ForayFATE:
                 groupId |= module.GroupID;
-                return new($"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} FATE", groupId, groupId);
+                return new($"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} 危命任务", groupId, groupId);
             case BossModuleInfo.GroupType.Quest:
                 var questRow = Service.LuminaRow<Quest>(module.GroupID)!.Value;
                 groupId |= questRow.JournalGenre.RowId;
                 return new(questRow.JournalGenre.ValueNullable?.Name.ToString() ?? "", groupId, groupId);
             case BossModuleInfo.GroupType.Fate:
-                return new($"{module.Expansion.ShortName()} FATE", groupId, groupId, _iconFATE);
+                return new($"{module.Expansion.ShortName()} 危命任务", groupId, groupId, _iconFATE);
             case BossModuleInfo.GroupType.Hunt:
                 groupId |= module.GroupID;
-                return new($"{module.Expansion.ShortName()} Hunt {(BossModuleInfo.HuntRank)module.GroupID}", groupId, groupId, _iconHunt);
+                return new($"{module.Expansion.ShortName()} 狩猎 {(BossModuleInfo.HuntRank)module.GroupID}", groupId, groupId, _iconHunt);
             case BossModuleInfo.GroupType.CriticalEngagement:
                 groupId |= module.GroupID;
-                return new($"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} CE", groupId, groupId);
+                return new($"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} 紧急遭遇战", groupId, groupId);
             case BossModuleInfo.GroupType.BozjaDuel:
                 groupId |= module.GroupID;
-                return new($"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} Duel", groupId, groupId);
+                return new($"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} 单挑", groupId, groupId);
             case BossModuleInfo.GroupType.EurekaNM:
                 groupId |= module.GroupID;
                 return new(FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name), groupId, groupId);
             case BossModuleInfo.GroupType.GoldSaucer:
-                return new("Gold Saucer", groupId, groupId);
+                return new("金碟游乐场", groupId, groupId);
             default:
-                return new("Uncategorized", groupId, groupId);
+                return new("未分组", groupId, groupId);
         }
     }
 
@@ -776,7 +772,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         using var tooltip = ImRaii.Tooltip();
         using var wrap = ImRaii.TextWrapPos(ImGui.GetFontSize() * 35f);
         var maturityDescription = GeneratedEnumMetadata.For(info.Maturity).Attribute<PropertyDisplayAttribute>()?.Label ?? info.Maturity.ToString();
-        ImGui.TextUnformatted("Maturity: ");
+        ImGui.TextUnformatted("成熟度: ");
         ImGui.SameLine(0f, 0f);
         using (ImRaii.PushColor(ImGuiCol.Text, MaturityColor(info.Maturity)))
         {
@@ -787,10 +783,10 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
 
     private static string BuildModuleHelpText(BossModuleRegistry.Info info)
     {
-        var planning = info.PlanLevel > 0 ? $"L{info.PlanLevel}" : "not supported";
+        var planning = info.PlanLevel > 0 ? $"L{info.PlanLevel}" : "不支持";
         return info.Contributors.Length > 0
-            ? $"Cooldown planning: {planning}\nContributors: {info.Contributors}\n"
-            : $"Cooldown planning: {planning}\n";
+            ? $"冷却规划: {planning}\n贡献者: {info.Contributors}\n"
+            : $"冷却规划: {planning}\n";
     }
 
     private void ModulePlansPopup(BossModuleRegistry.Info info)
@@ -808,7 +804,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             for (var i = 0; i < count; ++i)
             {
                 var plan = plansL[i];
-                if (ImGui.Selectable($"Edit {cls} '{plan.Name}' ({plan.Guid})"))
+                if (ImGui.Selectable($"编辑 {cls} '{plan.Name}' ({plan.Guid})"))
                 {
                     UIPlanDatabaseEditor.StartPlanEditor(_planDB, plan);
                 }
@@ -818,10 +814,10 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         var player = _ws.Party.Player();
         if (player != null)
         {
-            if (ImGui.Selectable($"New plan for {player.Class}..."))
+            if (ImGui.Selectable($"为 {player.Class} 新建规划..."))
             {
                 var plans = mplans.GetOrAdd(player.Class);
-                var plan = new Plan($"New {plans.Plans.Count + 1}", info.ModuleType) { Guid = Guid.NewGuid().ToString(), Class = player.Class, Level = info.PlanLevel };
+                var plan = new Plan($"新建 {plans.Plans.Count + 1}", info.ModuleType) { Guid = Guid.NewGuid().ToString(), Class = player.Class, Level = info.PlanLevel };
                 _planDB.ModifyPlan(null, plan);
                 UIPlanDatabaseEditor.StartPlanEditor(_planDB, plan);
             }

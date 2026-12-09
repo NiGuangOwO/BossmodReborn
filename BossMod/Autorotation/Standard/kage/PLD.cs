@@ -13,92 +13,92 @@ public sealed class KagePLD(RotationModuleManager manager, Actor player) : KageS
         [Track(UiPriority = 499)]
         public Track<AOEStrategy> AOE;
 
-        [Track("Fight or Flight", MinLevel = 2, Action = AID.FightOrFlight, UiPriority = 100)]
+        [Track("战逃反应", MinLevel = 2, Action = AID.FightOrFlight, UiPriority = 100)]
         public Track<OffensiveStrategy> FightOrFlight;
 
-        [Track("Requiescat / Imperator", MinLevel = 68, Actions = [AID.Requiescat, AID.Imperator], UiPriority = 99)]
+        [Track("安魂祈祷／王权剑", MinLevel = 68, Actions = [AID.Requiescat, AID.Imperator], UiPriority = 99)]
         public Track<OffensiveStrategy> Requiescat;
 
-        [Track("Goring Blade", MinLevel = 54, Action = AID.GoringBlade, UiPriority = 98)]
+        [Track("沥血剑", MinLevel = 54, Action = AID.GoringBlade, UiPriority = 98)]
         public Track<OffensiveStrategy> Goring;
 
-        [Track("Circle of Scorn / Expiacion", MinLevel = 30, Actions = [AID.CircleOfScorn, AID.SpiritsWithin, AID.Expiacion], UiPriority = 97)]
+        [Track("厄运流转／偿赎剑", MinLevel = 30, Actions = [AID.CircleOfScorn, AID.SpiritsWithin, AID.Expiacion], UiPriority = 97)]
         public Track<OffensiveStrategy> Spenders;
 
-        [Track("Shield Lob / Holy Spirit", MinLevel = 15, UiPriority = 96.5f)]
+        [Track("投盾／圣灵", MinLevel = 15, UiPriority = 96.5f)]
         public Track<RangedStrategy> Ranged;
-        [Track("Sheltron", MinLevel = 35, Actions = [AID.Sheltron, AID.HolySheltron], UiPriority = 96)]
+        [Track("盾阵", MinLevel = 35, Actions = [AID.Sheltron, AID.HolySheltron], UiPriority = 96)]
         public Track<SheltronStrategy> Sheltron;
 
-        [Track("Intervene", MinLevel = 74, Action = AID.Intervene, UiPriority = 95)]
+        [Track("调停", MinLevel = 74, Action = AID.Intervene, UiPriority = 95)]
         public Track<InterveneStrategy> Intervene;
 
-        [Track("Potion", Item = 1049234, UiPriority = 94)]
+        [Track("爆发药", Item = 1049234, UiPriority = 94)]
         public Track<PotionStrategy> Potion;
 
-        [Track("Opener", MinLevel = 2, UiPriority = -10)]
+        [Track("起手", MinLevel = 2, UiPriority = -10)]
         public Track<OpenerStrategy> Opener;
     }
 
     public enum InterveneStrategy
     {
-        [Option("Use in the rotation")]
+        [Option("在循环中使用")]
         Automatic,
-        [Option("Use in rotation and to close gaps", Targets = ActionTargets.Hostile)]
+        [Option("用于循环和接近目标", Targets = ActionTargets.Hostile)]
         GapClose,
-        [Option("Use in rotation and to cancel knockback", Targets = ActionTargets.Hostile)]
+        [Option("用于循环和抵消击退", Targets = ActionTargets.Hostile)]
         Knockback,
-        [Option("Use in rotation, gap close and knockback", Targets = ActionTargets.Hostile)]
+        [Option("用于循环、接近目标和抵消击退", Targets = ActionTargets.Hostile)]
         Both,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum RangedStrategy
     {
-        [Option("Holy Spirit if standing, else Shield Lob")]
+        [Option("站定用圣灵，移动用投盾")]
         Ranged,
-        [Option("Only Shield Lob")]
+        [Option("仅使用投盾")]
         ShieldLob,
-        [Option("Only Holy Spirit")]
+        [Option("仅使用圣灵")]
         HolySpirit,
-        [Option("Do not use at range")]
+        [Option("远距离不使用")]
         Never
     }
 
     public enum SheltronStrategy
     {
-        [Option("Spend Oath at 95+ while being hit")]
+        [Option("正在受击且忠义至少 95 时消耗")]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum PotionStrategy
     {
-        [Option("Do not use automatically")]
+        [Option("不自动使用")]
         Manual,
-        [Option("Optimal: with Fight or Flight")]
+        [Option("最优：配合战逃反应")]
         AlignWithBurst,
-        [Option("Follow party raid buffs")]
+        [Option("配合队伍团辅")]
         AlignWithRaidBuffs,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Immediate
     }
 
     public enum OpenerStrategy
     {
-        [Option("Standard opener (pre-pull Holy Spirit)")]
+        [Option("标准起手（预读圣灵）")]
         Standard,
-        [Option("Early Fight or Flight opener")]
+        [Option("提前使用战逃反应的起手")]
         EarlyBuff,
-        [Option("No pre-pull or opener rules")]
+        [Option("不使用预读或起手规则")]
         None
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Kage PLD", "Paladin", "Standard rotation (Kage)|Tanks", "Kagekazu", RotationModuleQuality.Good, BitMask.Build(Class.PLD, Class.GLA), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Kage 骑士", "骑士", "标准循环（Kage）|坦克", "Kagekazu", RotationModuleQuality.Good, BitMask.Build(Class.PLD, Class.GLA), 100).WithStrategies<Strategy>();
     }
 
     private const int HolySpiritMP = 1000;

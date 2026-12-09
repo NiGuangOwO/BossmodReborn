@@ -13,215 +13,215 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
         [Track(UiPriority = 499)]
         public Track<AOEStrategy> AOE;
 
-        [Track("Arcane Circle", MinLevel = 72, Action = AID.ArcaneCircle, UiPriority = 100)]
+        [Track("神秘环", MinLevel = 72, Action = AID.ArcaneCircle, UiPriority = 100)]
         public Track<OffensiveStrategy> ArcaneCircle;
 
-        [Track("Shadow of Death / Whorl of Death", InternalName = "DeathsDesign", MinLevel = 10, Actions = [AID.ShadowofDeath, AID.WhorlofDeath], UiPriority = 99)]
+        [Track("死亡之影／死亡之涡", InternalName = "DeathsDesign", MinLevel = 10, Actions = [AID.ShadowofDeath, AID.WhorlofDeath], UiPriority = 99)]
         public Track<DeathsDesignStrategy> DeathsDesign;
 
-        [Track("Enshroud", MinLevel = 80, Action = AID.Enshroud, UiPriority = 98)]
+        [Track("夜游魂衣", MinLevel = 80, Action = AID.Enshroud, UiPriority = 98)]
         public Track<EnshroudStrategy> Enshroud;
 
-        [Track("Communio", MinLevel = 90, Action = AID.Communio, UiPriority = 97)]
+        [Track("团契", MinLevel = 90, Action = AID.Communio, UiPriority = 97)]
         public Track<CommunioStrategy> Communio;
 
-        [Track("Perfectio", MinLevel = 100, Action = AID.Perfectio, UiPriority = 96)]
+        [Track("完美契约", MinLevel = 100, Action = AID.Perfectio, UiPriority = 96)]
         public Track<PerfectioStrategy> Perfectio;
 
-        [Track("Gluttony", InternalName = "SoulGauge", MinLevel = 76, Action = AID.Gluttony, UiPriority = 95)]
+        [Track("暴食", InternalName = "SoulGauge", MinLevel = 76, Action = AID.Gluttony, UiPriority = 95)]
         public Track<GluttonyStrategy> Gluttony;
 
-        [Track("Blood Stalk / Grim Swathe", MinLevel = 50, Actions = [AID.BloodStalk, AID.GrimSwathe], UiPriority = 94)]
+        [Track("隐匿挥割／束缚挥割", MinLevel = 50, Actions = [AID.BloodStalk, AID.GrimSwathe], UiPriority = 94)]
         public Track<BloodStalkStrategy> BloodStalk;
 
-        [Track("Soul Slice / Soul Scythe", InternalName = "Slice", MinLevel = 60, Actions = [AID.SoulSlice, AID.SoulScythe], UiPriority = 93)]
+        [Track("灵魂切割／灵魂钐割", InternalName = "Slice", MinLevel = 60, Actions = [AID.SoulSlice, AID.SoulScythe], UiPriority = 93)]
         public Track<SliceStrategy> Slice;
 
-        [Track("Plentiful Harvest", MinLevel = 88, Action = AID.PlentifulHarvest, UiPriority = 92)]
+        [Track("大丰收", MinLevel = 88, Action = AID.PlentifulHarvest, UiPriority = 92)]
         public Track<OffensiveStrategy> Harvest;
 
-        [Track("Harvest Moon", MinLevel = 82, Action = AID.HarvestMoon, UiPriority = 91)]
+        [Track("收获月", MinLevel = 82, Action = AID.HarvestMoon, UiPriority = 91)]
         public Track<HarvestMoonStrategy> HarvestMoon;
 
-        [Track("Harpe", MinLevel = 15, Action = AID.Harpe, UiPriority = 90)]
+        [Track("勾刃", MinLevel = 15, Action = AID.Harpe, UiPriority = 90)]
         public Track<HarpeStrategy> Harpe;
 
-        [Track("Arcane Crest", MinLevel = 40, Action = AID.ArcaneCrest, UiPriority = 89)]
+        [Track("神秘纹", MinLevel = 40, Action = AID.ArcaneCrest, UiPriority = 89)]
         public Track<CrestStrategy> Crest;
 
-        [Track("Soulsow", MinLevel = 82, Action = AID.Soulsow, UiPriority = 88)]
+        [Track("播魂种", MinLevel = 82, Action = AID.Soulsow, UiPriority = 88)]
         public Track<SoulsowStrategy> Soulsow;
 
-        [Track("True North", MinLevel = 50, Action = ClassShared.AID.TrueNorth, UiPriority = 87)]
+        [Track("真北", MinLevel = 50, Action = ClassShared.AID.TrueNorth, UiPriority = 87)]
         public Track<OffensiveStrategy> TrueNorth;
 
-        [Track("Hell's Ingress", MinLevel = 20, Action = AID.HellsIngress, UiPriority = 86)]
+        [Track("地狱入境", MinLevel = 20, Action = AID.HellsIngress, UiPriority = 86)]
         public Track<IngressStrategy> Ingress;
 
-        [Track("Potion", Item = 1049234, UiPriority = 85)]
+        [Track("爆发药", Item = 1049234, UiPriority = 85)]
         public Track<PotionStrategy> Potion;
 
-        [Track("Opener", MinLevel = 90, UiPriority = -10)]
+        [Track("起手", MinLevel = 90, UiPriority = -10)]
         public Track<OpenerStrategy> Opener;
     }
 
     public enum EnshroudStrategy
     {
-        [Option("Double at 2 min, single at odd minutes")]
+        [Option("偶数分钟双魂衣，奇数分钟单魂衣")]
         Automatic,
-        [Option("Only with Ideal Host", MinLevel = 100)]
+        [Option("仅在理想宿主期间使用", MinLevel = 100)]
         IdealHostOnly,
-        [Option("Use ASAP without overwriting procs")]
+        [Option("尽快使用，避免覆盖触发效果")]
         ForceSafe,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Force,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum CommunioStrategy
     {
-        [Option("Use on the last Lemure Shroud", Targets = ActionTargets.Hostile)]
+        [Option("剩余 1 层夜游魂时使用", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Use at 2 Lemure Shroud left", Targets = ActionTargets.Hostile)]
+        [Option("剩余 2 层夜游魂时使用", Targets = ActionTargets.Hostile)]
         At2,
-        [Option("Use at 3 Lemure Shroud left", Targets = ActionTargets.Hostile)]
+        [Option("剩余 3 层夜游魂时使用", Targets = ActionTargets.Hostile)]
         At3,
-        [Option("Use at 4 Lemure Shroud left", Targets = ActionTargets.Hostile)]
+        [Option("剩余 4 层夜游魂时使用", Targets = ActionTargets.Hostile)]
         At4,
-        [Option("Use ASAP (5 Lemure Shroud)", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用（5 层夜游魂）", Targets = ActionTargets.Hostile)]
         ASAP,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum GluttonyStrategy
     {
-        [Option("Use on cooldown")]
+        [Option("冷却结束即用")]
         Automatic,
-        [Option("Use before Plentiful Harvest", MinLevel = 88)]
+        [Option("大丰收前使用", MinLevel = 88)]
         GluttonyFirst,
-        [Option("Use ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum BloodStalkStrategy
     {
-        [Option("Use when Gluttony isn't close")]
+        [Option("暴食短时间内无法使用时使用")]
         Automatic,
-        [Option("Only to avoid overcapping")]
+        [Option("仅防止溢出")]
         Overcap,
-        [Option("Use ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum SliceStrategy
     {
-        [Option("Use at 50 Soul or less")]
+        [Option("灵魂不超过 50 时使用")]
         Automatic,
-        [Option("Pool charges for raid buffs")]
+        [Option("保留充能给团辅")]
         Pool,
-        [Option("Use ASAP, even if it overcaps Soul", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用，允许灵魂溢出", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum DeathsDesignStrategy
     {
-        [Option("Keep it up, stack before the burst")]
+        [Option("保持效果，爆发前延长持续时间")]
         Automatic,
-        [Option("Keep Gluttony aligned", MinLevel = 76)]
+        [Option("保持暴食对齐", MinLevel = 76)]
         KeepGluttonyAligned,
-        [Option("Use Whorl of Death ASAP", MinLevel = 35)]
+        [Option("尽快使用死亡之涡", MinLevel = 35)]
         ForceWhorl,
-        [Option("Use Shadow of Death ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用死亡之影", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum PerfectioStrategy
     {
-        [Option("Use right after Communio", Targets = ActionTargets.Hostile)]
+        [Option("紧接团契使用", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Hold for melee downtime", Targets = ActionTargets.Hostile)]
+        [Option("留给无法近战的时段", Targets = ActionTargets.Hostile)]
         Ranged,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum HarvestMoonStrategy
     {
-        [Option("Use out of melee or before downtime", Targets = ActionTargets.Hostile)]
+        [Option("远离近战范围或空档前使用", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Use in buffs, at range, before downtime", Targets = ActionTargets.Hostile)]
+        [Option("在增益期间、远距离或空档前使用", Targets = ActionTargets.Hostile)]
         Burst,
-        [Option("Use ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum HarpeStrategy
     {
-        [Option("Pre-pull and out of melee range", Targets = ActionTargets.Hostile)]
+        [Option("开怪前或远离近战范围时使用", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Only with Enhanced Harpe (and pre-pull)", Targets = ActionTargets.Hostile)]
+        [Option("仅在勾刃强化或开怪前使用", Targets = ActionTargets.Hostile)]
         EnhancedOnly,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum SoulsowStrategy
     {
-        [Option("Out of combat and in downtime")]
+        [Option("脱战和空档期使用")]
         Automatic,
-        [Option("Only out of combat")]
+        [Option("仅在脱战时使用")]
         OutOfCombat,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum IngressStrategy
     {
-        [Option("Do not use")]
+        [Option("禁用")]
         Manual,
-        [Option("Dash out of incoming AoEs")]
+        [Option("位移躲开即将命中的范围攻击")]
         Dodge,
-        [Option("Dash towards the specified position", Targets = ActionTargets.Area, Context = StrategyContext.Plan)]
+        [Option("位移至指定位置", Targets = ActionTargets.Area, Context = StrategyContext.Plan)]
         Position
     }
 
     public enum CrestStrategy
     {
-        [Option("Before raidwides, busters or solo hits")]
+        [Option("在全屏伤害、死刑或单人受击前使用")]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum PotionStrategy
     {
-        [Option("Do not use automatically")]
+        [Option("不自动使用")]
         Manual,
-        [Option("Optimal: with Arcane Circle")]
+        [Option("最优：配合神秘环")]
         AlignWithBurst,
-        [Option("Follow party raid buffs")]
+        [Option("配合队伍团辅")]
         AlignWithRaidBuffs,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Immediate
     }
 
     public enum OpenerStrategy
     {
-        [Option("Standard (Arcane Circle on the 2nd GCD)")]
+        [Option("标准起手（第二个 GCD 使用神秘环）")]
         Standard,
-        [Option("No opener-specific rules")]
+        [Option("不使用专用起手规则")]
         None
     }
 
@@ -241,7 +241,7 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Kage RPR", "Reaper", "Standard rotation (Kage)|Melee", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.RPR), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Kage 镰刀", "钐镰客", "标准循环（Kage）|近战", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.RPR), 100).WithStrategies<Strategy>();
     }
 
     private const float DDRefresh = 6;

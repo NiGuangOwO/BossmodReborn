@@ -17,19 +17,19 @@ public sealed class MNK(RotationModuleManager manager, Actor player) : Attackxan
         public Track<BHStrategy> Brotherhood;
 
         // RoF
-        [Track("Riddle of Fire", MinLevel = 68, UiPriority = 96, Action = AID.RiddleOfFire, OGCDPriority = OGCDPriority.RiddleOfFire)]
+        [Track("红莲极意", MinLevel = 68, UiPriority = 96, Action = AID.RiddleOfFire, OGCDPriority = OGCDPriority.RiddleOfFire)]
         public Track<RoFStrategy> RoF;
-        [Track("Fire's Reply", MinLevel = 100, UiPriority = 95, Action = AID.FiresReply)]
+        [Track("乾坤斗气弹", MinLevel = 100, UiPriority = 95, Action = AID.FiresReply)]
         public Track<FRStrategy> FiresReply;
 
         // RoW
-        [Track("Riddle of Wind", UiPriority = 94, MinLevel = 72, Action = AID.RiddleOfWind, OGCDPriority = OGCDPriority.RiddleOfWind)]
+        [Track("疾风极意", UiPriority = 94, MinLevel = 72, Action = AID.RiddleOfWind, OGCDPriority = OGCDPriority.RiddleOfWind)]
         public Track<OffensiveStrategy> RoW;
-        [Track("Wind's Reply", UiPriority = 93, MinLevel = 96, Action = AID.WindsReply)]
+        [Track("绝空拳", UiPriority = 93, MinLevel = 96, Action = AID.WindsReply)]
         public Track<WRStrategy> WindsReply;
 
         // blitz/nadi stuff
-        [Track("Perfect Balance", UiPriority = 89, Action = AID.PerfectBalance, OGCDPriority = OGCDPriority.PerfectBalance)]
+        [Track("震脚", UiPriority = 89, Action = AID.PerfectBalance, OGCDPriority = OGCDPriority.PerfectBalance)]
         public Track<PBStrategy> PB;
         [Track(UiPriority = 88, MinLevel = 60)]
         public Track<NadiStrategy> Nadi;
@@ -37,21 +37,21 @@ public sealed class MNK(RotationModuleManager manager, Actor player) : Attackxan
         public Track<BlitzStrategy> Blitz;
 
         // downtime
-        [Track("Six-Sided Star", InternalName = "SixSidedStar", MinLevel = 80, UiPriority = 79, Action = AID.SixSidedStar)]
+        [Track("六合星导脚", InternalName = "SixSidedStar", MinLevel = 80, UiPriority = 79, Action = AID.SixSidedStar)]
         public Track<OffensiveStrategy> SSS;
-        [Track("Form Shift", MinLevel = 52, UiPriority = 78, Action = AID.FormShift)]
+        [Track("演武", MinLevel = 52, UiPriority = 78, Action = AID.FormShift)]
         public Track<OffensiveStrategy> FormShift;
-        [Track("Meditate", UiPriority = 77, Actions = [AID.SteeledMeditation, AID.ForbiddenMeditation, AID.InspiritedMeditation, AID.EnlightenedMeditation])]
+        [Track("默想", UiPriority = 77, Actions = [AID.SteeledMeditation, AID.ForbiddenMeditation, AID.InspiritedMeditation, AID.EnlightenedMeditation])]
         public Track<MeditationStrategy> Meditate;
 
         // other
-        [Track("Thunderclap", MinLevel = 35, UiPriority = 69, Action = AID.Thunderclap)]
+        [Track("轻身步法", MinLevel = 35, UiPriority = 69, Action = AID.Thunderclap)]
         public Track<TCStrategy> TC;
-        [Track("Potion", UiPriority = 59, Item = 1045995, OGCDPriority = OGCDPriority.Potion)]
+        [Track("爆发药", UiPriority = 59, Item = 1045995, OGCDPriority = OGCDPriority.Potion)]
         public Track<PotionStrategy> Pot;
         [Track(UiPriority = 49)]
         public Track<EngageStrategy> Engage;
-        [Track("True North", MinLevel = 50, UiPriority = 48, Action = AID.TrueNorth, OGCDPriority = OGCDPriority.TrueNorth)]
+        [Track("真北", MinLevel = 50, UiPriority = 48, Action = AID.TrueNorth, OGCDPriority = OGCDPriority.TrueNorth)]
         public Track<OffensiveStrategy> TrueNorth;
 
         readonly Targeting IStrategyCommon.Targeting => Targeting.Value;
@@ -60,59 +60,59 @@ public sealed class MNK(RotationModuleManager manager, Actor player) : Attackxan
 
     public enum PotionStrategy
     {
-        [Option("Do not automatically use")]
+        [Option("禁用自动使用")]
         Manual,
-        [Option("Use ~4 GCDs before next buff window")]
+        [Option("在下次爆发前约 4 个 GCD 使用")]
         PreBuffs,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Now
     }
     public enum MeditationStrategy
     {
-        [Option("Use out of combat or if no enemies are nearby")]
+        [Option("脱战时或附近没有敌人时使用")]
         Safe,
-        [Option("Use out of combat, or if no enemies are in melee range")]
+        [Option("脱战时或近战范围内没有敌人时使用")]
         Greedy,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Force,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum BHStrategy
     {
-        [Option("Use in opener, or on cooldown (unless downtime would interrupt it)")]
+        [Option("开场使用，之后转好就用；停手会中断技能时暂缓")]
         Automatic,
-        [Option("Don't use")]
+        [Option("禁用")]
         Delay,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Force,
-        [Option("Use ASAP, as long as a GCD has been used first (for early opener)")]
+        [Option("打出首个 GCD 后尽快使用，适合提早开场")]
         ForceGCD
     }
     public enum FRStrategy
     {
-        [Option("Use after Opo form GCD", Targets = ActionTargets.Hostile)]
+        [Option("在魔猿身形 GCD 之后使用", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Hold until a ranged attack is needed", Targets = ActionTargets.Hostile)]
+        [Option("留到需要远程攻击时使用", Targets = ActionTargets.Hostile)]
         Ranged,
-        [Option("Use ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
     public enum WRStrategy
     {
-        [Option("Hold until a ranged attack is needed", Targets = ActionTargets.Hostile)]
+        [Option("留到需要远程攻击时使用", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Use ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Use as soon as multiple targets can be hit", Targets = ActionTargets.Hostile)]
+        [Option("可命中多个目标时尽快使用", Targets = ActionTargets.Hostile)]
         Multi,
     }
     public enum NadiStrategy
     {
-        [Option("Automatically choose best nadi (cycle L/L/S); use double lunar opener")]
+        [Option("自动选择所需脉轮（阴／阴／阳），使用双阴开场")]
         Automatic,
         [Option(Color = 0xFFDB8BCA)]
         Lunar,
@@ -121,71 +121,71 @@ public sealed class MNK(RotationModuleManager manager, Actor player) : Attackxan
     }
     public enum RoFStrategy
     {
-        [Option("Automatically use during burst window")]
+        [Option("在爆发期自动使用")]
         Automatic,
-        [Option("Use ASAP (early weave)")]
+        [Option("尽快插入（GCD 前半段）")]
         Force,
-        [Option("Use ASAP (late weave)")]
+        [Option("尽快插入（GCD 后半段）")]
         ForceMidWeave,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay,
     }
     public enum PBStrategy
     {
-        [Option("Standard usage: after Opo form GCD, before or during Riddle of Fire window", MinLevel = 50)]
+        [Option("标准用法：魔猿身形 GCD 之后，在红莲极意前或生效期间使用", MinLevel = 50)]
         Automatic,
-        [Option("Use after next Opo GCD", MinLevel = 50)]
+        [Option("在下一个魔猿身形 GCD 之后使用", MinLevel = 50)]
         ForceOpo,
-        [Option("Use 3 GCDs before next RoF window, regardless of current form", MinLevel = 50)]
+        [Option("在下次红莲极意前 3 个 GCD 使用，无视身形", MinLevel = 50)]
         ForceMinus3,
-        [Option("Use ASAP unless under the effect of Form Shift")]
+        [Option("尽快使用，演武生效时除外")]
         ForceNoShift,
-        [Option("Use ASAP", MinLevel = 50, Effect = 20)]
+        [Option("尽快使用", MinLevel = 50, Effect = 20)]
         Force,
-        [Option("Do not use", MinLevel = 50)]
+        [Option("禁用", MinLevel = 50)]
         Delay,
-        [Option("Downtime prep: Solar", MinLevel = 60, Effect = 39)]
+        [Option("停手期准备阳脉轮", MinLevel = 60, Effect = 39)]
         DowntimeSolar,
-        [Option("Downtime prep: Lunar", MinLevel = 60, Effect = 39)]
+        [Option("停手期准备阴脉轮", MinLevel = 60, Effect = 39)]
         DowntimeLunar
     }
     public enum TCStrategy
     {
-        [Option("Do not use")]
+        [Option("禁用")]
         None,
-        [Option("Use when outside melee range", Targets = ActionTargets.Hostile, OGCDPriority = OGCDPriority.TrueNorth)]
+        [Option("超出近战范围时使用", Targets = ActionTargets.Hostile, OGCDPriority = OGCDPriority.TrueNorth)]
         GapClose,
-        [Option("Use to cancel knockback", Targets = ActionTargets.Party | ActionTargets.Hostile, OGCDPriority = OGCDPriority.PerfectBalance)]
+        [Option("用于免疫击退", Targets = ActionTargets.Party | ActionTargets.Hostile, OGCDPriority = OGCDPriority.PerfectBalance)]
         Knockback
     }
     public enum BlitzStrategy
     {
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Automatic,
-        [Option("Hold until Riddle of Fire is active")]
+        [Option("留到红莲极意生效时")]
         RoF,
-        [Option("Hold until multiple targets will be hit")]
+        [Option("保留至可命中多个目标")]
         Multi,
-        [Option("Hold until RoF and multiple targets")]
+        [Option("留到红莲极意生效且有多个目标时")]
         MultiRoF,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
     public enum EngageStrategy
     {
-        [Option("Thunderclap to target")]
+        [Option("使用轻身步法接近目标")]
         TC,
-        [Option("Sprint into melee range")]
+        [Option("疾跑进入近战范围")]
         Sprint,
-        [Option("Precast Dragon Kick from melee range")]
+        [Option("在近战范围内预读双龙脚")]
         FacepullDK,
-        [Option("Precast Demolish from melee range")]
+        [Option("在近战范围内预读破碎拳")]
         FacepullDemo
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan MNK", "Monk", "Standard rotation (xan)|Melee", "xan", RotationModuleQuality.Good, BitMask.Build(Class.MNK, Class.PGL), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan MNK", "武僧", "标准循环 (xan)|近战", "xan", RotationModuleQuality.Good, BitMask.Build(Class.MNK, Class.PGL), 100).WithStrategies<Strategy>();
     }
 
     public enum Form { None, OpoOpo, Raptor, Coeurl }

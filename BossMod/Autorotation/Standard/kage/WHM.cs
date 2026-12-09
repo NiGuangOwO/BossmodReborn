@@ -13,80 +13,80 @@ public sealed class KageWHM(RotationModuleManager manager, Actor player) : KageS
         [Track(UiPriority = 499)]
         public Track<AOEStrategy> AOE;
 
-        [Track("Presence of Mind", MinLevel = 30, Action = AID.PresenceOfMind, UiPriority = 100)]
+        [Track("神速咏唱", MinLevel = 30, Action = AID.PresenceOfMind, UiPriority = 100)]
         public Track<OffensiveStrategy> PresenceOfMind;
 
-        [Track("Dia", MinLevel = 4, Actions = [AID.Dia, AID.AeroII, AID.Aero], UiPriority = 99)]
+        [Track("天辉", MinLevel = 4, Actions = [AID.Dia, AID.AeroII, AID.Aero], UiPriority = 99)]
         public Track<DotStrategy> Dot;
 
-        [Track("Glare IV", MinLevel = 92, Action = AID.GlareIV, UiPriority = 98)]
+        [Track("闪灼", MinLevel = 92, Action = AID.GlareIV, UiPriority = 98)]
         public Track<OffensiveStrategy> GlareIV;
 
-        [Track("Assize", MinLevel = 56, Action = AID.Assize, UiPriority = 97)]
+        [Track("法令", MinLevel = 56, Action = AID.Assize, UiPriority = 97)]
         public Track<OffensiveStrategy> Assize;
 
-        [Track("Afflatus Misery", MinLevel = 74, Action = AID.AfflatusMisery, UiPriority = 96)]
+        [Track("苦难之心", MinLevel = 74, Action = AID.AfflatusMisery, UiPriority = 96)]
         public Track<OffensiveStrategy> Misery;
 
-        [Track("Afflatus Solace / Rapture", MinLevel = 74, Actions = [AID.AfflatusRapture, AID.AfflatusSolace], UiPriority = 95)]
+        [Track("安慰之心／狂喜之心", MinLevel = 74, Actions = [AID.AfflatusRapture, AID.AfflatusSolace], UiPriority = 95)]
         public Track<OffensiveStrategy> Lilies;
 
-        [Track("Lilies in downtime", MinLevel = 74, UiPriority = 94.5f)]
+        [Track("空档期百合", MinLevel = 74, UiPriority = 94.5f)]
         public Track<LilyDowntimeStrategy> LilyDowntime;
 
-        [Track("Lucid Dreaming", MinLevel = 14, Action = ClassShared.AID.LucidDreaming, UiPriority = 94)]
+        [Track("醒梦", MinLevel = 14, Action = ClassShared.AID.LucidDreaming, UiPriority = 94)]
         public Track<OffensiveStrategy> Lucid;
 
-        [Track("Potion", Item = 1049238, UiPriority = 93)]
+        [Track("爆发药", Item = 1049238, UiPriority = 93)]
         public Track<PotionStrategy> Potion;
 
-        [Track("Opener", UiPriority = -10)]
+        [Track("起手", UiPriority = -10)]
         public Track<OpenerStrategy> Opener;
     }
 
     public enum OpenerStrategy
     {
-        [Option("Early Dia refresh opener")]
+        [Option("提前刷新天辉的起手")]
         Standard,
-        [Option("Double Misery opener", MinLevel = 76)]
+        [Option("双苦难之心起手", MinLevel = 76)]
         DoubleMisery,
-        [Option("No pre-pull or opener rules")]
+        [Option("不使用预读或起手规则")]
         None
     }
 
     public enum DotStrategy
     {
-        [Option("Keep up on every enemy")]
+        [Option("对每个敌人维持效果")]
         Automatic,
-        [Option("Only on the current target")]
+        [Option("仅用于当前目标")]
         TargetOnly,
-        [Option("Refresh on the current target now", Context = StrategyContext.Plan)]
+        [Option("立即刷新当前目标上的效果", Context = StrategyContext.Plan)]
         Force,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum LilyDowntimeStrategy
     {
-        [Option("Spend to build Blood Lily")]
+        [Option("消耗百合以培育血百合")]
         Spend,
-        [Option("Do not use in downtime")]
+        [Option("空档期不使用")]
         Never
     }
 
     public enum PotionStrategy
     {
-        [Option("Do not use automatically")]
+        [Option("不自动使用")]
         Manual,
-        [Option("Optimal: pre-pull, then with raid buffs")]
+        [Option("最优：开怪前使用，之后配合团辅")]
         AlignWithRaidBuffs,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Immediate
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Kage WHM", "White Mage", "Standard rotation (Kage)|Healers", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.WHM, Class.CNJ), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Kage 白魔", "白魔法师", "标准循环（Kage）|治疗", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.WHM, Class.CNJ), 100).WithStrategies<Strategy>();
     }
 
     private int Lily;

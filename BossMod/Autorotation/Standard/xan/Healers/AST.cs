@@ -9,7 +9,7 @@ public sealed class AST(RotationModuleManager manager, Actor player) : Castxan<A
     {
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
-        [Track("Divination", Action = AID.Divination)]
+        [Track("占卜", Action = AID.Divination)]
         public Track<OffensiveStrategy> Buffs;
 
         readonly Targeting IStrategyCommon.Targeting => Targeting.Value;
@@ -18,7 +18,7 @@ public sealed class AST(RotationModuleManager manager, Actor player) : Castxan<A
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan AST", "Astrologian", "Standard rotation (xan)|Healers", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.AST), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan AST", "占星术士", "标准循环 (xan)|治疗", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.AST), 100).WithStrategies<Strategy>();
     }
 
     public AstrologianCard[] Cards = [];

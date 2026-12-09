@@ -7,7 +7,7 @@ namespace BossMod.RebornUI;
 
 internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, WorldState ws) : RebornWindow($"{info.ModuleType.Name} config", true, new(900, 700))
 {
-    private static readonly M3Tab[] _tabs = [new("Encounter", FontAwesomeIcon.SlidersH), new("Party roles", FontAwesomeIcon.Users)];
+    private static readonly M3Tab[] _tabs = [new("战斗", FontAwesomeIcon.SlidersH), new("队伍职责", FontAwesomeIcon.Users)];
 
     private readonly BossModuleRegistry.Info _info = info;
     private readonly ConfigNode? _node = info.ConfigType != null ? Service.Config.Get<ConfigNode>(info.ConfigType) : null;
@@ -45,7 +45,7 @@ internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, Worl
     {
         if (_info.HasPrePullHints)
         {
-            using var card = M3Card.Begin("hints", "Pre-fight hints", FontAwesomeIcon.CommentDots, M3.Scheme.Secondary);
+            using var card = M3Card.Begin("hints", "开怪前提示", FontAwesomeIcon.CommentDots, M3.Scheme.Secondary);
             SettingsRenderer.DrawPrePullHintSetting(_info);
         }
 
@@ -55,7 +55,7 @@ internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, Worl
         }
         else if (!_info.HasPrePullHints)
         {
-            M3Widgets.EmptyState("##nosettings", "No settings", "This module does not expose any additional configuration.", FontAwesomeIcon.SlidersH);
+            M3Widgets.EmptyState("##nosettings", "无设置", "此模块没有额外设置。", FontAwesomeIcon.SlidersH);
         }
     }
 
@@ -67,7 +67,7 @@ internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, Worl
         }
         else
         {
-            M3Widgets.EmptyState("##noplayer", "Not logged in", "Party roles can be assigned once you're logged in.", FontAwesomeIcon.Users);
+            M3Widgets.EmptyState("##noplayer", "尚未登录", "登录后即可分配队伍职责。", FontAwesomeIcon.Users);
         }
     }
 }

@@ -4,18 +4,18 @@ public sealed class RangedAI(RotationModuleManager manager, Actor player) : AIBa
 {
     public struct Strategy
     {
-        [Track("Head Graze", InternalName = "Head Graze", Action = ClassShared.AID.HeadGraze)]
+        [Track("伤头", InternalName = "Head Graze", Action = ClassShared.AID.HeadGraze)]
         public Track<EnabledByDefault> Interrupt;
-        [Track("Second Wind", InternalName = "Second Wind", Action = ClassShared.AID.SecondWind)]
+        [Track("内丹", InternalName = "Second Wind", Action = ClassShared.AID.SecondWind)]
         public Track<EnabledByDefault> SecondWind;
-        [Track("Limit Break", InternalName = "Limit Break", Actions = [ClassShared.AID.Desperado, ClassShared.AID.BigShot])]
+        [Track("LB", InternalName = "Limit Break", Actions = [ClassShared.AID.Desperado, ClassShared.AID.BigShot])]
         public Track<EnabledByDefault> LimitBreak;
-        [Track("Party mitigation", InternalName = "Party mitigation", Actions = [BossMod.MCH.AID.Tactician, BossMod.MCH.AID.Dismantle, BossMod.BRD.AID.Troubadour, BossMod.DNC.AID.ShieldSamba])]
+        [Track("团队减伤", InternalName = "Party mitigation", Actions = [BossMod.MCH.AID.Tactician, BossMod.MCH.AID.Dismantle, BossMod.BRD.AID.Troubadour, BossMod.DNC.AID.ShieldSamba])]
         public Track<DisabledByDefault> PartyMit;
     }
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Phys Ranged AI", "Utilities for physical ranged dps - peloton, interrupt, defensive abilities", "AI (xan)", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.ARC, Class.BRD, Class.MCH, Class.DNC), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("物理远程 AI", "物理远程 DPS 的速行、打断和防御技能辅助", "AI (xan)", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.ARC, Class.BRD, Class.MCH, Class.DNC), 100).WithStrategies<Strategy>();
     }
 
     public override void Execute(in Strategy strategy, Actor? primaryTarget, float estimatedAnimLockDelay, bool isMoving)

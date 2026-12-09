@@ -13,104 +13,104 @@ public sealed class KageMCH(RotationModuleManager manager, Actor player) : KageS
         [Track(UiPriority = 499)]
         public Track<AOEStrategy> AOE;
 
-        [Track("Barrel Stabilizer", MinLevel = 66, Action = AID.BarrelStabilizer, UiPriority = 100)]
+        [Track("桶式稳定器", MinLevel = 66, Action = AID.BarrelStabilizer, UiPriority = 100)]
         public Track<OffensiveStrategy> Stabilizer;
 
-        [Track("Wildfire", InternalName = "WF", MinLevel = 45, Action = AID.Wildfire, UiPriority = 99)]
+        [Track("野火", InternalName = "WF", MinLevel = 45, Action = AID.Wildfire, UiPriority = 99)]
         public Track<OffensiveStrategy> Wildfire;
 
-        [Track("Hypercharge", MinLevel = 30, Action = AID.Hypercharge, UiPriority = 98)]
+        [Track("超荷", MinLevel = 30, Action = AID.Hypercharge, UiPriority = 98)]
         public Track<OffensiveStrategy> Hypercharge;
 
-        [Track("Tools", Actions = [AID.Drill, AID.HotShot, AID.AirAnchor, AID.ChainSaw, AID.Excavator, AID.Bioblaster, AID.FullMetalField], UiPriority = 97)]
+        [Track("工具技能", Actions = [AID.Drill, AID.HotShot, AID.AirAnchor, AID.ChainSaw, AID.Excavator, AID.Bioblaster, AID.FullMetalField], UiPriority = 97)]
         public Track<OffensiveStrategy> Tools;
 
-        [Track("Reassemble", MinLevel = 10, Action = AID.Reassemble, UiPriority = 96)]
+        [Track("整备", MinLevel = 10, Action = AID.Reassemble, UiPriority = 96)]
         public Track<ReassembleStrategy> Reassemble;
 
-        [Track("Automaton Queen", MinLevel = 40, Actions = [AID.AutomatonQueen, AID.RookAutoturret, AID.QueenOverdrive, AID.RookOverdrive], UiPriority = 95)]
+        [Track("后式自走人偶", MinLevel = 40, Actions = [AID.AutomatonQueen, AID.RookAutoturret, AID.QueenOverdrive, AID.RookOverdrive], UiPriority = 95)]
         public Track<QueenStrategy> Queen;
 
-        [Track("Double Check / Checkmate", MinLevel = 15, Actions = [AID.GaussRound, AID.Ricochet, AID.DoubleCheck, AID.Checkmate], UiPriority = 94)]
+        [Track("双将／将死", MinLevel = 15, Actions = [AID.GaussRound, AID.Ricochet, AID.DoubleCheck, AID.Checkmate], UiPriority = 94)]
         public Track<ChargeStrategy> Charges;
 
-        [Track("Flamethrower", MinLevel = 70, Action = AID.Flamethrower, UiPriority = 93)]
+        [Track("火焰喷射器", MinLevel = 70, Action = AID.Flamethrower, UiPriority = 93)]
         public Track<FlamethrowerStrategy> Flamethrower;
 
-        [Track("Potion", Item = 1049235, UiPriority = 92)]
+        [Track("爆发药", Item = 1049235, UiPriority = 92)]
         public Track<PotionStrategy> Potion;
 
-        [Track("Opener", MinLevel = 90, UiPriority = -10)]
+        [Track("起手", MinLevel = 90, UiPriority = -10)]
         public Track<OpenerStrategy> Opener;
     }
 
     public enum ReassembleStrategy
     {
-        [Option("Use on tools")]
+        [Option("用于工具技能")]
         Automatic,
-        [Option("Use on tools and Scattergun in AoE")]
+        [Option("群怪时用于工具技能和霰弹枪")]
         Any,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum QueenStrategy
     {
-        [Option("Summon with raid buffs")]
+        [Option("配合团辅召唤")]
         Automatic,
-        [Option("Summon at 50+ Battery")]
+        [Option("电量至少 50 时召唤")]
         Fifty,
-        [Option("Summon at 100 Battery")]
+        [Option("电量达到 100 时召唤")]
         Hundred,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum ChargeStrategy
     {
-        [Option("Spend during Overheat and raid buffs", Targets = ActionTargets.Hostile)]
+        [Option("在过热和团辅期间消耗", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Only to avoid overcapping", Targets = ActionTargets.Hostile)]
+        [Option("仅防止溢出", Targets = ActionTargets.Hostile)]
         Overcap,
-        [Option("Use ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用", Targets = ActionTargets.Hostile)]
         ASAP,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum FlamethrowerStrategy
     {
-        [Option("Use in AoE while standing still")]
+        [Option("群怪时站定使用")]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum PotionStrategy
     {
-        [Option("Do not use automatically")]
+        [Option("不自动使用")]
         Manual,
-        [Option("Optimal: with Barrel Stabilizer")]
+        [Option("最优：配合桶式稳定器")]
         AlignWithBurst,
-        [Option("Follow party raid buffs")]
+        [Option("配合队伍团辅")]
         AlignWithRaidBuffs,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Immediate
     }
 
     public enum OpenerStrategy
     {
-        [Option("Standard opener")]
+        [Option("标准起手")]
         Standard,
-        [Option("Early Wildfire opener", MinLevel = 96)]
+        [Option("提前使用野火的起手", MinLevel = 96)]
         EarlyWildfire,
-        [Option("No pre-pull or opener rules")]
+        [Option("不使用预读或起手规则")]
         None
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Kage MCH", "Machinist", "Standard rotation (Kage)|Ranged", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.MCH), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Kage 机工", "机工士", "标准循环（Kage）|远敏", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.MCH), 100).WithStrategies<Strategy>();
     }
 
     private int Heat;

@@ -10,16 +10,16 @@ public sealed class PLD(RotationModuleManager manager, Actor player) : Attackxan
     {
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
-        [Track("Fight or Flight", Action = AID.FightOrFlight)]
+        [Track("战逃反应", Action = AID.FightOrFlight)]
         public Track<OffensiveStrategy> Buffs;
 
-        [Track("Dash", MinLevel = 66, Action = AID.Intervene)]
+        [Track("突进", MinLevel = 66, Action = AID.Intervene)]
         public Track<DashStrategy> Intervene;
 
-        [Track("Holy Spirit", InternalName = "HS", MinLevel = 64, Action = AID.HolySpirit)]
+        [Track("圣灵", InternalName = "HS", MinLevel = 64, Action = AID.HolySpirit)]
         public Track<HSStrategy> HolySpirit;
 
-        [Track("Atonement", InternalName = "Atone", MinLevel = 76, Actions = [AID.Atonement, AID.Supplication, AID.Sepulchre])]
+        [Track("赎罪剑", InternalName = "Atone", MinLevel = 76, Actions = [AID.Atonement, AID.Supplication, AID.Sepulchre])]
         public Track<OffensiveStrategy> Atonement;
 
         public Track<ComboStrategy> Combo;
@@ -30,50 +30,50 @@ public sealed class PLD(RotationModuleManager manager, Actor player) : Attackxan
 
     public enum HSStrategy
     {
-        [Option("Standard usage: use when Divine Might is active; in burst, out of melee range, or to prevent overwriting buff", Targets = ActionTargets.Hostile)]
+        [Option("标准用法：神圣魔法效果提高生效时，在爆发期、超出近战范围或即将覆盖增益时使用", Targets = ActionTargets.Hostile)]
         Standard,
-        [Option("Use ASAP during next Divine Might, regardless of range", Targets = ActionTargets.Hostile)]
+        [Option("在下次获得神圣魔法效果提高时尽快使用，无视距离", Targets = ActionTargets.Hostile)]
         ForceDM,
-        [Option("Use ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Always use when out of melee range", Targets = ActionTargets.Hostile)]
+        [Option("超出近战范围时始终使用", Targets = ActionTargets.Hostile)]
         Ranged,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
     public enum AtonementStrategy
     {
-        [Option("Standard usage: in burst, or to prevent overwriting buff", Targets = ActionTargets.Hostile)]
+        [Option("标准用法：在爆发期使用，或用于避免增益被覆盖", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Use ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
     public enum DashStrategy
     {
-        [Option("Use both charges in burst", Targets = ActionTargets.Hostile)]
+        [Option("爆发期间用完两层充能", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Use one charge in burst", Targets = ActionTargets.Hostile)]
+        [Option("爆发期使用 1 层充能", Targets = ActionTargets.Hostile)]
         HoldOne,
-        [Option("Only use when out of melee range", Targets = ActionTargets.Hostile)]
+        [Option("仅在超出近战范围时使用", Targets = ActionTargets.Hostile)]
         GapCloser,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
     public enum ComboStrategy
     {
-        [Option("Always finish AOE combo if it would grant Divine Might")]
+        [Option("AOE 连击可提供神圣魔法效果时一定打完")]
         FinishAOE,
-        [Option("Always finish any combo if it would grant Divine Might")]
+        [Option("连击可提供神圣魔法效果时一定打完")]
         FinishAlways,
-        [Option("Allow breaking combo if number of targets changes")]
+        [Option("目标数量变化时允许打断连击")]
         BreakCombo
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan PLD", "Paladin", "Standard rotation (xan)|Tanks", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.PLD, Class.GLA), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan PLD", "骑士", "标准循环 (xan)|坦克", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.PLD, Class.GLA), 100).WithStrategies<Strategy>();
     }
 
     public float FightOrFlight; // max 20

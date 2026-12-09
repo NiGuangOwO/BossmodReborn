@@ -49,10 +49,10 @@ public sealed class SMN(RotationModuleManager manager, Actor player) : Castxan<A
         [Track(Action = AID.SearingLight, MinLevel = 66)]
         public Track<OffensiveStrategy> Buffs;
 
-        [Option("Ifrit dash", MinLevel = 86, Targets = ActionTargets.Hostile)]
+        [Option("伊弗利特突进", MinLevel = 86, Targets = ActionTargets.Hostile)]
         public Track<EnabledByDefault> Cyclone;
 
-        [Track(Action = AID.Swiftcast)]
+        [Track("即刻咏唱", Action = AID.Swiftcast)]
         public Track<EnabledByDefault> Swiftcast;
 
         readonly Targeting IStrategyCommon.Targeting => Targeting.Value;
@@ -61,7 +61,7 @@ public sealed class SMN(RotationModuleManager manager, Actor player) : Castxan<A
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan SMN", "Summoner", "Standard rotation (xan)|Casters", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.SMN, Class.ACN), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan SMN", "召唤师", "标准循环 (xan)|法系远程", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.SMN, Class.ACN), 100).WithStrategies<Strategy>();
     }
 
     public SmnFlags TranceFlags;

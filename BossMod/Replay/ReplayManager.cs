@@ -114,7 +114,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
                 }
                 Analysis = new(loaded);
             }
-            Window ??= new($"Multiple logs: {Identifier}", Analysis.Draw, false, new(1200f, 800f));
+            Window ??= new($"多日志分析：{Identifier}", Analysis.Draw, false, new(1200f, 800f));
             Window.IsOpen = true;
         }
     }
@@ -200,7 +200,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
         DrawNewEntry();
         if (_activeConversions > 0)
         {
-            ImGui.TextUnformatted($"Converting {_activeConversions} replay(s) in background...");
+            ImGui.TextUnformatted($"正在后台转换 {_activeConversions} 个回放…");
         }
         DrawEntries();
         DrawEntriesOperations();
@@ -228,8 +228,8 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
         }
 
         var dispose = false;
-        ImGui.TableSetupColumn("op", ImGuiTableColumnFlags.WidthFixed, 100f);
-        ImGui.TableSetupColumn("unload", ImGuiTableColumnFlags.WidthFixed, 70f);
+        ImGui.TableSetupColumn("操作", ImGuiTableColumnFlags.WidthFixed, 100f);
+        ImGui.TableSetupColumn("卸载", ImGuiTableColumnFlags.WidthFixed, 70f);
 
         for (var i = 0; i < _replayEntries.Count; ++i)
         {
@@ -243,11 +243,11 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
             }
             else if (e.Replay.IsFaulted || e.Replay.Result.Ops.Count == 0)
             {
-                ImGui.TextUnformatted("(failed)");
+                ImGui.TextUnformatted("（失败）");
             }
             else
             {
-                if (ImGui.Button("Actions...", new(100f, default)))
+                if (ImGui.Button("操作...", new(100f, default)))
                 {
                     ImGui.OpenPopup("ctx");
                 }
@@ -255,32 +255,32 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
                 using var popup = ImRaii.Popup("ctx");
                 if (popup)
                 {
-                    if (ImGui.MenuItem("Show"))
+                    if (ImGui.MenuItem("显示"))
                     {
                         e.Show(_rotationDB);
                     }
-                    if (ImGui.MenuItem("Convert to verbose"))
+                    if (ImGui.MenuItem("转换为详细文本"))
                     {
                         ConvertLog(e.Replay.Result, ReplayLogFormat.TextVerbose, _convertAnonymize);
                     }
 
-                    if (ImGui.MenuItem("Convert to short text"))
+                    if (ImGui.MenuItem("转换为短文本"))
                     {
                         ConvertLog(e.Replay.Result, ReplayLogFormat.TextCondensed, _convertAnonymize);
                     }
 
-                    if (ImGui.MenuItem("Convert to uncompressed binary"))
+                    if (ImGui.MenuItem("转换为未压缩二进制"))
                     {
                         ConvertLog(e.Replay.Result, ReplayLogFormat.BinaryUncompressed, _convertAnonymize);
                     }
 
-                    if (ImGui.MenuItem("Convert to compressed binary"))
+                    if (ImGui.MenuItem("转换为压缩二进制"))
                     {
                         ConvertLog(e.Replay.Result, ReplayLogFormat.BinaryCompressed, _convertAnonymize);
                     }
                     ImGui.Separator();
                     ImGuiP.PushItemFlag(ImGuiItemFlags.SelectableDontClosePopup, true);
-                    if (ImGui.MenuItem("Anonymize replay during conversion", _convertAnonymize))
+                    if (ImGui.MenuItem("转换时匿名化回放", _convertAnonymize))
                     {
                         _convertAnonymize = !_convertAnonymize;
                     }
@@ -289,7 +289,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
             }
 
             ImGui.TableNextColumn();
-            if (ImGui.Button(e.Replay.IsCompleted ? "Unload" : "Cancel"))
+            if (ImGui.Button(e.Replay.IsCompleted ? "卸载" : "取消"))
             {
                 e.Dispose();
                 for (var ai = 0; ai < _analysisEntries.Count; ++ai)
@@ -329,7 +329,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
             }
         }
         var shouldSelectAll = _replayEntries.Count == 0 || numSelected < _replayEntries.Count;
-        if (ImGui.Button(shouldSelectAll ? "Select all" : "Unselect all"))
+        if (ImGui.Button(shouldSelectAll ? "全选" : "取消全选"))
         {
             for (var i = 0; i < _replayEntries.Count; ++i)
             {
@@ -339,7 +339,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
         using (ImRaii.Disabled(numSelected == 0))
         {
             ImGui.SameLine();
-            if (ImGui.Button("Analyze selected"))
+            if (ImGui.Button("分析所选"))
             {
                 var selected = new List<ReplayEntry>(numSelected);
                 for (var i = 0; i < _replayEntries.Count; ++i)
@@ -352,7 +352,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
                 _analysisEntries.Add(new((++_nextAnalysisId).ToString(), selected));
             }
             ImGui.SameLine();
-            if (ImGui.Button("Unload selected"))
+            if (ImGui.Button("卸载所选"))
             {
                 for (var i = 0; i < _analysisEntries.Count; ++i)
                 {
@@ -378,7 +378,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
             }
         }
         ImGui.SameLine();
-        if (ImGui.Button("Unload all"))
+        if (ImGui.Button("卸载全部"))
         {
             for (var i = 0; i < _replayEntries.Count; ++i)
             {
@@ -415,7 +415,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
         ImGui.SameLine();
         using (ImRaii.Disabled(cleanPath.Length == 0 || HasReplayEntry(cleanPath)))
         {
-            if (ImGui.Button("Open"))
+            if (ImGui.Button("打开"))
             {
                 _path = cleanPath;
                 _replayEntries.Add(new(cleanPath, true, _parseThrottle));
@@ -424,7 +424,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
         ImGui.SameLine();
         using (ImRaii.Disabled(cleanPath.Length == 0 || HasAnalysisEntry(cleanPath)))
         {
-            if (ImGui.Button("Analyze all"))
+            if (ImGui.Button("分析全部"))
             {
                 _path = cleanPath;
                 var replays = LoadAll(cleanPath);
@@ -437,7 +437,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
         ImGui.SameLine();
         using (ImRaii.Disabled(cleanPath.Length == 0))
         {
-            if (ImGui.Button("Load all"))
+            if (ImGui.Button("加载全部"))
             {
                 _path = cleanPath;
                 LoadAll(cleanPath);

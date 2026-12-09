@@ -5,26 +5,26 @@ public sealed class Caster(RotationModuleManager manager, Actor player) : AIBase
     public struct Strategy
     {
         public Track<RaiseStrategy> Raise;
-        [Track("Raise targets")]
+        [Track("复活对象")]
         public Track<RaiseUtil.Targets> RaiseTargets;
-        [Track("Addle", InternalName = "Addle", Action = ClassShared.AID.Addle)]
+        [Track("昏乱", InternalName = "Addle", Action = ClassShared.AID.Addle)]
         public Track<DisabledByDefault> Addle;
     }
 
     public enum Track { Raise, RaiseTarget }
     public enum RaiseStrategy
     {
-        [Option("Don't automatically raise")]
+        [Option("禁用自动复活")]
         None,
-        [Option("Raise using Swiftcast only")]
+        [Option("仅在可用即刻咏唱时复活")]
         Swiftcast,
-        [Option("Allow raising without Swiftcast (not applicable for RDM)")]
+        [Option("允许读条复活（RDM 除外）")]
         Slowcast,
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Caster AI", "Auto-caster", "AI (xan)", "xan", RotationModuleQuality.WIP, BitMask.Build(Class.ACN, Class.SMN, Class.RDM, Class.THM, Class.BLM, Class.PCT), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("法系 AI", "自动施法", "AI (xan)", "xan", RotationModuleQuality.WIP, BitMask.Build(Class.ACN, Class.SMN, Class.RDM, Class.THM, Class.BLM, Class.PCT), 100).WithStrategies<Strategy>();
     }
 
     public override void Execute(in Strategy strategy, Actor? primaryTarget, float estimatedAnimLockDelay, bool isMoving)

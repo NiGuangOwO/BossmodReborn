@@ -113,7 +113,7 @@ public class UIBitmapEditor
     {
         using (ImRaii.Disabled(!CanUndo()))
         {
-            if (ImGui.Button("Undo"))
+            if (ImGui.Button("撤销"))
             {
                 Undo();
             }
@@ -122,7 +122,7 @@ public class UIBitmapEditor
         ImGui.SameLine();
         using (ImRaii.Disabled(!CanRedo()))
         {
-            if (ImGui.Button("Redo"))
+            if (ImGui.Button("重做"))
             {
                 Redo();
             }

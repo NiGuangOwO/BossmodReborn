@@ -115,7 +115,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
 
         Service.Config.Modified.Subscribe(() => Task.Run(() => Service.Config.SaveToFile(_dalamud.ConfigFile)));
 
-        CommandManager.AddHandler("/bmr", new CommandInfo(OnCommand) { HelpMessage = "Show boss mod settings UI" });
+        CommandManager.AddHandler("/bmr", new CommandInfo(OnCommand) { HelpMessage = "打开 BossMod Reborn 设置" });
 
         ActionDefinitions.Instance.UnlockCheck = QuestUnlocked; // ensure action definitions are initialized and set unlock check functor (we don't really store the quest progress in clientstate, for now at least)
 
@@ -262,7 +262,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
                     _wndReplay.StopRecording();
                     break;
                 default:
-                    Service.ChatGui.Print($"[BMR] Unknown replay command: {messageData[1]}");
+                    Service.ChatGui.Print($"[BMR] 未知的回放命令：{messageData[1]}");
                     break;
             }
         }

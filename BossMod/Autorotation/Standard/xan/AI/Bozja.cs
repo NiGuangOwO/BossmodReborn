@@ -4,13 +4,13 @@ public sealed class BozjaAI(RotationModuleManager manager, Actor player) : AIBas
 {
     public struct Strategy
     {
-        [Track("Auto-dispel", InternalName = "Auto-dispel", Action = BozjaHolsterID.LostDispel)]
+        [Track("自动驱散", InternalName = "Auto-dispel", Action = BozjaHolsterID.LostDispel)]
         public Track<EnabledByDefault> Dispel;
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Bozja AI", "Bozja utilities", "AI (xan)", "xan", RotationModuleQuality.WIP, new(~0ul), MaxLevel: 80).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("博兹雅 AI", "博兹雅辅助功能", "AI (xan)", "xan", RotationModuleQuality.WIP, new(~0ul), MaxLevel: 80).WithStrategies<Strategy>();
     }
 
     public override void Execute(in Strategy strategy, Actor? primaryTarget, float estimatedAnimLockDelay, bool isMoving)

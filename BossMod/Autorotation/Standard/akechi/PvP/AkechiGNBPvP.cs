@@ -18,71 +18,71 @@ public sealed class AkechiGNBPvP(RotationModuleManager manager, Actor player) : 
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Akechi GNB (PvP)", "PvP Rotation Module", "PvP", "Akechi", RotationModuleQuality.Basic, BitMask.Build((int)Class.GNB), 100, 30, PvP: PvPCompatibility.PvPOnly);
-        res.Define(Track.Targeting).As<TargetingStrategy>("Targeting", "", 300)
-            .AddOption(TargetingStrategy.Auto, "Automatically select best target")
-            .AddOption(TargetingStrategy.FocusTargetsTarget, "Automatically target your current Focus Target's target - if no Focus Target or if Focus Target is hostile, then automatically select best target")
-            .AddOption(TargetingStrategy.Manual, "Manually select target");
+        var res = new RotationModuleDefinition("Akechi GNB (PvP)", "PvP 循环模块", "PvP", "Akechi", RotationModuleQuality.Basic, BitMask.Build((int)Class.GNB), 100, 30, PvP: PvPCompatibility.PvPOnly);
+        res.Define(Track.Targeting).As<TargetingStrategy>("Targeting", "目标选择", 300)
+            .AddOption(TargetingStrategy.Auto, "自动选择最佳目标")
+            .AddOption(TargetingStrategy.FocusTargetsTarget, "优先选择焦点目标的目标。焦点为空或是敌方时自动选择最佳目标")
+            .AddOption(TargetingStrategy.Manual, "手动选择目标");
 
-        res.Define(Track.RoleActions).As<RoleActionStrategy>("Role Actions", "", 300)
-            .AddOption(RoleActionStrategy.Forbid, "Do not use any role actions")
-            .AddOption(RoleActionStrategy.Rampage, "Use Rampage when available and targets are nearby")
-            .AddOption(RoleActionStrategy.Rampart, "Use Rampart when available")
-            .AddOption(RoleActionStrategy.FullSwing, "Use Full Swing when available")
+        res.Define(Track.RoleActions).As<RoleActionStrategy>("Role Actions", "职能技能", 300)
+            .AddOption(RoleActionStrategy.Forbid, "禁用所有职能技能")
+            .AddOption(RoleActionStrategy.Rampage, "暴怒可用且附近有目标时使用")
+            .AddOption(RoleActionStrategy.Rampart, "铁壁可用时使用")
+            .AddOption(RoleActionStrategy.FullSwing, "全力挥打可用时使用")
             .AddAssociatedActions(AID.RampagePvP, AID.RampartPvP, AID.FullSwingPvP);
 
-        res.Define(Track.LimitBreak).As<LBStrategy>("Limit Break", "", 300)
-            .AddOption(LBStrategy.Allow, "Allow use of Limit Break (Relentless Rush) automatically when nearby enemies")
-            .AddOption(LBStrategy.Forbid, "Forbid use of Limit Break (Relentless Rush) entirely");
+        res.Define(Track.LimitBreak).As<LBStrategy>("Limit Break", "LB", 300)
+            .AddOption(LBStrategy.Allow, "附近有敌人时自动使用 LB 连续剑")
+            .AddOption(LBStrategy.Forbid, "禁用 LB 连续剑");
 
-        res.Define(Track.TerminalTrigger).As<TriggerStrategy>("Terminal Trigger", "", 300)
-            .AddOption(TriggerStrategy.Five, "Use when 5 stacks of Relentless Shrapnel are available on target")
-            .AddOption(TriggerStrategy.Four, "Use when 4+ stacks of Relentless Shrapnel are available on target")
-            .AddOption(TriggerStrategy.Three, "Use when 3+ stacks of Relentless Shrapnel are available on target")
-            .AddOption(TriggerStrategy.Two, "Use when 2+ stacks of Relentless Shrapnel are available on target")
-            .AddOption(TriggerStrategy.One, "Use when 1+ stacks of Relentless Shrapnel is available on target")
-            .AddOption(TriggerStrategy.Forbid, "Let Terminal Trigger happen automatically at the end of its duration")
+        res.Define(Track.TerminalTrigger).As<TriggerStrategy>("Terminal Trigger", "终结击", 300)
+            .AddOption(TriggerStrategy.Five, "目标有 5 层连续剑伤时使用")
+            .AddOption(TriggerStrategy.Four, "目标至少有 4 层连续剑伤时使用")
+            .AddOption(TriggerStrategy.Three, "目标至少有 3 层连续剑伤时使用")
+            .AddOption(TriggerStrategy.Two, "目标至少有 2 层连续剑伤时使用")
+            .AddOption(TriggerStrategy.One, "目标至少有 1 层连续剑伤时使用")
+            .AddOption(TriggerStrategy.Forbid, "持续时间结束时自动触发终结击")
             .AddAssociatedActions(AID.TerminalTriggerPvP);
 
-        res.Define(Track.Corundum).As<CorundumStrategy>("Heart of Corundum", "", 300)
-            .AddOption(CorundumStrategy.Auto, "Use automatically when HP is below 80% or two or more enemies are targeting you")
-            .AddOption(CorundumStrategy.Two, "Use when HP is not full and two or more enemies are targeting you")
-            .AddOption(CorundumStrategy.Three, "Use when HP is not full and three or more enemies are targeting you")
-            .AddOption(CorundumStrategy.Four, "Use when HP is not full and four or more enemies are targeting you")
-            .AddOption(CorundumStrategy.Eighty, "Use when HP is at or below 80%")
-            .AddOption(CorundumStrategy.Seventy, "Use when HP is at or below 70%")
-            .AddOption(CorundumStrategy.Sixty, "Use when HP is at or below 60%")
-            .AddOption(CorundumStrategy.Fifty, "Use when HP is at or below 50%")
-            .AddOption(CorundumStrategy.Fourty, "Use when HP is at or below 40%")
-            .AddOption(CorundumStrategy.Thirty, "Use when HP is at or below 30%")
-            .AddOption(CorundumStrategy.Forbid, "Forbid use of Heart of Corundum entirely")
+        res.Define(Track.Corundum).As<CorundumStrategy>("Heart of Corundum", "刚玉之心", 300)
+            .AddOption(CorundumStrategy.Auto, "HP 低于 80% 或被至少 2 个敌人选中时自动使用")
+            .AddOption(CorundumStrategy.Two, "HP 未满且被至少 2 个敌人选中时使用")
+            .AddOption(CorundumStrategy.Three, "HP 未满且被至少 3 个敌人选中时使用")
+            .AddOption(CorundumStrategy.Four, "HP 未满且被至少 4 个敌人选中时使用")
+            .AddOption(CorundumStrategy.Eighty, "HP 不高于 80% 时使用")
+            .AddOption(CorundumStrategy.Seventy, "HP 不高于 70% 时使用")
+            .AddOption(CorundumStrategy.Sixty, "HP 不高于 60% 时使用")
+            .AddOption(CorundumStrategy.Fifty, "HP 不高于 50% 时使用")
+            .AddOption(CorundumStrategy.Fourty, "HP 不高于 40% 时使用")
+            .AddOption(CorundumStrategy.Thirty, "HP 不高于 30% 时使用")
+            .AddOption(CorundumStrategy.Forbid, "禁用刚玉之心")
             .AddAssociatedActions(AID.HeartOfCorundumPvP);
 
-        res.Define(Track.RoughDivide).As<DivideStrategy>("Rough Divide", "", 300)
-            .AddOption(DivideStrategy.Auto, "Use automatically when No Mercy buff is not active")
-            .AddOption(DivideStrategy.AutoMelee, "Use only when in Melee range of target and when No Mercy buff is not active")
-            .AddOption(DivideStrategy.Forbid, "Forbid use of Rough Divide entirely")
+        res.Define(Track.RoughDivide).As<DivideStrategy>("Rough Divide", "粗分斩", 300)
+            .AddOption(DivideStrategy.Auto, "无情未生效时自动使用")
+            .AddOption(DivideStrategy.AutoMelee, "仅在近战范围内且无情未生效时使用")
+            .AddOption(DivideStrategy.Forbid, "禁用粗分斩")
             .AddAssociatedActions(AID.RoughDividePvP);
 
-        res.Define(Track.Zone).As<ZoneStrategy>("Blasting Zone", "", 300)
-            .AddOption(ZoneStrategy.Buff, "Use only when under No Mercy buff regardless target HP%")
-            .AddOption(ZoneStrategy.HalfHPP, "Use when target is less than 50% HP regardless of No Mercy buff")
-            .AddOption(ZoneStrategy.BuffOrHalfHPP, "Use when under No Mercy buff or target is less than 50% HP")
-            .AddOption(ZoneStrategy.BuffAndHalfHPP, "Use when under No Mercy buff and target is less than 50% HP")
-            .AddOption(ZoneStrategy.ASAP, "Use ASAP regardless of No Mercy buff or target HP%")
-            .AddOption(ZoneStrategy.Forbid, "Forbid use of Blasting Zone entirely")
+        res.Define(Track.Zone).As<ZoneStrategy>("Blasting Zone", "爆破领域", 300)
+            .AddOption(ZoneStrategy.Buff, "仅在无情期间使用，无视目标 HP 百分比")
+            .AddOption(ZoneStrategy.HalfHPP, "目标 HP 低于 50% 时使用，无视无情是否生效")
+            .AddOption(ZoneStrategy.BuffOrHalfHPP, "无情生效或目标 HP 低于 50% 时使用")
+            .AddOption(ZoneStrategy.BuffAndHalfHPP, "无情生效且目标 HP 低于 50% 时使用")
+            .AddOption(ZoneStrategy.ASAP, "尽快使用，无视无情和目标 HP 百分比")
+            .AddOption(ZoneStrategy.Forbid, "禁用爆破领域")
             .AddAssociatedActions(AID.BlastingZonePvP);
 
-        res.Define(Track.GnashingFang).As<CommonStrategy>("Gnashing Fang", "", 300)
-            .AddOption(CommonStrategy.Buff, "Use ASAP when under No Mercy buff")
-            .AddOption(CommonStrategy.ASAP, "Use ASAP regardless of No Mercy buff")
-            .AddOption(CommonStrategy.Forbid, "Forbid use of Gnashing Fang entirely")
+        res.Define(Track.GnashingFang).As<CommonStrategy>("Gnashing Fang", "烈牙", 300)
+            .AddOption(CommonStrategy.Buff, "在无情期间尽快使用")
+            .AddOption(CommonStrategy.ASAP, "尽快使用，无视无情是否生效")
+            .AddOption(CommonStrategy.Forbid, "禁用烈牙")
             .AddAssociatedActions(AID.GnashingFangPvP);
 
-        res.Define(Track.FatedCircle).As<CommonStrategy>("Fated Circle", "", 300)
-            .AddOption(CommonStrategy.Buff, "Use ASAP when under No Mercy buff")
-            .AddOption(CommonStrategy.ASAP, "Use ASAP regardless of No Mercy buff")
-            .AddOption(CommonStrategy.Forbid, "Forbid use of Fated Circle entirely")
+        res.Define(Track.FatedCircle).As<CommonStrategy>("Fated Circle", "命运之环", 300)
+            .AddOption(CommonStrategy.Buff, "在无情期间尽快使用")
+            .AddOption(CommonStrategy.ASAP, "尽快使用，无视无情是否生效")
+            .AddOption(CommonStrategy.Forbid, "禁用命运之环")
             .AddAssociatedActions(AID.FatedCirclePvP);
 
         return res;

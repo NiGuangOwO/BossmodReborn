@@ -56,7 +56,7 @@ public static class CruciblePreferredKinships
     {
         if (Service.LuminaRow<Lumina.Excel.Sheets.ContentFinderCondition>(cfcId) is not { } row)
         {
-            return ($"Board {cfcId}", (int)cfcId);
+            return ($"棋盘 {cfcId}", (int)cfcId);
         }
 
         var name = row.Name.ToString();

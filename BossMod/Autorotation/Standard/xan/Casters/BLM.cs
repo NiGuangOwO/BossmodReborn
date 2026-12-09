@@ -12,7 +12,7 @@ public sealed class BLM(RotationModuleManager manager, Actor player) : Castxan<A
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
 
-        [Track(Action = AID.Scathe)]
+        [Track("崩溃", Action = AID.Scathe)]
         public Track<ScatheStrategy> Scathe;
 
         [Track(InternalName = "DoT", Actions = [AID.Thunder1, AID.Thunder2, AID.Thunder3, AID.Thunder4, AID.HighThunder, AID.HighThunder2])]
@@ -24,19 +24,19 @@ public sealed class BLM(RotationModuleManager manager, Actor player) : Castxan<A
         [Track(InternalName = "TC", Action = AID.Triplecast)]
         public Track<TriplecastStrategy> Triplecast;
 
-        [Track("Phantom Samurai: Use Iainuki on cooldown", UiPriority = -10, MinLevel = 100, Action = PhantomID.Iainuki)]
+        [Track("辅助武士：居合斩转好就用", UiPriority = -10, MinLevel = 100, Action = PhantomID.Iainuki)]
         public Track<EnabledByDefault> Iainuki;
 
-        [Track("Phantom Samurai: Use Zeninage under raid buffs (coffer required)", UiPriority = -10, MinLevel = 100, Action = PhantomID.Zeninage)]
+        [Track("辅助武士：团辅期间使用扔钱（需要宝箱）", UiPriority = -10, MinLevel = 100, Action = PhantomID.Zeninage)]
         public Track<EnabledByDefault> Zeninage;
 
-        [Track("Allow automatic usage of Leylines while moving", Action = AID.LeyLines)]
+        [Track("允许移动时自动使用黑魔纹", Action = AID.LeyLines)]
         public Track<DisabledByDefault> LLMove;
 
-        [Track("Phantom Time Mage: Use Occult Quick/Occult Comet on cooldown", UiPriority = -10, MinLevel = 100, Actions = [PhantomID.OccultQuick, PhantomID.OccultComet])]
+        [Track("辅助时魔法师：魔迅捷和魔彗星转好就用", UiPriority = -10, MinLevel = 100, Actions = [PhantomID.OccultQuick, PhantomID.OccultComet])]
         public Track<EnabledByDefault> AutoTimeMage;
 
-        [Track(Action = AID.Manafont)]
+        [Track("魔泉", Action = AID.Manafont)]
         public Track<OffensiveStrategy> Manafont;
 
         readonly Targeting IStrategyCommon.Targeting => Targeting.Value;
@@ -51,41 +51,41 @@ public sealed class BLM(RotationModuleManager manager, Actor player) : Castxan<A
 
     public enum ThunderStrategy
     {
-        [Option("Automatically refresh on main target according to standard rotation", Targets = ActionTargets.Hostile)]
+        [Option("按标准循环自动对主目标刷新", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Don't apply")]
+        [Option("不施加")]
         Delay,
-        [Option("Force refresh ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快强制刷新", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Allow Thunder if an instant cast is needed, but don't try to maintain uptime", Targets = ActionTargets.Hostile)]
+        [Option("需要瞬发时允许使用雷系魔法", Targets = ActionTargets.Hostile)]
         InstantOnly,
-        [Option("Use only for DoT refresh, not as a utility instant cast", Targets = ActionTargets.Hostile)]
+        [Option("仅用于刷新 DoT，不用于移动时瞬发", Targets = ActionTargets.Hostile)]
         ForbidInstant
     }
 
     public enum LeylinesStrategy
     {
-        [Option("Use Leylines in opener, otherwise do not use automatically")]
+        [Option("开场使用黑魔纹，之后禁用自动使用")]
         OpenerOnly,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay,
-        [Option("Use ASAP", Effect = 20, DefaultPriority = DefaultOGCDPriority)]
+        [Option("尽快使用", Effect = 20, DefaultPriority = DefaultOGCDPriority)]
         Force
     }
 
     public enum TriplecastStrategy
     {
-        [Option("Only automatically use for instant fire/ice swaps")]
+        [Option("仅在瞬发切换冰火时自动使用")]
         Automatic,
-        [Option("Don't use")]
+        [Option("禁用")]
         Delay,
-        [Option("Use ASAP", Effect = 15, DefaultPriority = DefaultOGCDPriority)]
+        [Option("尽快使用", Effect = 15, DefaultPriority = DefaultOGCDPriority)]
         Force
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan BLM", "Black Mage", "Standard rotation (xan)|Casters", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.BLM, Class.THM), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan BLM", "黑魔法师", "标准循环 (xan)|法系远程", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.BLM, Class.THM), 100).WithStrategies<Strategy>();
     }
 
     public int Element; // -3 (ice) <=> 3 (fire), 0 for none

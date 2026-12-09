@@ -7,16 +7,16 @@ public sealed class CrucibleAI(RotationModuleManager manager, Actor player) : AI
 {
     public struct Strategy
     {
-        [Track("Snarl", InternalName = "Snarl", Action = AID.Snarl)]
+        [Track("吸引注意", InternalName = "Snarl", Action = AID.Snarl)]
         public Track<EnabledByDefault> Snarl;
 
-        [Track("Challenge", InternalName = "Challenge", Action = AID.Challenge)]
+        [Track("挑衅", InternalName = "Challenge", Action = AID.Challenge)]
         public Track<EnabledByDefault> Challenge;
 
-        [Track("Auto-dispel", InternalName = "Auto-dispel", Action = AID.QuellingWave)]
+        [Track("自动驱散", InternalName = "Auto-dispel", Action = AID.QuellingWave)]
         public Track<EnabledByDefault> Dispel;
 
-        [Track("Auto-interrupt", InternalName = "Auto-interrupt", Action = AID.SoulCrush)]
+        [Track("自动打断", InternalName = "Auto-interrupt", Action = AID.SoulCrush)]
         public Track<EnabledByDefault> Interrupt;
     }
 
@@ -25,7 +25,7 @@ public sealed class CrucibleAI(RotationModuleManager manager, Actor player) : AI
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Crucible AI", "Crucible of the Unbroken utilities", "AI (xan)", "xan", RotationModuleQuality.WIP, BitMask.Build(Class.BST), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("斗兽奇弈 AI", "斗兽奇弈的自动仇恨管理、驱散和打断", "AI (xan)", "xan", RotationModuleQuality.WIP, BitMask.Build(Class.BST), 100).WithStrategies<Strategy>();
     }
 
     public override void Execute(in Strategy strategy, Actor? primaryTarget, float estimatedAnimLockDelay, bool isMoving)

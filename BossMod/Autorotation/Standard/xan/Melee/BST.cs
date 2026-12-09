@@ -15,7 +15,7 @@ public sealed class BST(RotationModuleManager manager, Actor player) : Attackxan
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan BST", "Beastmaster", "Standard rotation (xan)|Melee", "xan", RotationModuleQuality.WIP, BitMask.Build(Class.BST), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan BST", "驯兽师", "标准循环 (xan)|近战", "xan", RotationModuleQuality.WIP, BitMask.Build(Class.BST), 100).WithStrategies<Strategy>();
     }
 
     // Trick must be used on the targeted enemy; tooltip data (range/shape) refers to the action used by the pet

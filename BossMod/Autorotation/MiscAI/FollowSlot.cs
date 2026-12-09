@@ -10,13 +10,13 @@ public sealed class FollowSlot(RotationModuleManager manager, Actor player) : Ty
 
     public struct Strategy
     {
-        [Number(DisplayName = "Slot", MinValue = -1, MaxValue = 7)]
+        [Number(DisplayName = "队伍位置", MinValue = -1, MaxValue = 7)]
         public Track<long> Master;
     }
 
     public static RotationModuleDefinition Definition()
     {
-        var def = new RotationModuleDefinition("Follow party slot", "", "AI", "xan", RotationModuleQuality.Basic, new(~0ul), 1000);
+        var def = new RotationModuleDefinition("跟随指定队伍位置", "", "AI", "xan", RotationModuleQuality.Basic, new(~0ul), 1000);
 
         return def.WithStrategies<Strategy>();
     }

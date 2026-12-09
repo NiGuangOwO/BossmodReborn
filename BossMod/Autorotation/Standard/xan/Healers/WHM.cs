@@ -10,9 +10,9 @@ public sealed class WHM(RotationModuleManager manager, Actor player) : Castxan<A
     {
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
-        [Track("Presence of Mind", Action = AID.PresenceOfMind)]
+        [Track("神速咏唱", Action = AID.PresenceOfMind)]
         public Track<OffensiveStrategy> Buffs;
-        [Track(Action = AID.Assize)]
+        [Track("法令", Action = AID.Assize)]
         public Track<AssizeStrategy> Assize;
 
         [Track(InternalName = "Afflatus Misery")]
@@ -24,26 +24,26 @@ public sealed class WHM(RotationModuleManager manager, Actor player) : Castxan<A
 
     public enum AssizeStrategy
     {
-        [Option("Use if it would hit any target")]
+        [Option("可以命中任一目标时使用")]
         HitSomething,
-        [Option("Use if it would hit all targets")]
+        [Option("可以命中所有目标时使用")]
         HitEverything,
-        [Option("Don't use")]
+        [Option("禁用")]
         None
     }
     public enum MiseryStrategy
     {
-        [Option("Use ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用", Targets = ActionTargets.Hostile)]
         ASAP,
-        [Option("Only use during raid buffs", Targets = ActionTargets.Hostile)]
+        [Option("仅在团辅期间使用", Targets = ActionTargets.Hostile)]
         BuffedOnly,
-        [Option("Don't use")]
+        [Option("禁用")]
         Delay
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan WHM", "White Mage", "Standard rotation (xan)|Healers", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.WHM, Class.CNJ), 100)
+        return new RotationModuleDefinition("xan WHM", "白魔法师", "标准循环 (xan)|治疗", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.WHM, Class.CNJ), 100)
             .WithStrategies<Strategy>();
     }
 

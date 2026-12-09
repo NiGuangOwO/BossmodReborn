@@ -31,48 +31,48 @@ public sealed class NormalMovement : RotationModule
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Automatic movement", "Automatically move character based on pathfinding or explicit coordinates.", "AI", "veyn", RotationModuleQuality.Good, new(~0ul), 1000, 1, RotationModuleOrder.Movement, CanUseWhileRoleplaying: true, PvP: PvPCompatibility.Any);
-        res.Define(Track.Destination).As<DestinationStrategy>("Destination", "Destination", 30)
-            .AddOption(DestinationStrategy.None, "No automatic movement")
-            .AddOption(DestinationStrategy.Pathfind, "Use standard pathfinding to find best position")
-            .AddOption(DestinationStrategy.Explicit, "Move to specific point", supportedTargets: ActionTargets.Area);
+        var res = new RotationModuleDefinition("自动移动", "按寻路结果或指定坐标自动移动角色。", "AI", "veyn", RotationModuleQuality.Good, new(~0ul), 1000, 1, RotationModuleOrder.Movement, CanUseWhileRoleplaying: true, PvP: PvPCompatibility.Any);
+        res.Define(Track.Destination).As<DestinationStrategy>("Destination", "目的地", 30)
+            .AddOption(DestinationStrategy.None, "禁止自动移动")
+            .AddOption(DestinationStrategy.Pathfind, "使用标准寻路选择最佳站位")
+            .AddOption(DestinationStrategy.Explicit, "移动至指定位置", supportedTargets: ActionTargets.Area);
 
         // note that these options used to be melee-specific - internal names are kept unchanged for convenience
-        res.Define(Track.Range).As<RangeStrategy>("Range", "Range", 20)
-            .AddOption(RangeStrategy.Any, "Go directly to destination")
-            .AddOption(RangeStrategy.MaxRange, "Stay within maximum effective range of target closest to destination", supportedTargets: ActionTargets.Hostile)
-            .AddOption(RangeStrategy.GreedGCDExplicit, "Stay within effective range until last GCD; ensure destination is reached by the plan entry end", supportedTargets: ActionTargets.Hostile)
-            .AddOption(RangeStrategy.GreedLastMomentExplicit, "Stay within effective range until last possible moment; ensure destination is reached by the plan entry end", supportedTargets: ActionTargets.Hostile)
-            .AddOption(RangeStrategy.GreedAutomatic, "Stay within effective range as long as possible; try to ensure safety is reached before mechanic resolves", supportedTargets: ActionTargets.Hostile)
-            .AddOption(RangeStrategy.Drag, "Drag", supportedTargets: ActionTargets.Hostile);
+        res.Define(Track.Range).As<RangeStrategy>("Range", "距离", 20)
+            .AddOption(RangeStrategy.Any, "直达目的地")
+            .AddOption(RangeStrategy.MaxRange, "与最靠近目的地的目标保持最大有效攻击距离", supportedTargets: ActionTargets.Hostile)
+            .AddOption(RangeStrategy.GreedGCDExplicit, "留在有效距离内直到最后一个 GCD，确保在规划条目结束前抵达", supportedTargets: ActionTargets.Hostile)
+            .AddOption(RangeStrategy.GreedLastMomentExplicit, "尽可能留在有效距离内，确保在规划条目结束前抵达", supportedTargets: ActionTargets.Hostile)
+            .AddOption(RangeStrategy.GreedAutomatic, "尽可能留在有效攻击范围，确保在机制判定前抵达安全区", supportedTargets: ActionTargets.Hostile)
+            .AddOption(RangeStrategy.Drag, "拖动", supportedTargets: ActionTargets.Hostile);
 
-        res.Define(Track.Cast).As<CastStrategy>("Cast", "Cast", 10)
-            .AddOption(CastStrategy.Leeway, "Continue slidecasting as long as there is enough time to get to safety")
-            .AddOption(CastStrategy.Explicit, "Continue slidecasting as long as there is enough time to reach destination by the plan entry end")
-            .AddOption(CastStrategy.Greedy, "Don't stop casting, even when it risks getting clipped by aoes")
-            .AddOption(CastStrategy.FinishMove, "Start moving as soon as cast ends, use instants until destination is reached")
-            .AddOption(CastStrategy.DropMove, "Start moving asap, interrupting casts if necessary, use instants until destination is reached")
-            .AddOption(CastStrategy.FinishInstants, "Don't use any more casts after current cast ends")
-            .AddOption(CastStrategy.DropInstants, "Don't cast, interrupt current cast if needed");
-        res.Define(Track.SpecialModes).As<SpecialModesStrategy>("SpecialModes", "Special", -1)
-            .AddOption(SpecialModesStrategy.Automatic, "Automatically deal with special conditions (knockbacks, pyretics, etc)")
-            .AddOption(SpecialModesStrategy.Ignore, "Ignore any special conditions (knockbacks, pyretics, etc)");
-        res.Define(Track.ForbiddenZoneCushion).As<ForbiddenZoneCushionStrategy>("ForbiddenZoneCushion", "Overdodge", 25)
-            .AddOption(ForbiddenZoneCushionStrategy.None, "Do not use any buffer in pathfinding")
-            .AddOption(ForbiddenZoneCushionStrategy.Small, "Prefer to stay 0.5y away from forbidden zones")
-            .AddOption(ForbiddenZoneCushionStrategy.Medium, "Prefer to stay 1.5y away from forbidden zones")
-            .AddOption(ForbiddenZoneCushionStrategy.Large, "Prefer to stay 3y away from forbidden zones");
-        res.Define(Track.DelayMovement).As<DelayMovementStrategy>("DelayMovement", "Delay Movement", 9)
-            .AddOption(DelayMovementStrategy.None, "Do not delay movement")
-            .AddOption(DelayMovementStrategy.Short, "Delay movement by 0.5s")
-            .AddOption(DelayMovementStrategy.Long, "Delay movement by 1s");
-        res.Define(Track.SeparateDodgeDelay).As<SeparateDodgeDelayStrategy>("SeparateDodgeDelay", "Separate Dodge Delay", 8, renderer: typeof(DefaultOffRenderer))
+        res.Define(Track.Cast).As<CastStrategy>("Cast", "咏唱", 10)
+            .AddOption(CastStrategy.Leeway, "时间足够到达安全区时继续滑步咏唱")
+            .AddOption(CastStrategy.Explicit, "能在规划条目结束前抵达时继续滑步咏唱")
+            .AddOption(CastStrategy.Greedy, "始终继续咏唱，即使可能被 AOE 命中")
+            .AddOption(CastStrategy.FinishMove, "读条结束立即移动，途中使用瞬发技能")
+            .AddOption(CastStrategy.DropMove, "立即移动，必要时打断读条，途中使用瞬发技能")
+            .AddOption(CastStrategy.FinishInstants, "仅完成当前咏唱，之后停止咏唱")
+            .AddOption(CastStrategy.DropInstants, "禁止咏唱，必要时打断当前咏唱");
+        res.Define(Track.SpecialModes).As<SpecialModesStrategy>("SpecialModes", "特殊机制", -1)
+            .AddOption(SpecialModesStrategy.Automatic, "自动应对击退、高热等特殊机制")
+            .AddOption(SpecialModesStrategy.Ignore, "无视击退、高热等特殊机制");
+        res.Define(Track.ForbiddenZoneCushion).As<ForbiddenZoneCushionStrategy>("ForbiddenZoneCushion", "躲避余量", 25)
+            .AddOption(ForbiddenZoneCushionStrategy.None, "寻路时不留安全余量")
+            .AddOption(ForbiddenZoneCushionStrategy.Small, "尽量与危险区域保持 0.5 码")
+            .AddOption(ForbiddenZoneCushionStrategy.Medium, "尽量与危险区域保持 1.5 码")
+            .AddOption(ForbiddenZoneCushionStrategy.Large, "尽量与危险区域保持 3 码");
+        res.Define(Track.DelayMovement).As<DelayMovementStrategy>("DelayMovement", "延后移动", 9)
+            .AddOption(DelayMovementStrategy.None, "立即移动")
+            .AddOption(DelayMovementStrategy.Short, "延后 0.5 秒移动")
+            .AddOption(DelayMovementStrategy.Long, "延后 1 秒移动");
+        res.Define(Track.SeparateDodgeDelay).As<SeparateDodgeDelayStrategy>("SeparateDodgeDelay", "单独设置躲避延迟", 8, renderer: typeof(DefaultOffRenderer))
             .AddOption(SeparateDodgeDelayStrategy.Disabled)
             .AddOption(SeparateDodgeDelayStrategy.Enabled);
-        res.Define(Track.DodgeDelayMovement).As<DelayMovementStrategy>("DodgeDelayMovement", "Dodge Delay Movement", 7)
-            .AddOption(DelayMovementStrategy.None, "Do not delay dodge movement")
-            .AddOption(DelayMovementStrategy.Short, "Delay dodge movement by 0.5s")
-            .AddOption(DelayMovementStrategy.Long, "Delay dodge movement by 1s")
+        res.Define(Track.DodgeDelayMovement).As<DelayMovementStrategy>("DodgeDelayMovement", "躲避延迟", 7)
+            .AddOption(DelayMovementStrategy.None, "立即开始躲避")
+            .AddOption(DelayMovementStrategy.Short, "延后0.5秒开始躲避")
+            .AddOption(DelayMovementStrategy.Long, "延后1秒开始躲避")
             .VisibleWhen(Track.SeparateDodgeDelay, (int)SeparateDodgeDelayStrategy.Enabled);
         return res;
     }

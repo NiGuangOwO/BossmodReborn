@@ -13,112 +13,112 @@ public sealed class KageDRG(RotationModuleManager manager, Actor player) : KageS
         [Track(UiPriority = 499)]
         public Track<AOEStrategy> AOE;
 
-        [Track("Lance Charge", MinLevel = 30, Action = AID.LanceCharge, UiPriority = 100)]
+        [Track("猛枪", MinLevel = 30, Action = AID.LanceCharge, UiPriority = 100)]
         public Track<OffensiveStrategy> LanceCharge;
 
-        [Track("Battle Litany", MinLevel = 52, Action = AID.BattleLitany, UiPriority = 99)]
+        [Track("战斗连祷", MinLevel = 52, Action = AID.BattleLitany, UiPriority = 99)]
         public Track<OffensiveStrategy> BattleLitany;
 
-        [Track("Life Surge", MinLevel = 6, Action = AID.LifeSurge, UiPriority = 98)]
+        [Track("龙剑", MinLevel = 6, Action = AID.LifeSurge, UiPriority = 98)]
         public Track<OffensiveStrategy> LifeSurge;
 
-        [Track("Geirskogul / Nastrond", MinLevel = 60, Actions = [AID.Geirskogul, AID.Nastrond], UiPriority = 97)]
+        [Track("武神枪／死者之岸", MinLevel = 60, Actions = [AID.Geirskogul, AID.Nastrond], UiPriority = 97)]
         public Track<OffensiveStrategy> Geirskogul;
 
-        [Track("Jump / High Jump", MinLevel = 30, Actions = [AID.Jump, AID.HighJump, AID.MirageDive], UiPriority = 96)]
+        [Track("跳跃／高跳", MinLevel = 30, Actions = [AID.Jump, AID.HighJump, AID.MirageDive], UiPriority = 96)]
         public Track<OffensiveStrategy> Jump;
 
-        [Track("Dragonfire Dive", MinLevel = 50, Actions = [AID.DragonfireDive, AID.RiseOfTheDragon], UiPriority = 95)]
+        [Track("破碎冲", MinLevel = 50, Actions = [AID.DragonfireDive, AID.RiseOfTheDragon], UiPriority = 95)]
         public Track<OffensiveStrategy> DragonfireDive;
 
-        [Track("Stardiver", MinLevel = 80, Actions = [AID.Stardiver, AID.Starcross], UiPriority = 94)]
+        [Track("坠星冲", MinLevel = 80, Actions = [AID.Stardiver, AID.Starcross], UiPriority = 94)]
         public Track<OffensiveStrategy> Stardiver;
 
-        [Track("Wyrmwind Thrust", MinLevel = 90, Action = AID.WyrmwindThrust, UiPriority = 93)]
+        [Track("天龙点睛", MinLevel = 90, Action = AID.WyrmwindThrust, UiPriority = 93)]
         public Track<OffensiveStrategy> Wyrmwind;
 
-        [Track("Piercing Talon", MinLevel = 15, Action = AID.PiercingTalon, UiPriority = 92)]
+        [Track("贯穿尖", MinLevel = 15, Action = AID.PiercingTalon, UiPriority = 92)]
         public Track<TalonStrategy> Talon;
 
-        [Track("True North", MinLevel = 50, Action = ClassShared.AID.TrueNorth, UiPriority = 91)]
+        [Track("真北", MinLevel = 50, Action = ClassShared.AID.TrueNorth, UiPriority = 91)]
         public Track<OffensiveStrategy> TrueNorth;
 
-        [Track("Winged Glide", MinLevel = 45, Action = AID.WingedGlide, UiPriority = 90)]
+        [Track("翼翔", MinLevel = 45, Action = AID.WingedGlide, UiPriority = 90)]
         public Track<GlideStrategy> Glide;
 
-        [Track("Engage", UiPriority = 89)]
+        [Track("接敌", UiPriority = 89)]
         public Track<EngageStrategy> Engage;
 
-        [Track("Potion", Item = 1049234, UiPriority = 88)]
+        [Track("爆发药", Item = 1049234, UiPriority = 88)]
         public Track<PotionStrategy> Potion;
 
-        [Track("Opener", MinLevel = 100, UiPriority = -10)]
+        [Track("起手", MinLevel = 100, UiPriority = -10)]
         public Track<OpenerStrategy> Opener;
     }
 
     public enum TalonStrategy
     {
-        [Option("Use when out of melee range", Targets = ActionTargets.Hostile)]
+        [Option("超出近战距离时使用", Targets = ActionTargets.Hostile)]
         Ranged,
-        [Option("Do not use")]
+        [Option("禁用")]
         Never
     }
 
     public enum GlideStrategy
     {
-        [Option("Do not use")]
+        [Option("禁用")]
         None,
-        [Option("Use when out of melee range", Targets = ActionTargets.Hostile)]
+        [Option("超出近战距离时使用", Targets = ActionTargets.Hostile)]
         GapClose,
-        [Option("Use to cancel knockback", Targets = ActionTargets.Hostile)]
+        [Option("用于抵消击退", Targets = ActionTargets.Hostile)]
         Knockback,
-        [Option("Close gaps and cancel knockback", Targets = ActionTargets.Hostile)]
+        [Option("接近目标并抵消击退", Targets = ActionTargets.Hostile)]
         Both
     }
 
     public enum EngageStrategy
     {
-        [Option("Winged Glide to target")]
+        [Option("用翼翔接近目标")]
         Glide,
-        [Option("Sprint into melee range")]
+        [Option("冲刺进入近战距离")]
         Sprint,
-        [Option("Walk in and open at the pull")]
+        [Option("走近并在开怪时起手")]
         Facepull,
-        [Option("Piercing Talon at the pull, then walk in")]
+        [Option("开怪时用贯穿尖，再走近")]
         Talon,
-        [Option("Do not move before the pull")]
+        [Option("开怪前不移动")]
         Manual
     }
 
     public enum PotionStrategy
     {
-        [Option("Do not use automatically")]
+        [Option("不自动使用")]
         Manual,
-        [Option("Optimal: with Lance Charge")]
+        [Option("最优：配合猛枪")]
         AlignWithBurst,
-        [Option("Follow party raid buffs")]
+        [Option("配合队伍团辅")]
         AlignWithRaidBuffs,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Immediate
     }
 
     public enum OpenerStrategy
     {
-        [Option("Pick by fight (FRU / DMU openers)")]
+        [Option("按副本选择（伊甸绝境／神域绝境）")]
         Automatic,
-        [Option("Standard opener")]
+        [Option("标准起手")]
         Standard,
-        [Option("FRU: High Jump first, late Lance Charge")]
+        [Option("伊甸绝境：先高跳，延后猛枪")]
         FRU,
-        [Option("DMU: buffs before the first GCD")]
+        [Option("神域绝境：首个 GCD 前开增益")]
         DMU,
-        [Option("No opener-specific rules")]
+        [Option("不使用专用起手规则")]
         None
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Kage DRG", "Dragoon", "Standard rotation (Kage)|Melee", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.DRG, Class.LNC), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Kage 龙骑", "龙骑士", "标准循环（Kage）|近战", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.DRG, Class.LNC), 100).WithStrategies<Strategy>();
     }
 
     private float LotD;

@@ -13,108 +13,108 @@ public sealed class KageBLM(RotationModuleManager manager, Actor player) : KageS
         [Track(UiPriority = 499)]
         public Track<AOEStrategy> AOE;
 
-        [Track("Ley Lines", MinLevel = 52, Action = AID.LeyLines, UiPriority = 100)]
+        [Track("黑魔纹", MinLevel = 52, Action = AID.LeyLines, UiPriority = 100)]
         public Track<OffensiveStrategy> LeyLines;
 
-        [Track("Thunder", MinLevel = 6, Actions = [AID.HighThunder, AID.Thunder3, AID.Thunder1, AID.HighThunder2, AID.Thunder4, AID.Thunder2], UiPriority = 99)]
+        [Track("雷系魔法", MinLevel = 6, Actions = [AID.HighThunder, AID.Thunder3, AID.Thunder1, AID.HighThunder2, AID.Thunder4, AID.Thunder2], UiPriority = 99)]
         public Track<OffensiveStrategy> Thunder;
 
-        [Track("Manafont", MinLevel = 30, Action = AID.Manafont, UiPriority = 98)]
+        [Track("魔泉", MinLevel = 30, Action = AID.Manafont, UiPriority = 98)]
         public Track<OffensiveStrategy> Manafont;
 
-        [Track("Amplifier", MinLevel = 86, Action = AID.Amplifier, UiPriority = 97)]
+        [Track("详述", MinLevel = 86, Action = AID.Amplifier, UiPriority = 97)]
         public Track<OffensiveStrategy> Amplifier;
 
-        [Track("Polyglot", MinLevel = 70, Actions = [AID.Xenoglossy, AID.Foul], UiPriority = 96)]
+        [Track("通晓", MinLevel = 70, Actions = [AID.Xenoglossy, AID.Foul], UiPriority = 96)]
         public Track<PolyglotStrategy> Polyglot;
 
-        [Track("Transpose / Umbral Soul", MinLevel = 4, UiPriority = 95.5f)]
+        [Track("星灵移位／灵极魂", MinLevel = 4, UiPriority = 95.5f)]
         public Track<DowntimeStrategy> Downtime;
 
-        [Track("Manaward", MinLevel = 30, Action = AID.Manaward, UiPriority = 95)]
+        [Track("魔罩", MinLevel = 30, Action = AID.Manaward, UiPriority = 95)]
         public Track<ManawardStrategy> Manaward;
 
-        [Track("Triplecast", InternalName = "Movement", MinLevel = 66, Action = AID.Triplecast, UiPriority = 94)]
+        [Track("三连咏唱", InternalName = "Movement", MinLevel = 66, Action = AID.Triplecast, UiPriority = 94)]
         public Track<OffensiveStrategy> Triplecast;
 
-        [Track("Swiftcast", MinLevel = 18, Action = ClassShared.AID.Swiftcast, UiPriority = 93)]
+        [Track("即刻咏唱", MinLevel = 18, Action = ClassShared.AID.Swiftcast, UiPriority = 93)]
         public Track<OffensiveStrategy> Swiftcast;
 
-        [Track("Aetherial Manipulation", MinLevel = 50, Action = AID.AetherialManipulation, UiPriority = 92.5f)]
+        [Track("以太步", MinLevel = 50, Action = AID.AetherialManipulation, UiPriority = 92.5f)]
         public Track<ManipulationStrategy> Manipulation;
 
-        [Track("Potion", Item = 1049237, UiPriority = 92)]
+        [Track("爆发药", Item = 1049237, UiPriority = 92)]
         public Track<PotionStrategy> Potion;
 
-        [Track("Opener", MinLevel = 2, UiPriority = -10)]
+        [Track("起手", MinLevel = 2, UiPriority = -10)]
         public Track<OpenerStrategy> Opener;
     }
 
     public enum PolyglotStrategy
     {
-        [Option("Spend in Astral Fire during raid buffs")]
+        [Option("在团辅期间的星极火阶段消耗")]
         Automatic,
-        [Option("Only to avoid overcapping")]
+        [Option("仅防止溢出")]
         Overcap,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         ASAP,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum ManawardStrategy
     {
-        [Option("Before raidwides, busters or solo hits")]
+        [Option("在全屏伤害、死刑或单人受击前使用")]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum ManipulationStrategy
     {
-        [Option("Do not use")]
+        [Option("禁用")]
         None,
-        [Option("Use to cancel knockback", Targets = ActionTargets.Party)]
+        [Option("用于抵消击退", Targets = ActionTargets.Party)]
         Knockback
     }
 
     public enum DowntimeStrategy
     {
-        [Option("Transpose, then Umbral Soul in downtime")]
+        [Option("空档期先星灵移位，再用灵极魂")]
         Both,
-        [Option("Only Transpose in downtime")]
+        [Option("空档期仅用星灵移位")]
         Transpose,
-        [Option("Only Umbral Soul in downtime")]
+        [Option("空档期仅用灵极魂")]
         UmbralSoul,
-        [Option("Do not use in downtime")]
+        [Option("空档期不使用")]
         Never
     }
 
     public enum PotionStrategy
     {
-        [Option("Do not use automatically")]
+        [Option("不自动使用")]
         Manual,
-        [Option("Optimal: with Ley Lines")]
+        [Option("最优：配合黑魔纹")]
         AlignWithBurst,
-        [Option("Follow party raid buffs")]
+        [Option("配合队伍团辅")]
         AlignWithRaidBuffs,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Immediate
     }
 
     public enum OpenerStrategy
     {
-        [Option("Standard opener (Fire III at -4s)")]
+        [Option("标准起手（倒计时 4 秒读爆炎）")]
         Standard,
-        [Option("Flare opener (second Flare Star)", MinLevel = 100)]
+        [Option("核爆起手（第二次耀星）", MinLevel = 100)]
         Flare,
-        [Option("No pre-pull or opener rules")]
+        [Option("不使用预读或起手规则")]
         None
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Kage BLM", "Black Mage", "Standard rotation (Kage)|Casters", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.BLM, Class.THM), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Kage 黑魔", "黑魔法师", "标准循环（Kage）|法系", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.BLM, Class.THM), 100).WithStrategies<Strategy>();
     }
 
     private int Astral;

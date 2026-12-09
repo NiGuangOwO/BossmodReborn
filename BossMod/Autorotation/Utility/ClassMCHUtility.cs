@@ -9,18 +9,18 @@ public sealed class ClassMCHUtility(RotationModuleManager manager, Actor player)
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Utility: MCH", "Cooldown Planner support for Utility Actions.\nNOTE: This is NOT a rotation preset! All Utility modules are STRICTLY for cooldown-planning usage.", "Utility for planner", "Aimsucks", RotationModuleQuality.Excellent, BitMask.Build((int)Class.MCH), 100);
+        var res = new RotationModuleDefinition("辅助技能：MCH", "为冷却规划提供辅助技能。仅可用于规划。", "冷却规划辅助", "Aimsucks", RotationModuleQuality.Excellent, BitMask.Build((int)Class.MCH), 100);
         DefineShared(res, IDLimitBreak3);
 
-        res.Define(Track.Tactician).As<TactOption>("Tactician", "Tact", 400)
-            .AddOption(TactOption.None, "Do not use automatically")
-            .AddOption(TactOption.Use87, "Use Tactician (120s CD), regardless if equivalent ranged buff is already active", 120, 15, ActionTargets.Self, 56, 87)
-            .AddOption(TactOption.Use87IfNotActive, "Use Tactician (120s CD), unless equivalent ranged buff is already active", 90, 15, ActionTargets.Self, 56, 87)
-            .AddOption(TactOption.Use88, "Use Tactician (90s CD), regardless if equivalent ranged buff is already active", 90, 15, ActionTargets.Self, 88)
-            .AddOption(TactOption.Use88IfNotActive, "Use Tactician (90s CD), unless equivalent ranged buff is already active", 90, 15, ActionTargets.Self, 88)
+        res.Define(Track.Tactician).As<TactOption>("Tactician", "策动", 400)
+            .AddOption(TactOption.None, "禁用自动使用")
+            .AddOption(TactOption.Use87, "使用策动（120 秒 CD），无视同类的远程团体减伤", 120, 15, ActionTargets.Self, 56, 87)
+            .AddOption(TactOption.Use87IfNotActive, "同类远程团体减伤未生效时使用策动（120 秒 CD）", 90, 15, ActionTargets.Self, 56, 87)
+            .AddOption(TactOption.Use88, "使用策动（90 秒 CD），无视同类的远程团体减伤", 90, 15, ActionTargets.Self, 88)
+            .AddOption(TactOption.Use88IfNotActive, "同类远程团体减伤未生效时使用策动（90 秒 CD）", 90, 15, ActionTargets.Self, 88)
             .AddAssociatedActions(MCH.AID.Tactician);
 
-        DefineSimpleConfig(res, Track.Dismantle, "Dismantle", "Dism", 500, MCH.AID.Dismantle, 10);
+        DefineSimpleConfig(res, Track.Dismantle, "Dismantle", "武装解除", 500, MCH.AID.Dismantle, 10);
 
         return res;
     }

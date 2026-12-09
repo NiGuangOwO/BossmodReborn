@@ -10,7 +10,7 @@ public sealed class PCT(RotationModuleManager manager, Actor player) : Castxan<A
     {
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
-        [Track("Starry Muse", Actions = [AID.StarryMuse, AID.StarrySkyMotif])]
+        [Track("星空构想", Actions = [AID.StarryMuse, AID.StarrySkyMotif])]
         public Track<OffensiveStrategy> Buffs;
 
         [Track(Actions = [AID.MawMotif, AID.PomMotif, AID.ClawMotif, AID.WingMotif, AID.HammerMotif, AID.StarrySkyMotif])]
@@ -34,57 +34,57 @@ public sealed class PCT(RotationModuleManager manager, Actor player) : Castxan<A
 
     public enum MotifStrategy
     {
-        [Option("Cast motifs in combat, outside of burst window")]
+        [Option("战斗中在爆发期之外绘制构想")]
         Combat,
-        [Option("Cast motifs in combat if there are no nearby targets")]
+        [Option("战斗中附近无目标时绘制构想")]
         Downtime,
-        [Option("Only cast motifs out of combat")]
+        [Option("仅在脱战时绘制构想")]
         Instant
     }
 
     public enum HolyStrategy
     {
-        [Option("Use for movement or for multiple targets; always use Comet in burst", Targets = ActionTargets.Hostile)]
+        [Option("移动中或可命中多个目标时使用；爆发期始终使用魔彗星", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay,
-        [Option("Use on primary target ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快对主目标使用", Targets = ActionTargets.Hostile)]
         Force
     }
 
     public enum HammerStrategy
     {
-        [Option("Use for movement, to weave in burst, or to hit multiple targets", Targets = ActionTargets.Hostile)]
+        [Option("用于移动、在爆发期留出插入能力技的空档，或用于命中多个目标", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay,
-        [Option("Use on primary target ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快对主目标使用", Targets = ActionTargets.Hostile)]
         Force
     }
 
     public enum MuseStrategy
     {
-        [Option("Use when available; save a charge for burst window", Targets = ActionTargets.Hostile)]
+        [Option("可用时使用，保留 1 层充能给爆发期", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay,
-        [Option("Use on primary target ASAP (do not hold any charges)", Targets = ActionTargets.Hostile)]
+        [Option("尽快对主目标使用，允许用尽充能", Targets = ActionTargets.Hostile)]
         Force
     }
 
     public enum PortraitStrategy
     {
-        [Option("Use portrait on given target when available; hold if burst window is imminent", Targets = ActionTargets.Hostile)]
+        [Option("肖像可用时对指定目标使用，爆发期即将开始时暂缓", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Do not use portrait")]
+        [Option("禁用肖像")]
         Delay,
-        [Option("Use portrait on given target ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快对指定目标使用肖像", Targets = ActionTargets.Hostile)]
         Force
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan PCT", "Pictomancer", "Standard rotation (xan)|Casters", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.PCT), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan PCT", "绘灵法师", "标准循环 (xan)|法系远程", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.PCT), 100).WithStrategies<Strategy>();
     }
 
     public int Palette; // 0-100

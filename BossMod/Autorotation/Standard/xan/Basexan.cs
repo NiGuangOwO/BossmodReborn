@@ -638,17 +638,17 @@ static class Extendxan
 
     public static RotationModuleDefinition DefineSharedTA(this RotationModuleDefinition def)
     {
-        def.Define(SharedTrack.Targeting).As<Targeting>("Targeting", uiPriority: 500, renderer: typeof(TargetingRenderer))
-            .AddOption(Autorotation.Targeting.Manual, "Use player's current target for all actions")
-            .AddOption(Autorotation.Targeting.Auto, "Automatically select best target (highest number of nearby targets) for AOE actions")
-            .AddOption(Autorotation.Targeting.AutoPrimary, "Automatically select best target for AOE actions - ensure player target is hit")
-            .AddOption(Autorotation.Targeting.AutoTryPri, "Automatically select best target for AOE actions - if player has a target, ensure that target is hit");
+        def.Define(SharedTrack.Targeting).As<Targeting>("Targeting", "目标选择", uiPriority: 500, renderer: typeof(TargetingRenderer))
+            .AddOption(Autorotation.Targeting.Manual, "对玩家当前目标使用所有技能")
+            .AddOption(Autorotation.Targeting.Auto, "为 AOE 选择可命中最多敌人的目标")
+            .AddOption(Autorotation.Targeting.AutoPrimary, "自动选择 AOE 目标，确保命中玩家当前目标")
+            .AddOption(Autorotation.Targeting.AutoTryPri, "自动选择 AOE 目标，优先覆盖玩家已选目标");
 
         def.Define(SharedTrack.AOE).As<AOEStrategy>("AOE", uiPriority: 499)
-            .AddOption(AOEStrategy.AOE, "Use AOE rotation if beneficial")
-            .AddOption(AOEStrategy.ST, "Use single-target rotation")
-            .AddOption(AOEStrategy.ForceAOE, "Always use AOE rotation, even on one target")
-            .AddOption(AOEStrategy.ForceST, "Use single-target rotation; do not use ANY actions that hit multiple targets");
+            .AddOption(AOEStrategy.AOE, "有收益时使用 AOE 循环")
+            .AddOption(AOEStrategy.ST, "使用单体循环")
+            .AddOption(AOEStrategy.ForceAOE, "始终使用 AOE 循环，即使只有一个目标")
+            .AddOption(AOEStrategy.ForceST, "使用单体循环，禁用所有可命中多目标的技能");
 
         return def;
     }
@@ -656,9 +656,9 @@ static class Extendxan
     public static RotationModuleDefinition.ConfigRef<OffensiveStrategy> DefineSimple<Index>(this RotationModuleDefinition def, Index track, string name, string displayName = "", int minLevel = 1, float uiPriority = 0, Type? renderer = null) where Index : Enum
     {
         return def.Define(track).As<OffensiveStrategy>(name, displayName, uiPriority: uiPriority, renderer: renderer ?? typeof(OffensiveStrategyRenderer))
-            .AddOption(OffensiveStrategy.Automatic, "Use when optimal", minLevel: minLevel)
-            .AddOption(OffensiveStrategy.Delay, "Don't use", minLevel: minLevel)
-            .AddOption(OffensiveStrategy.Force, "Use ASAP", minLevel: minLevel);
+            .AddOption(OffensiveStrategy.Automatic, "在最佳时机使用", minLevel: minLevel)
+            .AddOption(OffensiveStrategy.Delay, "禁用", minLevel: minLevel)
+            .AddOption(OffensiveStrategy.Force, "尽快使用", minLevel: minLevel);
     }
 
     public static AOEStrategy AOE(this StrategyValues strategy) => strategy.Option(SharedTrack.AOE).As<AOEStrategy>();

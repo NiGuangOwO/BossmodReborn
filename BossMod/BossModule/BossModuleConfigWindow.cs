@@ -11,13 +11,13 @@ public sealed class BossModuleConfigWindow : UIWindow
     private readonly UITree _tree = new();
     private readonly UITabs _tabs = new("ConfigTabs");
 
-    public BossModuleConfigWindow(BossModuleRegistry.Info info, WorldState ws) : base($"{info.ModuleType.Name} config", true, new(1200, 800))
+    public BossModuleConfigWindow(BossModuleRegistry.Info info, WorldState ws) : base($"{info.ModuleType.Name} 配置", true, new(1200, 800))
     {
         _info = info;
         _node = info.ConfigType != null ? Service.Config.Get<ConfigNode>(info.ConfigType) : null;
         _ws = ws;
-        _tabs.Add("Encounter-specific config", DrawEncounterTab);
-        _tabs.Add("Party roles assignment", DrawPartyRolesAssignmentsTab);
+        _tabs.Add("副本专属配置", DrawEncounterTab);
+        _tabs.Add("队伍职责分配", DrawPartyRolesAssignmentsTab);
     }
 
     public static void Open(BossModuleRegistry.Info info, WorldState ws)
@@ -42,7 +42,7 @@ public sealed class BossModuleConfigWindow : UIWindow
         if (_node != null)
             ConfigUI.DrawNode(_node, Service.Config, _tree, _ws);
         else if (!_info.HasPrePullHints)
-            ImGui.TextUnformatted("This module does not expose any additional configuration");
+            ImGui.TextUnformatted("此模块不提供任何配置");
     }
 
     private void DrawPartyRolesAssignmentsTab()

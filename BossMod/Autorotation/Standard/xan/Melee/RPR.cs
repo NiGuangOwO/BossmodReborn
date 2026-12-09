@@ -11,40 +11,40 @@ public sealed class RPR(RotationModuleManager manager, Actor player) : Attackxan
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
 
-        [Track("Arcane Circle", MinLevel = 72, Action = AID.ArcaneCircle, OGCDPriority = OGCDPriority.Default)]
+        [Track("神秘环", MinLevel = 72, Action = AID.ArcaneCircle, OGCDPriority = OGCDPriority.Default)]
         public Track<OffensiveStrategy> Buffs;
 
-        [Track(Action = AID.Enshroud, MinLevel = 80, OGCDPriority = OGCDPriority.Default)]
+        [Track("夜游魂衣", Action = AID.Enshroud, MinLevel = 80, OGCDPriority = OGCDPriority.Default)]
         public Track<OffensiveStrategy> Enshroud;
 
-        [Track(Action = AID.Communio, MinLevel = 90, Targets = ActionTargets.Hostile)]
+        [Track("团契", Action = AID.Communio, MinLevel = 90, Targets = ActionTargets.Hostile)]
         public Track<EnabledByDefault> Communio;
 
-        [Track("Soul Slice", Actions = [AID.SoulSlice, AID.SoulScythe], MinLevel = 60)]
+        [Track("灵魂切割", Actions = [AID.SoulSlice, AID.SoulScythe], MinLevel = 60)]
         public Track<SliceStrategy> Slice;
 
-        [Track("Soul Gauge", Actions = [AID.BloodStalk, AID.GrimSwathe, AID.Gluttony], MinLevel = 50)]
+        [Track("灵魂量谱", Actions = [AID.BloodStalk, AID.GrimSwathe, AID.Gluttony], MinLevel = 50)]
         public Track<RedGaugeStrategy> RedGauge;
 
-        [Track("Soul Reaver", Actions = [AID.Gallows, AID.Guillotine, AID.ExecutionersGallows, AID.ExecutionersGuillotine, AID.Gibbet, AID.ExecutionersGibbet], MinLevel = 70)]
+        [Track("妖异之镰", Actions = [AID.Gallows, AID.Guillotine, AID.ExecutionersGallows, AID.ExecutionersGuillotine, AID.Gibbet, AID.ExecutionersGibbet], MinLevel = 70)]
         public Track<SoulReaverStrategy> Reaver;
 
-        [Track("Plentiful Harvest", Action = AID.PlentifulHarvest, MinLevel = 88, Targets = ActionTargets.Hostile)]
+        [Track("大丰收", Action = AID.PlentifulHarvest, MinLevel = 88, Targets = ActionTargets.Hostile)]
         public Track<EnabledByDefault> PH;
 
-        [Track("Harvest Moon", Action = AID.HarvestMoon, MinLevel = 82, Targets = ActionTargets.Hostile)]
+        [Track("收获月", Action = AID.HarvestMoon, MinLevel = 82, Targets = ActionTargets.Hostile)]
         public Track<OffensiveStrategy> HM;
 
-        [Track("Perfectio", Action = AID.Perfectio, MinLevel = 100, Targets = ActionTargets.Hostile)]
+        [Track("完人", Action = AID.Perfectio, MinLevel = 100, Targets = ActionTargets.Hostile)]
         public Track<PerfectioStrategy> Perf;
 
-        [Track(Action = AID.Harpe)]
+        [Track("勾刃", Action = AID.Harpe)]
         public Track<HarpeStrategy> Harpe;
 
-        [Track("Soulsow (during combat)", Action = AID.Soulsow, MinLevel = 82)]
+        [Track("战斗中播魂种", Action = AID.Soulsow, MinLevel = 82)]
         public Track<DisabledByDefault> Soulsow;
 
-        [Track("Auto-Arcane Crest", InternalName = "Crest", Action = AID.ArcaneCrest, MinLevel = 40)]
+        [Track("自动使用神秘纹", InternalName = "Crest", Action = AID.ArcaneCrest, MinLevel = 40)]
         public Track<EnabledByDefault> AutoCrest;
 
         readonly Targeting IStrategyCommon.Targeting => Targeting.Value;
@@ -53,57 +53,57 @@ public sealed class RPR(RotationModuleManager manager, Actor player) : Attackxan
 
     public enum SliceStrategy
     {
-        [Option("Use on cooldown, unless it would overcap gauge", Targets = ActionTargets.Hostile)]
+        [Option("转好就用，但避免量谱溢出", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Don't use")]
+        [Option("禁用")]
         Delay,
-        [Option("Use ASAP, even if it would overcap gauge", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用，即使量谱会溢出", Targets = ActionTargets.Hostile)]
         Force
     }
 
     public enum RedGaugeStrategy
     {
-        [Option("Use ASAP, unless shroud gauge is full or Gluttony is almost off cooldown", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用，夜游魂量谱已满或暴食即将转好时除外", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Reserve 50 gauge for Gluttony; use other spenders at maximum gauge", Targets = ActionTargets.Hostile, MinLevel = 76)]
+        [Option("为暴食保留 50 点量谱，量谱满时使用其他消耗技", Targets = ActionTargets.Hostile, MinLevel = 76)]
         ReserveGluttony,
-        [Option("Use Stalk/Gluttony ASAP, ignoring timers", Targets = ActionTargets.Hostile, MinLevel = 76)]
+        [Option("尽快使用隐匿挥割或暴食，无视计时", Targets = ActionTargets.Hostile, MinLevel = 76)]
         Force,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum SoulReaverStrategy
     {
-        [Option("Hold other GCDs while Soul Reaver is active")]
+        [Option("妖异之镰生效时暂缓使用其他 GCD")]
         Automatic,
-        [Option("Use regular GCDs, dropping any remaining Soul Reaver stacks")]
+        [Option("照常使用 GCD，允许放弃剩余的妖异之镰层数")]
         ForceBreak
     }
 
     public enum HarpeStrategy
     {
-        [Option("Use out of melee range if Enhanced Harpe is active", Targets = ActionTargets.Hostile)]
+        [Option("超出近战范围且勾刃获得强化时使用", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Don't use")]
+        [Option("禁用")]
         Forbid,
-        [Option("Always use when out of melee range", Targets = ActionTargets.Hostile)]
+        [Option("超出近战范围时始终使用", Targets = ActionTargets.Hostile)]
         Ranged,
     }
 
     public enum PerfectioStrategy
     {
-        [Option("Use in raid buffs", Targets = ActionTargets.Hostile)]
+        [Option("在团辅期间使用", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Save for melee downtime", Targets = ActionTargets.Hostile)]
+        [Option("留给无法近战输出时使用", Targets = ActionTargets.Hostile)]
         Ranged,
-        [Option("Don't use")]
+        [Option("禁用")]
         Delay,
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan RPR", "Reaper", "Standard rotation (xan)|Melee", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.RPR), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan RPR", "钐镰客", "标准循环 (xan)|近战", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.RPR), 100).WithStrategies<Strategy>();
     }
 
     public int RedGauge;

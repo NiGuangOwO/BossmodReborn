@@ -9,32 +9,32 @@ public abstract class RoleTankUtility(RotationModuleManager manager, Actor playe
 
     protected static void DefineShared(RotationModuleDefinition def, ActionID lb3, ActionID stanceApply, ActionID stanceRemove)
     {
-        DefineSimpleConfig(def, SharedTrack.Sprint, "Sprint", "", 100, ClassShared.AID.Sprint, 10);
+        DefineSimpleConfig(def, SharedTrack.Sprint, "Sprint", "冲刺", 100, ClassShared.AID.Sprint, 10);
 
         DefineLimitBreak(def, SharedTrack.LB, ActionTargets.Self, 10, 15, 8)
             .AddAssociatedActions(ClassShared.AID.ShieldWall, ClassShared.AID.Stronghold)
             .AddAssociatedAction(lb3);
 
-        DefineSimpleConfig(def, SharedTrack.Rampart, "Rampart", "", 500, ClassShared.AID.Rampart, 20);
-        DefineSimpleConfig(def, SharedTrack.LowBlow, "LowBlow", "Stun", -100, ClassShared.AID.LowBlow, 5);
-        DefineSimpleConfig(def, SharedTrack.Provoke, "Provoke", "", 200, ClassShared.AID.Provoke);
-        DefineSimpleConfig(def, SharedTrack.Interject, "Interject", "Interrupt", -50, ClassShared.AID.Interject);
+        DefineSimpleConfig(def, SharedTrack.Rampart, "Rampart", "铁壁", 500, ClassShared.AID.Rampart, 20);
+        DefineSimpleConfig(def, SharedTrack.LowBlow, "LowBlow", "下踢", -100, ClassShared.AID.LowBlow, 5);
+        DefineSimpleConfig(def, SharedTrack.Provoke, "Provoke", "挑衅", 200, ClassShared.AID.Provoke);
+        DefineSimpleConfig(def, SharedTrack.Interject, "Interject", "插言", -50, ClassShared.AID.Interject);
 
         // TODO: combine standard/ex options
         // TODO: add 'if-not-active' strategy with configurable min-time-left
-        def.Define(SharedTrack.Reprisal).As<ReprisalOption>("Reprisal", "", 250)
-            .AddOption(ReprisalOption.None, "Do not use automatically")
-            .AddOption(ReprisalOption.Use, "Use Reprisal (10s)", 60, 10, ActionTargets.Self, 22, 97)
-            .AddOption(ReprisalOption.UseEx, "Use Reprisal (15s)", 60, 15, ActionTargets.Self, 98)
+        def.Define(SharedTrack.Reprisal).As<ReprisalOption>("Reprisal", "雪仇", 250)
+            .AddOption(ReprisalOption.None, "禁用自动使用")
+            .AddOption(ReprisalOption.Use, "使用雪仇（10 秒）", 60, 10, ActionTargets.Self, 22, 97)
+            .AddOption(ReprisalOption.UseEx, "使用雪仇（15 秒）", 60, 15, ActionTargets.Self, 98)
             .AddAssociatedActions(ClassShared.AID.Reprisal);
 
-        DefineSimpleConfig(def, SharedTrack.Shirk, "Shirk", "", 150, ClassShared.AID.Shirk);
-        DefineSimpleConfig(def, SharedTrack.ArmsLength, "ArmsLength", "ArmsL", 300, ClassShared.AID.ArmsLength, 6); // note: secondary effect 15s
+        DefineSimpleConfig(def, SharedTrack.Shirk, "Shirk", "退避", 150, ClassShared.AID.Shirk);
+        DefineSimpleConfig(def, SharedTrack.ArmsLength, "ArmsLength", "亲疏自行", 300, ClassShared.AID.ArmsLength, 6); // note: secondary effect 15s
 
-        def.Define(SharedTrack.Stance).As<StanceOption>("Stance", "", 5)
-            .AddOption(StanceOption.None, "Do not touch stance")
-            .AddOption(StanceOption.Apply, "Use stance if not already active", 2)
-            .AddOption(StanceOption.Remove, "Remove stance if active", 1)
+        def.Define(SharedTrack.Stance).As<StanceOption>("Stance", "盾姿", 5)
+            .AddOption(StanceOption.None, "保持当前盾姿状态")
+            .AddOption(StanceOption.Apply, "盾姿未开启时启用", 2)
+            .AddOption(StanceOption.Remove, "已开启盾姿时关闭", 1)
             .AddAssociatedAction(stanceApply)
             .AddAssociatedAction(stanceRemove);
     }

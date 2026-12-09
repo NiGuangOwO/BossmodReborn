@@ -4,240 +4,240 @@
 public sealed class DMUConfig : ConfigNode
 {
     [SectionStart("Strategy Settings")]
-    [PropertyDisplay("P1 Graven Image 1 strategy")]
+    [PropertyDisplay("P1 众神之像1 策略")]
     public P1GravenImage1Strategy P1GravenImage1 = P1GravenImage1Strategy.GravenImage1LPDU;
 
     public enum P1GravenImage1Strategy
     {
-        [PropertyDisplay("None")]
+        [PropertyDisplay("无")]
         GravenImage1None,
 
-        [PropertyDisplay("LPDU / Kefka Bin (NA)")]
+        [PropertyDisplay("LPDU / Kefka Bin（北美）")]
         GravenImage1LPDU,
     }
 
-    [PropertyDisplay("P1 Wave Cannon conga priority", tooltip: "Conga order is West to East")]
+    [PropertyDisplay("P1 波动炮排队优先级", tooltip: "排队顺序为从西到东")]
     [GroupDetails(["1", "2", "3", "4", "5", "6", "7", "8"])]
     [GroupPreset("HHTTMMRR", [3, 2, 1, 0, 4, 5, 6, 7])]
     [GroupPreset("H2 H1 MT OT M1 M2 R1 R2", [2, 3, 1, 0, 4, 5, 6, 7])]
     public GroupAssignmentUnique P1WaveCannonAssignment = new() { Assignments = [3, 2, 1, 0, 4, 5, 6, 7] };
 
-    [PropertyDisplay("P1 Wave Cannon safe spot hints", tooltip: "Will display roughly where to stand for your bait")]
+    [PropertyDisplay("P1 波动炮安全站位提示", tooltip: "显示引导攻击时的大致站位")]
     public bool P1WaveCannonHints = true;
 
-    [PropertyDisplay("P1 Graven Image 1 knockback stand-spot hints", tooltip: "Displays the stand spot before knockback in addition to the destination")]
+    [PropertyDisplay("P1 众神之像1 击退前站位提示", tooltip: "除击退后的落点外，也显示击退前的站位")]
     public bool P1GravenImage1KnockbackAdditionalHints = true;
 
     public enum P1DoubleTroubleStrategy
     {
-        [PropertyDisplay("None")]
+        [PropertyDisplay("无")]
         DoubleTroubleNone,
 
         [PropertyDisplay("LPDU")]
         DoubleTroubleLPDU,
 
-        [PropertyDisplay("Kefka Bin (NA)")]
+        [PropertyDisplay("Kefka Bin（北美）")]
         DoubleTroubleKefkaBin
     }
 
-    [PropertyDisplay("P1 DoubleTrouble strategy")]
+    [PropertyDisplay("P1 连环环陷阱策略")]
     public P1DoubleTroubleStrategy P1DoubleTrouble = P1DoubleTroubleStrategy.DoubleTroubleLPDU;
 
-    [PropertyDisplay("P1 DoubleTrouble Knockback safe spot hints", tooltip: "Will display roughly where to stand for the stack, but you may still need to adjust")]
+    [PropertyDisplay("P1 连环环陷阱击退安全站位提示", tooltip: "显示分摊时的大致站位，仍可能需要自行调整")]
     public bool P1DoubleTroubleKnockbackHints = true;
 
     public enum P1GravenImage2Strategy
     {
-        [PropertyDisplay("None")]
+        [PropertyDisplay("无")]
         GravenImage2None,
 
-        [PropertyDisplay("LPDU - Uptime Graven Image 2")]
+        [PropertyDisplay("LPDU - 无损众神之像2")]
         GravenImage2LPDUUptime,
 
-        [PropertyDisplay("Kefka Bin (NA)")]
+        [PropertyDisplay("Kefka Bin（北美）")]
         GravenImage2KefkaBin,
     }
 
-    [PropertyDisplay("P1 Graven Image 2 strategy")]
+    [PropertyDisplay("P1 众神之像2 策略")]
     public P1GravenImage2Strategy P1GravenImage2 = P1GravenImage2Strategy.GravenImage2LPDUUptime;
 
     public enum P1TeleTrouncingStrategy
     {
-        [PropertyDisplay("None")]
+        [PropertyDisplay("无")]
         TeleTrouncingNone,
 
-        [PropertyDisplay("Modified Xolo")]
+        [PropertyDisplay("改良 Xolo")]
         Modified_Xolo,
 
-        [PropertyDisplay("Freaky arrow CW box (Merry Go Round)")]
+        [PropertyDisplay("Freaky arrow 顺时针 box（Merry Go Round）")]
         Freaky_Arrow,
     }
 
-    [PropertyDisplay("P1 TeleTrouncing strategy")]
+    [PropertyDisplay("P1 唰啦啦传送 策略")]
     public P1TeleTrouncingStrategy P1TeleTrouncing = P1TeleTrouncingStrategy.Freaky_Arrow;
 
-    [PropertyDisplay("P1 TeleTrouncing Static Spots")]
+    [PropertyDisplay("P1 唰啦啦传送 固定站位")]
     public bool P1TeleTrouncingStaticSpots = true;
 
-    [PropertyDisplay("P1 Graven Image 3 strategy")]
+    [PropertyDisplay("P1 众神之像3 策略")]
     public P1GravenImage3Strategy P1GravenImage3 = P1GravenImage3Strategy.GravenImage3LPDU;
 
     public enum P1GravenImage3Strategy
     {
-        [PropertyDisplay("None")]
+        [PropertyDisplay("无")]
         GravenImage3None,
 
         [PropertyDisplay("LPDU")]
         GravenImage3LPDU,
 
-        [PropertyDisplay("Kefka Bin (NA)")]
+        [PropertyDisplay("Kefka Bin（北美）")]
         GravenImage3KefkaBin,
     }
 
     public enum P2ForsakenStrategy
     {
-        [PropertyDisplay("None")]
+        [PropertyDisplay("无")]
         ForsakenNone,
 
-        [PropertyDisplay("EU meow braindead strategy using markerless")]
+        [PropertyDisplay("欧服 meow 无脑策略（使用无标记）")]
         Meow_Markerless,
 
-        [PropertyDisplay("EU meow braindead strategy using DN ZENITH markers")]
+        [PropertyDisplay("欧服 meow 无脑策略（使用 DN ZENITH 标记）")]
         Meow_DN_ZENITH_Markers,
 
-        [PropertyDisplay("NA Kroxy-Rinon (341 Melee Flex)")]
+        [PropertyDisplay("美服 Kroxy-Rinon（341 近战机动）")]
         Kroxy_Rinon_Melee_Flex,
     }
 
-    [PropertyDisplay("P2 Forsaken strategy")]
+    [PropertyDisplay("P2 遗弃末世 策略")]
     public P2ForsakenStrategy P2Forsaken = P2ForsakenStrategy.Meow_Markerless;
 
     public enum P2ForsakenFinalBaitStrategy
     {
-        [PropertyDisplay("Relative to Set 8 midpoint")]
+        [PropertyDisplay("以第8组中点为基准")]
         RelativeToSet8Midpoint,
 
-        [PropertyDisplay("At Waymark A (WTFDIG)")]
+        [PropertyDisplay("在场地标记 A（WTFDIG）")]
         AtWaymarkA,
     }
 
-    [PropertyDisplay("P2 Forsaken final bait (Set 9)")]
+    [PropertyDisplay("P2 遗弃末世最后一次引导（第9组）")]
     public P2ForsakenFinalBaitStrategy P2ForsakenFinalBait = P2ForsakenFinalBaitStrategy.RelativeToSet8Midpoint;
 
     public enum P2TrineStrategy
     {
-        [PropertyDisplay("None")]
+        [PropertyDisplay("无")]
         TrineNone,
 
-        [PropertyDisplay("Mid Trines (1st CW from A / CCW from 1)")]
+        [PropertyDisplay("中场异三角（A 顺时针第一个／1 逆时针第一个）")]
         MidTrines,
     }
 
-    [PropertyDisplay("P2 Trine strategy")]
+    [PropertyDisplay("P2 异三角策略")]
     public P2TrineStrategy P2Trine = P2TrineStrategy.MidTrines;
 
-    [PropertyDisplay("P3 Decisive Battle swap tanks", tooltip: "Swap tanks so OT goes Chaos and MT goes Exdeath")]
+    [PropertyDisplay("P3 决战交换坦克分工", tooltip: "交换分工后，OT 去混沌，MT 去艾克斯迪司")]
     public bool P3DecisiveBattleSwapTanks = false;
 
     public enum P3CrystalsStrategy
     {
-        [PropertyDisplay("None")]
+        [PropertyDisplay("无")]
         CrystalsNone,
 
-        [PropertyDisplay("Kefka Bin (NA) - 8-Stack TLB3")]
+        [PropertyDisplay("美服 Kefka Bin（八人分摊，坦克 LB3）")]
         KefkaBinLB3,
 
-        [PropertyDisplay("LPDU (EU)")]
+        [PropertyDisplay("欧服 LPDU")]
         LPDU,
     }
 
-    [PropertyDisplay("P3 Crystals strategy")]
+    [PropertyDisplay("P3 水晶策略")]
     public P3CrystalsStrategy P3Crystals = P3CrystalsStrategy.KefkaBinLB3;
 
     public enum P3BlackHoleStrategy
     {
-        [PropertyDisplay("None")]
+        [PropertyDisplay("无")]
         BlackHoleNone,
 
-        [PropertyDisplay("D>S>A (NA Kefka Bin / Old BH)")]
+        [PropertyDisplay("D > S > A（美服 Kefka Bin／旧版黑洞打法）")]
         DSA,
 
         [PropertyDisplay("S>D>A")]
         SDA,
     }
 
-    [PropertyDisplay("P3 Black Hole order")]
+    [PropertyDisplay("P3 黑洞顺序")]
     public P3BlackHoleStrategy P3BlackHole = P3BlackHoleStrategy.DSA;
 
     public enum P3BlackHoleAimStrategy
     {
-        [PropertyDisplay("Clockwise")]
+        [PropertyDisplay("顺时针")]
         Clockwise,
 
-        [PropertyDisplay("Counter-Clockwise")]
+        [PropertyDisplay("逆时针")]
         CounterClockwise,
 
-        [PropertyDisplay("Outward")]
+        [PropertyDisplay("朝外")]
         Outward,
     }
 
-    [PropertyDisplay("P3 Black Hole laser aim")]
+    [PropertyDisplay("P3 黑洞激光引导方向")]
     public P3BlackHoleAimStrategy P3BlackHoleAim = P3BlackHoleAimStrategy.Clockwise;
 
     public enum P3StompAMoleStrategy
     {
-        [PropertyDisplay("None")]
+        [PropertyDisplay("无")]
         StompAMoleNone,
 
-        [PropertyDisplay("Kefka Bin (NA) - G1 Left / G2 Right")]
+        [PropertyDisplay("美服 Kefka Bin（G1 左／G2 右）")]
         KefkaBinSplit,
 
-        [PropertyDisplay("LPDU (EU) - Tanks+Melee Left / Healer+Ranged Right")]
+        [PropertyDisplay("欧服 LPDU（坦克和近战左／治疗和远程右）")]
         LPDURole,
     }
 
-    [PropertyDisplay("P3 Stomp-a-Mole / Blizzard strategy")]
+    [PropertyDisplay("P3 踩塔／冰魔法策略")]
     public P3StompAMoleStrategy P3StompAMole = P3StompAMoleStrategy.KefkaBinSplit;
 
-    [PropertyDisplay("P4 Kefka Says hints")]
+    [PropertyDisplay("P4 凯夫卡真假读条提示")]
     public bool P4KefkaSaysHints = true;
 
     public enum P5Strategy
     {
-        [PropertyDisplay("None")]
+        [PropertyDisplay("无")]
         P5None,
 
-        [PropertyDisplay("Kefka Bin (NA)")]
+        [PropertyDisplay("美服 Kefka Bin")]
         KefkaBin,
 
-        [PropertyDisplay("LPDU (EU)")]
+        [PropertyDisplay("欧服 LPDU")]
         LPDU,
     }
 
-    [PropertyDisplay("P5 Strategy")]
+    [PropertyDisplay("P5 策略")]
     public P5Strategy P5Strat = P5Strategy.KefkaBin;
 
-    [PropertyDisplay("P5 Maddening Orchestra Wave 2 bait priority (Left -> Mid -> Right)")]
+    [PropertyDisplay("P5 狂乱交响曲第二轮引导优先级（左 → 中 → 右）")]
     [GroupDetails(["1", "2", "3", "4", "5", "6", "7", "8"])]
     [GroupPreset("H1 H2 M1 M2 R1 R2 (Left->Right)", [6, 7, 0, 1, 2, 3, 4, 5])]
     public GroupAssignmentUnique P5MaddeningOrchestraPriority = new() { Assignments = [6, 7, 0, 1, 2, 3, 4, 5] };
 
     [SectionStart("AI Settings")]
-    [PropertyDisplay("P1 RevoltingRuinIII always around true north?", tooltip: "Used by AI and tankbuster hints")]
+    [PropertyDisplay("P1 恶狠狠毁荡始终以场地正北为基准", tooltip: "用于 AI 和死刑提示")]
     public bool P1RevoltingRuinIIIAlwaysAroundTrueNorth = true;
 
-    [PropertyDisplay("P1 RevoltingRuinIII 1st bait", tooltip: "Tank assigned to bait the opening Revolting Ruin III")]
+    [PropertyDisplay("P1 恶狠狠毁荡首次引导", tooltip: "负责引导开场恶狠狠毁荡的坦克")]
     [PropertyCombo("MT", "OT")]
     public bool P1RevoltingRuinIIIBait1OT = false;
 
-    [PropertyDisplay("P1 HyperDrive always around true north?", tooltip: "Used by AI and tankbuster hints")]
+    [PropertyDisplay("P1 超驱动始终以场地正北为基准", tooltip: "用于 AI 和死刑提示")]
     public bool P1HyperDriveAlwaysAroundTrueNorth = true;
 
-    [PropertyDisplay("P1 HyperDrive 1st bait", tooltip: "Tank assigned to bait the first Hyperdrive")]
+    [PropertyDisplay("P1 超驱动首次引导", tooltip: "负责引导第一次超驱动的坦克")]
     [PropertyCombo("MT", "OT")]
     public bool P1HyperDriveBait1OT = false;
 
-    [PropertyDisplay("P1 HyperDrive 2nd bait", tooltip: "Tank assigned to bait the second Hyperdrive")]
+    [PropertyDisplay("P1 超驱动第二次引导", tooltip: "负责引导第二次超驱动的坦克")]
     [PropertyCombo("MT", "OT")]
     public bool P1HyperDriveBait2OT = false;
 }

@@ -9,17 +9,17 @@ public sealed class ClassMNKUtility(RotationModuleManager manager, Actor player)
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Utility: MNK", "Cooldown Planner support for Utility Actions.\nNOTE: This is NOT a rotation preset! All Utility modules are STRICTLY for cooldown-planning usage.", "Utility for planner", "xan", RotationModuleQuality.Excellent, BitMask.Build((int)Class.MNK), 100);
+        var res = new RotationModuleDefinition("辅助技能：MNK", "为冷却规划提供辅助技能。仅可用于规划。", "冷却规划辅助", "xan", RotationModuleQuality.Excellent, BitMask.Build((int)Class.MNK), 100);
         DefineShared(res, IDLimitBreak3);
 
-        DefineSimpleConfig(res, Track.Mantra, "Mantra", "", 100, MNK.AID.Mantra, 15);
-        DefineSimpleConfig(res, Track.RiddleOfEarth, "RiddleOfEarth", "RoE", 150, MNK.AID.RiddleOfEarth, 10); // note: secondary effect is 15s hot
+        DefineSimpleConfig(res, Track.Mantra, "Mantra", "真言", 100, MNK.AID.Mantra, 15);
+        DefineSimpleConfig(res, Track.RiddleOfEarth, "RiddleOfEarth", "金刚极意", 150, MNK.AID.RiddleOfEarth, 10); // note: secondary effect is 15s hot
 
-        res.Define(Track.Thunderclap).As<DashStrategy>("Thunderclap", "Dash", 20)
-            .AddOption(DashStrategy.None, "No use")
-            .AddOption(DashStrategy.GapClose, "Use as gapcloser if outside melee range; uses all charges if needed", 30, 0, ActionTargets.Party | ActionTargets.Hostile, 35)
-            .AddOption(DashStrategy.GapCloseHold1, "Use as gapcloser if outside melee range; holds 1 charge for manual usage", 30, 0, ActionTargets.Party | ActionTargets.Hostile, 35)
-            .AddOption(DashStrategy.GapCloseHold2, "Use as gapcloser if outside melee range; holds 2 charges for manual usage", 30, 0, ActionTargets.Party | ActionTargets.Hostile, 84)
+        res.Define(Track.Thunderclap).As<DashStrategy>("Thunderclap", "突进", 20)
+            .AddOption(DashStrategy.None, "禁用")
+            .AddOption(DashStrategy.GapClose, "超出近战范围时用于接近，必要时用光充能", 30, 0, ActionTargets.Party | ActionTargets.Hostile, 35)
+            .AddOption(DashStrategy.GapCloseHold1, "超出近战范围时用于接近，保留 1 层充能供手动使用", 30, 0, ActionTargets.Party | ActionTargets.Hostile, 35)
+            .AddOption(DashStrategy.GapCloseHold2, "超出近战范围时用于接近，保留 2 层充能供手动使用", 30, 0, ActionTargets.Party | ActionTargets.Hostile, 84)
             .AddAssociatedActions(MNK.AID.Thunderclap);
 
         return res;

@@ -19,87 +19,87 @@ public sealed class AkechiMCH(RotationModuleManager manager, Actor player) : Ake
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Akechi MCH", "Standard Rotation Module", "Standard rotation (Akechi)|DPS", "Akechi", RotationModuleQuality.Basic, BitMask.Build((int)Class.MCH), 100);
+        var res = new RotationModuleDefinition("Akechi MCH", "标准循环模块", "标准循环 (Akechi)|DPS", "Akechi", RotationModuleQuality.Basic, BitMask.Build((int)Class.MCH), 100);
 
         res.DefineTargeting();
         res.DefineHold();
         res.DefinePotion(ActionDefinitions.IDPotionDex);
 
-        res.Define(Track.AOE).As<AOEStrategy>("ST/AOE", "Single-Target & AoE Rotations", 300)
-            .AddOption(AOEStrategy.AutoFinish, "Automatically select best rotation based on targets nearby - finishes current combo if possible")
-            .AddOption(AOEStrategy.AutoBreak, "Automatically select best rotation based on targets nearby - will break current combo if in one")
-            .AddOption(AOEStrategy.ForceST, "Force Single-Target rotation, regardless of targets nearby")
-            .AddOption(AOEStrategy.ForceAOEFinish, "Force AoE rotation, regardless of targets nearby - finishes current combo if possible")
-            .AddOption(AOEStrategy.ForceAOEBreak, "Force AoE rotation, regardless of targets nearby - will break current combo if in one")
+        res.Define(Track.AOE).As<AOEStrategy>("ST/AOE", "单体与 AOE 循环", 300)
+            .AddOption(AOEStrategy.AutoFinish, "根据附近目标自动选择最佳循环，尽可能打完当前连击")
+            .AddOption(AOEStrategy.AutoBreak, "根据附近目标自动选择最佳循环，必要时打断当前连击")
+            .AddOption(AOEStrategy.ForceST, "无视目标数量，强制使用单体循环")
+            .AddOption(AOEStrategy.ForceAOEFinish, "无视目标数量，强制使用 AOE 循环，尽可能打完当前连击")
+            .AddOption(AOEStrategy.ForceAOEBreak, "无视目标数量，强制使用 AOE 循环，必要时打断当前连击")
             .AddAssociatedActions(
                 AID.SplitShot, AID.SlugShot, AID.CleanShot,
                 AID.HeatedSplitShot, AID.HeatedSlugShot, AID.HeatedCleanShot,
                 AID.SpreadShot, AID.Scattergun);
 
-        res.Define(Track.Opener).As<OpenerOption>("Opener", "Opener", 199)
-            .AddOption(OpenerOption.AirAnchor, "Use Hot Shot / Air Anchor as first tool in opener", minLevel: 4)
-            .AddOption(OpenerOption.Drill, "Use Drill as first tool in opener", minLevel: 58)
-            .AddOption(OpenerOption.ChainSaw, "Use Chain Saw as first tool in opener", minLevel: 90);
+        res.Define(Track.Opener).As<OpenerOption>("Opener", "开场", 199)
+            .AddOption(OpenerOption.AirAnchor, "开场第一个工具技能使用热弹或空气锚", minLevel: 4)
+            .AddOption(OpenerOption.Drill, "开场第一个工具技能使用钻头", minLevel: 58)
+            .AddOption(OpenerOption.ChainSaw, "开场第一个工具技能使用回转飞锯", minLevel: 90);
 
-        res.Define(Track.Heat).As<HeatOption>("Heat Option", "Heat", 198)
-            .AddOption(HeatOption.Automatic, "Automatically use Heat Blast or Auto-Crossbow based on targets nearby")
-            .AddOption(HeatOption.OnlyHeatBlast, "Only use Heat Blast, regardless of targets", 0, 0, ActionTargets.Hostile, 35)
-            .AddOption(HeatOption.OnlyAutoCrossbow, "Only use Auto Crossbow, regardless of targets", 0, 0, ActionTargets.Hostile, 52)
+        res.Define(Track.Heat).As<HeatOption>("Heat Option", "热量量谱", 198)
+            .AddOption(HeatOption.Automatic, "根据附近目标自动选择热冲击或自动弩")
+            .AddOption(HeatOption.OnlyHeatBlast, "无视目标数量，只使用热冲击", 0, 0, ActionTargets.Hostile, 35)
+            .AddOption(HeatOption.OnlyAutoCrossbow, "无视目标数量，仅使用自动弩", 0, 0, ActionTargets.Hostile, 52)
             .AddAssociatedActions(AID.HeatBlast, AID.AutoCrossbow, AID.BlazingShot);
 
-        res.Define(Track.Battery).As<BatteryStrategy>("Battery", "", 189)
-            .AddOption(BatteryStrategy.Automatic, "Use Battery actions when optimal")
-            .AddOption(BatteryStrategy.Fifty, "Use Battery actions ASAP when 50+ Battery Gauge is available", minLevel: 40)
-            .AddOption(BatteryStrategy.Hundred, "Use Battery actions ASAP when 100 Battery Gauge is available", minLevel: 40)
-            .AddOption(BatteryStrategy.RaidBuffs, "Use Battery actions ASAP when raid buffs are active", minLevel: 40)
-            .AddOption(BatteryStrategy.End, "Ends Battery action ASAP with Overdrive (assuming it's currently active)", minLevel: 40)
-            .AddOption(BatteryStrategy.Delay, "Delay use of Battery actions", minLevel: 40)
+        res.Define(Track.Battery).As<BatteryStrategy>("Battery", "电能量谱", 189)
+            .AddOption(BatteryStrategy.Automatic, "在最佳时机使用电能量谱技能")
+            .AddOption(BatteryStrategy.Fifty, "电能量谱达到 50 时尽快使用对应技能", minLevel: 40)
+            .AddOption(BatteryStrategy.Hundred, "电能量谱达到 100 时尽快使用对应技能", minLevel: 40)
+            .AddOption(BatteryStrategy.RaidBuffs, "在团辅期间尽快使用电能量谱技能", minLevel: 40)
+            .AddOption(BatteryStrategy.End, "电能量谱技能处于生效状态时，尽快用超档引爆", minLevel: 40)
+            .AddOption(BatteryStrategy.Delay, "暂缓使用电能量谱技能", minLevel: 40)
             .AddAssociatedActions(AID.RookAutoturret, AID.RookOverdrive, AID.AutomatonQueen, AID.QueenOverdrive);
 
-        res.Define(Track.Reassemble).As<ReassembleStrategy>("Reassemble", "R.semble", 184)
-            .AddOption(ReassembleStrategy.Automatic, "Use Reassemble when optimal")
-            .AddOption(ReassembleStrategy.Any, "Use Reassemble when any tool is available; uses both charges")
-            .AddOption(ReassembleStrategy.HoldOne, "Use Reassemble when any tool is available; holds one charge for manual usage")
-            .AddOption(ReassembleStrategy.Force, "Force use of Reassemble, regardless of weaving", 55, 5, ActionTargets.Self, 10)
-            .AddOption(ReassembleStrategy.ForceWeave, "Force use of Reassemble in next possible weave window", 55, 5, ActionTargets.Self, 10)
-            .AddOption(ReassembleStrategy.Delay, "Delay use of Reassemble", minLevel: 10)
+        res.Define(Track.Reassemble).As<ReassembleStrategy>("Reassemble", "整备", 184)
+            .AddOption(ReassembleStrategy.Automatic, "在最佳时机使用整备")
+            .AddOption(ReassembleStrategy.Any, "有工具技能可用时使用整备，可用完两层充能")
+            .AddOption(ReassembleStrategy.HoldOne, "有工具技能可用时使用整备，保留 1 层供手动使用")
+            .AddOption(ReassembleStrategy.Force, "强制使用整备，无视插入时机", 55, 5, ActionTargets.Self, 10)
+            .AddOption(ReassembleStrategy.ForceWeave, "在下一次可插能力技时强制使用整备", 55, 5, ActionTargets.Self, 10)
+            .AddOption(ReassembleStrategy.Delay, "暂缓使用整备", minLevel: 10)
             .AddAssociatedActions(AID.Reassemble);
 
-        res.Define(Track.Hypercharge).As<HyperchargeStrategy>("Hypercharge", "H.charge", 190)
-            .AddOption(HyperchargeStrategy.Automatic, "Use Hypercharge when optimal")
-            .AddOption(HyperchargeStrategy.ASAP, "Use Hypercharge ASAP (if any Heat Gauge is available)", 0, 10, ActionTargets.Self, 30)
-            .AddOption(HyperchargeStrategy.Full, "Use Hypercharge when Heat Gauge is full (or about to be)", 0, 10, ActionTargets.Self, 30)
-            .AddOption(HyperchargeStrategy.Delay, "Delay use of Hypercharge", minLevel: 30)
+        res.Define(Track.Hypercharge).As<HyperchargeStrategy>("Hypercharge", "超荷", 190)
+            .AddOption(HyperchargeStrategy.Automatic, "在最佳时机使用超荷")
+            .AddOption(HyperchargeStrategy.ASAP, "热量足够时尽快使用超荷", 0, 10, ActionTargets.Self, 30)
+            .AddOption(HyperchargeStrategy.Full, "热量已满或即将溢出时使用超荷", 0, 10, ActionTargets.Self, 30)
+            .AddOption(HyperchargeStrategy.Delay, "暂缓使用超荷", minLevel: 30)
             .AddAssociatedActions(AID.Hypercharge);
 
-        res.Define(Track.Drill).As<DrillStrategy>("Drill", "", 179)
-            .AddOption(DrillStrategy.Automatic, "Automatically use Drill or Bioblaster based on targets nearby; uses both charges")
-            .AddOption(DrillStrategy.OnlyDrill, "Only use Drill, regardless of targets", minLevel: 58)
-            .AddOption(DrillStrategy.OnlyBioblaster, "Only use Bioblaster, regardless of targets", minLevel: 72)
-            .AddOption(DrillStrategy.ForceDrill, "Force use of Drill", 20, 0, ActionTargets.Hostile, 58)
-            .AddOption(DrillStrategy.ForceBioblaster, "Force use of Bioblaster", 20, 15, ActionTargets.Hostile, 72)
-            .AddOption(DrillStrategy.Delay, "Delay use of Drill", minLevel: 58)
+        res.Define(Track.Drill).As<DrillStrategy>("Drill", "钻头", 179)
+            .AddOption(DrillStrategy.Automatic, "根据附近目标选择钻头或毒菌冲击，用完两层充能")
+            .AddOption(DrillStrategy.OnlyDrill, "无视目标数量，只使用钻头", minLevel: 58)
+            .AddOption(DrillStrategy.OnlyBioblaster, "无视目标数量，仅使用毒菌冲击", minLevel: 72)
+            .AddOption(DrillStrategy.ForceDrill, "强制使用钻头", 20, 0, ActionTargets.Hostile, 58)
+            .AddOption(DrillStrategy.ForceBioblaster, "强制使用毒菌冲击", 20, 15, ActionTargets.Hostile, 72)
+            .AddOption(DrillStrategy.Delay, "暂缓使用钻头", minLevel: 58)
             .AddAssociatedActions(AID.Drill, AID.Bioblaster);
 
-        res.Define(Track.Wildfire).As<WildfireStrategy>("Wildfire", "W.fire", 183)
-            .AddOption(WildfireStrategy.Automatic, "Use Wildfire when optimal")
-            .AddOption(WildfireStrategy.AlignWithBurst, "Use when optimal; attempts to keep it aligned with burst windows")
-            .AddOption(WildfireStrategy.Force, "Force use of Wildfire, regardless of weaving", 120, 10, ActionTargets.Hostile, 45)
-            .AddOption(WildfireStrategy.ForceWeave, "Force use of Wildfire in next possible weave window", 120, 10, ActionTargets.Hostile, 45)
-            .AddOption(WildfireStrategy.End, "End Wildfire early with Detonator", 0, 0, ActionTargets.Hostile, 45)
-            .AddOption(WildfireStrategy.Delay, "Delay use of Wildfire", minLevel: 45)
+        res.Define(Track.Wildfire).As<WildfireStrategy>("Wildfire", "野火", 183)
+            .AddOption(WildfireStrategy.Automatic, "在最佳时机使用野火")
+            .AddOption(WildfireStrategy.AlignWithBurst, "在最佳时机使用，尽可能对齐爆发")
+            .AddOption(WildfireStrategy.Force, "强制使用野火，无视插入时机", 120, 10, ActionTargets.Hostile, 45)
+            .AddOption(WildfireStrategy.ForceWeave, "在下一次可插能力技时强制使用野火", 120, 10, ActionTargets.Hostile, 45)
+            .AddOption(WildfireStrategy.End, "提前引爆野火", 0, 0, ActionTargets.Hostile, 45)
+            .AddOption(WildfireStrategy.Delay, "暂缓使用野火", minLevel: 45)
             .AddAssociatedActions(AID.Wildfire, AID.Detonator);
 
-        res.DefineOGCD(Track.BarrelStabilizer, AID.BarrelStabilizer, "Barrel Stabilizer", "B.Stab.", 185, 120, 30, ActionTargets.Self, 66).AddAssociatedActions(AID.BarrelStabilizer);
-        res.DefineGCD(Track.AirAnchor, AID.AirAnchor, "Air Anchor", "A.Anchor", 180, 40, 0, ActionTargets.Hostile, 76).AddAssociatedActions(AID.AirAnchor);
-        res.DefineGCD(Track.ChainSaw, AID.ChainSaw, "ChainSaw", "C.saw", 178, 60, 30, ActionTargets.Hostile, 90).AddAssociatedActions(AID.ChainSaw);
-        res.DefineOGCD(Track.GaussRound, AID.GaussRound, "Gauss Round", "G.Round", 145, 30, 0, ActionTargets.Hostile, 15, 91).AddAssociatedActions(AID.GaussRound);
-        res.DefineOGCD(Track.DoubleCheck, AID.DoubleCheck, "Double Check", "D.Check", 144, 30, 0, ActionTargets.Hostile, 92).AddAssociatedActions(AID.DoubleCheck);
-        res.DefineOGCD(Track.Ricochet, AID.Ricochet, "Ricochet", "", 141, 30, 0, ActionTargets.Hostile, 50, 91).AddAssociatedActions(AID.Ricochet);
-        res.DefineOGCD(Track.Checkmate, AID.Checkmate, "Checkmate", "C.mate", 140, 30, 0, ActionTargets.Hostile, 92).AddAssociatedActions(AID.Checkmate);
+        res.DefineOGCD(Track.BarrelStabilizer, AID.BarrelStabilizer, "Barrel Stabilizer", "枪管加热", 185, 120, 30, ActionTargets.Self, 66).AddAssociatedActions(AID.BarrelStabilizer);
+        res.DefineGCD(Track.AirAnchor, AID.AirAnchor, "Air Anchor", "空气锚", 180, 40, 0, ActionTargets.Hostile, 76).AddAssociatedActions(AID.AirAnchor);
+        res.DefineGCD(Track.ChainSaw, AID.ChainSaw, "ChainSaw", "回转飞锯", 178, 60, 30, ActionTargets.Hostile, 90).AddAssociatedActions(AID.ChainSaw);
+        res.DefineOGCD(Track.GaussRound, AID.GaussRound, "Gauss Round", "虹吸弹", 145, 30, 0, ActionTargets.Hostile, 15, 91).AddAssociatedActions(AID.GaussRound);
+        res.DefineOGCD(Track.DoubleCheck, AID.DoubleCheck, "Double Check", "双将", 144, 30, 0, ActionTargets.Hostile, 92).AddAssociatedActions(AID.DoubleCheck);
+        res.DefineOGCD(Track.Ricochet, AID.Ricochet, "Ricochet", "弹射", 141, 30, 0, ActionTargets.Hostile, 50, 91).AddAssociatedActions(AID.Ricochet);
+        res.DefineOGCD(Track.Checkmate, AID.Checkmate, "Checkmate", "将死", 140, 30, 0, ActionTargets.Hostile, 92).AddAssociatedActions(AID.Checkmate);
         res.DefineAllow(Track.Flamethrower, AID.Flamethrower, "Flamethrower", "F.thrower", -1, 60, 0, ActionTargets.Self, 70).AddAssociatedActions(AID.Flamethrower);
-        res.DefineGCD(Track.Excavator, AID.Excavator, "Excavator", "Excav.", 177, 0, 0, ActionTargets.Hostile, 96).AddAssociatedActions(AID.Excavator);
-        res.DefineGCD(Track.FullMetalField, AID.FullMetalField, "Full Metal Field", "FM.Field", 176, 0, 0, ActionTargets.Hostile, 100).AddAssociatedActions(AID.FullMetalField);
+        res.DefineGCD(Track.Excavator, AID.Excavator, "Excavator", "掘地飞轮", 177, 0, 0, ActionTargets.Hostile, 96).AddAssociatedActions(AID.Excavator);
+        res.DefineGCD(Track.FullMetalField, AID.FullMetalField, "Full Metal Field", "全金属爆发", 176, 0, 0, ActionTargets.Hostile, 100).AddAssociatedActions(AID.FullMetalField);
 
         return res;
     }

@@ -4,39 +4,39 @@ public class VariantAI(RotationModuleManager manager, Actor player) : AIBase<Var
 {
     public struct Strategy
     {
-        [Track("Variant Rampart", Actions = [ClassShared.AID.VariantRampart1, ClassShared.AID.VariantRampart2, ClassShared.AID.VariantRampart3])]
+        [Track("多变铁壁", Actions = [ClassShared.AID.VariantRampart1, ClassShared.AID.VariantRampart2, ClassShared.AID.VariantRampart3])]
         public Track<RampartStrategy> Rampart;
-        [Track("Variant Cure", Actions = [ClassShared.AID.VariantCure1, ClassShared.AID.VariantCure2, ClassShared.AID.VariantCure3])]
+        [Track("多变治疗", Actions = [ClassShared.AID.VariantCure1, ClassShared.AID.VariantCure2, ClassShared.AID.VariantCure3])]
         public Track<CureStrategy> Cure;
-        [Track("Variant Ultimatum", Actions = [ClassShared.AID.VariantUltimatum])]
+        [Track("多变最后通牒", Actions = [ClassShared.AID.VariantUltimatum])]
         public Track<EnabledByDefault> Ultimatum;
-        [Track("Variant Spirit Dart", Actions = [ClassShared.AID.VariantSpiritDart1, ClassShared.AID.VariantSpiritDart2, ClassShared.AID.VariantSpiritDart3])]
+        [Track("多变精神镖", Actions = [ClassShared.AID.VariantSpiritDart1, ClassShared.AID.VariantSpiritDart2, ClassShared.AID.VariantSpiritDart3])]
         public Track<EnabledByDefault> SpiritDart;
-        [Track("Variant Eagle Eye Shot", Actions = [ClassShared.AID.VariantEagleEyeShot])]
+        [Track("多变锐眼追击", Actions = [ClassShared.AID.VariantEagleEyeShot])]
         public Track<EnabledByDefault> EagleEye;
     }
 
     public enum RampartStrategy
     {
-        [Option("Use on cooldown (for shield)")]
+        [Option("冷却结束后使用（用于护盾）")]
         PermaShield,
-        [Option("Use if buff is about to expire")]
+        [Option("增益即将结束时使用")]
         PermaBuff,
-        [Option("Do not automatically use")]
+        [Option("禁用自动使用")]
         Disabled
     }
 
     public enum CureStrategy
     {
-        [Option("Use at half HP or lower")]
+        [Option("HP 不超过一半时使用")]
         Enabled,
-        [Option("Don't use")]
+        [Option("禁用")]
         Disabled,
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Variant AI", "Variant dungeon utilities", "AI (xan)", "xan", RotationModuleQuality.Basic, new(~0ul), MaxLevel: 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("多变迷宫 AI", "多变迷宫辅助功能", "AI (xan)", "xan", RotationModuleQuality.Basic, new(~0ul), MaxLevel: 100).WithStrategies<Strategy>();
     }
 
     public override void Execute(in Strategy strategy, Actor? primaryTarget, float estimatedAnimLockDelay, bool isMoving)

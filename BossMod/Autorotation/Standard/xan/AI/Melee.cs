@@ -6,15 +6,15 @@ public sealed class MeleeAI(RotationModuleManager manager, Actor player) : AIBas
 {
     public struct Strategy
     {
-        [Track("Second Wind", InternalName = "Second Wind", Action = ClassShared.AID.SecondWind)]
+        [Track("内丹", InternalName = "Second Wind", Action = ClassShared.AID.SecondWind)]
         public Track<EnabledByDefault> SecondWind;
-        [Track(Action = ClassShared.AID.Bloodbath)]
+        [Track("浴血", Action = ClassShared.AID.Bloodbath)]
         public Track<EnabledByDefault> Bloodbath;
         [Track(Action = ClassShared.AID.LegSweep)]
         public Track<EnabledByDefault> Stun;
-        [Track("Feint", InternalName = "Feint", Action = ClassShared.AID.Feint)]
+        [Track("牵制", InternalName = "Feint", Action = ClassShared.AID.Feint)]
         public Track<DisabledByDefault> Feint;
-        [Track("Limit Break", InternalName = "Limit Break", Actions = [ClassShared.AID.Braver, ClassShared.AID.Bladedance])]
+        [Track("LB", InternalName = "Limit Break", Actions = [ClassShared.AID.Braver, ClassShared.AID.Bladedance])]
         public Track<EnabledByDefault> LimitBreak;
 
         [Track(Actions = [BossMod.MNK.AID.Thunderclap, BossMod.DRG.AID.WingedGlide, BossMod.NIN.AID.Shukuchi, BossMod.SAM.AID.HissatsuGyoten, BossMod.RPR.AID.HellsIngress, BossMod.VPR.AID.Slither])]
@@ -23,7 +23,7 @@ public sealed class MeleeAI(RotationModuleManager manager, Actor player) : AIBas
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Melee DPS AI", "Utilities for melee", "AI (xan)", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.PGL, Class.MNK, Class.LNC, Class.DRG, Class.ROG, Class.NIN, Class.SAM, Class.RPR, Class.VPR), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("近战 DPS AI", "近战辅助功能", "AI (xan)", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.PGL, Class.MNK, Class.LNC, Class.DRG, Class.ROG, Class.NIN, Class.SAM, Class.RPR, Class.VPR), 100).WithStrategies<Strategy>();
     }
 
     public override void Execute(in Strategy strategy, Actor? primaryTarget, float estimatedAnimLockDelay, bool isMoving)

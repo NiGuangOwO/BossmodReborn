@@ -401,7 +401,7 @@ public sealed class ReplayParserLog : IDisposable
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
-                    Service.Log($"Replay {path} could not be fully read after {curOp} entries ({ex.Message}); returning partial replay");
+                    Service.Log($"回放 {path} 读取到第 {curOp} 条记录后中断（{ex.Message}），已返回成功读取的部分");
                 }
                 return cancel.IsCancellationRequested ? new() : builder.Finish();
             }

@@ -134,7 +134,7 @@ sealed unsafe class DebugQuests
         var target = TargetSystem.Instance()->GetTargetObject();
         using (ImRaii.Disabled(target == null))
         {
-            if (ImGui.Button("Compare..."))
+            if (ImGui.Button("比较…"))
             {
                 CompareLogic(target->BaseId);
             }

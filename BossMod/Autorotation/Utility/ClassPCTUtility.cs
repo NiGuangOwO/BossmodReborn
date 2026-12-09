@@ -9,14 +9,14 @@ public sealed class ClassPCTUtility(RotationModuleManager manager, Actor player)
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Utility: PCT", "Cooldown Planner support for Utility Actions.\nNOTE: This is NOT a rotation preset! All Utility modules are STRICTLY for cooldown-planning usage.", "Utility for planner", "Akechi", RotationModuleQuality.Good, BitMask.Build((int)Class.PCT), 100);
+        var res = new RotationModuleDefinition("辅助技能：PCT", "为冷却规划提供辅助技能。仅可用于规划。", "冷却规划辅助", "Akechi", RotationModuleQuality.Good, BitMask.Build((int)Class.PCT), 100);
         DefineShared(res, IDLimitBreak3);
 
-        res.Define(Track.TemperaCoat).As<TemperaCoatOption>("Tempera Coat", "T.Coat", 600)
-            .AddOption(TemperaCoatOption.None, "Do not use automatically")
-            .AddOption(TemperaCoatOption.CoatOnly, "Use Tempera Coat only; ignores Tempera Grassa (if available)", 60, 10, ActionTargets.Self, 10)
-            .AddOption(TemperaCoatOption.CoatGrassaASAP, "Use Tempera Coat + Tempera Grassa ASAP, regardless of casting & weaving", 90, 10, ActionTargets.Self, 88)
-            .AddOption(TemperaCoatOption.CoatGrassaWhenever, "Use Tempera Coat + Tempera Grassa when weaving or not casting", 90, 10, ActionTargets.Self, 88)
+        res.Define(Track.TemperaCoat).As<TemperaCoatOption>("Tempera Coat", "坦培拉涂层", 600)
+            .AddOption(TemperaCoatOption.None, "禁用自动使用")
+            .AddOption(TemperaCoatOption.CoatOnly, "只使用坦培拉涂层，即使油性坦培拉涂层可用", 60, 10, ActionTargets.Self, 10)
+            .AddOption(TemperaCoatOption.CoatGrassaASAP, "尽快使用坦培拉涂层和油性坦培拉涂层，无视读条和插入时机", 90, 10, ActionTargets.Self, 88)
+            .AddOption(TemperaCoatOption.CoatGrassaWhenever, "可插入能力技或未咏唱时使用坦培拉涂层和油性坦培拉涂层", 90, 10, ActionTargets.Self, 88)
             .AddAssociatedActions(PCT.AID.TemperaCoat, PCT.AID.TemperaGrassa);
 
         return res;

@@ -7,38 +7,38 @@ public sealed class ClassBLUUtility(RotationModuleManager manager, Actor player)
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Utility: BLU", "Planner support for utility actions\nNOTE: There are a lot of Utility actions for Blue Mage.\nFor better accessibility:\n  1. Select 'Column Visibility' tab\n  2. Choose which skills you would like to keep visible or invisible", "Utility for planner", "Akechi", RotationModuleQuality.Basic, BitMask.Build((int)Class.BLU), 80);
+        var res = new RotationModuleDefinition("辅助技能：BLU", "为冷却规划提供辅助技能。青魔法师技能较多，可在“列可见性”中选择要显示的技能。", "冷却规划辅助", "Akechi", RotationModuleQuality.Basic, BitMask.Build((int)Class.BLU), 80);
         DefineShared(res, IDLimitBreak3);
 
-        DefineSimpleConfig(res, Track.Bristle, "Bristle", "Bristle", 100, BLU.AID.Bristle, 30);
-        DefineSimpleConfig(res, Track.WhiteWind, "White Wind", "W.Wind", 100, BLU.AID.WhiteWind);
-        DefineSimpleConfig(res, Track.IceSpikes, "Ice Spikes", "I.Spikes", 50, BLU.AID.IceSpikes, 15);
-        DefineSimpleConfig(res, Track.OffGuard, "Off Guard", "OffG.", 25, BLU.AID.OffGuard, 15);
-        DefineSimpleConfig(res, Track.Transfusion, "Transfusion", "Transf.", 10, BLU.AID.Transfusion);
-        DefineSimpleConfig(res, Track.Diamondback, "Diamondback", "D.back", 100, BLU.AID.Diamondback, 10);
-        DefineSimpleConfig(res, Track.MightyGuard, "Mighty Guard", "MightyG.", 10, BLU.AID.MightyGuard);
-        DefineSimpleConfig(res, Track.ToadOil, "Toad Oil", "T.Oil", 10, BLU.AID.ToadOil, 180);
-        DefineSimpleConfig(res, Track.MoonFlute, "Moon Flute", "MoonFlute", 100, BLU.AID.MoonFlute, 15);
-        DefineSimpleConfig(res, Track.PeculiarLight, "Peculiar Light", "P.Light", 25, BLU.AID.PeculiarLight, 15);
-        DefineSimpleConfig(res, Track.VeilOfTheWhorl, "Veil Of The Whorl", "V.Whorl", 100, BLU.AID.VeilOfTheWhorl, 30);
-        DefineSimpleConfig(res, Track.EerieSoundwave, "Eerie Soundwave", "Soundwave", 100, BLU.AID.EerieSoundwave);
-        DefineSimpleConfig(res, Track.PomCure, "Pom Cure", "PomCure", 100, BLU.AID.PomCure);
-        DefineSimpleConfig(res, Track.Gobskin, "Gobskin", "Gobskin", 100, BLU.AID.Gobskin, 30);
-        DefineSimpleConfig(res, Track.Avail, "Avail", "Avail", 100, BLU.AID.Avail, 12);
-        DefineSimpleConfig(res, Track.FrogLegs, "Frog Legs", "F.Legs", 10, BLU.AID.FrogLegs);
-        DefineSimpleConfig(res, Track.Whistle, "Whistle", "Whistle", 100, BLU.AID.Whistle, 30);
-        DefineSimpleConfig(res, Track.Cactguard, "Cactguard", "CactG.", 100, BLU.AID.Cactguard, 6);
-        DefineSimpleConfig(res, Track.AngelWhisper, "Angel Whisper", "A.Whisper", 100, BLU.AID.AngelWhisper);
-        DefineSimpleConfig(res, Track.Exuviation, "Exuviation", "Exuvi", 100, BLU.AID.Exuviation);
-        DefineSimpleConfig(res, Track.ColdFog, "Cold Fog", "C.Fog", 50, BLU.AID.ColdFog, 5);
-        DefineSimpleConfig(res, Track.Stotram, "Stotram (Heal)", "Stotram", 100, BLU.AID.StotramHeal);
-        DefineSimpleConfig(res, Track.AngelsSnack, "Angels Snack", "A.Snack", 100, BLU.AID.AngelsSnack, 15);
-        DefineSimpleConfig(res, Track.ChelonianGate, "Chelonian Gate", "C.Gate", 100, BLU.AID.ChelonianGate, 10);
-        DefineSimpleConfig(res, Track.BasicInstinct, "Basic Instinct", "Instinct", 10, BLU.AID.BasicInstinct);
-        DefineSimpleConfig(res, Track.DragonForce, "Dragon Force", "D.Force", 100, BLU.AID.DragonForce, 15);
-        DefineSimpleConfig(res, Track.Schiltron, "Schiltron", "Schilt", 100, BLU.AID.Schiltron, 15);
-        DefineSimpleConfig(res, Track.Rehydration, "Rehydration", "Rehyd.", 100, BLU.AID.Rehydration);
-        DefineSimpleConfig(res, Track.ForceField, "Force Field", "F.Field", 100, BLU.AID.ForceField, 10);
+        DefineSimpleConfig(res, Track.Bristle, "Bristle", "怒发冲冠", 100, BLU.AID.Bristle, 30);
+        DefineSimpleConfig(res, Track.WhiteWind, "White Wind", "白风", 100, BLU.AID.WhiteWind);
+        DefineSimpleConfig(res, Track.IceSpikes, "Ice Spikes", "冰棘屏障", 50, BLU.AID.IceSpikes, 15);
+        DefineSimpleConfig(res, Track.OffGuard, "Off Guard", "破防", 25, BLU.AID.OffGuard, 15);
+        DefineSimpleConfig(res, Track.Transfusion, "Transfusion", "融合", 10, BLU.AID.Transfusion);
+        DefineSimpleConfig(res, Track.Diamondback, "Diamondback", "超硬化", 100, BLU.AID.Diamondback, 10);
+        DefineSimpleConfig(res, Track.MightyGuard, "Mighty Guard", "强力守护", 10, BLU.AID.MightyGuard);
+        DefineSimpleConfig(res, Track.ToadOil, "Toad Oil", "油性分泌物", 10, BLU.AID.ToadOil, 180);
+        DefineSimpleConfig(res, Track.MoonFlute, "Moon Flute", "月之笛", 100, BLU.AID.MoonFlute, 15);
+        DefineSimpleConfig(res, Track.PeculiarLight, "Peculiar Light", "惊奇光", 25, BLU.AID.PeculiarLight, 15);
+        DefineSimpleConfig(res, Track.VeilOfTheWhorl, "Veil Of The Whorl", "水神的面纱", 100, BLU.AID.VeilOfTheWhorl, 30);
+        DefineSimpleConfig(res, Track.EerieSoundwave, "Eerie Soundwave", "怪音波", 100, BLU.AID.EerieSoundwave);
+        DefineSimpleConfig(res, Track.PomCure, "Pom Cure", "绒绒治疗", 100, BLU.AID.PomCure);
+        DefineSimpleConfig(res, Track.Gobskin, "Gobskin", "哥布防御", 100, BLU.AID.Gobskin, 30);
+        DefineSimpleConfig(res, Track.Avail, "Avail", "防御指示", 100, BLU.AID.Avail, 12);
+        DefineSimpleConfig(res, Track.FrogLegs, "Frog Legs", "蛙腿", 10, BLU.AID.FrogLegs);
+        DefineSimpleConfig(res, Track.Whistle, "Whistle", "口笛", 100, BLU.AID.Whistle, 30);
+        DefineSimpleConfig(res, Track.Cactguard, "Cactguard", "仙人盾", 100, BLU.AID.Cactguard, 6);
+        DefineSimpleConfig(res, Track.AngelWhisper, "Angel Whisper", "天使低语", 100, BLU.AID.AngelWhisper);
+        DefineSimpleConfig(res, Track.Exuviation, "Exuviation", "蜕皮", 100, BLU.AID.Exuviation);
+        DefineSimpleConfig(res, Track.ColdFog, "Cold Fog", "彻骨雾寒", 50, BLU.AID.ColdFog, 5);
+        DefineSimpleConfig(res, Track.Stotram, "Stotram (Heal)", "赞歌", 100, BLU.AID.StotramHeal);
+        DefineSimpleConfig(res, Track.AngelsSnack, "Angels Snack", "天使的点心", 100, BLU.AID.AngelsSnack, 15);
+        DefineSimpleConfig(res, Track.ChelonianGate, "Chelonian Gate", "玄结界", 100, BLU.AID.ChelonianGate, 10);
+        DefineSimpleConfig(res, Track.BasicInstinct, "Basic Instinct", "斗争本能", 10, BLU.AID.BasicInstinct);
+        DefineSimpleConfig(res, Track.DragonForce, "Dragon Force", "龙之力", 100, BLU.AID.DragonForce, 15);
+        DefineSimpleConfig(res, Track.Schiltron, "Schiltron", "刺阵", 100, BLU.AID.Schiltron, 15);
+        DefineSimpleConfig(res, Track.Rehydration, "Rehydration", "补水", 100, BLU.AID.Rehydration);
+        DefineSimpleConfig(res, Track.ForceField, "Force Field", "力场", 100, BLU.AID.ForceField, 10);
 
         return res;
     }

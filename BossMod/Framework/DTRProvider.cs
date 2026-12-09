@@ -31,7 +31,7 @@ internal sealed class DTRProvider : IDisposable
         _ai = ai;
 
         _autorotationEntry.OnClick = _ => _wantOpenPopup = true;
-        _aiEntry.Tooltip = "Click to turn automovement on or off";
+        _aiEntry.Tooltip = "点击切换自动移动开关";
         _aiEntry.OnClick = _ => AIControls.SetEnabled(_ai, _ai.Beh == null);
     }
 
@@ -52,7 +52,7 @@ internal sealed class DTRProvider : IDisposable
         }
         if (show)
         {
-            var (icon, name) = _mgr.Preset == null ? (BitmapFontIcon.SwordSheathed, "Idle") : _mgr.Preset == RotationModuleManager.ForceDisable ? (BitmapFontIcon.SwordSheathed, "Disabled") : (BitmapFontIcon.SwordUnsheathed, _mgr.Preset.Name);
+            var (icon, name) = _mgr.Preset == null ? (BitmapFontIcon.SwordSheathed, "空闲") : _mgr.Preset == RotationModuleManager.ForceDisable ? (BitmapFontIcon.SwordSheathed, "已禁用") : (BitmapFontIcon.SwordUnsheathed, _mgr.Preset.Name);
             if (!_autoInitialized || dtrMode != _lastDtrMode || icon != _lastAutoIcon || name != _lastAutoName)
             {
                 Payload prefix = dtrMode == AutorotationConfig.DtrStatus.TextOnly ? new TextPayload("bmr: ") : new IconPayload(icon);

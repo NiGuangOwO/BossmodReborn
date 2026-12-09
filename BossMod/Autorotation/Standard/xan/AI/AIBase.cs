@@ -22,11 +22,11 @@ public abstract class AIBase<TValues>(RotationModuleManager manager, Actor playe
 
 public enum HintedStrategy
 {
-    [Option("Don't use")]
+    [Option("禁用")]
     Disabled,
-    [Option("Use if the current module suggests it")]
+    [Option("当前模块建议时使用")]
     HintOnly,
-    [Option("Always use on applicable targets")]
+    [Option("始终对符合条件的目标使用")]
     Enabled
 }
 

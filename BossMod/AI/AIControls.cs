@@ -17,30 +17,30 @@ internal static class AIControls
     {
         if (ai.Beh == null)
         {
-            return ("Off", null);
+            return ("关闭", null);
         }
 
         if (_config.ForbidMovement)
         {
-            return ("On, movement paused", M3Severity.Warning);
+            return ("已开启，移动暂停", M3Severity.Warning);
         }
 
         if (_config.MovementMode == AIMovementMode.PositionalOnly)
         {
-            return ("On, positional only", M3Severity.Success);
+            return ("已开启，仅身位", M3Severity.Success);
         }
 
         if (ai.MasterSlot == PartyState.PlayerSlot)
         {
-            return ("On, following you", M3Severity.Success);
+            return ("已开启，跟随自己", M3Severity.Success);
         }
 
         var master = ai.WorldState.Party[ai.MasterSlot];
-        return (master != null ? $"On, following {master.Name} (slot {ai.MasterSlot + 1})" : "On", M3Severity.Success);
+        return (master != null ? $"已开启，跟随 {master.Name}（队伍位置 {ai.MasterSlot + 1}）" : "开启", M3Severity.Success);
     }
 
     public static string ShortStatus(AIManager ai)
-        => ai.Beh == null ? "Off" : _config.ForbidMovement ? "Paused" : _config.MovementMode == AIMovementMode.PositionalOnly ? "Positional" : "On";
+        => ai.Beh == null ? "关闭" : _config.ForbidMovement ? "暂停" : _config.MovementMode == AIMovementMode.PositionalOnly ? "身位" : "开启";
 
     public static void SetEnabled(AIManager ai, bool enabled)
     {
@@ -58,11 +58,11 @@ internal static class AIControls
     {
         if (slot == PartyState.PlayerSlot)
         {
-            return $"Slot {slot + 1}: You";
+            return $"队伍位置 {slot + 1}：自己";
         }
 
         var name = ws.Party[slot]?.Name;
-        return name == null ? $"Slot {slot + 1}: empty" : $"Slot {slot + 1}: {name}";
+        return name == null ? $"队伍位置 {slot + 1}：空" : $"队伍位置 {slot + 1}：{name}";
     }
 
     public static int FollowedSlot(AIConfig config)
@@ -113,8 +113,8 @@ internal static class AIControls
     public static void EnabledRow(AIManager ai, bool showStatus)
     {
         var on = ai.Beh != null;
-        var supporting = !showStatus ? null : on ? Status(ai).Text : "Turn on to start following the selected party member. Also /bmrai on, or click the entry in the server info bar.";
-        if (M3Widgets.RowSwitch("Automovement###ai_enabled", ref on, supporting))
+        var supporting = !showStatus ? null : on ? Status(ai).Text : "开启后跟随所选队员。也可使用 /bmrai on，或点击服务器信息栏中的状态。";
+        if (M3Widgets.RowSwitch("自动移动###ai_enabled", ref on, supporting))
         {
             SetEnabled(ai, on);
         }
@@ -123,7 +123,7 @@ internal static class AIControls
     public static void PresetRow(AIManager ai, string? supporting)
     {
         var (names, index) = PresetChoices(ai);
-        if (M3Widgets.RowCombo("AI autorotation preset###ai_preset", ref index, names, supporting, search: names.Count > 12))
+        if (M3Widgets.RowCombo("AI 自动循环预设###ai_preset", ref index, names, supporting, search: names.Count > 12))
         {
             SelectPreset(ai, names, index);
         }
@@ -132,7 +132,7 @@ internal static class AIControls
     public static void ClassicPresetCombo(AIManager ai)
     {
         var (names, index) = PresetChoices(ai);
-        if (ImGui.Combo("AI autorotation preset###ai_preset", ref index, [.. names], names.Count))
+        if (ImGui.Combo("AI 自动循环预设###ai_preset", ref index, [.. names], names.Count))
         {
             SelectPreset(ai, names, index);
         }
@@ -144,7 +144,7 @@ internal static class AIControls
         var current = _config.AIAutorotPresetName;
         var count = presets.Count;
         List<string> names = [with(count + 2)];
-        names.Add("None");
+        names.Add("无");
         var index = 0;
         for (var i = 0; i < count; ++i)
         {

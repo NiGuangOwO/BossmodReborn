@@ -125,7 +125,7 @@ internal static class SettingsRenderer
             return;
         }
 
-        title ??= last > 0 ? "General" : null;
+        title ??= last > 0 ? "常规" : null;
         var shown = 0;
         for (var i = 0; i <= last; ++i)
         {
@@ -245,7 +245,7 @@ internal static class SettingsRenderer
                 groups.Add(group);
             }
 
-            var rest = new NodeView.Group(sections.Length > 0 ? "Other settings" : null, FontAwesomeIcon.EllipsisH);
+            var rest = new NodeView.Group(sections.Length > 0 ? "其他设置" : null, FontAwesomeIcon.EllipsisH);
             for (var i = 0; i < len; ++i)
             {
                 if (!assigned.Contains(i) && parents[i] < 0)
@@ -398,7 +398,7 @@ internal static class SettingsRenderer
 
     private static string TransientTooltip(string tooltip)
     {
-        const string note = "Temporarily changed by another plugin (e.g. AutoDuty). Your own value is kept in the config file and restored when that plugin is done; changing it here keeps your new value.";
+        const string note = "此设置被其他插件（如 AutoDuty）临时更改。原值保存在配置文件中，并在该插件结束控制后恢复；在此修改将保存新值。";
         return tooltip.Length > 0 ? $"{tooltip}\n{note}" : note;
     }
 
@@ -449,10 +449,10 @@ internal static class SettingsRenderer
         return _defaults.TryGetValue(node.GetType(), out var defaults) ? field.Getter(defaults) : null;
     }
 
-    public static void DrawPrePullHintSetting(BossModuleRegistry.Info info, string label = "Show pre-fight hint popup for this encounter")
+    public static void DrawPrePullHintSetting(BossModuleRegistry.Info info, string label = "显示本场战斗的开怪前提示弹窗")
     {
         var show = BossModuleManager.Config.ShowPrePullHintsFor(info.PrimaryActorOID);
-        var supporting = BossModuleManager.Config.ShowPrePullHints ? null : "Pre-fight hint popups are turned off for every encounter in Radar and hints.";
+        var supporting = BossModuleManager.Config.ShowPrePullHints ? null : "已在雷达与提示中关闭所有战斗的开怪前提示弹窗。";
         if (M3Widgets.RowSwitch($"{label}###PrePullHints{info.PrimaryActorOID:X8}", ref show, supporting))
         {
             BossModuleManager.Config.SetShowPrePullHintsFor(info.PrimaryActorOID, show);
@@ -681,14 +681,14 @@ internal static class SettingsRenderer
         var controls = new Vector2(button * (hasPresets ? 2 : 1) + (hasPresets ? M3.Space1 : 0), button);
 
         var valid = v.Validate();
-        var text = valid ? row : row with { LabelColor = M3.Scheme.Error, Supporting = row.Supporting.Length > 0 ? $"{row.Supporting}\nEvery role needs a valid, unique group." : "Every role needs a valid, unique group." };
+        var text = valid ? row : row with { LabelColor = M3.Scheme.Error, Supporting = row.Supporting.Length > 0 ? $"{row.Supporting}\nEvery role needs a valid, unique group." : "每个职责都需要有效且不重复的小组。" };
         var info = BeginRow(text, controls);
 
         var modified = false;
         if (hasPresets)
         {
             var popup = $"##{row.Id}presets";
-            if (M3Widgets.IconButton($"##{row.Id}preset", FontAwesomeIcon.ListUl, "Apply a preset", enabled: row.Enabled))
+            if (M3Widgets.IconButton($"##{row.Id}preset", FontAwesomeIcon.ListUl, "应用预设", enabled: row.Enabled))
             {
                 M3Menu.Open(popup);
             }
@@ -715,7 +715,7 @@ internal static class SettingsRenderer
             ImGui.SameLine(0f, M3.Space1);
         }
 
-        if (M3Widgets.IconButton($"##{row.Id}expand", expanded ? FontAwesomeIcon.ChevronUp : FontAwesomeIcon.ChevronDown, expanded ? "Hide assignments" : "Edit assignments"))
+        if (M3Widgets.IconButton($"##{row.Id}expand", expanded ? FontAwesomeIcon.ChevronUp : FontAwesomeIcon.ChevronDown, expanded ? "隐藏分配" : "编辑分配"))
         {
             _expandedGroups[key] = expanded = !expanded;
         }
@@ -753,8 +753,8 @@ internal static class SettingsRenderer
         {
             ImGui.TableSetupColumn(names[i], ImGuiTableColumnFlags.WidthFixed, MathF.Max(radioWidth, ImGui.CalcTextSize(names[i]).X));
         }
-        ImGui.TableSetupColumn("None", ImGuiTableColumnFlags.WidthFixed, MathF.Max(radioWidth, ImGui.CalcTextSize("None").X));
-        ImGui.TableSetupColumn("Role");
+        ImGui.TableSetupColumn("无", ImGuiTableColumnFlags.WidthFixed, MathF.Max(radioWidth, ImGui.CalcTextSize("无").X));
+        ImGui.TableSetupColumn("职责");
         ImGui.TableHeadersRow();
 
         var assignments = root.Get<PartyRolesConfig>().SlotsPerAssignment(ws.Party);
@@ -853,7 +853,7 @@ internal static class SettingsRenderer
         if (canReset)
         {
             ImGui.SetCursorScreenPos(origin + new Vector2(swatch + M3.Space1, (size.Y - reset) * 0.5f));
-            if (M3Widgets.IconButton($"##{row.Id}reset", FontAwesomeIcon.Undo, "Reset to default", diameter: reset, enabled: row.Enabled))
+            if (M3Widgets.IconButton($"##{row.Id}reset", FontAwesomeIcon.Undo, "恢复默认值", diameter: reset, enabled: row.Enabled))
             {
                 color = fallback!.Value;
                 changed = true;

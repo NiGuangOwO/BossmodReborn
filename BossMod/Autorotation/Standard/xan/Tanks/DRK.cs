@@ -11,31 +11,31 @@ public sealed class DRK(RotationModuleManager manager, Actor player) : Attackxan
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
 
-        [Track("Unmend", MinLevel = 15, Action = AID.Unmend)]
+        [Track("伤残", MinLevel = 15, Action = AID.Unmend)]
         public Track<DisabledByDefault> Unmend;
 
-        [Track("Living Shadow", MinLevel = 80, Action = AID.LivingShadow, OGCDPriority = OGCDPriority.LivingShadow)]
+        [Track("掠影示现", MinLevel = 80, Action = AID.LivingShadow, OGCDPriority = OGCDPriority.LivingShadow)]
         public Track<OffensiveStrategy> Buffs;
 
-        [Track("Disesteem", MinLevel = 100, Action = AID.Disesteem)]
+        [Track("掠影的蔑视", MinLevel = 100, Action = AID.Disesteem)]
         public Track<DisesteemStrategy> Disesteem;
 
-        [Track("Edge of Shadow", MinLevel = 40, Actions = [AID.EdgeOfDarkness, AID.EdgeOfShadow, AID.FloodOfDarkness, AID.FloodOfShadow], OGCDPriority = OGCDPriority.Edge)]
+        [Track("暗影锋", MinLevel = 40, Actions = [AID.EdgeOfDarkness, AID.EdgeOfShadow, AID.FloodOfDarkness, AID.FloodOfShadow], OGCDPriority = OGCDPriority.Edge)]
         public Track<EdgeStrategy> Edge;
 
-        [Track("Bloodspiller", MinLevel = 62, Actions = [AID.Bloodspiller, AID.Quietus])]
+        [Track("血溅", MinLevel = 62, Actions = [AID.Bloodspiller, AID.Quietus])]
         public Track<OffensiveStrategy> Blood;
 
-        [Track("Delirium", MinLevel = 35, Actions = [AID.BloodWeapon, AID.Delirium], OGCDPriority = OGCDPriority.Delirium)]
+        [Track("血乱", MinLevel = 35, Actions = [AID.BloodWeapon, AID.Delirium], OGCDPriority = OGCDPriority.Delirium)]
         public Track<OffensiveStrategy> Delirium;
 
-        [Track("Salted Earth", MinLevel = 52, Actions = [AID.SaltedEarth, AID.SaltAndDarkness], OGCDPriority = OGCDPriority.SaltedEarth)]
+        [Track("腐秽大地", MinLevel = 52, Actions = [AID.SaltedEarth, AID.SaltAndDarkness], OGCDPriority = OGCDPriority.SaltedEarth)]
         public Track<OffensiveStrategy> Salt;
 
-        [Track("Shadowbringer", MinLevel = 90, Action = AID.Shadowbringer, OGCDPriority = OGCDPriority.SHB, Targets = ActionTargets.Hostile)]
+        [Track("暗影使者", MinLevel = 90, Action = AID.Shadowbringer, OGCDPriority = OGCDPriority.SHB, Targets = ActionTargets.Hostile)]
         public Track<SHBStrategy> ShB;
 
-        [Track("Carve & Spit", MinLevel = 60, Actions = [AID.CarveAndSpit, AID.AbyssalDrain], OGCDPriority = OGCDPriority.Carve)]
+        [Track("精雕怒斩", MinLevel = 60, Actions = [AID.CarveAndSpit, AID.AbyssalDrain], OGCDPriority = OGCDPriority.Carve)]
         public Track<CarveStrategy> Carve;
 
         readonly Targeting IStrategyCommon.Targeting => Targeting.Value;
@@ -44,61 +44,61 @@ public sealed class DRK(RotationModuleManager manager, Actor player) : Attackxan
 
     public enum EdgeStrategy
     {
-        [Option("Use to refresh Darkside, during raid buffs, or to prevent Dark Arts overcap", Targets = ActionTargets.Hostile)]
+        [Option("在需要刷新暗黑状态、团辅生效或暗技即将溢出时使用", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Automatic usage, but save 3000 MP for TBN", MinLevel = 70, Targets = ActionTargets.Hostile)]
+        [Option("自动使用，保留 3000 MP 给 TBN", MinLevel = 70, Targets = ActionTargets.Hostile)]
         AutomaticTBN,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay,
-        [Option("Use ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Use ASAP, but save 3000 MP for TBN", MinLevel = 70, Targets = ActionTargets.Hostile)]
+        [Option("尽快使用，保留 3000 MP 给 TBN", MinLevel = 70, Targets = ActionTargets.Hostile)]
         ForceTBN
     }
 
     public enum DisesteemStrategy
     {
-        [Option("Use as a ranged GCD, or if raid buffs are about to expire")]
+        [Option("用作远程 GCD，或在团辅即将结束时使用")]
         Automatic,
-        [Option("Use during burst, only if multiple targets will be hit")]
+        [Option("爆发期仅在可命中多个目标时使用")]
         BurstMulti,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Force,
-        [Option("Use ASAP, if multiple targets will be hit")]
+        [Option("可命中多个目标时尽快使用")]
         AnyMulti,
     }
 
     public enum CarveStrategy
     {
-        [Option("Automatically choose action; use on cooldown")]
+        [Option("自动选择技能，转好就用")]
         Automatic,
-        [Option("Don't use")]
+        [Option("禁用")]
         Delay,
-        [Option("Use C&S ASAP")]
+        [Option("尽快使用精雕怒斩（C&S）")]
         ForceCarve,
-        [Option("Use Abyssal Drain ASAP")]
+        [Option("尽快使用吸血深渊")]
         ForceDrain
     }
 
     public enum SHBStrategy
     {
-        [Option("Use both charges during raid buffs")]
+        [Option("团辅期间用完两层充能")]
         Automatic,
-        [Option("Use one charge during raid buffs")]
+        [Option("团辅期间使用 1 层充能")]
         AutomaticMax,
-        [Option("Don't use")]
+        [Option("禁用")]
         Delay,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Force,
-        [Option("Use one charge ASAP")]
+        [Option("尽快使用 1 层充能")]
         ForceMax
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan DRK", "Dark Knight", "Standard rotation (xan)|Tanks", "xan", RotationModuleQuality.WIP, BitMask.Build(Class.DRK), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan DRK", "暗黑骑士", "标准循环 (xan)|坦克", "xan", RotationModuleQuality.WIP, BitMask.Build(Class.DRK), 100).WithStrategies<Strategy>();
     }
 
     public int BloodWeapon;

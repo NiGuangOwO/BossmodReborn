@@ -4,16 +4,16 @@ public sealed class EurekaAI(RotationModuleManager manager, Actor player) : AIBa
 {
     public struct Strategy
     {
-        [Track("Ignore all AOEs while Platebearer is active", InternalName = "PB")]
+        [Track("防护兵效果生效时无视所有 AOE", InternalName = "PB")]
         public Track<DisabledByDefault> Platebearer;
         [Track(Item = 22306)]
         public Track<EnabledByDefault> Potion;
 
-        [Track("Auto-Dispel", InternalName = "Auto-Dispel L", Action = EurekaActionID.DispelL)]
+        [Track("自动驱散", InternalName = "Auto-Dispel L", Action = EurekaActionID.DispelL)]
         public Track<EnabledByDefault> Dispel;
-        [Track("Auto-Feint L", InternalName = "Auto-Feint L", Action = EurekaActionID.FeintL)]
+        [Track("自动使用牵制", InternalName = "Auto-Feint L", Action = EurekaActionID.FeintL)]
         public Track<EnabledByDefault> Feint;
-        [Track("Auto-Bloodbath L", InternalName = "Auto-Bloodbath L", Action = EurekaActionID.BloodbathL)]
+        [Track("自动使用浴血", InternalName = "Auto-Bloodbath L", Action = EurekaActionID.BloodbathL)]
         public Track<EnabledByDefault> Bloodbath;
     }
 
@@ -31,7 +31,7 @@ public sealed class EurekaAI(RotationModuleManager manager, Actor player) : AIBa
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Eureka AI", "Eureka utilities", "AI (xan)", "xan", RotationModuleQuality.WIP, new(~0ul), MaxLevel: 70).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("优雷卡 AI", "禁地优雷卡辅助功能", "AI (xan)", "xan", RotationModuleQuality.WIP, new(~0ul), MaxLevel: 70).WithStrategies<Strategy>();
     }
 
     public override void Execute(in Strategy strategy, Actor? primaryTarget, float estimatedAnimLockDelay, bool isMoving)

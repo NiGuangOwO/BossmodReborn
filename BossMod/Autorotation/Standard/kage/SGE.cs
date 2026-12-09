@@ -13,119 +13,119 @@ public sealed class KageSGE(RotationModuleManager manager, Actor player) : KageS
         [Track(UiPriority = 499)]
         public Track<AOEStrategy> AOE;
 
-        [Track("Eukrasian Dosis", MinLevel = 30, Actions = [AID.Eukrasia, AID.EukrasianDosis, AID.EukrasianDosisII, AID.EukrasianDosisIII, AID.EukrasianDyskrasia], UiPriority = 100)]
+        [Track("均衡注药", MinLevel = 30, Actions = [AID.Eukrasia, AID.EukrasianDosis, AID.EukrasianDosisII, AID.EukrasianDosisIII, AID.EukrasianDyskrasia], UiPriority = 100)]
         public Track<DotStrategy> Dot;
 
-        [Track("Phlegma", MinLevel = 26, Actions = [AID.Phlegma, AID.PhlegmaII, AID.PhlegmaIII], UiPriority = 99)]
+        [Track("发炎", MinLevel = 26, Actions = [AID.Phlegma, AID.PhlegmaII, AID.PhlegmaIII], UiPriority = 99)]
         public Track<OffensiveStrategy> Phlegma;
 
-        [Track("Psyche", MinLevel = 92, Action = AID.Psyche, UiPriority = 98)]
+        [Track("心神风息", MinLevel = 92, Action = AID.Psyche, UiPriority = 98)]
         public Track<OffensiveStrategy> Psyche;
 
-        [Track("Toxikon", MinLevel = 66, Actions = [AID.Toxikon, AID.ToxikonII], UiPriority = 97)]
+        [Track("箭毒", MinLevel = 66, Actions = [AID.Toxikon, AID.ToxikonII], UiPriority = 97)]
         public Track<ToxikonStrategy> Toxikon;
 
-        [Track("Pneuma", MinLevel = 90, Action = AID.Pneuma, UiPriority = 96)]
+        [Track("魂灵风息", MinLevel = 90, Action = AID.Pneuma, UiPriority = 96)]
         public Track<OffensiveStrategy> Pneuma;
 
-        [Track("Kardia", MinLevel = 4, Action = AID.Kardia, UiPriority = 95)]
+        [Track("心关", MinLevel = 4, Action = AID.Kardia, UiPriority = 95)]
         public Track<KardiaStrategy> Kardia;
 
-        [Track("Soteria", MinLevel = 35, Action = AID.Soteria, UiPriority = 94)]
+        [Track("拯救", MinLevel = 35, Action = AID.Soteria, UiPriority = 94)]
         public Track<OffensiveStrategy> Soteria;
 
-        [Track("Rhizomata", MinLevel = 74, Action = AID.Rhizomata, UiPriority = 93)]
+        [Track("根素", MinLevel = 74, Action = AID.Rhizomata, UiPriority = 93)]
         public Track<OffensiveStrategy> Rhizomata;
 
-        [Track("Druochole", MinLevel = 45, Action = AID.Druochole, UiPriority = 92)]
+        [Track("灵橡清汁", MinLevel = 45, Action = AID.Druochole, UiPriority = 92)]
         public Track<DruocholeStrategy> Druochole;
 
-        [Track("Lucid Dreaming", MinLevel = 14, Action = ClassShared.AID.LucidDreaming, UiPriority = 91)]
+        [Track("醒梦", MinLevel = 14, Action = ClassShared.AID.LucidDreaming, UiPriority = 91)]
         public Track<OffensiveStrategy> Lucid;
 
-        [Track("Icarus", MinLevel = 40, Action = AID.Icarus, UiPriority = 90.5f)]
+        [Track("以太变移", MinLevel = 40, Action = AID.Icarus, UiPriority = 90.5f)]
         public Track<IcarusStrategy> Icarus;
 
-        [Track("Potion", Item = 1049238, UiPriority = 90)]
+        [Track("爆发药", Item = 1049238, UiPriority = 90)]
         public Track<PotionStrategy> Potion;
 
-        [Track("Opener", MinLevel = 30, UiPriority = -10)]
+        [Track("起手", MinLevel = 30, UiPriority = -10)]
         public Track<OpenerStrategy> Opener;
     }
 
     public enum DotStrategy
     {
-        [Option("Keep up on every enemy")]
+        [Option("对每个敌人维持效果")]
         Automatic,
-        [Option("Only on the current target")]
+        [Option("仅用于当前目标")]
         TargetOnly,
-        [Option("Refresh on the current target now", Context = StrategyContext.Plan)]
+        [Option("立即刷新当前目标上的效果", Context = StrategyContext.Plan)]
         Force,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum ToxikonStrategy
     {
-        [Option("Use while moving and on 2+ targets")]
+        [Option("移动时或目标数至少为 2 时使用")]
         Automatic,
-        [Option("Only while moving")]
+        [Option("仅在移动时使用")]
         Movement,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         ASAP,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum KardiaStrategy
     {
-        [Option("Keep on the tank taking hits")]
+        [Option("保持在正在受击的坦克身上")]
         Automatic,
-        [Option("Do not change Kardia")]
+        [Option("不切换心关")]
         Manual,
-        [Option("Keep on the selected party member", Targets = ActionTargets.Party | ActionTargets.Self)]
+        [Option("保持指定队员为舞伴", Targets = ActionTargets.Party | ActionTargets.Self)]
         Specific
     }
 
     public enum DruocholeStrategy
     {
-        [Option("Use on the lowest HP ally at cap")]
+        [Option("资源满时对血量最低的队友使用")]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum IcarusStrategy
     {
-        [Option("Do not use")]
+        [Option("禁用")]
         None,
-        [Option("Use to cancel knockback", Targets = ActionTargets.Party | ActionTargets.Hostile)]
+        [Option("用于抵消击退", Targets = ActionTargets.Party | ActionTargets.Hostile)]
         Knockback
     }
 
     public enum PotionStrategy
     {
-        [Option("Do not use automatically")]
+        [Option("不自动使用")]
         Manual,
-        [Option("Optimal: pre-pull, then with raid buffs")]
+        [Option("最优：开怪前使用，之后配合团辅")]
         AlignWithRaidBuffs,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Immediate
     }
 
     public enum OpenerStrategy
     {
-        [Option("Toxikon opener")]
+        [Option("箭毒起手")]
         Toxikon,
-        [Option("Pneuma opener", MinLevel = 90)]
+        [Option("魂灵风息起手", MinLevel = 90)]
         Pneuma,
-        [Option("No pre-pull or opener rules")]
+        [Option("不使用预读或起手规则")]
         None
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Kage SGE", "Sage", "Standard rotation (Kage)|Healers", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.SGE), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Kage 贤者", "贤者", "标准循环（Kage）|治疗", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.SGE), 100).WithStrategies<Strategy>();
     }
 
     private int Gall;

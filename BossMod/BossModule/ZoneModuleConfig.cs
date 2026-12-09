@@ -1,23 +1,23 @@
 ﻿namespace BossMod;
 
-[ConfigDisplay(Name = "Full duty automation", Order = 6)]
+[ConfigDisplay(Name = "完整任务自动化", Order = 6)]
 public sealed class ZoneModuleConfig : ConfigNode
 {
-    [PropertyDisplay("Required maturity for zone modules to be loaded")]
+    [PropertyDisplay("要加载的区域模块所需的成熟度")]
     public BossModuleInfo.Maturity MinMaturity = BossModuleInfo.Maturity.Contributed;
 
-    [PropertyDisplay("Enable automatic execution of quest battles / solo duties")]
+    [PropertyDisplay("启用任务战斗/单独任务的自动执行")]
     public bool EnableQuestBattles = false;
 
-    [PropertyDisplay("Draw waypoints in game world")]
+    [PropertyDisplay("在游戏世界中绘制航点")]
     public bool ShowWaypoints = false;
 
-    [PropertyDisplay("Use dash abilities for navigation (Smudge, Elusive Jump, etc)")]
+    [PropertyDisplay("使用冲刺技能进行导航（速涂、回避跳跃等）")]
     public bool UseDash = true;
 
-    [PropertyDisplay("Lock zone module window movement and mouse interaction")]
+    [PropertyDisplay("锁定区域模块窗口移动和鼠标交互")]
     public bool Lock = false;
 
-    [PropertyDisplay("Make zone module windows transparent", tooltip: "Removes the black window around zone module windows; this will not work if you move the radar to a different monitor")]
+    [PropertyDisplay("使区域模块窗口透明", tooltip: "移除区域模块窗口周围的黑色边框；如果将雷达移至其他显示器，此功能将失效。")]
     public bool TransparentMode = false;
 }

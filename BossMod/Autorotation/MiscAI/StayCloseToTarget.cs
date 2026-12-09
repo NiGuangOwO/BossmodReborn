@@ -16,11 +16,11 @@ public sealed class StayCloseToTarget(RotationModuleManager manager, Actor playe
 
     public static RotationModuleDefinition Definition()
     {
-        RotationModuleDefinition def = new("Misc AI: Stay within range of target", "Module for use by AutoDuty preset.", "AI", "veyn", RotationModuleQuality.Basic, new(~0ul), 1000, CanUseWhileRoleplaying: true, PvP: PvPCompatibility.Any);
+        RotationModuleDefinition def = new("与目标保持距离", "用于 AutoDuty 预设。", "AI", "veyn", RotationModuleQuality.Basic, new(~0ul), 1000, CanUseWhileRoleplaying: true, PvP: PvPCompatibility.Any);
 
-        var configRef = def.Define(Tracks.Range).As<RangeDefinition>("range", "Range to target", renderer: typeof(FakeFloatRenderer));
+        var configRef = def.Define(Tracks.Range).As<RangeDefinition>("range", "与目标的距离", renderer: typeof(FakeFloatRenderer));
 
-        configRef.AddOption(RangeDefinition.OnHitbox, "Stay on edge of hitbox (+/- 1 unit)");
+        configRef.AddOption(RangeDefinition.OnHitbox, "站在目标判定圈边缘（±1 码）");
 
         for (var f = 1.1f; f <= 30f; f = MathF.Round(f + 0.1f, 1))
         {

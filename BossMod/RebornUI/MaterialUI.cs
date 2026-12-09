@@ -37,15 +37,15 @@ internal static class MaterialUI
 
         _settings = new(Service.Config, ws, replayDir, rotationDB);
 
-        var rotationHost = FoldHost.Wrap<UIRotationWindow>("Autorotation", new(400f, 400f), new() { MinimumSize = new(260f, 140f), MaximumSize = new(5000f, 5000f) },
-            () => RotationStatus(rotation), ["Edit autorotation presets"]);
+        var rotationHost = FoldHost.Wrap<UIRotationWindow>("自动循环", new(400f, 400f), new() { MinimumSize = new(260f, 140f), MaximumSize = new(5000f, 5000f) },
+            () => RotationStatus(rotation), ["编辑自动循环预设"]);
         if (rotationHost != null)
         {
             _folds.Add(rotationHost);
         }
 
-        var aiHost = FoldHost.Wrap<AIManagementWindow>("Automovement", new(460f, 540f), new() { MinimumSize = new(300f, 160f), MaximumSize = new(5000f, 5000f) },
-            () => AIStatus(ai), null, new FoldHost.HostAction(FontAwesomeIcon.Cog, "Open the automovement settings", () => OpenSettings(nameof(AIConfig))));
+        var aiHost = FoldHost.Wrap<AIManagementWindow>("自动移动", new(460f, 540f), new() { MinimumSize = new(300f, 160f), MaximumSize = new(5000f, 5000f) },
+            () => AIStatus(ai), null, new FoldHost.HostAction(FontAwesomeIcon.Cog, "打开自动移动设置", () => OpenSettings(nameof(AIConfig))));
         if (aiHost != null)
         {
             _folds.Add(aiHost);
@@ -139,17 +139,17 @@ internal static class MaterialUI
         var preset = rotation.Preset;
         if (preset == RotationModuleManager.ForceDisable)
         {
-            return ("Force-disabled", M3.Scheme.Error);
+            return ("已强制禁用", M3.Scheme.Error);
         }
         if (preset == null)
         {
-            return ("No preset active", null);
+            return ("未启用预设", null);
         }
         var name = preset.Name;
         if (_lastRotationPresetName != name)
         {
             _lastRotationPresetName = name;
-            _lastRotationStatus = $"Running {name}";
+            _lastRotationStatus = $"正在运行 {name}";
         }
         return (_lastRotationStatus, M3.Severity(M3Severity.Success));
     }

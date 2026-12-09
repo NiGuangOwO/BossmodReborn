@@ -16,83 +16,83 @@ public sealed class AkechiDRK(RotationModuleManager manager, Actor player) : Ake
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Akechi DRK", "Standard Rotation Module", "Standard rotation (Akechi)|Tank", "Akechi", RotationModuleQuality.Good, BitMask.Build((int)Class.DRK), 100);
+        var res = new RotationModuleDefinition("Akechi DRK", "标准循环模块", "标准循环 (Akechi)|坦克", "Akechi", RotationModuleQuality.Good, BitMask.Build((int)Class.DRK), 100);
 
         res.DefineTargeting();
         res.DefineHold();
         res.DefinePotion(ActionDefinitions.IDPotionStr);
 
-        res.Define(Track.AOE).As<AOEStrategy>("ST/AOE", "Single-Target & AoE Rotations", 300)
-            .AddOption(AOEStrategy.AutoFinish, "Automatically select best rotation based on targets nearby - finishes current combo if possible")
-            .AddOption(AOEStrategy.ForceSTFinish, "Force Single-Target rotation, regardless of targets nearby - finishes current combo if possible")
-            .AddOption(AOEStrategy.ForceAOEFinish, "Force AoE rotation, regardless of targets nearby - finishes current combo if possible")
-            .AddOption(AOEStrategy.AutoBreak, "Automatically select best rotation based on targets nearby - will break current combo if in one")
-            .AddOption(AOEStrategy.ForceSTBreak, "Force Single-Target rotation, regardless of targets nearby - will break current combo if in one")
-            .AddOption(AOEStrategy.ForceAOEBreak, "Force AoE rotation, regardless of targets nearby - will break current combo if in one")
+        res.Define(Track.AOE).As<AOEStrategy>("ST/AOE", "单体与 AOE 循环", 300)
+            .AddOption(AOEStrategy.AutoFinish, "根据附近目标自动选择最佳循环，尽可能打完当前连击")
+            .AddOption(AOEStrategy.ForceSTFinish, "无视目标数量，强制使用单体循环，尽可能打完当前连击")
+            .AddOption(AOEStrategy.ForceAOEFinish, "无视目标数量，强制使用 AOE 循环，尽可能打完当前连击")
+            .AddOption(AOEStrategy.AutoBreak, "根据附近目标自动选择最佳循环，必要时打断当前连击")
+            .AddOption(AOEStrategy.ForceSTBreak, "无视目标数量，强制使用单体循环，必要时打断当前连击")
+            .AddOption(AOEStrategy.ForceAOEBreak, "无视目标数量，强制使用 AOE 循环，必要时打断当前连击")
             .AddAssociatedActions(AID.HardSlash, AID.SyphonStrike, AID.Souleater, AID.Unleash, AID.StalwartSoul);
 
-        res.Define(Track.Blood).As<BloodStrategy>("Blood", "Bloodspiller / Quietus", 194)
-            .AddOption(BloodStrategy.Automatic, "Automatically use Bloodspiller or Quietus optimally based on targets nearby", supportedTargets: ActionTargets.Hostile, minLevel: 30)
-            .AddOption(BloodStrategy.OnlyBloodspiller, "Uses Bloodspiller optimally as Blood spender only, regardless of targets nearby", supportedTargets: ActionTargets.Hostile, minLevel: 62)
-            .AddOption(BloodStrategy.OnlyQuietus, "Uses Quietus optimally as Blood spender only, regardless of targets nearby", supportedTargets: ActionTargets.Hostile, minLevel: 64)
-            .AddOption(BloodStrategy.ForceBest, "Automatically use Bloodspiller or Quietus ASAP when 50+ Blood is available", supportedTargets: ActionTargets.Hostile, minLevel: 62)
-            .AddOption(BloodStrategy.ForceBloodspiller, "Force use Bloodspiller ASAP when 50+ Blood is available", supportedTargets: ActionTargets.Hostile, minLevel: 62)
-            .AddOption(BloodStrategy.ForceQuietus, "Force use Quietus ASAP when 50+ Blood is available", supportedTargets: ActionTargets.Hostile, minLevel: 64)
-            .AddOption(BloodStrategy.Conserve, "Conserves all Bloodspiller or Quietus as much as possible; only spending when absolutely necessary", supportedTargets: ActionTargets.Hostile, minLevel: 62)
-            .AddOption(BloodStrategy.Delay, "Delay the use of Bloodspiller or Quietus", supportedTargets: ActionTargets.None, minLevel: 62)
+        res.Define(Track.Blood).As<BloodStrategy>("Blood", "血溅／寂灭", 194)
+            .AddOption(BloodStrategy.Automatic, "根据附近目标，在最佳时机使用血溅或寂灭", supportedTargets: ActionTargets.Hostile, minLevel: 30)
+            .AddOption(BloodStrategy.OnlyBloodspiller, "无视附近目标数量，只用血溅消耗暗血量谱，择机使用", supportedTargets: ActionTargets.Hostile, minLevel: 62)
+            .AddOption(BloodStrategy.OnlyQuietus, "无视附近目标数量，只用寂灭消耗暗血量谱，择机使用", supportedTargets: ActionTargets.Hostile, minLevel: 64)
+            .AddOption(BloodStrategy.ForceBest, "暗血量谱达到 50 时，尽快自动使用血溅或寂灭", supportedTargets: ActionTargets.Hostile, minLevel: 62)
+            .AddOption(BloodStrategy.ForceBloodspiller, "暗血量谱达到 50 时，尽快强制使用血溅", supportedTargets: ActionTargets.Hostile, minLevel: 62)
+            .AddOption(BloodStrategy.ForceQuietus, "暗血量谱达到 50 时，尽快强制使用寂灭", supportedTargets: ActionTargets.Hostile, minLevel: 64)
+            .AddOption(BloodStrategy.Conserve, "尽可能保留用于血溅或寂灭的资源，只在必须时使用", supportedTargets: ActionTargets.Hostile, minLevel: 62)
+            .AddOption(BloodStrategy.Delay, "暂缓使用血溅或寂灭", supportedTargets: ActionTargets.None, minLevel: 62)
             .AddAssociatedActions(AID.Bloodspiller, AID.Quietus);
 
-        res.Define(Track.MP).As<MPStrategy>("MP", "Edge / Flood", 193)
-            .AddOption(MPStrategy.Automatic, "Automatically use Edge or Flood optimally based on targets nearby; 2 for 1m, 4 (or 5 if Dark Arts is active) for 2m", supportedTargets: ActionTargets.Hostile, minLevel: 30)
-            .AddOption(MPStrategy.Auto3k, "Automatically use Edge or Flood optimally based on targets nearby - uses when 3000+ MP is available", supportedTargets: ActionTargets.Hostile, minLevel: 30)
-            .AddOption(MPStrategy.Auto6k, "Automatically use Edge or Flood optimally based on targets nearby - uses when 6000+ MP is available", supportedTargets: ActionTargets.Hostile, minLevel: 30)
-            .AddOption(MPStrategy.Auto9k, "Automatically use Edge or Flood optimally based on targets nearby - uses when 9000+ MP is available", supportedTargets: ActionTargets.Hostile, minLevel: 30)
-            .AddOption(MPStrategy.AutoRefresh, "Automatically use Edge or Flood optimally based on targets nearby - uses only to refresh Darkside or when almost full on MP", supportedTargets: ActionTargets.Hostile, minLevel: 30)
-            .AddOption(MPStrategy.Edge3k, "Use Edge of Darkness/Shadow as Darkside refresher & MP spender regardless of targets nearby - uses when 3000+ MP is available", supportedTargets: ActionTargets.Hostile, minLevel: 40)
-            .AddOption(MPStrategy.Edge6k, "Use Edge of Darkness/Shadow as Darkside refresher & MP spender regardless of targets nearby - uses when 6000+ MP is available", supportedTargets: ActionTargets.Hostile, minLevel: 40)
-            .AddOption(MPStrategy.Edge9k, "Use Edge of Darkness/Shadow as Darkside refresher & MP spender regardless of targets nearby - uses when 9000+ MP is available", supportedTargets: ActionTargets.Hostile, minLevel: 40)
-            .AddOption(MPStrategy.EdgeRefresh, "Use Edge of Darkness/Shadow of Shadow as Darkside refresher & MP spender regardless of targets nearby - uses only to refresh Darkside or when almost full on MP", supportedTargets: ActionTargets.Hostile, minLevel: 40)
-            .AddOption(MPStrategy.Flood3k, "Use Flood of Darkness/Shadow as Darkside refresher & MP spender regardless of targets nearby - uses when 3000+ MP is available", supportedTargets: ActionTargets.Hostile, minLevel: 30)
-            .AddOption(MPStrategy.Flood6k, "Use Flood of Darkness/Shadow as Darkside refresher & MP spender regardless of targets nearby - uses when 6000+ MP is available", supportedTargets: ActionTargets.Hostile, minLevel: 30)
-            .AddOption(MPStrategy.Flood9k, "Use Flood of Darkness/Shadow as Darkside refresher & MP spender regardless of targets nearby - uses when 9000+ MP is available", supportedTargets: ActionTargets.Hostile, minLevel: 30)
-            .AddOption(MPStrategy.FloodRefresh, "Use Flood of Darkness/Shadow as Darkside refresher & MP spender regardless of targets nearby - uses only to refresh Darkside or when almost full on MP", supportedTargets: ActionTargets.Hostile, minLevel: 30)
-            .AddOption(MPStrategy.ForceEdge, "Force use Edge of Darkness/Shadow ASAP if 3000+ MP is available", supportedTargets: ActionTargets.Hostile, minLevel: 40)
-            .AddOption(MPStrategy.ForceFlood, "Force use Flood of Darkness/Shadow ASAP if 3000+ MP is available", supportedTargets: ActionTargets.Hostile, minLevel: 30)
-            .AddOption(MPStrategy.Delay, "Delay the use of Edge or Flood of Darkness/Shadow", supportedTargets: ActionTargets.None, minLevel: 40)
+        res.Define(Track.MP).As<MPStrategy>("MP", "锋／波动", 193)
+            .AddOption(MPStrategy.Automatic, "根据附近目标选择暗影锋或暗影波动。一分钟用 2 次，两分钟用 4 次，暗技可用时用 5 次", supportedTargets: ActionTargets.Hostile, minLevel: 30)
+            .AddOption(MPStrategy.Auto3k, "MP 达到 3000 时，根据附近目标选择暗影锋或暗影波动", supportedTargets: ActionTargets.Hostile, minLevel: 30)
+            .AddOption(MPStrategy.Auto6k, "MP 达到 6000 时，根据附近目标选择暗影锋或暗影波动", supportedTargets: ActionTargets.Hostile, minLevel: 30)
+            .AddOption(MPStrategy.Auto9k, "MP 达到 9000 时，根据附近目标选择暗影锋或暗影波动", supportedTargets: ActionTargets.Hostile, minLevel: 30)
+            .AddOption(MPStrategy.AutoRefresh, "根据附近目标选择暗影锋或暗影波动，仅用于刷新暗黑状态或避免 MP 溢出", supportedTargets: ActionTargets.Hostile, minLevel: 30)
+            .AddOption(MPStrategy.Edge3k, "MP 达到 3000 时使用暗黑锋或暗影锋刷新暗黑状态并消耗 MP，无视附近目标数量", supportedTargets: ActionTargets.Hostile, minLevel: 40)
+            .AddOption(MPStrategy.Edge6k, "MP 达到 6000 时使用暗黑锋或暗影锋刷新暗黑状态并消耗 MP，无视附近目标数量", supportedTargets: ActionTargets.Hostile, minLevel: 40)
+            .AddOption(MPStrategy.Edge9k, "MP 达到 9000 时使用暗黑锋或暗影锋刷新暗黑状态并消耗 MP，无视附近目标数量", supportedTargets: ActionTargets.Hostile, minLevel: 40)
+            .AddOption(MPStrategy.EdgeRefresh, "仅在需要刷新暗黑状态或 MP 即将溢出时使用暗黑锋或暗影锋，无视附近目标数量", supportedTargets: ActionTargets.Hostile, minLevel: 40)
+            .AddOption(MPStrategy.Flood3k, "MP 达到 3000 时使用暗黑波动或暗影波动刷新暗黑状态并消耗 MP，无视附近目标数量", supportedTargets: ActionTargets.Hostile, minLevel: 30)
+            .AddOption(MPStrategy.Flood6k, "MP 达到 6000 时使用暗黑波动或暗影波动刷新暗黑状态并消耗 MP，无视附近目标数量", supportedTargets: ActionTargets.Hostile, minLevel: 30)
+            .AddOption(MPStrategy.Flood9k, "MP 达到 9000 时使用暗黑波动或暗影波动刷新暗黑状态并消耗 MP，无视附近目标数量", supportedTargets: ActionTargets.Hostile, minLevel: 30)
+            .AddOption(MPStrategy.FloodRefresh, "仅在需要刷新暗黑状态或 MP 即将溢出时使用暗黑波动或暗影波动，无视附近目标数量", supportedTargets: ActionTargets.Hostile, minLevel: 30)
+            .AddOption(MPStrategy.ForceEdge, "MP 达到 3000 时，尽快强制使用暗黑锋或暗影锋", supportedTargets: ActionTargets.Hostile, minLevel: 40)
+            .AddOption(MPStrategy.ForceFlood, "MP 达到 3000 时，尽快强制使用暗黑波动或暗影波动", supportedTargets: ActionTargets.Hostile, minLevel: 30)
+            .AddOption(MPStrategy.Delay, "暂缓使用暗黑锋／暗影锋及暗黑波动／暗影波动", supportedTargets: ActionTargets.None, minLevel: 40)
             .AddAssociatedActions(AID.EdgeOfDarkness, AID.EdgeOfShadow, AID.FloodOfDarkness, AID.FloodOfShadow);
 
-        res.Define(Track.Carve).As<CarveStrategy>("C&S/AD", "Carve & Spit / Abyssal Drain", 195)
-            .AddOption(CarveStrategy.Automatic, "Automatically use Carve and Spit or Abyssal Drain based on targets nearby", supportedTargets: ActionTargets.Hostile, minLevel: 56)
-            .AddOption(CarveStrategy.OnlyCarve, "Automatically use Carve and Spit, regardless of targets nearby", supportedTargets: ActionTargets.Hostile, minLevel: 60)
-            .AddOption(CarveStrategy.OnlyDrain, "Automatically use Abyssal Drain, regardless of targets nearby", supportedTargets: ActionTargets.Hostile, minLevel: 56)
-            .AddOption(CarveStrategy.ForceCarve, "Force use Carve and Spit ASAP when available", 60, 0, ActionTargets.Hostile, 60)
-            .AddOption(CarveStrategy.ForceDrain, "Force use Abyssal Drain ASAP when available", 60, 0, ActionTargets.Hostile, 56)
-            .AddOption(CarveStrategy.Delay, "Delay the use of Carve and Spit", supportedTargets: ActionTargets.None, minLevel: 56)
+        res.Define(Track.Carve).As<CarveStrategy>("C&S/AD", "精雕怒斩／吸血深渊", 195)
+            .AddOption(CarveStrategy.Automatic, "根据附近目标自动选择精雕怒斩或吸血深渊", supportedTargets: ActionTargets.Hostile, minLevel: 56)
+            .AddOption(CarveStrategy.OnlyCarve, "无视附近目标数量，自动使用精雕怒斩", supportedTargets: ActionTargets.Hostile, minLevel: 60)
+            .AddOption(CarveStrategy.OnlyDrain, "无视附近目标数量，自动使用吸血深渊", supportedTargets: ActionTargets.Hostile, minLevel: 56)
+            .AddOption(CarveStrategy.ForceCarve, "精雕怒斩可用时尽快强制使用", 60, 0, ActionTargets.Hostile, 60)
+            .AddOption(CarveStrategy.ForceDrain, "吸血深渊可用时尽快强制使用", 60, 0, ActionTargets.Hostile, 56)
+            .AddOption(CarveStrategy.Delay, "暂缓使用精雕怒斩", supportedTargets: ActionTargets.None, minLevel: 56)
             .AddAssociatedActions(AID.CarveAndSpit, AID.AbyssalDrain);
 
-        res.Define(Track.DeliriumCombo).As<DeliriumComboStrategy>("DeliCombo", "Delirium Combo", 196)
-            .AddOption(DeliriumComboStrategy.Automatic, "Automatically use Delirium Combo", supportedTargets: ActionTargets.Hostile, minLevel: 96)
-            .AddOption(DeliriumComboStrategy.ScarletDelirum, "Force use Scarlet Delirium ASAP when available", supportedTargets: ActionTargets.Hostile, minLevel: 96)
-            .AddOption(DeliriumComboStrategy.Comeuppance, "Force use Comeuppance ASAP when available", supportedTargets: ActionTargets.Hostile, minLevel: 96)
-            .AddOption(DeliriumComboStrategy.Torcleaver, "Force use Torcleaver ASAP when available", supportedTargets: ActionTargets.Hostile, minLevel: 96)
-            .AddOption(DeliriumComboStrategy.Impalement, "Force use Impalement ASAP when available", supportedTargets: ActionTargets.Hostile, minLevel: 96)
-            .AddOption(DeliriumComboStrategy.Delay, "Delay use of Scarlet combo", supportedTargets: ActionTargets.None, minLevel: 96)
+        res.Define(Track.DeliriumCombo).As<DeliriumComboStrategy>("DeliCombo", "血乱连击", 196)
+            .AddOption(DeliriumComboStrategy.Automatic, "自动使用血乱连击", supportedTargets: ActionTargets.Hostile, minLevel: 96)
+            .AddOption(DeliriumComboStrategy.ScarletDelirum, "猩红乱可用时尽快强制使用", supportedTargets: ActionTargets.Hostile, minLevel: 96)
+            .AddOption(DeliriumComboStrategy.Comeuppance, "报应可用时尽快强制使用", supportedTargets: ActionTargets.Hostile, minLevel: 96)
+            .AddOption(DeliriumComboStrategy.Torcleaver, "戮山可用时尽快强制使用", supportedTargets: ActionTargets.Hostile, minLevel: 96)
+            .AddOption(DeliriumComboStrategy.Impalement, "刺穿可用时尽快强制使用", supportedTargets: ActionTargets.Hostile, minLevel: 96)
+            .AddOption(DeliriumComboStrategy.Delay, "暂缓使用血乱连击", supportedTargets: ActionTargets.None, minLevel: 96)
             .AddAssociatedActions(AID.ScarletDelirium, AID.Comeuppance, AID.Torcleaver, AID.Impalement);
 
-        res.Define(Track.Unmend).As<UnmendStrategy>("Ranged", "Unmend", 100)
-            .AddOption(UnmendStrategy.OpenerFar, "Use Unmend only in pre-pull & out of max-melee range", supportedTargets: ActionTargets.Hostile)
-            .AddOption(UnmendStrategy.OpenerForce, "Use Unmend only in pre-pull regardless of range", supportedTargets: ActionTargets.Hostile)
-            .AddOption(UnmendStrategy.Force, "Force use Unmend regardless of range", supportedTargets: ActionTargets.Hostile)
-            .AddOption(UnmendStrategy.Allow, "Allow use of Unmend only when out of melee range", supportedTargets: ActionTargets.Hostile)
-            .AddOption(UnmendStrategy.Forbid, "Forbid use of Unmend")
+        res.Define(Track.Unmend).As<UnmendStrategy>("Ranged", "伤残", 100)
+            .AddOption(UnmendStrategy.OpenerFar, "仅在开怪前且超出近战最大距离时使用伤残", supportedTargets: ActionTargets.Hostile)
+            .AddOption(UnmendStrategy.OpenerForce, "仅在开怪前使用伤残，无视距离", supportedTargets: ActionTargets.Hostile)
+            .AddOption(UnmendStrategy.Force, "强制使用伤残，无视距离", supportedTargets: ActionTargets.Hostile)
+            .AddOption(UnmendStrategy.Allow, "仅在超出近战范围时允许使用伤残", supportedTargets: ActionTargets.Hostile)
+            .AddOption(UnmendStrategy.Forbid, "禁用伤残")
             .AddAssociatedActions(AID.Unmend);
 
-        res.DefineOGCD(Track.Delirium, AID.Delirium, "Deli", "Delirium", 197, 60, 15, ActionTargets.Self, 35).AddAssociatedActions(AID.BloodWeapon, AID.Delirium);
-        res.DefineOGCD(Track.SaltedEarth, AID.SaltedEarth, "SE", "Salted Earth", 196, 90, 15, ActionTargets.Self, 52).AddAssociatedActions(AID.SaltedEarth);
-        res.DefineOGCD(Track.SaltAndDarkness, AID.SaltAndDarkness, "S&D", "Salt & Darkness", 190, 20, 0, ActionTargets.Self, 86).AddAssociatedActions(AID.SaltAndDarkness);
-        res.DefineOGCD(Track.LivingShadow, AID.LivingShadow, "LS", "Living Shadow", 199, 120, 20, ActionTargets.Self, 80).AddAssociatedActions(AID.LivingShadow);
-        res.DefineOGCD(Track.Shadowbringer, AID.Shadowbringer, "SB", "Shadowbringer", 198, 60, 0, ActionTargets.Hostile, 90).AddAssociatedActions(AID.Shadowbringer);
-        res.DefineGCD(Track.Disesteem, AID.Disesteem, "Disesteem", "", 150, supportedTargets: ActionTargets.Hostile, minLevel: 100).AddAssociatedActions(AID.Disesteem);
+        res.DefineOGCD(Track.Delirium, AID.Delirium, "Deli", "血乱", 197, 60, 15, ActionTargets.Self, 35).AddAssociatedActions(AID.BloodWeapon, AID.Delirium);
+        res.DefineOGCD(Track.SaltedEarth, AID.SaltedEarth, "SE", "腐秽大地", 196, 90, 15, ActionTargets.Self, 52).AddAssociatedActions(AID.SaltedEarth);
+        res.DefineOGCD(Track.SaltAndDarkness, AID.SaltAndDarkness, "S&D", "腐秽黑暗", 190, 20, 0, ActionTargets.Self, 86).AddAssociatedActions(AID.SaltAndDarkness);
+        res.DefineOGCD(Track.LivingShadow, AID.LivingShadow, "LS", "掠影示现", 199, 120, 20, ActionTargets.Self, 80).AddAssociatedActions(AID.LivingShadow);
+        res.DefineOGCD(Track.Shadowbringer, AID.Shadowbringer, "SB", "暗影使者", 198, 60, 0, ActionTargets.Hostile, 90).AddAssociatedActions(AID.Shadowbringer);
+        res.DefineGCD(Track.Disesteem, AID.Disesteem, "Disesteem", "掠影的蔑视", 150, supportedTargets: ActionTargets.Hostile, minLevel: 100).AddAssociatedActions(AID.Disesteem);
 
         return res;
     }

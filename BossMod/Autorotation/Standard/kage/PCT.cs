@@ -13,90 +13,90 @@ public sealed class KagePCT(RotationModuleManager manager, Actor player) : KageS
         [Track(UiPriority = 499)]
         public Track<AOEStrategy> AOE;
 
-        [Track("Starry Muse", InternalName = "Burst", MinLevel = 70, Action = AID.StarryMuse, UiPriority = 100)]
+        [Track("星河构想", InternalName = "Burst", MinLevel = 70, Action = AID.StarryMuse, UiPriority = 100)]
         public Track<OffensiveStrategy> Starry;
 
-        [Track("Living Muse", MinLevel = 30, Actions = [AID.PomMuse, AID.WingedMuse, AID.ClawedMuse, AID.FangedMuse], UiPriority = 99)]
+        [Track("生物构想", MinLevel = 30, Actions = [AID.PomMuse, AID.WingedMuse, AID.ClawedMuse, AID.FangedMuse], UiPriority = 99)]
         public Track<OffensiveStrategy> Living;
 
-        [Track("Striking Muse", MinLevel = 50, Action = AID.StrikingMuse, UiPriority = 98)]
+        [Track("武器构想", MinLevel = 50, Action = AID.StrikingMuse, UiPriority = 98)]
         public Track<OffensiveStrategy> Striking;
 
-        [Track("Portraits", MinLevel = 30, Actions = [AID.MogOfTheAges, AID.RetributionOfTheMadeen], UiPriority = 97)]
+        [Track("肖像", MinLevel = 30, Actions = [AID.MogOfTheAges, AID.RetributionOfTheMadeen], UiPriority = 97)]
         public Track<OffensiveStrategy> Portrait;
 
-        [Track("Hammer Combo", MinLevel = 50, Actions = [AID.HammerStamp, AID.HammerBrush, AID.PolishingHammer], UiPriority = 96)]
+        [Track("重锤连击", MinLevel = 50, Actions = [AID.HammerStamp, AID.HammerBrush, AID.PolishingHammer], UiPriority = 96)]
         public Track<OffensiveStrategy> Hammer;
 
-        [Track("Holy in White / Comet in Black", MinLevel = 80, Actions = [AID.HolyInWhite, AID.CometInBlack], UiPriority = 95)]
+        [Track("神圣之白／彗星之黑", MinLevel = 80, Actions = [AID.HolyInWhite, AID.CometInBlack], UiPriority = 95)]
         public Track<OffensiveStrategy> Holy;
 
-        [Track("Subtractive Palette", MinLevel = 60, Action = AID.SubtractivePalette, UiPriority = 94)]
+        [Track("减色混合", MinLevel = 60, Action = AID.SubtractivePalette, UiPriority = 94)]
         public Track<OffensiveStrategy> Palette;
 
-        [Track("Tempera Coat / Grassa", MinLevel = 10, Actions = [AID.TemperaCoat, AID.TemperaGrassa], UiPriority = 93)]
+        [Track("坦培拉涂层／坦培拉厚涂", MinLevel = 10, Actions = [AID.TemperaCoat, AID.TemperaGrassa], UiPriority = 93)]
         public Track<TemperaStrategy> Tempera;
 
-        [Track("Lucid Dreaming", MinLevel = 14, Action = ClassShared.AID.LucidDreaming, UiPriority = 92)]
+        [Track("醒梦", MinLevel = 14, Action = ClassShared.AID.LucidDreaming, UiPriority = 92)]
         public Track<OffensiveStrategy> Lucid;
 
-        [Track("Motifs", UiPriority = 91)]
+        [Track("彩绘", UiPriority = 91)]
         public Track<MotifStrategy> Motifs;
 
-        [Track("Swiftcast", MinLevel = 18, Action = ClassShared.AID.Swiftcast, UiPriority = 90.5f)]
+        [Track("即刻咏唱", MinLevel = 18, Action = ClassShared.AID.Swiftcast, UiPriority = 90.5f)]
         public Track<OffensiveStrategy> Swiftcast;
-        [Track("Potion", Item = 1049237, UiPriority = 90)]
+        [Track("爆发药", Item = 1049237, UiPriority = 90)]
         public Track<PotionStrategy> Potion;
 
-        [Track("Opener", MinLevel = 90, UiPriority = -10)]
+        [Track("起手", MinLevel = 90, UiPriority = -10)]
         public Track<OpenerStrategy> Opener;
     }
 
     public enum MotifStrategy
     {
-        [Option("Paint in downtime and between bursts")]
+        [Option("在空档和爆发间隔绘画")]
         Automatic,
-        [Option("Only out of combat and in downtime")]
+        [Option("仅在脱战或空档期绘画")]
         Downtime,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum TemperaStrategy
     {
-        [Option("Use Coat and Grassa before raidwides")]
+        [Option("全屏伤害前使用涂层和厚涂")]
         Automatic,
-        [Option("Only Tempera Coat, no Grassa")]
+        [Option("仅用涂层")]
         Self,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum PotionStrategy
     {
-        [Option("Do not use automatically")]
+        [Option("不自动使用")]
         Manual,
-        [Option("Optimal: with Starry Muse")]
+        [Option("最优：配合星河构想")]
         AlignWithBurst,
-        [Option("Follow party raid buffs")]
+        [Option("配合队伍团辅")]
         AlignWithRaidBuffs,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Immediate
     }
 
     public enum OpenerStrategy
     {
-        [Option("Starry Muse after the 2nd GCD")]
+        [Option("第二个 GCD 后使用星河构想")]
         SecondGCD,
-        [Option("Starry Muse after the 3rd GCD")]
+        [Option("第三个 GCD 后使用星河构想")]
         ThirdGCD,
-        [Option("No pre-pull or opener rules")]
+        [Option("不使用预读或起手规则")]
         None
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Kage PCT", "Pictomancer", "Standard rotation (Kage)|Casters", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.PCT), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Kage 绘灵", "绘灵法师", "标准循环（Kage）|法系", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.PCT), 100).WithStrategies<Strategy>();
     }
 
     protected override bool UsesSpellSpeed => true;

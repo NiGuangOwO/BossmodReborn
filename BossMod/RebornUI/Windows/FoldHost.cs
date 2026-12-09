@@ -34,7 +34,7 @@ internal sealed class FoldHost : RebornFoldWindow
         for (var i = 0; i < buttons.Count; ++i)
         {
             var button = buttons[i];
-            actions.Add(new($"##host_action{actions.Count}", button.Icon, i < tooltips.Length ? tooltips[i] : "Settings"));
+            actions.Add(new($"##host_action{actions.Count}", button.Icon, i < tooltips.Length ? tooltips[i] : "设置"));
             clicks.Add(() => button.Click?.Invoke(ImGuiMouseButton.Left));
         }
         _actions = [.. actions];

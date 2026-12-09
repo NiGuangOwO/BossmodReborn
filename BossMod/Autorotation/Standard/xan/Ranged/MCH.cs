@@ -10,16 +10,16 @@ public sealed class MCH(RotationModuleManager manager, Actor player) : Attackxan
     {
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
-        [Track("Barrel Stabilizer", MinLevel = 66, Action = AID.BarrelStabilizer)]
+        [Track("枪管加热", MinLevel = 66, Action = AID.BarrelStabilizer)]
         public Track<OffensiveStrategy> Buffs;
 
-        [Track("Queen", MinLevel = 40, Actions = [AID.AutomatonQueen, AID.RookAutoturret])]
+        [Track("后式自走人偶", MinLevel = 40, Actions = [AID.AutomatonQueen, AID.RookAutoturret])]
         public Track<QueenStrategy> Queen;
 
-        [Track("Wildfire", InternalName = "WF", MinLevel = 45, Actions = [AID.Wildfire, AID.Detonator])]
+        [Track("野火", InternalName = "WF", MinLevel = 45, Actions = [AID.Wildfire, AID.Detonator])]
         public Track<WildfireStrategy> Wildfire;
 
-        [Track(Action = AID.Hypercharge, MinLevel = 30)]
+        [Track("超荷", Action = AID.Hypercharge, MinLevel = 30)]
         public Track<OffensiveStrategy> Hypercharge;
 
         // not including tool-related actions that have a buff status instead of a cd group
@@ -32,36 +32,36 @@ public sealed class MCH(RotationModuleManager manager, Actor player) : Attackxan
 
     public enum QueenStrategy
     {
-        [Option("Summon at 50+ gauge", Targets = ActionTargets.Hostile)]
+        [Option("量谱达到 50 时召唤", Targets = ActionTargets.Hostile)]
         MinGauge,
-        [Option("Summon at full gauge", Targets = ActionTargets.Hostile)]
+        [Option("量谱满时召唤", Targets = ActionTargets.Hostile)]
         FullGauge,
-        [Option("Only summon during raid buffs, regardless of gauge", Targets = ActionTargets.Hostile)]
+        [Option("仅在团辅期间召唤，无视量谱", Targets = ActionTargets.Hostile)]
         RaidBuffsOnly,
-        [Option("Do not summon")]
+        [Option("禁用召唤")]
         Never
     }
     public enum WildfireStrategy
     {
-        [Option("Use ASAP; delay in opener until tools are used", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用，开场等工具技能用完后再用", Targets = ActionTargets.Hostile)]
         ASAP,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay,
-        [Option("Delay until Hypercharge window", Targets = ActionTargets.Hostile)]
+        [Option("留到超荷阶段", Targets = ActionTargets.Hostile)]
         Hypercharge
     }
 
     public enum ToolStrategy
     {
-        [Option("Use ASAP", Targets = ActionTargets.Hostile)]
+        [Option("尽快使用", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan MCH", "Machinist", "Standard rotation (xan)|Ranged", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.MCH), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan MCH", "机工士", "标准循环 (xan)|物理远程", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.MCH), 100).WithStrategies<Strategy>();
     }
 
     public int Heat; // max 100

@@ -15,11 +15,11 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
     public const string FightsPage = "fights";
     public const string PresetsPage = "presets";
 
-    private const string SectionGeneral = "General";
-    private const string SectionBossModules = "Boss modules";
-    private const string SectionAutomation = "Automation";
-    private const string SectionTools = "Tools";
-    private const string SectionOther = "Other";
+    private const string SectionGeneral = "常规";
+    private const string SectionBossModules = "Boss模块";
+    private const string SectionAutomation = "自动化";
+    private const string SectionTools = "工具";
+    private const string SectionOther = "其他";
 
     private const int MaxSearchResults = 40;
 
@@ -33,8 +33,8 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
     private static readonly M3WindowAction[] _windowActions =
     [
         new("##window_discord", FontAwesomeIcon.Comments, "Combat Reborn Discord"),
-        new("##window_github", FontAwesomeIcon.CodeBranch, "BossMod Reborn on GitHub"),
-        new("##window_wiki", FontAwesomeIcon.Book, "BossMod wiki"),
+        new("##window_github", FontAwesomeIcon.CodeBranch, "BossMod Reborn 的 GitHub 仓库"),
+        new("##window_wiki", FontAwesomeIcon.Book, "BossMod 维基"),
     ];
 
     private sealed class UINode(ConfigNode? node)
@@ -169,10 +169,10 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
 
     public static string PageForClassicTab(string tab) => tab switch
     {
-        "About" => HomePageId,
-        "Supported fights" => FightsPage,
-        "Autorotation presets" => PresetsPage,
-        "Slash commands" => CommandsPage,
+        "About" or "关于" => HomePageId,
+        "Supported fights" or "支持的战斗" => FightsPage,
+        "Autorotation presets" or "自动循环预设" => PresetsPage,
+        "Slash commands" or "聊天命令" => CommandsPage,
         _ => tab,
     };
 
@@ -221,13 +221,13 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
 
     private void BuildPages()
     {
-        AddPage(new(HomePageId, "Home", FontAwesomeIcon.Home, SectionGeneral, "What BossMod Reborn does, and where to get help", _home.Draw));
+        AddPage(new(HomePageId, "主页", FontAwesomeIcon.Home, SectionGeneral, "BossMod Reborn 的功能介绍与求助渠道", _home.Draw));
         AddNodePage(typeof(InterfaceConfig), SectionGeneral);
         AddNodePage(typeof(ActionTweaksConfig), SectionGeneral);
-        AddPage(new(CommandsPage, "Slash commands", FontAwesomeIcon.Terminal, SectionGeneral, "Chat commands for controlling BossMod Reborn", DrawCommands));
+        AddPage(new(CommandsPage, "聊天命令", FontAwesomeIcon.Terminal, SectionGeneral, "控制 BossMod Reborn 的聊天命令", DrawCommands));
 
         AddNodePage(typeof(BossModuleConfig), SectionBossModules);
-        AddPage(new(FightsPage, "Supported fights", FontAwesomeIcon.Dungeon, SectionBossModules, "Every encounter with a module; turn modules on or off, open their settings and cooldown plans", () => _mv.DrawMaterial(_ws), scrolls: false));
+        AddPage(new(FightsPage, "支持的战斗", FontAwesomeIcon.Dungeon, SectionBossModules, "查看支持的战斗、开关模块、打开设置和冷却规划", () => _mv.DrawMaterial(_ws), scrolls: false));
         AddNodePage(typeof(ModuleConfig), SectionBossModules);
         AddNodePage(typeof(PartyRolesConfig), SectionBossModules);
         AddNodePage(typeof(ColorConfig), SectionBossModules);
@@ -236,7 +236,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
         AddNodePage(typeof(AutorotationConfig), SectionAutomation);
         if (_presets != null)
         {
-            AddPage(new(PresetsPage, "Autorotation presets", FontAwesomeIcon.LayerGroup, SectionAutomation, "Presets choose rotation modules and configure their strategies", _presets.Draw));
+            AddPage(new(PresetsPage, "自动循环预设", FontAwesomeIcon.LayerGroup, SectionAutomation, "通过预设选择循环模块并配置策略", _presets.Draw));
         }
         AddNodePage(typeof(ZoneModuleConfig), SectionAutomation);
 
@@ -335,7 +335,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
             var button = M3Widgets.IconButtonSize;
             ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (inner - button) * 0.5f));
             var open = RailSearchOpen;
-            if (M3Widgets.IconToggle("##bmr_search_toggle", FontAwesomeIcon.Search, ref open, open ? "Close search" : "Search settings"))
+            if (M3Widgets.IconToggle("##bmr_search_toggle", FontAwesomeIcon.Search, ref open, open ? "关闭搜索" : "搜索设置"))
             {
                 if (open)
                 {
@@ -381,7 +381,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
         {
             drawList.AddRectFilled(origin, origin + new Vector2(width, height), M3.U32(s.OnSurface, M3.StateHover), M3.ShapeMedium);
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-            M3Tooltip.Show("Home");
+            M3Tooltip.Show("主页");
         }
 
         var tileMin = new Vector2(expanded ? origin.X + M3.Space2 : origin.X + (width - size) * 0.5f, origin.Y + M3.Space1);
@@ -423,7 +423,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
 
     private void DrawSearchField(float width)
     {
-        if (M3Widgets.SearchField("##bmr_search", "Search settings", ref _searchText, width, busy: Searching))
+        if (M3Widgets.SearchField("##bmr_search", "搜索设置", ref _searchText, width, busy: Searching))
         {
             UpdateSearch();
         }
@@ -478,15 +478,15 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
                 _loggedPageError = error;
                 Service.Logger.Error(ex, $"[RebornUI] Exception while drawing page {name}");
             }
-            M3Widgets.Banner("##bmr_page_error", $"Something went wrong while drawing this page: {ex.Message}", M3Severity.Error, FontAwesomeIcon.Bug);
+            M3Widgets.Banner("##bmr_page_error", $"绘制此页面时发生错误： {ex.Message}", M3Severity.Error, FontAwesomeIcon.Bug);
         }
     }
 
     private void DrawTopAppBar()
     {
-        var title = Searching ? "Search results" : _page.Label;
+        var title = Searching ? "搜索结果" : _page.Label;
         var subtitle = Searching
-            ? _searchResults.Count == 1 ? "1 matching group of settings" : $"{_searchResults.Count} matching groups of settings"
+            ? $"找到 {_searchResults.Count} 组匹配的设置"
             : _page.Description;
 
         var clearSize = M3Widgets.IconButtonSize;
@@ -496,7 +496,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
         if (Searching)
         {
             ImGui.SetCursorScreenPos(bar.TrailingPosition(clearSize));
-            if (M3Widgets.IconButton("##bmr_clear_search", FontAwesomeIcon.Times, "Clear search"))
+            if (M3Widgets.IconButton("##bmr_clear_search", FontAwesomeIcon.Times, "清除搜索"))
             {
                 ClearSearch();
             }
@@ -671,7 +671,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
     {
         if (_searchResults.Count == 0)
         {
-            M3Widgets.EmptyState("##bmr_search_empty", "No settings found", $"Nothing matches \"{_searchText}\". Try a shorter or different word.", FontAwesomeIcon.Search);
+            M3Widgets.EmptyState("##bmr_search_empty", "未找到设置", $"没有匹配 \"{_searchText}\" 的结果，请缩短或更换关键词。", FontAwesomeIcon.Search);
             return;
         }
 
@@ -680,7 +680,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
         {
             if (++shown > MaxSearchResults)
             {
-                M3Text.Draw($"Showing the first {MaxSearchResults} of {_searchResults.Count} groups. Refine the search to see the rest.", M3TextStyle.Muted, true);
+                M3Text.Draw($"共 {_searchResults.Count} 组，显示前 {MaxSearchResults} 组。请缩小搜索范围以查看其余结果。", M3TextStyle.Muted, true);
                 break;
             }
 
@@ -697,7 +697,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
             }
 
             var page = _pages.Find(p => p.Node == root);
-            if (page != null && M3SettingRow.NavigationRow($"##jump_{r.Node.PathText}", $"Open {page.Label}", null, FontAwesomeIcon.ExternalLinkAlt, FontAwesomeIcon.ChevronRight, M3.Scheme.Tertiary))
+            if (page != null && M3SettingRow.NavigationRow($"##jump_{r.Node.PathText}", $"打开{page.Label}", null, FontAwesomeIcon.ExternalLinkAlt, FontAwesomeIcon.ChevronRight, M3.Scheme.Tertiary))
             {
                 for (var n = r.Node; n != root && n != null; n = n.Parent)
                 {
@@ -720,7 +720,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
     }
 
     private static string PrePullHintSettingLabel(BossModuleRegistry.Info info, bool disambiguate)
-        => disambiguate ? $"Show pre-fight hint popup for {GenerateNodeName(info.ModuleType)}" : "Show pre-fight hint popup for this encounter";
+        => disambiguate ? $"显示{GenerateNodeName(info.ModuleType)}的开怪前提示弹窗" : "显示本场战斗的开怪前提示弹窗";
 
     private static Type ExpansionConfigType(BossModuleInfo.Expansion expansion) => expansion switch
     {

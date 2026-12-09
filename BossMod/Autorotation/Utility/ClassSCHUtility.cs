@@ -13,57 +13,57 @@ public sealed class ClassSCHUtility(RotationModuleManager manager, Actor player)
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Utility: SCH", "Cooldown Planner support for Utility Actions.\nNOTE: This is NOT a rotation preset! All Utility modules are STRICTLY for cooldown-planning usage.", "Utility for planner", "Akechi", RotationModuleQuality.Ok, BitMask.Build((int)Class.SCH), 100);
+        var res = new RotationModuleDefinition("辅助技能：SCH", "为冷却规划提供辅助技能。仅可用于规划。", "冷却规划辅助", "Akechi", RotationModuleQuality.Ok, BitMask.Build((int)Class.SCH), 100);
         DefineShared(res, IDLimitBreak3);
 
-        DefineSimpleConfig(res, Track.WhisperingDawn, "Whispering Dawn", "W.Dawn", 140, SCH.AID.WhisperingDawn, 21);
-        DefineSimpleConfig(res, Track.Adloquium, "Adloquium", "Adlo.", 100, SCH.AID.Adloquium, 30);
+        DefineSimpleConfig(res, Track.WhisperingDawn, "Whispering Dawn", "仙光的低语", 140, SCH.AID.WhisperingDawn, 21);
+        DefineSimpleConfig(res, Track.Adloquium, "Adloquium", "鼓舞激励之策", 100, SCH.AID.Adloquium, 30);
 
-        res.Define(Track.Succor).As<SuccorOption>("Succor", "Succor", 200)
-            .AddOption(SuccorOption.None, "Do not use automatically")
-            .AddOption(SuccorOption.Succor, "Use Succor", 2, 30, ActionTargets.Self, 35, 95, ActionQueue.Priority.VeryHigh)
-            .AddOption(SuccorOption.Concitation, "Use Concitation", 2, 30, ActionTargets.Self, 96, defaultPriority: ActionQueue.Priority.VeryHigh)
+        res.Define(Track.Succor).As<SuccorOption>("Succor", "士气高扬之策", 200)
+            .AddOption(SuccorOption.None, "禁用自动使用")
+            .AddOption(SuccorOption.Succor, "使用士气高扬之策", 2, 30, ActionTargets.Self, 35, 95, ActionQueue.Priority.VeryHigh)
+            .AddOption(SuccorOption.Concitation, "使用意气轩昂之策", 2, 30, ActionTargets.Self, 96, defaultPriority: ActionQueue.Priority.VeryHigh)
             .AddAssociatedActions(SCH.AID.Succor, SCH.AID.Concitation);
 
-        DefineSimpleConfig(res, Track.FeyIllumination, "Fey Illumination", "F.Illum.", 240, SCH.AID.FeyIllumination, 20);
-        DefineSimpleConfig(res, Track.Lustrate, "Lustrate", "Lustrate", 150, SCH.AID.Lustrate);
+        DefineSimpleConfig(res, Track.FeyIllumination, "Fey Illumination", "异想的幻光", 240, SCH.AID.FeyIllumination, 20);
+        DefineSimpleConfig(res, Track.Lustrate, "Lustrate", "生命活性法", 150, SCH.AID.Lustrate);
 
-        res.Define(Track.SacredSoil).As<SacredSoilOption>("Sacred Soil", "S.Soil", 200)
-            .AddOption(SacredSoilOption.None, "Do not use automatically")
-            .AddOption(SacredSoilOption.Use, "Use Sacred Soil", 30, 15, ActionTargets.Area, 50, 77)
-            .AddOption(SacredSoilOption.UseEx, "Use Enhanced Sacred Soil", 30, 15, ActionTargets.Area, 78)
+        res.Define(Track.SacredSoil).As<SacredSoilOption>("Sacred Soil", "野战治疗阵", 200)
+            .AddOption(SacredSoilOption.None, "禁用自动使用")
+            .AddOption(SacredSoilOption.Use, "使用野战治疗阵", 30, 15, ActionTargets.Area, 50, 77)
+            .AddOption(SacredSoilOption.UseEx, "使用强化后的野战治疗阵", 30, 15, ActionTargets.Area, 78)
             .AddAssociatedActions(SCH.AID.SacredSoil);
 
-        DefineSimpleConfig(res, Track.Indomitability, "Indomitability", "Indom.", 90, SCH.AID.Indomitability);
+        DefineSimpleConfig(res, Track.Indomitability, "Indomitability", "不屈不挠之策", 90, SCH.AID.Indomitability);
 
-        res.Define(Track.DeploymentTactics).As<DeployOption>("DeploymentTactics", "Deploy.", 150)
-            .AddOption(DeployOption.None, "Do not use automatically")
-            .AddOption(DeployOption.Use, "Use Deployment Tactics", 120, 0, ActionTargets.Self, 56, 87)
-            .AddOption(DeployOption.UseEx, "Use Enhanced Deployment Tactics", 90, 0, ActionTargets.Self, 88)
+        res.Define(Track.DeploymentTactics).As<DeployOption>("DeploymentTactics", "展开战术", 150)
+            .AddOption(DeployOption.None, "禁用自动使用")
+            .AddOption(DeployOption.Use, "使用展开战术", 120, 0, ActionTargets.Self, 56, 87)
+            .AddOption(DeployOption.UseEx, "使用强化后的展开战术", 90, 0, ActionTargets.Self, 88)
             .AddAssociatedActions(SCH.AID.DeploymentTactics);
 
-        DefineSimpleConfig(res, Track.EmergencyTactics, "EmergencyTactics", "Emerg.", 100, SCH.AID.EmergencyTactics, 15);
-        DefineSimpleConfig(res, Track.Dissipation, "Dissipation", "Dissi.", 290, SCH.AID.Dissipation, 30);
-        DefineSimpleConfig(res, Track.Excogitation, "Excogitation", "Excog.", 100, SCH.AID.Excogitation, 45);
+        DefineSimpleConfig(res, Track.EmergencyTactics, "EmergencyTactics", "应急战术", 100, SCH.AID.EmergencyTactics, 15);
+        DefineSimpleConfig(res, Track.Dissipation, "Dissipation", "转化", 290, SCH.AID.Dissipation, 30);
+        DefineSimpleConfig(res, Track.Excogitation, "Excogitation", "深谋远虑之策", 100, SCH.AID.Excogitation, 45);
 
-        res.Define(Track.Aetherpact).As<AetherpactOption>("Aetherpact", "A.pact", 300)
-            .AddOption(AetherpactOption.None, "Do not use automatically")
-            .AddOption(AetherpactOption.Use, "Use Aetherpact", 0, 0, ActionTargets.Self | ActionTargets.Party, 70)
-            .AddOption(AetherpactOption.End, "End Aetherpact", 0, 0, ActionTargets.Self | ActionTargets.Party, 70)
+        res.Define(Track.Aetherpact).As<AetherpactOption>("Aetherpact", "以太契约", 300)
+            .AddOption(AetherpactOption.None, "禁用自动使用")
+            .AddOption(AetherpactOption.Use, "使用以太契约", 0, 0, ActionTargets.Self | ActionTargets.Party, 70)
+            .AddOption(AetherpactOption.End, "结束以太契约", 0, 0, ActionTargets.Self | ActionTargets.Party, 70)
             .AddAssociatedActions(SCH.AID.Aetherpact, SCH.AID.DissolveUnion);
 
-        res.Define(Track.Recitation).As<RecitationOption>("Recitation", "Recit.", 130)
-            .AddOption(RecitationOption.None, "Do not use automatically")
-            .AddOption(RecitationOption.Use, "Use Recitation", 90, 0, ActionTargets.Self, 74, 97)
-            .AddOption(RecitationOption.UseEx, "Use Enhanced Recitation", 60, 0, ActionTargets.Self, 98)
+        res.Define(Track.Recitation).As<RecitationOption>("Recitation", "秘策", 130)
+            .AddOption(RecitationOption.None, "禁用自动使用")
+            .AddOption(RecitationOption.Use, "使用秘策", 90, 0, ActionTargets.Self, 74, 97)
+            .AddOption(RecitationOption.UseEx, "使用强化后的秘策", 60, 0, ActionTargets.Self, 98)
             .AddAssociatedActions(SCH.AID.Recitation);
 
-        DefineSimpleConfig(res, Track.FeyBlessing, "FeyBlessing", "F.Blessing", 120, SCH.AID.FeyBlessing);
-        DefineSimpleConfig(res, Track.Consolation, "Consolation", "Consol.", 80, SCH.AID.Consolation, 30);
-        DefineSimpleConfig(res, Track.Protraction, "Protraction", "Prot.", 110, SCH.AID.Protraction, 10);
-        DefineSimpleConfig(res, Track.Expedient, "Expedient", "Exped.", 200, SCH.AID.Expedient, 20);
-        DefineSimpleConfig(res, Track.Seraphism, "Seraphism", "Seraphism", 300, SCH.AID.Seraphism, 20);
-        DefineSimpleConfig(res, Track.Seraph, "Seraph", "Seraph", 300, SCH.AID.SummonSeraph, 20);
+        DefineSimpleConfig(res, Track.FeyBlessing, "FeyBlessing", "异想的祥光", 120, SCH.AID.FeyBlessing);
+        DefineSimpleConfig(res, Track.Consolation, "Consolation", "慰藉", 80, SCH.AID.Consolation, 30);
+        DefineSimpleConfig(res, Track.Protraction, "Protraction", "生命回生法", 110, SCH.AID.Protraction, 10);
+        DefineSimpleConfig(res, Track.Expedient, "Expedient", "疾风怒涛之计", 200, SCH.AID.Expedient, 20);
+        DefineSimpleConfig(res, Track.Seraphism, "Seraphism", "炽天附体", 300, SCH.AID.Seraphism, 20);
+        DefineSimpleConfig(res, Track.Seraph, "Seraph", "炽天召唤", 300, SCH.AID.SummonSeraph, 20);
 
         return res;
     }

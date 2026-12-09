@@ -13,104 +13,104 @@ public sealed class KageDNC(RotationModuleManager manager, Actor player) : KageS
         [Track(UiPriority = 499)]
         public Track<AOEStrategy> AOE;
 
-        [Track("Technical Step", MinLevel = 70, Action = AID.TechnicalStep, UiPriority = 100)]
+        [Track("技巧舞步", MinLevel = 70, Action = AID.TechnicalStep, UiPriority = 100)]
         public Track<OffensiveStrategy> Technical;
 
-        [Track("Devilment", MinLevel = 62, Action = AID.Devilment, UiPriority = 99)]
+        [Track("进攻之探戈", MinLevel = 62, Action = AID.Devilment, UiPriority = 99)]
         public Track<OffensiveStrategy> Devilment;
 
-        [Track("Standard Step / Finishing Move", MinLevel = 15, Actions = [AID.StandardStep, AID.FinishingMove], UiPriority = 98)]
+        [Track("标准舞步／结束动作", MinLevel = 15, Actions = [AID.StandardStep, AID.FinishingMove], UiPriority = 98)]
         public Track<OffensiveStrategy> Standard;
 
-        [Track("Flourish", MinLevel = 72, Action = AID.Flourish, UiPriority = 97)]
+        [Track("百花争艳", MinLevel = 72, Action = AID.Flourish, UiPriority = 97)]
         public Track<OffensiveStrategy> Flourish;
 
-        [Track("Fan Dance", MinLevel = 30, Actions = [AID.FanDance, AID.FanDanceII], UiPriority = 96)]
+        [Track("扇舞", MinLevel = 30, Actions = [AID.FanDance, AID.FanDanceII], UiPriority = 96)]
         public Track<FeatherStrategy> Feathers;
 
-        [Track("Dance Partner", MinLevel = 60, Action = AID.ClosedPosition, UiPriority = 95)]
+        [Track("舞伴", MinLevel = 60, Action = AID.ClosedPosition, UiPriority = 95)]
         public Track<PartnerStrategy> Partner;
 
-        [Track("Curing Waltz", MinLevel = 52, Action = AID.CuringWaltz, UiPriority = 94)]
+        [Track("治愈之华尔兹", MinLevel = 52, Action = AID.CuringWaltz, UiPriority = 94)]
         public Track<WaltzStrategy> Waltz;
 
-        [Track("Peloton", MinLevel = 20, Action = AID.Peloton, UiPriority = 93)]
+        [Track("速行", MinLevel = 20, Action = AID.Peloton, UiPriority = 93)]
         public Track<PelotonStrategy> Peloton;
 
-        [Track("Potion", Item = 1049235, UiPriority = 92)]
+        [Track("爆发药", Item = 1049235, UiPriority = 92)]
         public Track<PotionStrategy> Potion;
 
-        [Track("Opener", MinLevel = 15, UiPriority = -10)]
+        [Track("起手", MinLevel = 15, UiPriority = -10)]
         public Track<OpenerStrategy> Opener;
     }
 
     public enum FeatherStrategy
     {
-        [Option("Spend during Technical Finish")]
+        [Option("在技巧舞步结束效果期间消耗")]
         Automatic,
-        [Option("Only to avoid overcapping")]
+        [Option("仅防止溢出")]
         Overcap,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         ASAP,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum PartnerStrategy
     {
-        [Option("Automatically choose the best partner")]
+        [Option("自动选择最合适的舞伴")]
         Automatic,
-        [Option("Do not change the partner")]
+        [Option("不更换舞伴")]
         Manual,
-        [Option("Keep on the selected party member", Targets = ActionTargets.Party)]
+        [Option("保持指定队员为舞伴", Targets = ActionTargets.Party)]
         SelectTarget
     }
 
     public enum WaltzStrategy
     {
-        [Option("Use when you or 3+ nearby allies are low")]
+        [Option("自己或至少 3 名附近队友血量较低时使用")]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum PelotonStrategy
     {
-        [Option("Use in the last 10s of the countdown")]
+        [Option("在倒计时最后 10 秒内使用")]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum PotionStrategy
     {
-        [Option("Do not use automatically")]
+        [Option("不自动使用")]
         Manual,
-        [Option("Optimal: with Technical Step")]
+        [Option("最优：配合技巧舞步")]
         AlignWithBurst,
-        [Option("Follow party raid buffs")]
+        [Option("配合队伍团辅")]
         AlignWithRaidBuffs,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Immediate
     }
 
     public enum OpenerStrategy
     {
-        [Option("15s Standard Step")]
+        [Option("倒计时 15 秒跳标准舞步")]
         Standard15,
-        [Option("7s Standard Step")]
+        [Option("倒计时 7 秒跳标准舞步")]
         Standard7,
-        [Option("30s Technical (Standard at -30)", MinLevel = 70)]
+        [Option("倒计时 30 秒起手（30 秒时跳标准舞步）", MinLevel = 70)]
         Technical30,
-        [Option("7s Technical Step", MinLevel = 70)]
+        [Option("倒计时 7 秒跳技巧舞步", MinLevel = 70)]
         Technical7,
-        [Option("No pre-pull or opener rules")]
+        [Option("不使用预读或起手规则")]
         None
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Kage DNC", "Dancer", "Standard rotation (Kage)|Ranged", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.DNC), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Kage 舞者", "舞者", "标准循环（Kage）|远敏", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.DNC), 100).WithStrategies<Strategy>();
     }
 
     private int Feathers;

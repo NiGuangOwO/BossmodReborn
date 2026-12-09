@@ -34,7 +34,7 @@ public sealed unsafe class DebugAddon : IDisposable
 
     public void Draw()
     {
-        ImGui.TextUnformatted("Addons:");
+        ImGui.TextUnformatted("Addon 列表");
         foreach (var (k, v) in _addonRcvs)
         {
             var hook = _rcvAddonHooks[v];
@@ -44,7 +44,7 @@ public sealed unsafe class DebugAddon : IDisposable
             }
         }
 
-        ImGui.TextUnformatted("Agents:");
+        ImGui.TextUnformatted("Agent 列表");
         foreach (var (k, v) in _agentRcvs)
         {
             var hook = _rcvAgentHooks[v];
@@ -54,11 +54,11 @@ public sealed unsafe class DebugAddon : IDisposable
             }
         }
 
-        ImGui.InputText("Addon name / agent id", ref _newHook, 256);
+        ImGui.InputText("Addon 名称／Agent ID", ref _newHook, 256);
         if (_newHook.Length > 0 && !_addonRcvs.ContainsKey(_newHook) && Service.GameGui.GetAddonByName(_newHook) is var addon && addon != null)
         {
             ImGui.SameLine();
-            if (ImGui.Button("Hook addon!"))
+            if (ImGui.Button("挂钩 Addon"))
             {
                 var address = addon.Address;
                 _addonRcvs[_newHook] = address;
@@ -77,7 +77,7 @@ public sealed unsafe class DebugAddon : IDisposable
         if (_newHook.Length > 0 && uint.TryParse(_newHook, out var agentId) && agentId > 0 && !_agentRcvs.ContainsKey(agentId) && AgentModule.Instance()->GetAgentByInternalId((AgentId)agentId) is var agent && agent != null)
         {
             ImGui.SameLine();
-            if (ImGui.Button("Hook agent!"))
+            if (ImGui.Button("挂钩 Agent"))
             {
                 var address = (nint)agent->VirtualTable->ReceiveEvent;
                 _agentRcvs[agentId] = address;

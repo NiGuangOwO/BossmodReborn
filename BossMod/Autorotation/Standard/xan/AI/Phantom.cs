@@ -7,100 +7,100 @@ public class PhantomAI(RotationModuleManager manager, Actor player) : AIBase<Pha
 {
     public struct Strategy
     {
-        [Track("Cannoneer: Use cannon actions on best AOE target as soon as they become available", Actions = [PhantomID.DarkCannon, PhantomID.HolyCannon, PhantomID.ShockCannon, PhantomID.SilverCannon, PhantomID.PhantomFire])]
+        [Track("炮术师：火炮技能可用时对最佳 AOE 目标使用", Actions = [PhantomID.DarkCannon, PhantomID.HolyCannon, PhantomID.ShockCannon, PhantomID.SilverCannon, PhantomID.PhantomFire])]
         public Track<EnabledByDefault> Cannoneer;
 
-        [Track("Ranger: Use Phantom Aim on cooldown", Action = PhantomID.PhantomAim)]
+        [Track("猎人：狙击转好就用", Action = PhantomID.PhantomAim)]
         public Track<EnabledByDefault> Ranger;
 
-        [Track("Time Mage: Use Comet ASAP if it will be instant", Actions = [PhantomID.OccultComet, PhantomID.OccultQuick])]
+        [Track("时魔法师：魔彗星可瞬发时尽快使用", Actions = [PhantomID.OccultComet, PhantomID.OccultQuick])]
         public Track<EnabledByDefault> TimeMage;
 
-        [Track("Chemist: Raise", Action = PhantomID.Revive)]
+        [Track("药师：使用苏生", Action = PhantomID.Revive)]
         public Track<RaiseStrategy> Chemist;
 
-        [Track("Samurai: Use Iainuki on best AOE target", Action = PhantomID.Iainuki)]
+        [Track("武士：对最佳 AOE 目标使用居合斩", Action = PhantomID.Iainuki)]
         public Track<EnabledByDefault> Samurai;
 
-        [Track("Samurai: Use Zeninage during buffs", Action = PhantomID.Zeninage)]
+        [Track("武士：在增益期间使用扔钱", Action = PhantomID.Zeninage)]
         public Track<DisabledByDefault> Zeninage;
 
-        [Track("Bard: Use Aria/Rime in combat", Actions = [PhantomID.OffensiveAria, PhantomID.HerosRime])]
+        [Track("吟游诗人：战斗中使用攻击之歌和英雄之歌", Actions = [PhantomID.OffensiveAria, PhantomID.HerosRime])]
         public Track<EnabledByDefault> Bard;
 
-        [Track("Monk: Use Kick to maintain buff, use Counterstance during downtime", Actions = [PhantomID.PhantomKick, PhantomID.Counterstance, PhantomID.OccultCounter])]
+        [Track("武僧：用踢击维持增益，停手时使用架招", Actions = [PhantomID.PhantomKick, PhantomID.Counterstance, PhantomID.OccultCounter])]
         public Track<EnabledByDefault> Monk;
 
-        [Track("Monk: Use Occult Chakra", Action = PhantomID.OccultChakra)]
+        [Track("武僧：使用魔脉轮", Action = PhantomID.OccultChakra)]
         public Track<ChakraStrategy> Chakra;
 
-        [Track("Thief: Use Steal", Action = PhantomID.Steal)]
+        [Track("盗贼：使用偷盗", Action = PhantomID.Steal)]
         public Track<DisabledByDefault> Steal;
 
-        [Track("Oracle: Predict", Actions = [PhantomID.Predict, PhantomID.PhantomJudgment, PhantomID.Cleansing, PhantomID.Blessing, PhantomID.Starfall])]
+        [Track("预言师：使用预言", Actions = [PhantomID.Predict, PhantomID.PhantomJudgment, PhantomID.Cleansing, PhantomID.Blessing, PhantomID.Starfall])]
         public Track<PredictStrategy> Predict;
 
-        [Track("Mystic Knight: Use blades/Magic Shell on cooldown", Actions = [PhantomID.SunderingSpellblade, PhantomID.MagicShell, PhantomID.HolySpellblade, PhantomID.BlazingSpellblade])]
+        [Track("魔法剑士：魔法剑和魔法屏障转好就用", Actions = [PhantomID.SunderingSpellblade, PhantomID.MagicShell, PhantomID.HolySpellblade, PhantomID.BlazingSpellblade])]
         public Track<EnabledByDefault> MysticKnight;
 
-        [Track("Gladiator: Finish", Actions = [PhantomID.Finisher, PhantomID.Defend, PhantomID.LongReach, PhantomID.BladeBlitz])]
+        [Track("剑斗士：使用终结技能", Actions = [PhantomID.Finisher, PhantomID.Defend, PhantomID.LongReach, PhantomID.BladeBlitz])]
         public Track<EnabledByDefault> Gladiator;
 
-        [Track("Dancer: Dance", Actions = [PhantomID.Dance, PhantomID.PhantomSwordDance, PhantomID.TemptingTango, PhantomID.Jitterbug, PhantomID.MysteryWaltz, PhantomID.Quickstep])]
+        [Track("舞者：使用舞步", Actions = [PhantomID.Dance, PhantomID.PhantomSwordDance, PhantomID.TemptingTango, PhantomID.Jitterbug, PhantomID.MysteryWaltz, PhantomID.Quickstep])]
         public Track<EnabledByDefault> Dancer;
 
-        [Track("Dragoon: Jump, Lance", Actions = [PhantomID.OccultJump, PhantomID.Lance])]
+        [Track("龙骑士：使用魔跳跃和龙剑", Actions = [PhantomID.OccultJump, PhantomID.Lance])]
         public Track<EnabledByDefault> Dragoon;
 
-        [Track("Ninja: Shuriken, Smoke, Scrolls", Actions = [PhantomID.FumaShuriken, PhantomID.Smoke, PhantomID.FlameScroll, PhantomID.LightningScroll])]
+        [Track("忍者：使用风魔手里剑、烟雾弹和忍术", Actions = [PhantomID.FumaShuriken, PhantomID.Smoke, PhantomID.FlameScroll, PhantomID.LightningScroll])]
         public Track<EnabledByDefault> Ninja;
 
-        [Track("White Mage: Holy", Action = PhantomID.OccultHoly)]
+        [Track("白魔法师：使用魔神圣", Action = PhantomID.OccultHoly)]
         public Track<EnabledByDefault> WhiteMage;
 
-        [Track("White Mage: Raise", Action = PhantomID.OccultRaise)]
+        [Track("白魔法师：使用魔复活", Action = PhantomID.OccultRaise)]
         public Track<RaiseStrategy> WHMRaise;
 
-        [Track("White Mage: Self-heal (DPS only)", Action = PhantomID.OccultWHMCureII)]
+        [Track("白魔法师：自疗（仅 DPS）", Action = PhantomID.OccultWHMCureII)]
         public Track<EnabledByDefault> WHMSelfHeal;
 
-        [Track("Black Mage: DPS", Actions = [PhantomID.OccultFireIII, PhantomID.OccultBlizzardIII, PhantomID.OccultThunderIII, PhantomID.OccultToad, PhantomID.OccultFlare])]
+        [Track("黑魔法师：输出", Actions = [PhantomID.OccultFireIII, PhantomID.OccultBlizzardIII, PhantomID.OccultThunderIII, PhantomID.OccultToad, PhantomID.OccultFlare])]
         public Track<EnabledByDefault> BlackMage;
 
-        [Track("Summoner: DPS", Actions = [PhantomID.Hellfire, PhantomID.JudgmentBolt, PhantomID.Thunderstorm, PhantomID.Megaflare])]
+        [Track("召唤师：输出", Actions = [PhantomID.Hellfire, PhantomID.JudgmentBolt, PhantomID.Thunderstorm, PhantomID.Megaflare])]
         public Track<EnabledByDefault> Summoner;
 
-        [Track("Blue Mage: DPS", Actions = [PhantomID.OccultAero, PhantomID.OccultAquaBreath])]
+        [Track("青魔法师：输出", Actions = [PhantomID.OccultAero, PhantomID.OccultAquaBreath])]
         public Track<EnabledByDefault> BlueMage;
 
-        [Track("Red Mage: DPS, Libra", Actions = [PhantomID.OccultFireII, PhantomID.OccultBlizzardII, PhantomID.OccultLibra, PhantomID.OccultThunderII])]
+        [Track("赤魔法师：输出和魔侦测", Actions = [PhantomID.OccultFireII, PhantomID.OccultBlizzardII, PhantomID.OccultLibra, PhantomID.OccultThunderII])]
         public Track<EnabledByDefault> RedMage;
 
-        [Track("Red Mage: Self-heal (DPS only)", Action = PhantomID.OccultRDMCureII)]
+        [Track("赤魔法师：自疗（仅 DPS）", Action = PhantomID.OccultRDMCureII)]
         public Track<EnabledByDefault> RDMSelfHeal;
     }
 
     public enum RaiseStrategy
     {
-        [Option("Disabled")]
+        [Option("禁用")]
         Never,
-        [Option("Out of combat")]
+        [Option("脱战时")]
         OutOfCombat,
-        [Option("Always")]
+        [Option("始终")]
         InCombat
     }
 
     public enum PredictStrategy
     {
-        [Option("Use first available damage action that isn't Starfall")]
+        [Option("使用第一个可用的伤害技能，陨石除外")]
         AutoConservative,
-        [Option("Use first available damage action, including Starfall if HP is high enough")]
+        [Option("使用第一个可用的伤害技能，HP 足够时也可使用陨石")]
         AutoGreedy,
-        [Option("Use Starfall")]
+        [Option("使用星落")]
         AutoSuperGreedy,
-        [Option("Use Blessing (heal)")]
+        [Option("使用天之恩典恢复 HP")]
         HealOnly,
-        [Option("Don't use")]
+        [Option("禁用")]
         Disabled
     }
 
@@ -115,13 +115,13 @@ public class PhantomAI(RotationModuleManager manager, Actor player) : AIBase<Pha
 
     public enum ChakraStrategy
     {
-        [Option("If HP or MP is low")]
+        [Option("HP 或 MP 偏低时")]
         Any,
-        [Option("If HP is below 30%")]
+        [Option("HP 低于 30% 时")]
         HP,
-        [Option("If MP is below 30%")]
+        [Option("MP 低于 30% 时")]
         MP,
-        [Option("Never")]
+        [Option("从不")]
         Disabled
     }
 
@@ -136,7 +136,7 @@ public class PhantomAI(RotationModuleManager manager, Actor player) : AIBase<Pha
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Phantom Job AI", "Basic phantom job action automation", "AI (xan)", "xan", RotationModuleQuality.WIP, new(~0ul), MaxLevel: 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("辅助职业 AI", "自动使用常用辅助职业技能", "AI (xan)", "xan", RotationModuleQuality.WIP, new(~0ul), MaxLevel: 100).WithStrategies<Strategy>();
     }
 
     public static readonly uint[] UndeadMobs = [

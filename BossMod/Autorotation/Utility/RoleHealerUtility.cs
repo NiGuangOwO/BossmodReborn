@@ -7,25 +7,25 @@ public abstract class RoleHealerUtility(RotationModuleManager manager, Actor pla
 
     protected static void DefineShared(RotationModuleDefinition def, ActionID lb3)
     {
-        DefineSimpleConfig(def, SharedTrack.Sprint, "Sprint", "", 10, ClassShared.AID.Sprint, 10);
+        DefineSimpleConfig(def, SharedTrack.Sprint, "Sprint", "冲刺", 10, ClassShared.AID.Sprint, 10);
 
         DefineLimitBreak(def, SharedTrack.LB, ActionTargets.Self, 8)
             .AddAssociatedActions(ClassShared.AID.HealingWind, ClassShared.AID.BreathOfTheEarth)
             .AddAssociatedAction(lb3);
 
-        DefineSimpleConfig(def, SharedTrack.Repose, "Repose", "", -100, ClassShared.AID.Repose, 30);
-        DefineSimpleConfig(def, SharedTrack.Esuna, "Esuna", "", 40, ClassShared.AID.Esuna);
-        DefineSimpleConfig(def, SharedTrack.LucidDreaming, "LucidDreaming", "Lucid", 30, ClassShared.AID.LucidDreaming, 21);
+        DefineSimpleConfig(def, SharedTrack.Repose, "Repose", "沉静", -100, ClassShared.AID.Repose, 30);
+        DefineSimpleConfig(def, SharedTrack.Esuna, "Esuna", "康复", 40, ClassShared.AID.Esuna);
+        DefineSimpleConfig(def, SharedTrack.LucidDreaming, "LucidDreaming", "醒梦", 30, ClassShared.AID.LucidDreaming, 21);
 
         // TODO: combine standard/ex options
-        def.Define(SharedTrack.Swiftcast).As<SwiftcastOption>("Swiftcast", "Swift", 20)
-            .AddOption(SwiftcastOption.None, "Do not use automatically")
-            .AddOption(SwiftcastOption.Use, "Use Swiftcast (10s)", 60, 10, ActionTargets.Self, 22, 93)
-            .AddOption(SwiftcastOption.UseEx, "Use Swiftcast (15s)", 40, 10, ActionTargets.Self, 94)
+        def.Define(SharedTrack.Swiftcast).As<SwiftcastOption>("Swiftcast", "即刻咏唱", 20)
+            .AddOption(SwiftcastOption.None, "禁用自动使用")
+            .AddOption(SwiftcastOption.Use, "使用即刻咏唱（10 秒）", 60, 10, ActionTargets.Self, 22, 93)
+            .AddOption(SwiftcastOption.UseEx, "使用即刻咏唱（15 秒）", 40, 10, ActionTargets.Self, 94)
             .AddAssociatedActions(ClassShared.AID.Swiftcast);
 
-        DefineSimpleConfig(def, SharedTrack.Surecast, "Surecast", "", 10, ClassShared.AID.Surecast, 6); // note: secondary effect 15s
-        DefineSimpleConfig(def, SharedTrack.Rescue, "Rescue", "", 50, ClassShared.AID.Rescue);
+        DefineSimpleConfig(def, SharedTrack.Surecast, "Surecast", "沉稳咏唱", 10, ClassShared.AID.Surecast, 6); // note: secondary effect 15s
+        DefineSimpleConfig(def, SharedTrack.Rescue, "Rescue", "营救", 50, ClassShared.AID.Rescue);
     }
 
     protected void ExecuteShared(StrategyValues strategy, ActionID lb3, Actor? primaryTarget)

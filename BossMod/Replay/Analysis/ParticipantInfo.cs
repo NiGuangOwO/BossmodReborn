@@ -142,17 +142,17 @@ sealed class ParticipantInfo : CommonEnumInfo
 
     public void DrawContextMenu()
     {
-        if (ImGui.MenuItem("Generate enum for boss module"))
+        if (ImGui.MenuItem("为 Boss 模块生成枚举"))
         {
             ImGui.SetClipboardText(EnumText("OID", EnumMembers(false), hexValues: true));
         }
 
-        if (ImGui.MenuItem("Generate merged enum for boss module (keeps existing values)"))
+        if (ImGui.MenuItem("生成首领模块的合并枚举（保留已有成员）"))
         {
             ImGui.SetClipboardText(EnumText("OID", EnumMembers(false), _oidType, SeenValues(_data.Keys), true));
         }
 
-        if (ImGui.MenuItem("Generate missing enum values for boss module"))
+        if (ImGui.MenuItem("为 Boss 模块生成缺失的枚举值"))
         {
             ImGui.SetClipboardText(MemberLinesText(EnumMembers(true)));
         }
@@ -183,11 +183,11 @@ sealed class ParticipantInfo : CommonEnumInfo
 
     private void DrawSubContextMenu(uint oid, ParticipantData data)
     {
-        if (ImGui.MenuItem("Generate module stub (trivial states)"))
+        if (ImGui.MenuItem("生成模块存根（简单状态）"))
         {
             ImGui.SetClipboardText(AddBossModuleStub(new(), oid, data, false).ToString());
         }
-        if (ImGui.MenuItem("Generate module stub (with state machine)"))
+        if (ImGui.MenuItem("生成模块存根（带状态机）"))
         {
             ImGui.SetClipboardText(AddBossModuleStub(new(), oid, data, true).ToString());
         }

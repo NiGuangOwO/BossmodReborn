@@ -11,61 +11,61 @@ public sealed class AutoTarget(RotationModuleManager manager, Actor player) : Ro
 
     public static RotationModuleDefinition Definition()
     {
-        RotationModuleDefinition res = new("Automatic targeting", "Collection of utilities to automatically target and pull mobs based on different criteria.", "AI", "veyn", RotationModuleQuality.Basic, new(~0ul), 1000, 1, RotationModuleOrder.HighLevel, CanUseWhileRoleplaying: true, PvP: PvPCompatibility.Any);
+        RotationModuleDefinition res = new("自动选目标", "按条件自动选中敌人并引怪。", "AI", "veyn", RotationModuleQuality.Basic, new(~0ul), 1000, 1, RotationModuleOrder.HighLevel, CanUseWhileRoleplaying: true, PvP: PvPCompatibility.Any);
 
-        res.Define(Track.General).As<GeneralStrategy>("General")
-            .AddOption(GeneralStrategy.Aggressive, "Automatically prioritize targets", supportedTargets: ActionTargets.Hostile)
-            .AddOption(GeneralStrategy.Passive, "Do nothing");
+        res.Define(Track.General).As<GeneralStrategy>("General", "常规")
+            .AddOption(GeneralStrategy.Aggressive, "自动确定目标优先级", supportedTargets: ActionTargets.Hostile)
+            .AddOption(GeneralStrategy.Passive, "不执行");
 
-        res.Define(Track.Retarget).As<RetargetStrategy>("Retarget")
-            .AddOption(RetargetStrategy.NoTarget, "Only switch target if player has no target")
-            .AddOption(RetargetStrategy.Hostiles, "Only switch target if player is not targeting an ally")
-            .AddOption(RetargetStrategy.Always, "Always switch target to the highest priority enemy")
-            .AddOption(RetargetStrategy.Never, "Never switch target; only apply priority changes to enemies");
+        res.Define(Track.Retarget).As<RetargetStrategy>("Retarget", "切换目标")
+            .AddOption(RetargetStrategy.NoTarget, "仅在玩家没有目标时切换目标")
+            .AddOption(RetargetStrategy.Hostiles, "仅在玩家未选中友方目标时切换目标")
+            .AddOption(RetargetStrategy.Always, "始终切换到优先级最高的敌人")
+            .AddOption(RetargetStrategy.Never, "仅调整敌人优先级，禁止切换目标");
 
-        res.Define(Track.QuestBattle).As<Flag>("QuestBattle", "Prioritize bosses in quest battles", renderer: typeof(DefaultOffRenderer), uiPriority: -50)
+        res.Define(Track.QuestBattle).As<Flag>("QuestBattle", "优先选择任务战斗中的 Boss", renderer: typeof(DefaultOffRenderer), uiPriority: -50)
             .AddOption(Flag.Disabled)
             .AddOption(Flag.Enabled);
 
-        res.Define(Track.DeepDungeon).As<Flag>("DD", "Prioritize deep dungeon bosses (solo only)", renderer: typeof(DefaultOffRenderer), uiPriority: -60)
+        res.Define(Track.DeepDungeon).As<Flag>("DD", "优先选择深层迷宫的 Boss（仅单人）", renderer: typeof(DefaultOffRenderer), uiPriority: -60)
             .AddOption(Flag.Disabled)
             .AddOption(Flag.Enabled);
 
-        res.Define(Track.EpicEcho).As<Flag>("EE", "Prioritize all targets in unsynced duties", renderer: typeof(DefaultOffRenderer), uiPriority: -70)
+        res.Define(Track.EpicEcho).As<Flag>("EE", "优先选择解除等级同步副本中的全部目标", renderer: typeof(DefaultOffRenderer), uiPriority: -70)
             .AddOption(Flag.Disabled)
             .AddOption(Flag.Enabled);
 
-        res.Define(Track.Hunt).As<Flag>("Hunt", "Prioritize hunt marks once they have been pulled", renderer: typeof(DefaultOffRenderer), uiPriority: -80)
+        res.Define(Track.Hunt).As<Flag>("Hunt", "狩猎目标开怪后优先选择", renderer: typeof(DefaultOffRenderer), uiPriority: -80)
             .AddOption(Flag.Disabled)
             .AddOption(Flag.Enabled);
 
-        res.Define(Track.FATE).As<Flag>("FATE", "Prioritize mobs in the current FATE", renderer: typeof(DefaultOffRenderer), uiPriority: -90)
+        res.Define(Track.FATE).As<Flag>("FATE", "优先选择当前 FATE 的怪物", renderer: typeof(DefaultOffRenderer), uiPriority: -90)
             .AddOption(Flag.Disabled)
             .AddOption(Flag.Enabled);
 
-        res.Define(Track.TreasureHunt).As<Flag>("TreasureHunt", "Prioritize mobs inside treasure hunt dungeons", renderer: typeof(DefaultOffRenderer), uiPriority: -100)
+        res.Define(Track.TreasureHunt).As<Flag>("TreasureHunt", "优先选择寻宝副本中的怪物", renderer: typeof(DefaultOffRenderer), uiPriority: -100)
             .AddOption(Flag.Disabled)
             .AddOption(Flag.Enabled);
 
-        res.Define(Track.Everything).As<Flag>("Everything", "Prioritize EVERYTHING", renderer: typeof(DefaultOffRenderer), uiPriority: -110)
+        res.Define(Track.Everything).As<Flag>("Everything", "优先选择全部目标", renderer: typeof(DefaultOffRenderer), uiPriority: -110)
             .AddOption(Flag.Disabled)
             .AddOption(Flag.Enabled);
 
-        res.Define(Track.CollectFATE).As<Flag>("CollectFATE", "Ignore passive mobs in hand-in FATEs", renderer: typeof(DefaultOffRenderer), uiPriority: -120)
+        res.Define(Track.CollectFATE).As<Flag>("CollectFATE", "提交道具的 FATE 中忽略被动怪物", renderer: typeof(DefaultOffRenderer), uiPriority: -120)
             .AddOption(Flag.Disabled)
             .AddOption(Flag.Enabled);
 
-        res.Define(Track.Treasure).As<Flag>("Treasure", "Open treasure chests", renderer: typeof(DefaultOffRenderer), uiPriority: -115)
+        res.Define(Track.Treasure).As<Flag>("Treasure", "开启宝箱", renderer: typeof(DefaultOffRenderer), uiPriority: -115)
             .AddOption(Flag.Disabled)
             .AddOption(Flag.Enabled);
 
         res.DefineInt(Track.MaxTargets, "Maximum targets to pull (0 = no max)", minValue: 0, maxValue: 30, uiPriority: -130);
 
-        res.Define(Track.Zodiac).As<Flag>("Zodiac", "Prioritize mobs in the current Zodiac Book", renderer: typeof(DefaultOffRenderer), uiPriority: -95)
+        res.Define(Track.Zodiac).As<Flag>("Zodiac", "优先选择当前黄道文书要求的怪物", renderer: typeof(DefaultOffRenderer), uiPriority: -95)
             .AddOption(Flag.Disabled)
             .AddOption(Flag.Enabled);
 
-        res.Define(Track.Foray).As<Flag>("Foray", "Prioritize Foray module targets (eg. Bozja, Occult Crescent)", renderer: typeof(DefaultOffRenderer), uiPriority: -105)
+        res.Define(Track.Foray).As<Flag>("Foray", "优先选择特殊区域模块的目标，例如博兹雅和新月岛", renderer: typeof(DefaultOffRenderer), uiPriority: -105)
             .AddOption(Flag.Disabled)
             .AddOption(Flag.Enabled);
         return res;

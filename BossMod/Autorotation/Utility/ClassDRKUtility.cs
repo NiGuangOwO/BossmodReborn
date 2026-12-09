@@ -14,36 +14,36 @@ public sealed class ClassDRKUtility(RotationModuleManager manager, Actor player)
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Utility: DRK", "Cooldown Planner support for Utility Actions.\nNOTE: This is NOT a rotation preset! All Utility modules are STRICTLY for cooldown-planning usage.", "Utility for planner", "Akechi", RotationModuleQuality.Good, BitMask.Build((int)Class.DRK), 100);
+        var res = new RotationModuleDefinition("辅助技能：DRK", "为冷却规划提供辅助技能。仅可用于规划。", "冷却规划辅助", "Akechi", RotationModuleQuality.Good, BitMask.Build((int)Class.DRK), 100);
         DefineShared(res, IDLimitBreak3, IDStanceApply, IDStanceRemove);
 
-        DefineSimpleConfig(res, Track.DarkMind, "DarkMind", "DMind", 450, DRK.AID.DarkMind, 10);
+        DefineSimpleConfig(res, Track.DarkMind, "DarkMind", "弃明投暗", 450, DRK.AID.DarkMind, 10);
 
-        res.Define(Track.ShadowWall).As<WallOption>("ShadowWall", "Wall", 550)
-            .AddOption(WallOption.None, "Do not use automatically")
-            .AddOption(WallOption.ShadowWall, "Use Shadow Wall", 120, 15, ActionTargets.Self, 38, 91)
-            .AddOption(WallOption.ShadowedVigil, "Use Shadowed Vigil", 120, 15, ActionTargets.Self, 92)
+        res.Define(Track.ShadowWall).As<WallOption>("ShadowWall", "暗影墙", 550)
+            .AddOption(WallOption.None, "禁用自动使用")
+            .AddOption(WallOption.ShadowWall, "使用暗影墙", 120, 15, ActionTargets.Self, 38, 91)
+            .AddOption(WallOption.ShadowedVigil, "使用暗影卫", 120, 15, ActionTargets.Self, 92)
             .AddAssociatedActions(DRK.AID.ShadowWall, DRK.AID.ShadowedVigil);
 
-        DefineSimpleConfig(res, Track.LivingDead, "LivingDead", "LD", 400, DRK.AID.LivingDead, 10);
+        DefineSimpleConfig(res, Track.LivingDead, "LivingDead", "行尸走肉", 400, DRK.AID.LivingDead, 10);
 
         res.Define(Track.TheBlackestNight).As<TBNStrategy>("TheBlackestNight", "TBN", 550)
-            .AddOption(TBNStrategy.None, "Do not use automatically")
-            .AddOption(TBNStrategy.Use, "Use The Blackest Night", 15, 7, ActionTargets.Self | ActionTargets.Party, 70, internalNameOverride: "Force")
+            .AddOption(TBNStrategy.None, "禁用自动使用")
+            .AddOption(TBNStrategy.Use, "使用至黑之夜", 15, 7, ActionTargets.Self | ActionTargets.Party, 70, internalNameOverride: "Force")
             .AddAssociatedActions(DRK.AID.TheBlackestNight);
 
-        res.Define(Track.Oblation).As<OblationStrategy>("Oblation", "", 550)
-            .AddOption(OblationStrategy.None, "Do not use automatically")
-            .AddOption(OblationStrategy.Use, "Use Oblation", 60, 10, ActionTargets.Self | ActionTargets.Party, 82, internalNameOverride: "Force")
-            .AddOption(OblationStrategy.Both, "Use Oblation on self and cotank", 60, 10, minLevel: 82)
+        res.Define(Track.Oblation).As<OblationStrategy>("Oblation", "献奉", 550)
+            .AddOption(OblationStrategy.None, "禁用自动使用")
+            .AddOption(OblationStrategy.Use, "使用献奉", 60, 10, ActionTargets.Self | ActionTargets.Party, 82, internalNameOverride: "Force")
+            .AddOption(OblationStrategy.Both, "对自己和另一名坦克使用献奉", 60, 10, minLevel: 82)
             .AddAssociatedActions(DRK.AID.Oblation);
 
-        DefineSimpleConfig(res, Track.DarkMissionary, "DarkMissionary", "Mission", 220, DRK.AID.DarkMissionary, 15);
+        DefineSimpleConfig(res, Track.DarkMissionary, "DarkMissionary", "暗黑布道", 220, DRK.AID.DarkMissionary, 15);
 
-        res.Define(Track.Shadowstride).As<DashStrategy>("Shadowstride", "Dash", 20)
-            .AddOption(DashStrategy.None, "Don't use")
-            .AddOption(DashStrategy.GapClose, "Use while outside melee range", 30, 0, ActionTargets.Hostile, 56)
-            .AddOption(DashStrategy.GapCloseHold1, "Use while outside melee range; conserve one charge", 60, 0, ActionTargets.Hostile, 84)
+        res.Define(Track.Shadowstride).As<DashStrategy>("Shadowstride", "突进", 20)
+            .AddOption(DashStrategy.None, "禁用")
+            .AddOption(DashStrategy.GapClose, "超出近战范围时使用", 30, 0, ActionTargets.Hostile, 56)
+            .AddOption(DashStrategy.GapCloseHold1, "超出近战范围时使用，保留 1 层充能", 60, 0, ActionTargets.Hostile, 84)
             .AddAssociatedActions(DRK.AID.Shadowstride);
 
         return res;

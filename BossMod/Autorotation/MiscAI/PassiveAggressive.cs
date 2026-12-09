@@ -7,15 +7,15 @@ public sealed class PassiveAggressive(RotationModuleManager manager, Actor playe
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Passive aggression", "Pull mobs without targeting them", "AI", "xan", RotationModuleQuality.Basic, new(~0ul), 1000, 1);
+        var res = new RotationModuleDefinition("自动引怪", "无需切换目标即可引怪", "AI", "xan", RotationModuleQuality.Basic, new(~0ul), 1000, 1);
 
-        res.Define(Track.Pull).As<Flag>("Pull")
-            .AddOption(Flag.Enabled, "Pull priority mobs")
-            .AddOption(Flag.Disabled, "Do nothing");
+        res.Define(Track.Pull).As<Flag>("Pull", "开怪")
+            .AddOption(Flag.Enabled, "引来优先目标")
+            .AddOption(Flag.Disabled, "不执行");
 
-        res.Define(Track.GCD).As<Flag>("Pull with GCDs")
-            .AddOption(Flag.Enabled, "Allow GCD usage")
-            .AddOption(Flag.Disabled, "Use OGCDs only");
+        res.Define(Track.GCD).As<Flag>("Pull with GCDs", "用 GCD 开怪")
+            .AddOption(Flag.Enabled, "允许使用 GCD")
+            .AddOption(Flag.Disabled, "仅使用能力技");
 
         return res;
     }

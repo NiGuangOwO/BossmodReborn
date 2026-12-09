@@ -18,94 +18,94 @@ public sealed class VeynWAR(RotationModuleManager manager, Actor player) : Rotat
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Veyn WAR", "Standard rotation module", "Standard rotation (veyn)", "veyn", RotationModuleQuality.Good, BitMask.Build((int)Class.WAR, (int)Class.MRD), 100);
+        var res = new RotationModuleDefinition("Veyn WAR", "标准循环模块", "标准循环 (veyn)", "veyn", RotationModuleQuality.Good, BitMask.Build((int)Class.WAR, (int)Class.MRD), 100);
 
         res.Define(Track.AOE).As<AOEStrategy>("AOE", uiPriority: 90)
-            .AddOption(AOEStrategy.SingleTarget, "Use single-target rotation")
-            .AddOption(AOEStrategy.ForceAOE, "Use aoe rotation")
-            .AddOption(AOEStrategy.Auto, "Use aoe rotation if 3+ targets would be hit, otherwise use single-target rotation; break combo if necessary")
-            .AddOption(AOEStrategy.AutoFinishCombo, "Use aoe rotation if 3+ targets would be hit, otherwise use single-target rotation; finish combo route before switching");
+            .AddOption(AOEStrategy.SingleTarget, "使用单体循环")
+            .AddOption(AOEStrategy.ForceAOE, "使用 AOE 循环")
+            .AddOption(AOEStrategy.Auto, "可命中至少 3 个目标时使用 AOE 循环，否则使用单体循环，必要时打断连击")
+            .AddOption(AOEStrategy.AutoFinishCombo, "可命中至少 3 个目标时使用 AOE 循环，否则使用单体循环，打完当前连击后再切换");
 
-        res.Define(Track.Burst).As<BurstStrategy>("Burst", uiPriority: 80)
-            .AddOption(BurstStrategy.Automatic, "Spend gauge under potion/raidbuffs, otherwise conserve")
-            .AddOption(BurstStrategy.Spend, "Spend gauge freely (as if inside burst window), ensure ST is properly maintained (useful at the end of the fight)")
-            .AddOption(BurstStrategy.Conserve, "Conserve gauge as much as possible (as if outside burst window)")
-            .AddOption(BurstStrategy.UnderRaidBuffs, "Spend gauge under raidbuffs, otherwise conserve; ignore potion (useful if potion is delayed)")
-            .AddOption(BurstStrategy.UnderPotion, "Spend gauge under potion, otherwise conserve; ignore raidbuffs (useful for misaligned potions)")
-            .AddOption(BurstStrategy.ForceExtendST, "Force extend ST buff by the end of the window, potentially overcapping gauge and/or ST")
-            .AddOption(BurstStrategy.IgnoreST, "Aggressively spend gauge, disregarding ST buff, even if is not up/running out soon (useful before long downtimes)");
+        res.Define(Track.Burst).As<BurstStrategy>("Burst", "爆发", uiPriority: 80)
+            .AddOption(BurstStrategy.Automatic, "爆发药或团辅期间消耗量谱，其他时间保留")
+            .AddOption(BurstStrategy.Spend, "按爆发期策略消耗量谱并维持 ST，适合战斗收尾")
+            .AddOption(BurstStrategy.Conserve, "尽可能保留量谱，按非爆发期策略处理")
+            .AddOption(BurstStrategy.UnderRaidBuffs, "团辅期间消耗量谱，其他时间保留。适合爆发药延后时")
+            .AddOption(BurstStrategy.UnderPotion, "爆发药期间消耗量谱，其他时间保留。适合和团辅错开的爆发药")
+            .AddOption(BurstStrategy.ForceExtendST, "在窗口结束前强制延长 ST，允许量谱或 ST 时长溢出")
+            .AddOption(BurstStrategy.IgnoreST, "激进消耗量谱，无视 ST 是否生效或即将结束，适合长时间停手前");
 
-        res.Define(Track.Potion).As<PotionStrategy>("Potion", uiPriority: 70)
-            .AddOption(PotionStrategy.Manual, "Do not use automatically")
-            .AddOption(PotionStrategy.AlignWithRaidBuffs, "Align with 2-minute raid buffs (0/6, 2/8, etc)", 270, 30)
-            .AddOption(PotionStrategy.AlignWithIR, "Align with IR, allow on odd minutes (0/5/10)")
-            .AddOption(PotionStrategy.Immediate, "Use ASAP, even if without ST and with IR on cd (0/4:30/9)", 270, 30)
+        res.Define(Track.Potion).As<PotionStrategy>("Potion", "爆发药", uiPriority: 70)
+            .AddOption(PotionStrategy.Manual, "禁用自动使用")
+            .AddOption(PotionStrategy.AlignWithRaidBuffs, "对齐两分钟团辅（0／6、2／8 等）", 270, 30)
+            .AddOption(PotionStrategy.AlignWithIR, "对齐 IR，允许在奇数分钟使用（0／5／10）")
+            .AddOption(PotionStrategy.Immediate, "尽快使用，即使 ST 未生效且 IR 正在冷却（0／4:30／9）", 270, 30)
             .AddAssociatedAction(ActionDefinitions.IDPotionStr);
 
-        res.Define(Track.PrimalRend).As<PrimalRendStrategy>("PR", uiPriority: 30)
-            .AddOption(PrimalRendStrategy.Automatic, "Use normally: rend only when already in melee range, delay until raidbuffs if possible", 0, 0, ActionTargets.Hostile, 90)
-            .AddOption(PrimalRendStrategy.Forbid, "Do not use automatically", 0, 0, ActionTargets.Hostile, 90)
-            .AddOption(PrimalRendStrategy.Force, "Force use ASAP", 0, 0, ActionTargets.Hostile, 90)
-            .AddOption(PrimalRendStrategy.GapClose, "Use Rend if outside melee range as a gap-closer", 0, 0, ActionTargets.Hostile, 90)
-            .AddOption(PrimalRendStrategy.SmuggleNextPotion, "Delay until last possible GCD, if potion will be ready by the time ruin expires (useful for smuggling ruin into unaligned pot window)", 0, 0, ActionTargets.Hostile, 90)
-            .AddOption(PrimalRendStrategy.SmuggleAlignedPotion, "Delay until last possible GCD, if potion will be ready by the time ruin expires and would overlap raidbuffs (useful for smuggling ruin into aligned pot window)", 0, 0, ActionTargets.Hostile, 90)
-            .AddOption(PrimalRendStrategy.DelayUntilLastChance, "Delay until last possible GCD", 0, 0, ActionTargets.Hostile, 90)
+        res.Define(Track.PrimalRend).As<PrimalRendStrategy>("PR", "蛮荒崩裂", uiPriority: 30)
+            .AddOption(PrimalRendStrategy.Automatic, "按常规使用，只有已在近战范围内才用蛮荒崩裂，尽可能等到团辅", 0, 0, ActionTargets.Hostile, 90)
+            .AddOption(PrimalRendStrategy.Forbid, "禁用自动使用", 0, 0, ActionTargets.Hostile, 90)
+            .AddOption(PrimalRendStrategy.Force, "强制尽快使用", 0, 0, ActionTargets.Hostile, 90)
+            .AddOption(PrimalRendStrategy.GapClose, "超出近战范围时用蛮荒崩裂接近目标", 0, 0, ActionTargets.Hostile, 90)
+            .AddOption(PrimalRendStrategy.SmuggleNextPotion, "如果爆发药能在毁灭触发到期前可用，就把该技能留到最后一个 GCD，以便带入单开的药窗", 0, 0, ActionTargets.Hostile, 90)
+            .AddOption(PrimalRendStrategy.SmuggleAlignedPotion, "如果爆发药能在毁灭触发到期前可用且可以对齐团辅，就把该技能留到最后一个 GCD，以便带入药窗", 0, 0, ActionTargets.Hostile, 90)
+            .AddOption(PrimalRendStrategy.DelayUntilLastChance, "留到最后一个可用的 GCD", 0, 0, ActionTargets.Hostile, 90)
             .AddAssociatedActions(WAR.AID.PrimalRend, WAR.AID.PrimalRuination);
 
-        res.Define(Track.Tomahawk).As<TomahawkStrategy>("Tomahawk", uiPriority: 10)
-            .AddOption(TomahawkStrategy.OpenerRanged, "Use as very first GCD and only if outside melee range")
-            .AddOption(TomahawkStrategy.Opener, "Use as very first GCD regardless of range")
-            .AddOption(TomahawkStrategy.Forbid, "Do not use automatically")
-            .AddOption(TomahawkStrategy.Force, "Force use ASAP (even in melee range)")
-            .AddOption(TomahawkStrategy.Ranged, "Use if outside melee range")
+        res.Define(Track.Tomahawk).As<TomahawkStrategy>("Tomahawk", "飞斧", uiPriority: 10)
+            .AddOption(TomahawkStrategy.OpenerRanged, "仅在超出近战范围时用作第一个 GCD")
+            .AddOption(TomahawkStrategy.Opener, "用作第一个 GCD，无视距离")
+            .AddOption(TomahawkStrategy.Forbid, "禁用自动使用")
+            .AddOption(TomahawkStrategy.Force, "尽快强制使用，即使已在近战范围内")
+            .AddOption(TomahawkStrategy.Ranged, "超出近战范围时使用")
             .AddAssociatedActions(WAR.AID.Tomahawk);
 
         res.Define(Track.InnerRelease).As<OffensiveStrategy>("IR", uiPriority: 50)
-            .AddOption(OffensiveStrategy.Automatic, "Use normally (whenever ST is up)")
-            .AddOption(OffensiveStrategy.Delay, "Delay")
-            .AddOption(OffensiveStrategy.Force, "Force use ASAP (even during downtime or without ST)")
+            .AddOption(OffensiveStrategy.Automatic, "ST 生效时照常使用")
+            .AddOption(OffensiveStrategy.Delay, "延后")
+            .AddOption(OffensiveStrategy.Force, "尽快强制使用，即使在停手期或 ST 未生效")
             .AddAssociatedActions(WAR.AID.Berserk, WAR.AID.InnerRelease);
 
-        res.Define(Track.Infuriate).As<InfuriateStrategy>("Infuriate", uiPriority: 60)
-            .AddOption(InfuriateStrategy.Automatic, "Try to delay uses until raidbuffs, avoiding overcap")
-            .AddOption(InfuriateStrategy.Delay, "Delay, even if risking overcap")
-            .AddOption(InfuriateStrategy.ForceIfNoNC, "Force unless NC active")
-            .AddOption(InfuriateStrategy.ForceIfChargesCapping, "Force use if charges are about to overcap (unless NC is already active), even if it would overcap gauge")
+        res.Define(Track.Infuriate).As<InfuriateStrategy>("Infuriate", "战嚎", uiPriority: 60)
+            .AddOption(InfuriateStrategy.Automatic, "尽量保留到团辅期间使用，同时避免溢出")
+            .AddOption(InfuriateStrategy.Delay, "即使资源可能溢出也暂缓")
+            .AddOption(InfuriateStrategy.ForceIfNoNC, "NC 生效时以外，强制使用")
+            .AddOption(InfuriateStrategy.ForceIfChargesCapping, "充能即将溢出时强制使用，允许量谱溢出；NC 已生效时除外")
             .AddAssociatedActions(WAR.AID.Infuriate);
 
-        res.Define(Track.Upheaval).As<OffensiveStrategy>("Upheaval", uiPriority: 40)
-            .AddOption(OffensiveStrategy.Automatic, "Use normally (ASAP, assuming ST is up)")
-            .AddOption(OffensiveStrategy.Delay, "Delay")
-            .AddOption(OffensiveStrategy.Force, "Force use ASAP (even without ST)")
+        res.Define(Track.Upheaval).As<OffensiveStrategy>("Upheaval", "动乱", uiPriority: 40)
+            .AddOption(OffensiveStrategy.Automatic, "ST 生效时照常使用，尽快释放")
+            .AddOption(OffensiveStrategy.Delay, "延后")
+            .AddOption(OffensiveStrategy.Force, "尽快强制使用，即使 ST 未生效")
             .AddAssociatedActions(WAR.AID.Upheaval, WAR.AID.Orogeny);
 
-        res.Define(Track.Wrath).As<OffensiveStrategy>("Wrath", uiPriority: -10)
-            .AddOption(OffensiveStrategy.Automatic, "Use normally (ASAP, assuming ST is up)")
-            .AddOption(OffensiveStrategy.Delay, "Delay")
-            .AddOption(OffensiveStrategy.Force, "Force use ASAP (even without ST)")
+        res.Define(Track.Wrath).As<OffensiveStrategy>("Wrath", "原初的怒震", uiPriority: -10)
+            .AddOption(OffensiveStrategy.Automatic, "ST 生效时照常使用，尽快释放")
+            .AddOption(OffensiveStrategy.Delay, "延后")
+            .AddOption(OffensiveStrategy.Force, "尽快强制使用，即使 ST 未生效")
             .AddAssociatedActions(WAR.AID.PrimalWrath);
 
-        res.Define(Track.Onslaught).As<OnslaughtStrategy>("Onslaught", uiPriority: 20)
-            .AddOption(OnslaughtStrategy.Automatic, "Always keep one charge reserved, use other charges inside burst or to prevent overcapping")
-            .AddOption(OnslaughtStrategy.Forbid, "Forbid automatic use")
-            .AddOption(OnslaughtStrategy.NoReserve, "Do not reserve charges: use all charges if inside burst, otherwise use as needed to prevent overcapping")
-            .AddOption(OnslaughtStrategy.Force, "Use all charges ASAP")
-            .AddOption(OnslaughtStrategy.ForceReserve, "Use all charges except one ASAP")
-            .AddOption(OnslaughtStrategy.ReserveTwo, "Reserve 2 charges, trying to prevent overcap")
-            .AddOption(OnslaughtStrategy.GapClose, "Use as gapcloser if outside melee range")
+        res.Define(Track.Onslaught).As<OnslaughtStrategy>("Onslaught", "猛攻", uiPriority: 20)
+            .AddOption(OnslaughtStrategy.Automatic, "保留 1 层充能，其余在爆发期使用或用于避免溢出")
+            .AddOption(OnslaughtStrategy.Forbid, "禁用自动使用")
+            .AddOption(OnslaughtStrategy.NoReserve, "爆发期不保留充能，非爆发期按需使用以防溢出")
+            .AddOption(OnslaughtStrategy.Force, "尽快用完所有充能")
+            .AddOption(OnslaughtStrategy.ForceReserve, "保留 1 层充能，其余尽快使用")
+            .AddOption(OnslaughtStrategy.ReserveTwo, "保留 2 层充能，尽量避免溢出")
+            .AddOption(OnslaughtStrategy.GapClose, "超出近战范围时用来接近目标")
             .AddAssociatedActions(WAR.AID.Onslaught);
 
-        res.Define(Track.Bozja).As<BozjaStrategy>("Bozja", uiPriority: -20)
-            .AddOption(BozjaStrategy.None, "Do not use any lost actions automatically")
-            .AddOption(BozjaStrategy.WithIR, "Use generic buff lost actions together (right before) inner release")
-            .AddOption(BozjaStrategy.BloodRage, "Optimize rotation around lost blood rage usage (delay IR, use onslaught to proc blood rage)")
+        res.Define(Track.Bozja).As<BozjaStrategy>("Bozja", "博兹雅", uiPriority: -20)
+            .AddOption(BozjaStrategy.None, "禁用自动使用失传技能")
+            .AddOption(BozjaStrategy.WithIR, "在开启原初的解放前，一起使用通用增益类失传技能")
+            .AddOption(BozjaStrategy.BloodRage, "围绕失传血怒调整循环，延后 IR，用猛攻触发血怒")
             .AddAssociatedAction(BozjaActionID.GetNormal(BozjaHolsterID.LostFontOfPower))
             .AddAssociatedAction(BozjaActionID.GetNormal(BozjaHolsterID.BannerHonoredSacrifice))
             .AddAssociatedAction(BozjaActionID.GetNormal(BozjaHolsterID.LostBloodRage));
 
-        res.Define(Track.FellCleave).As<FellCleaveStrategy>("FC", "Fell Cleave", uiPriority: 65)
-            .AddOption(FellCleaveStrategy.Automatic, "Use during burst or to prevent overcap")
-            .AddOption(FellCleaveStrategy.Delay, "Don't use")
+        res.Define(Track.FellCleave).As<FellCleaveStrategy>("FC", "裂石飞环", uiPriority: 65)
+            .AddOption(FellCleaveStrategy.Automatic, "爆发期使用，或用于避免资源溢出")
+            .AddOption(FellCleaveStrategy.Delay, "禁用")
             .AddAssociatedActions(WAR.AID.FellCleave);
 
         return res;

@@ -20,121 +20,121 @@ public sealed class AkechiBLM(RotationModuleManager manager, Actor player) : Ake
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Akechi BLM", "Standard Rotation Module", "Standard rotation (Akechi)|DPS", "Akechi", RotationModuleQuality.Basic, BitMask.Build(Class.THM, Class.BLM), 100);
+        var res = new RotationModuleDefinition("Akechi BLM", "标准循环模块", "标准循环 (Akechi)|DPS", "Akechi", RotationModuleQuality.Basic, BitMask.Build(Class.THM, Class.BLM), 100);
 
         res.DefineTargeting();
         res.DefineHold();
         res.DefinePotion(ActionDefinitions.IDPotionInt);
 
-        res.Define(Track.AOE).As<AOEStrategy>("ST/AOE", "Single-Target & AoE Rotations", 300)
-            .AddOption(AOEStrategy.Automatic, "Automatically use best rotation based on targets nearby")
-            .AddOption(AOEStrategy.ForceST, "Force single-target rotation, regardless of targets nearby")
-            .AddOption(AOEStrategy.ForceAOE, "Force AOE rotation, regardless of targets nearby")
+        res.Define(Track.AOE).As<AOEStrategy>("ST/AOE", "单体与 AOE 循环", 300)
+            .AddOption(AOEStrategy.Automatic, "根据附近目标自动使用最佳循环")
+            .AddOption(AOEStrategy.ForceST, "无视目标数量，强制使用单体循环")
+            .AddOption(AOEStrategy.ForceAOE, "无视目标数量，强制使用 AOE 循环")
             .AddAssociatedActions(
                 AID.Fire1, AID.Fire3, AID.Fire4, AID.Despair, AID.FlareStar,
                 AID.Fire2, AID.HighFire2, AID.Flare,
                 AID.Blizzard1, AID.Blizzard3, AID.Blizzard4,
                 AID.Blizzard2, AID.HighBlizzard2, AID.Freeze);
 
-        res.Define(Track.Thunder).As<ThunderStrategy>("DOT", "Thunder", 200)
-            .AddOption(ThunderStrategy.Allow3, "Allow the use Thunder if target Has 3s or less remaining on DoT effect", 0, 0, ActionTargets.Hostile, 6)
-            .AddOption(ThunderStrategy.Allow6, "Allow the use Thunder if target Has 6s or less remaining on DoT effect", 0, 0, ActionTargets.Hostile, 6)
-            .AddOption(ThunderStrategy.Allow9, "Allow the use Thunder if target Has 9s or less remaining on DoT effect", 0, 0, ActionTargets.Hostile, 6)
-            .AddOption(ThunderStrategy.AllowNoDOT, "Allow the use Thunder only if target does not have DoT effect", 0, 0, ActionTargets.Hostile, 6)
-            .AddOption(ThunderStrategy.ForceAny, "Force best Thunder regardless of DoT effect", 0, 30, ActionTargets.Hostile, 6)
-            .AddOption(ThunderStrategy.ForceST, "Force single-target Thunder regardless of DoT effect", 0, 30, ActionTargets.Hostile, 6)
-            .AddOption(ThunderStrategy.ForceAOE, "Force AOE Thunder regardless of DoT effect", 0, 24, ActionTargets.Hostile, 26)
-            .AddOption(ThunderStrategy.Forbid, "Forbid Thunder for manual or strategic usage", 0, 0, ActionTargets.Hostile, 6)
+        res.Define(Track.Thunder).As<ThunderStrategy>("DOT", "雷系魔法", 200)
+            .AddOption(ThunderStrategy.Allow3, "对应 DoT 剩余不超过 3 秒时允许使用雷系魔法", 0, 0, ActionTargets.Hostile, 6)
+            .AddOption(ThunderStrategy.Allow6, "对应 DoT 剩余不超过 6 秒时允许使用雷系魔法", 0, 0, ActionTargets.Hostile, 6)
+            .AddOption(ThunderStrategy.Allow9, "对应 DoT 剩余不超过 9 秒时允许使用雷系魔法", 0, 0, ActionTargets.Hostile, 6)
+            .AddOption(ThunderStrategy.AllowNoDOT, "仅在目标没有对应 DoT 时使用雷系魔法", 0, 0, ActionTargets.Hostile, 6)
+            .AddOption(ThunderStrategy.ForceAny, "无视 DoT 状态，强制使用最合适的雷系魔法", 0, 30, ActionTargets.Hostile, 6)
+            .AddOption(ThunderStrategy.ForceST, "无视 DoT 状态，强制使用单体雷系魔法", 0, 30, ActionTargets.Hostile, 6)
+            .AddOption(ThunderStrategy.ForceAOE, "无视 DoT 状态，强制使用 AOE 雷系魔法", 0, 24, ActionTargets.Hostile, 26)
+            .AddOption(ThunderStrategy.Forbid, "保留雷系魔法供手动或按策略使用", 0, 0, ActionTargets.Hostile, 6)
             .AddAssociatedActions(
                 AID.Thunder1, AID.Thunder3, AID.HighThunder,
                 AID.Thunder2, AID.Thunder4, AID.HighThunder2);
 
-        res.Define(Track.Ender).As<EnderStrategy>("AF.Ender", "Despair / Flare", 194)
-            .AddOption(EnderStrategy.Automatic, "Automatically end fire phase with Despair or Flare based on targets nearby", 0, 0, ActionTargets.Hostile, 50)
-            .AddOption(EnderStrategy.OnlyDespair, "End fire phase with Despair only, regardless of targets", 0, 0, ActionTargets.Hostile, 72)
-            .AddOption(EnderStrategy.OnlyFlare, "End fire phase with Flare only, regardless of targets", 0, 0, ActionTargets.Hostile, 50)
-            .AddOption(EnderStrategy.ForceDespair, "Force Despair if possible", 0, 0, ActionTargets.Hostile, 72)
-            .AddOption(EnderStrategy.ForceFlare, "Force Flare if possible", 0, 0, ActionTargets.Hostile, 50)
+        res.Define(Track.Ender).As<EnderStrategy>("AF.Ender", "绝望／核爆", 194)
+            .AddOption(EnderStrategy.Automatic, "根据附近目标，自动用绝望或核爆结束火阶段", 0, 0, ActionTargets.Hostile, 50)
+            .AddOption(EnderStrategy.OnlyDespair, "无视目标数量，仅用绝望结束火阶段", 0, 0, ActionTargets.Hostile, 72)
+            .AddOption(EnderStrategy.OnlyFlare, "无视目标数量，仅用核爆结束火阶段", 0, 0, ActionTargets.Hostile, 50)
+            .AddOption(EnderStrategy.ForceDespair, "绝望可用时强制使用", 0, 0, ActionTargets.Hostile, 72)
+            .AddOption(EnderStrategy.ForceFlare, "核爆可用时强制使用", 0, 0, ActionTargets.Hostile, 50)
             .AddAssociatedActions(AID.Despair, AID.Flare);
 
-        res.Define(Track.Polyglot).As<PolyglotStrategy>("Polyglot", "Xenoglossy / Foul", 197)
-            .AddOption(PolyglotStrategy.AutoSpendAll, "Automatically select best polyglot based on targets - Spend all Polyglots as soon as possible", 0, 0, ActionTargets.Hostile, 70)
-            .AddOption(PolyglotStrategy.AutoHold1, "Automatically select best polyglot based on targets - holds 1 for manual usage", 0, 0, ActionTargets.Hostile, 70)
-            .AddOption(PolyglotStrategy.AutoHold2, "Automatically select best polyglot based on targets - holds 2 for manual usage", 0, 0, ActionTargets.Hostile, 70)
-            .AddOption(PolyglotStrategy.AutoHold3, "Automatically select best polyglot based on targets - holds all Polyglots for as long as possible", 0, 0, ActionTargets.Hostile, 70)
-            .AddOption(PolyglotStrategy.XenoSpendAll, "Use Xenoglossy as Polyglot spender, regardless of targets nearby - spends all Polyglots", 0, 0, ActionTargets.Hostile, 80)
-            .AddOption(PolyglotStrategy.XenoHold1, "Use Xenoglossy as Polyglot spender, regardless of targets nearby - holds 1 Polyglot for manual usage", 0, 0, ActionTargets.Hostile, 80)
-            .AddOption(PolyglotStrategy.XenoHold2, "Use Xenoglossy as Polyglot spender, regardless of targets nearby - holds 2 Polyglots for manual usage", 0, 0, ActionTargets.Hostile, 80)
-            .AddOption(PolyglotStrategy.XenoHold3, "Use Xenoglossy as Polyglot spender - Holds all Polyglots for as long as possible", 0, 0, ActionTargets.Hostile, 80)
-            .AddOption(PolyglotStrategy.FoulSpendAll, "Use Foul as Polyglot spender, regardless of targets nearby", 0, 0, ActionTargets.Hostile, 70)
-            .AddOption(PolyglotStrategy.FoulHold1, "Use Foul as Polyglot spender, regardless of targets nearby - holds 1 Polyglot for manual usage", 0, 0, ActionTargets.Hostile, 70)
-            .AddOption(PolyglotStrategy.FoulHold2, "Use Foul as Polyglot spender, regardless of targets nearby - holds 2 Polyglots for manual usage", 0, 0, ActionTargets.Hostile, 70)
-            .AddOption(PolyglotStrategy.FoulHold3, "Use Foul as Polyglot spender - Holds all Polyglots for as long as possible", 0, 0, ActionTargets.Hostile, 70)
-            .AddOption(PolyglotStrategy.ForceAny, "Force best polyglot based on targets", 0, 0, ActionTargets.Hostile, 70)
-            .AddOption(PolyglotStrategy.ForceXeno, "Force Xenoglossy", 0, 0, ActionTargets.Hostile, 80)
-            .AddOption(PolyglotStrategy.ForceFoul, "Force Foul", 0, 0, ActionTargets.Hostile, 70)
-            .AddOption(PolyglotStrategy.Delay, "Delay Polyglot abilities for manual or strategic usage", 0, 0, ActionTargets.Hostile, 70)
+        res.Define(Track.Polyglot).As<PolyglotStrategy>("Polyglot", "异言／秽浊", 197)
+            .AddOption(PolyglotStrategy.AutoSpendAll, "根据目标自动选用通晓技能，尽快用完所有层数", 0, 0, ActionTargets.Hostile, 70)
+            .AddOption(PolyglotStrategy.AutoHold1, "根据目标自动选用通晓技能，保留 1 层供手动使用", 0, 0, ActionTargets.Hostile, 70)
+            .AddOption(PolyglotStrategy.AutoHold2, "根据目标自动选用通晓技能，保留 2 层供手动使用", 0, 0, ActionTargets.Hostile, 70)
+            .AddOption(PolyglotStrategy.AutoHold3, "根据目标自动选用通晓技能，尽可能保留所有层数", 0, 0, ActionTargets.Hostile, 70)
+            .AddOption(PolyglotStrategy.XenoSpendAll, "无视附近目标数量，用异言消耗全部通晓层数", 0, 0, ActionTargets.Hostile, 80)
+            .AddOption(PolyglotStrategy.XenoHold1, "无视附近目标数量，用异言消耗通晓层数，保留 1 层供手动使用", 0, 0, ActionTargets.Hostile, 80)
+            .AddOption(PolyglotStrategy.XenoHold2, "无视附近目标数量，用异言消耗通晓层数，保留 2 层供手动使用", 0, 0, ActionTargets.Hostile, 80)
+            .AddOption(PolyglotStrategy.XenoHold3, "通晓层数尽可能保留，只用异言消耗", 0, 0, ActionTargets.Hostile, 80)
+            .AddOption(PolyglotStrategy.FoulSpendAll, "无视附近目标数量，用秽浊消耗通晓层数", 0, 0, ActionTargets.Hostile, 70)
+            .AddOption(PolyglotStrategy.FoulHold1, "无视附近目标数量，用秽浊消耗通晓层数，保留 1 层供手动使用", 0, 0, ActionTargets.Hostile, 70)
+            .AddOption(PolyglotStrategy.FoulHold2, "无视附近目标数量，用秽浊消耗通晓层数，保留 2 层供手动使用", 0, 0, ActionTargets.Hostile, 70)
+            .AddOption(PolyglotStrategy.FoulHold3, "通晓层数尽可能保留，只用秽浊消耗", 0, 0, ActionTargets.Hostile, 70)
+            .AddOption(PolyglotStrategy.ForceAny, "根据目标强制使用最合适的通晓技能", 0, 0, ActionTargets.Hostile, 70)
+            .AddOption(PolyglotStrategy.ForceXeno, "强制使用异言", 0, 0, ActionTargets.Hostile, 80)
+            .AddOption(PolyglotStrategy.ForceFoul, "强制使用秽浊", 0, 0, ActionTargets.Hostile, 70)
+            .AddOption(PolyglotStrategy.Delay, "暂缓使用通晓技能，以便手动或按策略使用", 0, 0, ActionTargets.Hostile, 70)
             .AddAssociatedActions(AID.Xenoglossy, AID.Foul);
 
-        res.Define(Track.Manafont).As<CommonStrategy>("MF", "Manafont", 196)
-            .AddOption(CommonStrategy.Automatic, "Automatically use Manafont", 0, 0, ActionTargets.Self, 30)
-            .AddOption(CommonStrategy.Force, "Force Manafont ASAP", 100, 0, ActionTargets.Self, 30, 83)
-            .AddOption(CommonStrategy.ForceWeave, "Force Manafont in next possible weave slot", 100, 0, ActionTargets.Self, 30, 83)
-            .AddOption(CommonStrategy.Delay, "Delay Manafont", 0, 0, ActionTargets.Self, 30)
+        res.Define(Track.Manafont).As<CommonStrategy>("MF", "魔泉", 196)
+            .AddOption(CommonStrategy.Automatic, "自动使用魔泉", 0, 0, ActionTargets.Self, 30)
+            .AddOption(CommonStrategy.Force, "尽快强制使用魔泉", 100, 0, ActionTargets.Self, 30, 83)
+            .AddOption(CommonStrategy.ForceWeave, "在下一次可插能力技时强制使用魔泉", 100, 0, ActionTargets.Self, 30, 83)
+            .AddOption(CommonStrategy.Delay, "延后魔泉", 0, 0, ActionTargets.Self, 30)
             .AddAssociatedActions(AID.Manafont);
 
-        res.Define(Track.Triplecast).As<CommonStrategy>("3xCast", "Triplecast", 195)
-            .AddOption(CommonStrategy.Automatic, "Automatically use Triplecast when any charges available to instant-cast Blizzard III after Fire Phase (e.g. Despair->Transpose->Triplecast->B3 etc.)", 0, 0, ActionTargets.Self, 66)
-            .AddOption(CommonStrategy.Force, "Force Triplecast ASAP", 0, 15, ActionTargets.Self, 66)
-            .AddOption(CommonStrategy.ForceWeave, "Force Triplecast in next possible weave slot", 0, 15, ActionTargets.Self, 66)
-            .AddOption(CommonStrategy.Delay, "Delay Triplecast", 0, 0, ActionTargets.Self, 66)
+        res.Define(Track.Triplecast).As<CommonStrategy>("3xCast", "三连咏唱", 195)
+            .AddOption(CommonStrategy.Automatic, "火阶段结束后三连咏唱有充能时，可用它瞬发冰封。例如绝望 → 星灵移位 → 三连咏唱 → B3", 0, 0, ActionTargets.Self, 66)
+            .AddOption(CommonStrategy.Force, "尽快强制使用三连咏唱", 0, 15, ActionTargets.Self, 66)
+            .AddOption(CommonStrategy.ForceWeave, "在下一次可插能力技时强制使用三连咏唱", 0, 15, ActionTargets.Self, 66)
+            .AddOption(CommonStrategy.Delay, "延后三连咏唱", 0, 0, ActionTargets.Self, 66)
             .AddAssociatedActions(AID.Triplecast);
 
-        res.Define(Track.Swiftcast).As<CommonStrategy>("Swift", "Swiftcast", 195)
-            .AddOption(CommonStrategy.Automatic, "Automatically use Swiftcast when when available to instant-cast Blizzard III after Fire Phase (e.g. Despair->Transpose->Swiftcast->B3 etc.)", 0, 0, ActionTargets.Self, 66)
-            .AddOption(CommonStrategy.Force, "Force Swiftcast ASAP", 0, 10, ActionTargets.Self, 18, 93)
-            .AddOption(CommonStrategy.ForceWeave, "Force Swiftcast in next possible weave slot", 0, 10, ActionTargets.Self, 18, 93)
-            .AddOption(CommonStrategy.Delay, "Delay Swiftcast for strategic reasons", 0, 0, ActionTargets.Self, 18)
+        res.Define(Track.Swiftcast).As<CommonStrategy>("Swift", "即刻咏唱", 195)
+            .AddOption(CommonStrategy.Automatic, "火阶段结束后可用即刻咏唱瞬发冰封。例如绝望 → 星灵移位 → 即刻咏唱 → B3", 0, 0, ActionTargets.Self, 66)
+            .AddOption(CommonStrategy.Force, "尽快强制使用即刻咏唱", 0, 10, ActionTargets.Self, 18, 93)
+            .AddOption(CommonStrategy.ForceWeave, "在下一次可插能力技时强制使用即刻咏唱", 0, 10, ActionTargets.Self, 18, 93)
+            .AddOption(CommonStrategy.Delay, "按策略保留即刻咏唱", 0, 0, ActionTargets.Self, 18)
             .AddAssociatedActions(AID.Swiftcast);
 
-        res.Define(Track.LeyLines).As<CommonStrategy>("LL", "Ley Lines", 197)
-            .AddOption(CommonStrategy.Automatic, "Automatically use Ley Lines", 0, 0, ActionTargets.Self, 52)
-            .AddOption(CommonStrategy.Force, "Force Ley Lines ASAP", 0, 20, ActionTargets.Self, 52)
-            .AddOption(CommonStrategy.ForceWeave, "Force Ley Lines in next possible weave slot", 0, 20, ActionTargets.Self, 52)
-            .AddOption(CommonStrategy.Delay, "Delay Ley Lines", 0, 0, ActionTargets.Self, 52)
+        res.Define(Track.LeyLines).As<CommonStrategy>("LL", "黑魔纹", 197)
+            .AddOption(CommonStrategy.Automatic, "自动使用黑魔纹", 0, 0, ActionTargets.Self, 52)
+            .AddOption(CommonStrategy.Force, "尽快强制使用黑魔纹", 0, 20, ActionTargets.Self, 52)
+            .AddOption(CommonStrategy.ForceWeave, "在下一次可插能力技时强制使用黑魔纹", 0, 20, ActionTargets.Self, 52)
+            .AddOption(CommonStrategy.Delay, "延后黑魔纹", 0, 0, ActionTargets.Self, 52)
             .AddAssociatedActions(AID.LeyLines);
 
-        res.Define(Track.TPUS).As<TPUSStrategy>("TP/US", "Transpose & Umbral Soul", 198)
-            .AddOption(TPUSStrategy.Allow, "Allow Transpose & Umbral Soul combo when either out of combat or no targetable enemy is nearby", minLevel: 35)
-            .AddOption(TPUSStrategy.OOConly, "Only use Transpose & Umbral Soul combo when fully out of combat", minLevel: 35)
-            .AddOption(TPUSStrategy.Forbid, "Forbid Transpose & Umbral Soul combo", minLevel: 35)
+        res.Define(Track.TPUS).As<TPUSStrategy>("TP/US", "星灵移位与灵极魂", 198)
+            .AddOption(TPUSStrategy.Allow, "脱战或附近无可选敌人时，允许使用星灵移位与灵极魂", minLevel: 35)
+            .AddOption(TPUSStrategy.OOConly, "仅在完全脱战时使用星灵移位与灵极魂组合", minLevel: 35)
+            .AddOption(TPUSStrategy.Forbid, "禁用星灵移位与灵极魂组合", minLevel: 35)
             .AddAssociatedActions(AID.Transpose, AID.UmbralSoul);
 
-        res.Define(Track.Movement).As<MovementStrategy>("Move", "Movement Options", 199)
-            .AddOption(MovementStrategy.Allow, "Allow all appropriate abilities for use while moving - Swiftcast->Triplecast->Polyglots->Thunder->Scathe if nothing left")
-            .AddOption(MovementStrategy.AllowNoScathe, "Allow all appropriate abilities for use while moving except for Scathe - Swiftcast->Triplecast->Polyglots->Thunder->None")
-            .AddOption(MovementStrategy.OnlyGCDs, "Only use instant cast GCDs for use while moving - Polyglots->Thunder->Scathe if nothing left")
-            .AddOption(MovementStrategy.OnlyGCDsNoScathe, "Only use instant cast GCDs for use while moving except for Scathe - Polyglots->Thunder->None")
-            .AddOption(MovementStrategy.OnlyOGCDs, "Only use OGCDs for use while moving - Swiftcast->Triplecast")
-            .AddOption(MovementStrategy.OnlyScathe, "Only use Scathe while moving (not recommended)")
-            .AddOption(MovementStrategy.Forbid, "Forbid any abilities for use while moving");
+        res.Define(Track.Movement).As<MovementStrategy>("Move", "移动选项", 199)
+            .AddOption(MovementStrategy.Allow, "移动时依次使用即刻咏唱、三连咏唱、通晓技能和雷系魔法，均不可用时使用崩溃")
+            .AddOption(MovementStrategy.AllowNoScathe, "移动时依次使用即刻咏唱、三连咏唱、通晓技能和雷系魔法，均不可用时停手")
+            .AddOption(MovementStrategy.OnlyGCDs, "移动时仅用瞬发 GCD，依次选择通晓技能、雷系魔法和崩溃")
+            .AddOption(MovementStrategy.OnlyGCDsNoScathe, "移动时仅用瞬发 GCD，依次选择通晓技能和雷系魔法")
+            .AddOption(MovementStrategy.OnlyOGCDs, "移动时仅用能力技，依次选择即刻咏唱和三连咏唱")
+            .AddOption(MovementStrategy.OnlyScathe, "移动时只用崩溃（不推荐）")
+            .AddOption(MovementStrategy.Forbid, "移动时禁止使用任何技能");
 
-        res.Define(Track.Casting).As<CastingOption>("Cast", "Cast While Moving", 199)
-            .AddOption(CastingOption.Forbid, "Forbid hard-casting while moving")
-            .AddOption(CastingOption.Allow, "Allow hard-casting while moving");
+        res.Define(Track.Casting).As<CastingOption>("Cast", "移动时咏唱", 199)
+            .AddOption(CastingOption.Forbid, "移动中禁止读条")
+            .AddOption(CastingOption.Allow, "移动中允许读条");
 
-        res.DefineOGCD(Track.Amplifier, AID.Amplifier, "Amplifier", "Amp.", 196, 120, 0, ActionTargets.Self, 86);
+        res.DefineOGCD(Track.Amplifier, AID.Amplifier, "Amplifier", "详述", 196, 120, 0, ActionTargets.Self, 86);
 
-        res.Define(Track.Retrace).As<CommonOption>("Rt", "Retrace", 197)
-            .AddOption(CommonOption.Forbid, "Forbid Retrace")
-            .AddOption(CommonOption.Allow, "Allow Retrace")
-            .AddOption(CommonOption.AllowNoMoving, "Allow Retrace only when not moving")
+        res.Define(Track.Retrace).As<CommonOption>("Rt", "魔纹重置", 197)
+            .AddOption(CommonOption.Forbid, "禁用魔纹重置")
+            .AddOption(CommonOption.Allow, "允许使用魔纹重置")
+            .AddOption(CommonOption.AllowNoMoving, "仅静止时允许使用魔纹重置")
             .AddAssociatedActions(AID.Retrace);
 
-        res.Define(Track.BTL).As<CommonOption>("BTL", "Between The Lines", 197)
-            .AddOption(CommonOption.Forbid, "Forbid Between the Lines")
-            .AddOption(CommonOption.Allow, "Allow Between the Lines")
-            .AddOption(CommonOption.AllowNoMoving, "Allow Between the Lines only when not moving")
+        res.Define(Track.BTL).As<CommonOption>("BTL", "魔纹步", 197)
+            .AddOption(CommonOption.Forbid, "禁用魔纹步")
+            .AddOption(CommonOption.Allow, "允许使用魔纹步")
+            .AddOption(CommonOption.AllowNoMoving, "仅静止时允许使用魔纹步")
             .AddAssociatedActions(AID.BetweenTheLines);
 
         return res;

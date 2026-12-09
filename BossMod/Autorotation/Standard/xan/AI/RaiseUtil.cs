@@ -4,11 +4,11 @@ public static class RaiseUtil
 {
     public enum Targets
     {
-        [Option("Party members")]
+        [Option("小队成员")]
         Party,
-        [Option("Alliance raid members")]
+        [Option("团队成员")]
         Alliance,
-        [Option("Any dead player")]
+        [Option("任意倒地玩家")]
         Everyone
     }
 

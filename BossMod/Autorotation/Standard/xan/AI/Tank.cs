@@ -7,19 +7,19 @@ public sealed class TankAI(RotationModuleManager manager, Actor player) : AIBase
     public struct Strategy
     {
         public Track<StanceStrategy> Stance;
-        [Track(InternalName = "Ranged GCD")]
+        [Track("远程 GCD", InternalName = "Ranged GCD")]
         public Track<EnabledByDefault> Ranged;
-        [Track(InternalName = "Interject2", Action = ClassShared.AID.Interject)]
+        [Track("插言", InternalName = "Interject2", Action = ClassShared.AID.Interject)]
         public Track<HintedStrategy> Interject;
-        [Track(InternalName = "Low Blow", Action = ClassShared.AID.LowBlow)]
+        [Track("下踢", InternalName = "Low Blow", Action = ClassShared.AID.LowBlow)]
         public Track<EnabledByDefault> Stun;
-        [Track("Arms' Length", InternalName = "Arms' Length", Action = ClassShared.AID.ArmsLength)]
+        [Track("亲疏自行", InternalName = "Arms' Length", Action = ClassShared.AID.ArmsLength)]
         public Track<EnabledByDefault> ArmsLength;
-        [Track("Personal mits", InternalName = "Personal mits")]
+        [Track("个人减伤", InternalName = "Personal mits")]
         public Track<EnabledByDefault> Mit;
-        [Track(InternalName = "Invuln")]
+        [Track("无敌技", InternalName = "Invuln")]
         public Track<EnabledByDefault> Invuln;
-        [Track("Protect party members", InternalName = "Protect party members")]
+        [Track("保护队员", InternalName = "Protect party members")]
         public Track<EnabledByDefault> Protect;
     }
 
@@ -27,13 +27,13 @@ public sealed class TankAI(RotationModuleManager manager, Actor player) : AIBase
     {
         Enabled,
         Disabled,
-        [Option("Leech mode: Only enable stance in FATEs")]
+        [Option("仅在 FATE 中开启盾姿")]
         LeechMode
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Tank AI", "Utilities for tank AI - stance, provoke, interrupt, ranged attack", "AI (xan)", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.PLD, Class.GLA, Class.WAR, Class.MRD, Class.DRK, Class.GNB), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("坦克 AI", "辅助坦克开启盾姿、挑衅、打断并使用远程攻击", "AI (xan)", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.PLD, Class.GLA, Class.WAR, Class.MRD, Class.DRK, Class.GNB), 100).WithStrategies<Strategy>();
     }
 
     public record struct Buff(ActionID ID, float Duration, float ApplicationDelay = 0, Func<RotationModule, bool>? CanUse = null)

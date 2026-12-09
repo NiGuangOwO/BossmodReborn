@@ -2,97 +2,97 @@ namespace BossMod.AI;
 
 public enum AIMovementMode
 {
-    [PropertyDisplay("Full")]
+    [PropertyDisplay("完整移动")]
     Full,
-    [PropertyDisplay("Positional only")]
+    [PropertyDisplay("仅身位")]
     PositionalOnly
 }
 
-[ConfigDisplay(Name = "Automovement", Order = 7)]
+[ConfigDisplay(Name = "自动移动", Order = 7)]
 sealed class AIConfig : ConfigNode
 {
-    [PropertyDisplay("Follow", tooltip: "The party member the AI follows and assists once automovement is on. Usually yourself.", renderer: typeof(AIFollowSlotRenderer))]
+    [PropertyDisplay("跟随对象", tooltip: "启用自动移动后，AI 会跟随并协助这名队员。通常选自己。", renderer: typeof(AIFollowSlotRenderer))]
     public int FollowSlot = 0;
 
-    [PropertyDisplay("Movement", tooltip: "Full: dodges mechanics, follows the selected party member or your target, and goes to positionals.\nPositional only: only moves you around your target to its flank or rear while you're in melee range. It never dodges mechanics, follows anyone or walks you to the target, and it leaves you alone while you stand in a danger zone.")]
+    [PropertyDisplay("移动模式", tooltip: "完整移动：躲避机制、跟随所选队员或当前目标，并移动到所需身位。\n仅身位：处于近战范围内时，只绕到当前目标侧面或背面。不会躲避机制、跟随队员或主动接近目标。处于危险区域时不会移动。")]
     [PropertyRadio]
     public AIMovementMode MovementMode = AIMovementMode.Full;
 
-    [PropertyDisplay("Pause movement", tooltip: "Stops all automovement. Targeting and the AI autorotation preset keep working. Other plugins can turn this on for a while.")]
+    [PropertyDisplay("暂停移动", tooltip: "暂停所有自动移动，保留目标选择和 AI 自动循环。其他插件也可以临时启用此选项。")]
     public bool ForbidMovement = false;
 
-    [PropertyDisplay("Stay idle while mounted", tooltip: "While you're mounted, the AI neither moves nor picks targets.")]
+    [PropertyDisplay("骑乘时待机", tooltip: "骑乘期间，AI 不移动，也不选择目标。")]
     public bool ForbidAIMovementMounted = false;
 
-    [PropertyDisplay("Follow in combat", tooltip: "Keep following while the followed party member is in combat. Following your target needs this too.")]
+    [PropertyDisplay("战斗中跟随", tooltip: "跟随对象进入战斗后继续跟随。跟随当前目标也需要启用此选项。")]
     public bool FollowDuringCombat = true;
 
-    [PropertyDisplay("Follow during boss fights", tooltip: "Keep following while a boss module is running. When this is off, the boss module alone decides where you stand.")]
+    [PropertyDisplay("Boss 战中跟随", tooltip: "Boss 模块运行期间继续跟随。关闭此项时，站位由 Boss 模块决定。")]
     public bool FollowDuringActiveBossModule = true;
 
-    [PropertyDisplay("Follow out of combat")]
+    [PropertyDisplay("脱战时跟随")]
     public bool FollowOutOfCombat = false;
 
-    [PropertyDisplay("Follow distance", tooltip: "How close to stay to the followed party member.")]
+    [PropertyDisplay("跟随距离", tooltip: "与跟随对象保持的距离。")]
     [PropertySlider(0f, 30f, Speed = 0.1f)]
     public float MaxDistanceToSlot = 1f;
 
-    [PropertyDisplay("Focus target the followed party member")]
+    [PropertyDisplay("将跟随对象设为焦点目标")]
     public bool FocusTargetMaster = false;
 
-    [PropertyDisplay("Follow your target", tooltip: "When you have a target, stay near it instead of near the followed party member. The follow switches above still decide when this happens.")]
+    [PropertyDisplay("跟随当前目标", tooltip: "存在当前目标时，跟随该目标。上方的跟随开关仍决定何时跟随。")]
     public bool FollowTarget = true;
 
-    [PropertyDisplay("Distance to target", tooltip: "How close to stay to your target, measured from the edge of its hitbox.")]
+    [PropertyDisplay("到目标的最大距离（近战）", tooltip: "近战和坦克与目标碰撞圈边缘保持的最大距离。")]
     [PropertySlider(0f, 30f, Speed = 0.1f)]
     public float MaxDistanceToTarget = 2.6f;
 
-    [PropertyDisplay("Minimum distance to target", tooltip: "Don't get closer than this to the edge of your target's hitbox. 0 turns it off.")]
+    [PropertyDisplay("到目标的最大距离（远程）", tooltip: "远程和治疗与目标碰撞圈边缘保持的最大距离。")]
     [PropertySlider(0f, 25f, Speed = 0.1f)]
     public float MinDistance = 0f;
 
-    [PropertyDisplay("Positional", tooltip: "Where to stand around your target. Used by Positional only movement, and by Full movement while following your target without an AI autorotation preset. Flank and rear are skipped while the target is attacking you, unless it's casting.")]
-    [PropertyCombo(["Any", "Flank", "Rear", "Front"])]
+    [PropertyDisplay("身位", tooltip: "选择在目标周围的站位。适用于仅身位模式，也适用于完整移动模式下跟随目标且未使用 AI 自动循环预设的情况。目标正在攻击你时会跳过侧面和背面，目标读条时除外。")]
+    [PropertyCombo(["任意", "侧面", "背面", "正面"])]
     [PropertyRadio]
     public Positional DesiredPositional = Positional.Any;
 
-    [PropertyDisplay("Use Rotation Solver Reborn's positional", tooltip: "Whenever Rotation Solver Reborn asks for a positional, use it instead of the one above.")]
+    [PropertyDisplay("使用 Rotation Solver Reborn 请求的身位", tooltip: "Rotation Solver Reborn 请求身位时，优先使用其请求。")]
     public bool FollowRSRDesiredPositional = true;
 
-    [PropertyDisplay("Don't use actions", tooltip: "The AI autorotation preset doesn't target or use actions. Movement keeps working.")]
+    [PropertyDisplay("禁止使用技能", tooltip: "AI 自动循环停止选择目标和使用技能，移动仍可继续。")]
     public bool ForbidActions = false;
 
-    [PropertyDisplay("Manual targeting", tooltip: "The AI autorotation preset attacks whatever you target instead of picking targets itself.")]
+    [PropertyDisplay("手动选择目标", tooltip: "AI 自动循环攻击你选中的目标，由你负责选中目标。")]
     public bool ManualTarget = false;
 
-    [PropertyDisplay("Go idle out of combat", tooltip: "Once the followed party member has stood still out of combat for a while, the AI stops targeting and using the autorotation preset. Any movement wakes it up.")]
+    [PropertyDisplay("脱战后自动待机", tooltip: "跟随对象脱战并静止一段时间后，AI 停止选择目标和执行自动循环。移动后自动恢复。")]
     public bool AutoAFK = false;
 
-    [PropertyDisplay("Idle after", tooltip: "Seconds out of combat without movement before the AI goes idle.")]
+    [PropertyDisplay("待机前等待时间", tooltip: "脱战且静止多少秒后进入待机。")]
     [PropertySlider(0f, 300f)]
     public float AFKModeTimer = 10f;
 
-    [PropertyDisplay("Show automovement window", tooltip: "A small window to turn automovement on and off and change the settings you use most. Also /bmrai ui.")]
+    [PropertyDisplay("显示自动移动窗口", tooltip: "在小窗口内开关自动移动并调整常用设置。也可使用 /bmrai ui。")]
     public bool DrawUI = false;
 
-    [PropertyDisplay("Show status in the server info bar", tooltip: "Shows whether automovement is on. Click it to turn automovement on or off.")]
+    [PropertyDisplay("在服务器信息栏中显示状态", tooltip: "显示自动移动状态，点击可切换开关。")]
     public bool ShowDTR = false;
 
-    [PropertyDisplay("Confirm /bmrai commands in chat")]
+    [PropertyDisplay("在聊天栏显示 /bmrai 命令反馈")]
     public bool EchoToChat = true;
 
-    [PropertyDisplay("Reaction delay", tooltip: "How long to wait before moving once a new safe spot is found. Keep this low: too high and you won't reach safety in time. Fights with fast mechanics may need a lower value.")]
+    [PropertyDisplay("移动反应延迟", tooltip: "找到新安全点后，等待多久才开始移动。请设为较低数值，延迟过高可能来不及到达安全位置。机制较快时可再降低。")]
     [PropertySlider(0f, 2f, Speed = 0.01f)]
     public double MoveDelay = default;
 
-    [PropertyDisplay("Extra distance from danger zones", tooltip: "Prefer spots at least this far from danger zones. Capped at 3 y so pathfinding still finds a spot.")]
+    [PropertyDisplay("与危险区域的额外距离", tooltip: "优先选择至少离危险区域这么远的位置。上限为 3 码，以便寻路仍能找到可用位置。")]
     [PropertySlider(0f, 3f, Speed = 0.1f)]
     public float PreferredDistance = 0f;
 
-    [PropertyDisplay("Don't load obstacle maps", tooltip: "Obstacle maps tell pathfinding where walls and ledges are. Only turn this on if movement gets stuck, e.g. in some deep dungeons.")]
+    [PropertyDisplay("禁用障碍地图", tooltip: "障碍地图用于识别墙壁和悬崖边缘。仅在自动移动卡住时启用，例如在部分深层迷宫中。")]
     public bool DisableObstacleMaps = false;
 
-    [PropertyDisplay("Broadcast keypresses to other game windows", tooltip: "Only useful for multiboxing. Can cause hitching on some computers, so leave it off unless you need it.")]
+    [PropertyDisplay("将按键广播到其他游戏窗口", tooltip: "适用于多开，部分电脑可能出现卡顿。仅在需要时启用。")]
     public bool BroadcastToSlaves = false;
 
     public string? AIAutorotPresetName;

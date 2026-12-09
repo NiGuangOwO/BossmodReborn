@@ -13,41 +13,41 @@ public sealed class AkechiSCH(RotationModuleManager manager, Actor player) : Ake
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Akechi SCH", "Standard Rotation Module", "Standard rotation (Akechi)|Healer", "Akechi", RotationModuleQuality.Ok, BitMask.Build((int)Class.SCH), 100);
+        var res = new RotationModuleDefinition("Akechi SCH", "标准循环模块", "标准循环 (Akechi)|治疗", "Akechi", RotationModuleQuality.Ok, BitMask.Build((int)Class.SCH), 100);
 
         res.DefineTargeting();
         res.DefineHold();
         res.DefinePotion(ActionDefinitions.IDPotionMnd);
 
-        res.Define(Track.AOE).As<AOEStrategy>("ST/AOE", "Single-Target & AoE Rotations", 300)
-            .AddOption(AOEStrategy.Auto, "Automatically use best actions based on targets nearby - Broil if stationary, Ruin if moving, Art of War if enough targets")
-            .AddOption(AOEStrategy.AutoNoRuin, "Automatically use best actions based on targets nearby - does not use Ruin")
-            .AddOption(AOEStrategy.ForceST, "Force single-target actions, regardless of targets nearby - Broil if stationary, Ruin if moving")
-            .AddOption(AOEStrategy.ForceRuin, "Force Ruin only, regardless of targets nearby")
-            .AddOption(AOEStrategy.ForceBroil, "Force Broil only, regardless of targets nearby")
-            .AddOption(AOEStrategy.ForceArtOfWar, "Force Art of War only, regardless of targets nearby")
+        res.Define(Track.AOE).As<AOEStrategy>("ST/AOE", "单体与 AOE 循环", 300)
+            .AddOption(AOEStrategy.Auto, "根据附近目标选择技能，静止时使用炎法系魔法，移动时使用毁灭，有足够目标时使用破阵法")
+            .AddOption(AOEStrategy.AutoNoRuin, "根据附近目标选择技能，禁用毁灭")
+            .AddOption(AOEStrategy.ForceST, "无视目标数量，强制使用单体技能，静止用炎法系魔法、移动用毁灭")
+            .AddOption(AOEStrategy.ForceRuin, "无视目标数量，只使用毁灭")
+            .AddOption(AOEStrategy.ForceBroil, "无视附近目标数量，只使用炎法系魔法")
+            .AddOption(AOEStrategy.ForceArtOfWar, "无视附近目标数量，只使用破阵法")
             .AddAssociatedActions(AID.Ruin1, AID.Ruin2, AID.Broil1, AID.Broil2, AID.Broil3, AID.Broil4, AID.ArtOfWar1, AID.ArtOfWar2);
 
-        res.Define(Track.Bio).As<BioStrategy>("Bio", "Biolysis (DoT)", 190)
-            .AddOption(BioStrategy.Bio3, "Use Biolysis if target has 3s or less remaining on DoT effect", 0, 30, ActionTargets.Hostile, 2)
-            .AddOption(BioStrategy.Bio6, "Use Biolysis if target has 6s or less remaining on DoT effect", 0, 30, ActionTargets.Hostile, 2)
-            .AddOption(BioStrategy.Bio9, "Use Biolysis if target has 9s or less remaining on DoT effect", 0, 30, ActionTargets.Hostile, 2)
-            .AddOption(BioStrategy.Bio0, "Use Biolysis if target does not have DoT effect", 0, 30, ActionTargets.Hostile, 2)
-            .AddOption(BioStrategy.Force, "Force use of Biolysis regardless of DoT effect", 0, 30, ActionTargets.Hostile, 2)
-            .AddOption(BioStrategy.Delay, "Delay use of Biolysis", 0, 0, ActionTargets.Hostile, 2)
+        res.Define(Track.Bio).As<BioStrategy>("Bio", "蛊毒法（DoT）", 190)
+            .AddOption(BioStrategy.Bio3, "对应 DoT 剩余不超过 3 秒时使用蛊毒法", 0, 30, ActionTargets.Hostile, 2)
+            .AddOption(BioStrategy.Bio6, "对应 DoT 剩余不超过 6 秒时使用蛊毒法", 0, 30, ActionTargets.Hostile, 2)
+            .AddOption(BioStrategy.Bio9, "对应 DoT 剩余不超过 9 秒时使用蛊毒法", 0, 30, ActionTargets.Hostile, 2)
+            .AddOption(BioStrategy.Bio0, "目标没有对应 DoT 时使用蛊毒法", 0, 30, ActionTargets.Hostile, 2)
+            .AddOption(BioStrategy.Force, "无视 DoT 状态，强制使用蛊毒法", 0, 30, ActionTargets.Hostile, 2)
+            .AddOption(BioStrategy.Delay, "暂缓使用蛊毒法", 0, 0, ActionTargets.Hostile, 2)
             .AddAssociatedActions(AID.Bio1, AID.Bio2, AID.Biolysis);
 
-        res.Define(Track.EnergyDrain).As<EnergyStrategy>("E.Drain", "Energy Drain", 150)
-            .AddOption(EnergyStrategy.Use3, "Uses all stacks of Aetherflow for Energy Drain; conserves no stacks for manual usage", 0, 0, ActionTargets.Hostile, 45)
-            .AddOption(EnergyStrategy.Use2, "Uses 2 stacks of Aetherflow for Energy Drain; conserves 1 stack for manual usage, but consumes any remaining when Aetherflow ability is about to be up", 0, 0, ActionTargets.Hostile, 45)
-            .AddOption(EnergyStrategy.Use1, "Uses 1 stack of Aetherflow for Energy Drain; conserves 2 stacks for manual usage, but consumes any remaining when Aetherflow ability is about to be up", 0, 0, ActionTargets.Hostile, 45)
-            .AddOption(EnergyStrategy.Force, "Force use of Energy Drain if any Aetherflow is available", 0, 0, ActionTargets.Hostile, 45)
-            .AddOption(EnergyStrategy.ForceWeave, "Force use of Energy Drain in next weave if any Aetherflow is available", 0, 0, ActionTargets.Hostile, 45)
-            .AddOption(EnergyStrategy.Delay, "Delay use of Energy Drain", 0, 0, ActionTargets.None, 45)
+        res.Define(Track.EnergyDrain).As<EnergyStrategy>("E.Drain", "能量吸收", 150)
+            .AddOption(EnergyStrategy.Use3, "用能量吸收消耗全部以太超流层数", 0, 0, ActionTargets.Hostile, 45)
+            .AddOption(EnergyStrategy.Use2, "用 2 层以太超流施放能量吸收，保留 1 层手动使用；以太超流即将转好时消耗剩余层数", 0, 0, ActionTargets.Hostile, 45)
+            .AddOption(EnergyStrategy.Use1, "用 1 层以太超流施放能量吸收，保留 2 层手动使用；以太超流即将转好时消耗剩余层数", 0, 0, ActionTargets.Hostile, 45)
+            .AddOption(EnergyStrategy.Force, "以太超流有层数时强制使用能量吸收", 0, 0, ActionTargets.Hostile, 45)
+            .AddOption(EnergyStrategy.ForceWeave, "以太超流有层数时，在下一次可插能力技时强制使用能量吸收", 0, 0, ActionTargets.Hostile, 45)
+            .AddOption(EnergyStrategy.Delay, "暂缓使用能量吸收", 0, 0, ActionTargets.None, 45)
             .AddAssociatedActions(AID.EnergyDrain);
 
-        res.DefineOGCD(Track.ChainStratagem, AID.ChainStratagem, "C.Strat", "Chain Stratagem", 170, 120, 20, ActionTargets.Hostile, 66);
-        res.DefineOGCD(Track.Aetherflow, AID.Aetherflow, "A.flow", "Aetherflow", 160, 60, 10, ActionTargets.Self, 45);
+        res.DefineOGCD(Track.ChainStratagem, AID.ChainStratagem, "C.Strat", "连环计", 170, 120, 20, ActionTargets.Hostile, 66);
+        res.DefineOGCD(Track.Aetherflow, AID.Aetherflow, "A.flow", "以太超流", 160, 60, 10, ActionTargets.Self, 45);
 
         return res;
     }

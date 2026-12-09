@@ -12,28 +12,28 @@ public sealed class ClassWARUtility(RotationModuleManager manager, Actor player)
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("Utility: WAR", "Cooldown Planner support for Utility Actions.\nNOTE: This is NOT a rotation preset! All Utility modules are STRICTLY for cooldown-planning usage.", "Utility for planner", "veyn", RotationModuleQuality.Good, BitMask.Build((int)Class.WAR), 100);
+        var res = new RotationModuleDefinition("辅助技能：WAR", "为冷却规划提供辅助技能。仅可用于规划。", "冷却规划辅助", "veyn", RotationModuleQuality.Good, BitMask.Build((int)Class.WAR), 100);
         DefineShared(res, IDLimitBreak3, IDStanceApply, IDStanceRemove);
 
-        DefineSimpleConfig(res, Track.Thrill, "ThrillOfBattle", "Thrill", 450, WAR.AID.ThrillOfBattle, 10);
+        DefineSimpleConfig(res, Track.Thrill, "ThrillOfBattle", "战栗", 450, WAR.AID.ThrillOfBattle, 10);
 
-        res.Define(Track.Vengeance).As<VengOption>("Vengeance", "Veng", 550)
-            .AddOption(VengOption.None, "Do not use automatically")
-            .AddOption(VengOption.Vengeance, "Use Vengeance", 120, 15, ActionTargets.Self, 38, 91)
-            .AddOption(VengOption.Damnation, "Use Damnation", 120, 15, ActionTargets.Self, 92)
+        res.Define(Track.Vengeance).As<VengOption>("Vengeance", "复仇", 550)
+            .AddOption(VengOption.None, "禁用自动使用")
+            .AddOption(VengOption.Vengeance, "使用复仇", 120, 15, ActionTargets.Self, 38, 91)
+            .AddOption(VengOption.Damnation, "使用戮罪", 120, 15, ActionTargets.Self, 92)
             .AddAssociatedActions(WAR.AID.Vengeance, WAR.AID.Damnation);
 
-        DefineSimpleConfig(res, Track.Holmgang, "Holmgang", "", 400, WAR.AID.Holmgang, 10);
+        DefineSimpleConfig(res, Track.Holmgang, "Holmgang", "死斗", 400, WAR.AID.Holmgang, 10);
 
-        res.Define(Track.Bloodwhetting).As<BWOption>("BW", uiPriority: 350)
-            .AddOption(BWOption.None, "Do not use automatically")
-            .AddOption(BWOption.Bloodwhetting, "Use Bloodwhetting", 25, 4, ActionTargets.Self, 82) // note: secondary effect duration 8
-            .AddOption(BWOption.RawIntuition, "Use Raw Intuition", 25, 6, ActionTargets.Self, 56, 81)
-            .AddOption(BWOption.NascentFlash, "Use Nascent Flash", 25, 4, ActionTargets.Party, 76) // note: secondary effect duration 8
+        res.Define(Track.Bloodwhetting).As<BWOption>("BW", "原初的血气", uiPriority: 350)
+            .AddOption(BWOption.None, "禁用自动使用")
+            .AddOption(BWOption.Bloodwhetting, "使用原初的血气", 25, 4, ActionTargets.Self, 82) // note: secondary effect duration 8
+            .AddOption(BWOption.RawIntuition, "使用原初的直觉", 25, 6, ActionTargets.Self, 56, 81)
+            .AddOption(BWOption.NascentFlash, "使用原初的勇猛", 25, 4, ActionTargets.Party, 76) // note: secondary effect duration 8
             .AddAssociatedActions(WAR.AID.Bloodwhetting, WAR.AID.RawIntuition, WAR.AID.NascentFlash);
 
-        DefineSimpleConfig(res, Track.Equilibrium, "Equilibrium", "Equi", 320, WAR.AID.Equilibrium); // note: secondary effect (hot) duration 6
-        DefineSimpleConfig(res, Track.ShakeItOff, "ShakeItOff", "SIO", 220, WAR.AID.ShakeItOff, 30); // note: secondary effect duration 15
+        DefineSimpleConfig(res, Track.Equilibrium, "Equilibrium", "泰然自若", 320, WAR.AID.Equilibrium); // note: secondary effect (hot) duration 6
+        DefineSimpleConfig(res, Track.ShakeItOff, "ShakeItOff", "摆脱", 220, WAR.AID.ShakeItOff, 30); // note: secondary effect duration 15
 
         return res;
     }

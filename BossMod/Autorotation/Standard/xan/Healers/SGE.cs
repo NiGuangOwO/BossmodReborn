@@ -10,7 +10,7 @@ public sealed class SGE(RotationModuleManager manager, Actor player) : Castxan<A
     {
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
-        [Track("Phlegma", Actions = [AID.Phlegma, AID.PhlegmaII, AID.PhlegmaIII])]
+        [Track("发炎", Actions = [AID.Phlegma, AID.PhlegmaII, AID.PhlegmaIII])]
         public Track<OffensiveStrategy> Buffs;
         public Track<KardiaStrategy> Kardia;
         public Track<DruocholeStrategy> Druochole;
@@ -21,24 +21,24 @@ public sealed class SGE(RotationModuleManager manager, Actor player) : Castxan<A
 
     public enum KardiaStrategy
     {
-        [Option("Automatically choose Kardia target")]
+        [Option("自动选择心关的目标")]
         Auto,
-        [Option("Don't automatically use Kardia")]
+        [Option("禁用自动使用心关")]
         Manual,
-        [Option("Place Kardia on specified ally", Targets = ActionTargets.Party, Context = StrategyContext.Plan)]
+        [Option("对指定队员使用心关", Targets = ActionTargets.Party, Context = StrategyContext.Plan)]
         Specific
     }
     public enum DruocholeStrategy
     {
-        [Option("Use on a low-HP or otherwise random ally if it's about to overcap")]
+        [Option("充能即将溢出时优先对低 HP 队员使用，否则随机选择一名队员")]
         Auto,
-        [Option("Don't automatically use")]
+        [Option("禁用自动使用")]
         Manual
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan SGE", "Sage", "Standard rotation (xan)|Healers", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.SGE), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan SGE", "贤者", "标准循环 (xan)|治疗", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.SGE), 100).WithStrategies<Strategy>();
     }
 
     public int Gall;

@@ -13,17 +13,17 @@ public class ThirdEye(RotationModuleManager manager, Actor player) : Attackxan<A
 
     public enum ThirdEyeStrategy
     {
-        [Option("Use ~3s before predicted damage", Cooldown = 15, Effect = 4)]
+        [Option("在预计伤害来临前约 3 秒使用", Cooldown = 15, Effect = 4)]
         Automatic,
-        [Option("Use 4s before predicted damage", Cooldown = 15, Effect = 4)]
+        [Option("在预计伤害来临前 4 秒使用", Cooldown = 15, Effect = 4)]
         AutoMax,
-        [Option("Don't use")]
+        [Option("禁用")]
         Delay
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Auto-ThirdEye", "Third Eye before incoming damage", "Utility (xan)", "xan", RotationModuleQuality.Excellent, BitMask.Build(Class.SAM), 100, 6).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("自动开启心眼", "受到伤害前使用心眼", "辅助功能（xan）", "xan", RotationModuleQuality.Excellent, BitMask.Build(Class.SAM), 100, 6).WithStrategies<Strategy>();
     }
 
     public override void Exec(in Strategy strategy, AIHints.Enemy? primaryTarget)

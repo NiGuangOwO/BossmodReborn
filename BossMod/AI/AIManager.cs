@@ -9,40 +9,40 @@ sealed class AIManager : IDisposable
 {
     public static readonly (string, string)[] Commands =
     [
-        ("on", "Turns automovement on."),
-        ("off", "Turns automovement off."),
-        ("toggle", "Turns automovement on or off."),
-        ("ui", "Shows or hides the automovement window."),
-        ("follow slotX", "Follows the party member in that slot, e.g. follow slot1."),
-        ("follow name", "Follows the party member with that name."),
-        ("movement", "Switches movement between full and positional only."),
-        ("movement full/positional", "Sets movement to full or positional only."),
-        ("forbidmovement", "Pauses or resumes movement."),
-        ("forbidmovement on/off", "Pauses (on) or resumes (off) movement."),
-        ("idlewhilemounted", "Toggles staying idle while mounted."),
-        ("idlewhilemounted on/off", "Sets staying idle while mounted on or off."),
-        ("followcombat", "Toggles following in combat. Turning it off also stops following during boss fights."),
-        ("followcombat on/off", "Sets following in combat on or off. Off also stops following during boss fights."),
-        ("followmodule", "Toggles following during boss fights. Turning it on also turns on following in combat."),
-        ("followmodule on/off", "Sets following during boss fights on or off. On also turns on following in combat."),
-        ("followoutofcombat", "Toggles following out of combat."),
-        ("followoutofcombat on/off", "Sets following out of combat on or off."),
-        ("followtarget", "Toggles following your target."),
-        ("followtarget on/off", "Sets following your target on or off."),
-        ("targetmaster", "Toggles focus targeting the followed party member."),
-        ("positional X", "Sets the positional: any, flank, rear or front."),
-        ("maxdistancetarget X", "Sets the distance to target in yalms. (default = 2.6)"),
-        ("maxdistanceslot X", "Sets the follow distance in yalms. (default = 1)"),
-        ("mindistance X", "Sets the minimum distance to target in yalms. (default = 0)"),
-        ("prefdistance X", "Sets the extra distance from danger zones in yalms. (default = 0)"),
-        ("movedelay X", "Sets the reaction delay in seconds. (default = 0)"),
-        ("forbidactions", "Toggles whether the AI autorotation preset uses actions."),
-        ("forbidactions on/off", "Stops (on) or allows (off) actions from the AI autorotation preset."),
-        ("manualtarget", "Toggles manual targeting for the AI autorotation preset."),
-        ("manualtarget on/off", "Sets manual targeting for the AI autorotation preset on or off."),
-        ("obstaclemaps", "Toggles loading obstacle maps."),
-        ("obstaclemaps on/off", "Sets loading obstacle maps on or off."),
-        ("setpresetname X", "Sets the AI autorotation preset, e.g. setpresetname vbm default. Use null to clear it."),
+        ("on", "开启自动移动。"),
+        ("off", "关闭自动移动。"),
+        ("toggle", "切换自动移动开关。"),
+        ("ui", "显示或隐藏自动移动窗口。"),
+        ("follow slotX", "跟随指定队伍位置的队员，例如 follow slot1。"),
+        ("follow name", "按名称跟随队员。"),
+        ("movement", "在完整移动和仅身位之间切换。"),
+        ("movement full/positional", "设置为完整移动或仅身位。"),
+        ("forbidmovement", "暂停或恢复移动。"),
+        ("forbidmovement on/off", "暂停（on）或恢复（off）移动。"),
+        ("idlewhilemounted", "切换骑乘时待机。"),
+        ("idlewhilemounted on/off", "设置骑乘时待机开关。"),
+        ("followcombat", "切换战斗中跟随。关闭时也会关闭 Boss 战中跟随。"),
+        ("followcombat on/off", "设置战斗中跟随开关。关闭时也会关闭 Boss 战中跟随。"),
+        ("followmodule", "切换 Boss 战中跟随。开启时也会开启战斗中跟随。"),
+        ("followmodule on/off", "设置 Boss 战中跟随开关。开启时也会开启战斗中跟随。"),
+        ("followoutofcombat", "切换脱战时跟随。"),
+        ("followoutofcombat on/off", "设置脱战时跟随开关。"),
+        ("followtarget", "切换跟随当前目标。"),
+        ("followtarget on/off", "设置跟随当前目标开关。"),
+        ("targetmaster", "切换是否将跟随对象设为焦点目标。"),
+        ("positional X", "设置身位，可用 any、flank、rear 或 front。"),
+        ("maxdistancetarget X", "设置与目标的距离（码），默认 2.6。"),
+        ("maxdistanceslot X", "设置跟随距离（码），默认 1。"),
+        ("mindistance X", "设置与目标的最小距离（码），默认 0。"),
+        ("prefdistance X", "设置与危险区域的额外距离（码），默认 0。"),
+        ("movedelay X", "设置移动反应延迟（秒），默认 0。"),
+        ("forbidactions", "切换 AI 自动循环是否使用技能。"),
+        ("forbidactions on/off", "禁止（on）或允许（off）AI 自动循环使用技能。"),
+        ("manualtarget", "切换 AI 自动循环的手动选目标模式。"),
+        ("manualtarget on/off", "设置 AI 自动循环的手动选目标开关。"),
+        ("obstaclemaps", "切换障碍地图加载。"),
+        ("obstaclemaps on/off", "设置障碍地图加载开关。"),
+        ("setpresetname X", "设置 AI 自动循环预设，例如 setpresetname vbm default。使用 null 清除。"),
     ];
 
     public static AIManager? Instance;
@@ -64,7 +64,7 @@ sealed class AIManager : IDisposable
         _wndAI = new AIManagementWindow(this);
         Autorot = autorot;
         Controller = new(autorot.WorldState, amex, movement);
-        Service.CommandManager.AddHandler("/bmrai", new Dalamud.Game.Command.CommandInfo(OnCommand) { HelpMessage = "Toggle AI mode" });
+        Service.CommandManager.AddHandler("/bmrai", new Dalamud.Game.Command.CommandInfo(OnCommand) { HelpMessage = "切换自动移动" });
     }
 
     public void SetAIPreset(Preset? p)
@@ -398,7 +398,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("[BMRAI] Missing follow target.");
+                Service.ChatGui.Print("[BMRAI] 缺少跟随对象。");
             }
             return;
         }
@@ -496,7 +496,7 @@ sealed class AIManager : IDisposable
                 default:
                     if (_config.EchoToChat)
                     {
-                        Service.ChatGui.Print($"[BMRAI] Unknown movement mode: {messageData[1]}");
+                        Service.ChatGui.Print($"[BMRAI] 未知的移动模式：{messageData[1]}");
                     }
                     return;
             }
@@ -703,7 +703,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("[BMRAI] Missing positional type.");
+                Service.ChatGui.Print("[BMRAI] 缺少身位类型。");
             }
             return;
         }
@@ -742,7 +742,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("[BMRAI] Missing distance value.");
+                Service.ChatGui.Print("[BMRAI] 缺少距离数值。");
             }
             return;
         }
@@ -751,7 +751,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("[BMRAI] Invalid distance value.");
+                Service.ChatGui.Print("[BMRAI] 无效的距离数值。");
             }
             return;
         }
@@ -769,7 +769,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("[BMRAI] Missing distance value.");
+                Service.ChatGui.Print("[BMRAI] 缺少距离数值。");
             }
             return;
         }
@@ -778,7 +778,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("[BMRAI] Invalid distance value.");
+                Service.ChatGui.Print("[BMRAI] 无效的距离数值。");
             }
             return;
         }
@@ -796,7 +796,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("[BMRAI] Missing distance value.");
+                Service.ChatGui.Print("[BMRAI] 缺少距离数值。");
             }
             return;
         }
@@ -805,7 +805,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("[BMRAI] Invalid distance value.");
+                Service.ChatGui.Print("[BMRAI] 无效的距离数值。");
             }
             return;
         }
@@ -813,7 +813,7 @@ sealed class AIManager : IDisposable
         _config.MinDistance = distance;
         if (_config.EchoToChat)
         {
-            Service.ChatGui.Print($"[BMRAI] Minimum distance to target set to {distance.ToString(System.Globalization.CultureInfo.InvariantCulture)}y");
+            Service.ChatGui.Print($"[BMRAI] 到目标的最小距离已设为 {distance.ToString(System.Globalization.CultureInfo.InvariantCulture)} 码");
         }
     }
 
@@ -823,7 +823,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("[BMRAI] Missing distance value.");
+                Service.ChatGui.Print("[BMRAI] 缺少距离数值。");
             }
             return;
         }
@@ -832,7 +832,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("[BMRAI] Invalid distance value.");
+                Service.ChatGui.Print("[BMRAI] 无效的距离数值。");
             }
             return;
         }
@@ -840,7 +840,7 @@ sealed class AIManager : IDisposable
         _config.PreferredDistance = distance;
         if (_config.EchoToChat)
         {
-            Service.ChatGui.Print($"[BMRAI] Extra distance from danger zones set to {distance.ToString(System.Globalization.CultureInfo.InvariantCulture)}y");
+            Service.ChatGui.Print($"[BMRAI] 与危险区域的额外距离已设为 {distance.ToString(System.Globalization.CultureInfo.InvariantCulture)} 码");
         }
     }
 
@@ -850,7 +850,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("[BMRAI] Missing delay value.");
+                Service.ChatGui.Print("[BMRAI] 缺少延迟数值。");
             }
             return;
         }
@@ -859,7 +859,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("[BMRAI] Invalid delay value.");
+                Service.ChatGui.Print("[BMRAI] 无效的延迟数值。");
             }
             return;
         }
@@ -867,7 +867,7 @@ sealed class AIManager : IDisposable
         _config.MoveDelay = delay;
         if (_config.EchoToChat)
         {
-            Service.ChatGui.Print($"[BMRAI] Reaction delay set to {delay.ToString(System.Globalization.CultureInfo.InvariantCulture)}s");
+            Service.ChatGui.Print($"[BMRAI] 移动反应延迟已设为 {delay.ToString(System.Globalization.CultureInfo.InvariantCulture)} 秒");
         }
     }
 
@@ -890,7 +890,7 @@ sealed class AIManager : IDisposable
         {
             if (_config.EchoToChat)
             {
-                Service.ChatGui.Print("No valid preset name provided.");
+                Service.ChatGui.Print("未提供有效的预设名称。");
             }
             return;
         }

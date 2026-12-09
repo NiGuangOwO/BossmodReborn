@@ -10,11 +10,11 @@ public sealed class SCH(RotationModuleManager manager, Actor player) : Castxan<A
     {
         public Track<Targeting> Targeting;
         public Track<AOEStrategy> AOE;
-        [Track("Chain Stratagem", Actions = [AID.ChainStratagem, AID.Dissipation], Targets = ActionTargets.Hostile)]
+        [Track("连环计", Actions = [AID.ChainStratagem, AID.Dissipation], Targets = ActionTargets.Hostile)]
         public Track<OffensiveStrategy> Buffs;
-        [Track("Fairy management")]
+        [Track("仙女管理")]
         public Track<SummonBehavior> Summon;
-        [Track("Fairy placement")]
+        [Track("仙女放置")]
         public Track<FairyPlacement> FairyPlace;
 
         readonly Targeting IStrategyCommon.Targeting => Targeting.Value;
@@ -23,29 +23,29 @@ public sealed class SCH(RotationModuleManager manager, Actor player) : Castxan<A
 
     public enum FairyPlacement
     {
-        [Option("Leave fairy alone")]
+        [Option("保持仙女当前状态")]
         Manual,
-        [Option("Automatically use Heel when combat ends", Context = StrategyContext.Preset)]
+        [Option("脱战时自动召回宠物", Context = StrategyContext.Preset)]
         AutoHeel,
-        [Option("Automatically place fairy at arena center, if applicable, and automatically Heel when combat ends")]
+        [Option("条件允许时自动把仙女放在场地中心，脱战时自动召回")]
         FullAuto,
-        [Option("Place fairy at specified location", Targets = ActionTargets.Area, Context = StrategyContext.Plan)]
+        [Option("把仙女放到指定位置", Targets = ActionTargets.Area, Context = StrategyContext.Plan)]
         Specific
     }
 
     public enum SummonBehavior
     {
-        [Option("Summon fairy if missing")]
+        [Option("未召唤时召唤仙女")]
         Summon,
-        [Option("Dismiss fairy if summoned")]
+        [Option("已召唤时解散仙女")]
         Dismiss,
-        [Option("Do nothing")]
+        [Option("不执行")]
         Disabled,
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan SCH", "Scholar", "Standard rotation (xan)|Healers", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.SCH), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan SCH", "学者", "标准循环 (xan)|治疗", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.SCH), 100).WithStrategies<Strategy>();
     }
 
     public enum GCDPriority

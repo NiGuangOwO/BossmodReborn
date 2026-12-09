@@ -13,145 +13,145 @@ public sealed class KageSAM(RotationModuleManager manager, Actor player) : KageS
         [Track(UiPriority = 499)]
         public Track<AOEStrategy> AOE;
 
-        [Track("Meikyo Shisui", MinLevel = 50, Action = AID.MeikyoShisui, UiPriority = 100)]
+        [Track("明镜止水", MinLevel = 50, Action = AID.MeikyoShisui, UiPriority = 100)]
         public Track<OffensiveStrategy> Meikyo;
 
-        [Track("Ikishoten", MinLevel = 68, Action = AID.Ikishoten, UiPriority = 99)]
+        [Track("意气冲天", MinLevel = 68, Action = AID.Ikishoten, UiPriority = 99)]
         public Track<OffensiveStrategy> Ikishoten;
 
-        [Track("Higanbana", MinLevel = 30, Action = AID.Higanbana, UiPriority = 98)]
+        [Track("彼岸花", MinLevel = 30, Action = AID.Higanbana, UiPriority = 98)]
         public Track<OffensiveStrategy> Higanbana;
 
-        [Track("Ogi Namikiri / Zanshin", MinLevel = 90, Actions = [AID.OgiNamikiri, AID.Zanshin], UiPriority = 97)]
+        [Track("奥义斩浪／残心", MinLevel = 90, Actions = [AID.OgiNamikiri, AID.Zanshin], UiPriority = 97)]
         public Track<OffensiveStrategy> Ogi;
 
-        [Track("Tsubame-gaeshi", MinLevel = 74, Actions = [AID.KaeshiSetsugekka, AID.TendoKaeshiSetsugekka, AID.KaeshiGoken, AID.TendoKaeshiGoken], UiPriority = 96)]
+        [Track("燕回返", MinLevel = 74, Actions = [AID.KaeshiSetsugekka, AID.TendoKaeshiSetsugekka, AID.KaeshiGoken, AID.TendoKaeshiGoken], UiPriority = 96)]
         public Track<OffensiveStrategy> Tsubame;
 
-        [Track("Senei / Guren", MinLevel = 70, Actions = [AID.HissatsuSenei, AID.HissatsuGuren], UiPriority = 95)]
+        [Track("闪影／红莲", MinLevel = 70, Actions = [AID.HissatsuSenei, AID.HissatsuGuren], UiPriority = 95)]
         public Track<OffensiveStrategy> Senei;
 
-        [Track("Shoha", MinLevel = 80, Action = AID.Shoha, UiPriority = 94)]
+        [Track("照破", MinLevel = 80, Action = AID.Shoha, UiPriority = 94)]
         public Track<OffensiveStrategy> Shoha;
 
-        [Track("Shinten / Kyuten", MinLevel = 52, Actions = [AID.HissatsuShinten, AID.HissatsuKyuten], UiPriority = 93)]
+        [Track("震天／九天", MinLevel = 52, Actions = [AID.HissatsuShinten, AID.HissatsuKyuten], UiPriority = 93)]
         public Track<KenkiStrategy> Kenki;
 
-        [Track("Enpi", MinLevel = 15, Action = AID.Enpi, UiPriority = 92)]
+        [Track("燕飞", MinLevel = 15, Action = AID.Enpi, UiPriority = 92)]
         public Track<EnpiStrategy> Enpi;
 
-        [Track("Third Eye / Tengentsu", MinLevel = 6, Actions = [AID.ThirdEye, AID.Tengentsu], UiPriority = 91.5f)]
+        [Track("心眼／天眼通", MinLevel = 6, Actions = [AID.ThirdEye, AID.Tengentsu], UiPriority = 91.5f)]
         public Track<ThirdEyeStrategy> ThirdEye;
 
-        [Track("Meditate", MinLevel = 60, Action = AID.Meditate, UiPriority = 91)]
+        [Track("默想", MinLevel = 60, Action = AID.Meditate, UiPriority = 91)]
         public Track<MeditateStrategy> Meditate;
 
-        [Track("True North", MinLevel = 50, Action = ClassShared.AID.TrueNorth, UiPriority = 90)]
+        [Track("真北", MinLevel = 50, Action = ClassShared.AID.TrueNorth, UiPriority = 90)]
         public Track<OffensiveStrategy> TrueNorth;
 
-        [Track("Gyoten", MinLevel = 54, Action = AID.HissatsuGyoten, UiPriority = 89)]
+        [Track("晓天", MinLevel = 54, Action = AID.HissatsuGyoten, UiPriority = 89)]
         public Track<DashStrategy> Dash;
 
-        [Track("Yaten", MinLevel = 56, Action = AID.HissatsuYaten, UiPriority = 88)]
+        [Track("夜天", MinLevel = 56, Action = AID.HissatsuYaten, UiPriority = 88)]
         public Track<YatenStrategy> Yaten;
 
-        [Track("Engage", UiPriority = 87)]
+        [Track("接敌", UiPriority = 87)]
         public Track<EngageStrategy> Engage;
 
-        [Track("Potion", Item = 1049234, UiPriority = 86)]
+        [Track("爆发药", Item = 1049234, UiPriority = 86)]
         public Track<PotionStrategy> Potion;
 
-        [Track("Opener", MinLevel = 50, UiPriority = -10)]
+        [Track("起手", MinLevel = 50, UiPriority = -10)]
         public Track<OpenerStrategy> Opener;
     }
 
     public enum KenkiStrategy
     {
-        [Option("Pool for raid buffs, spend inside them")]
+        [Option("保留资源并在团辅期间消耗")]
         Automatic,
-        [Option("Only to avoid overcapping")]
+        [Option("仅防止溢出")]
         Overcap,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         ASAP,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum DashStrategy
     {
-        [Option("Use in the rotation")]
+        [Option("在循环中使用")]
         Automatic,
-        [Option("Use in rotation and to close gaps", Targets = ActionTargets.Hostile)]
+        [Option("用于循环和接近目标", Targets = ActionTargets.Hostile)]
         GapClose,
-        [Option("Use in rotation and to cancel knockback", Targets = ActionTargets.Hostile)]
+        [Option("用于循环和抵消击退", Targets = ActionTargets.Hostile)]
         Knockback,
-        [Option("Use in rotation, gap close and knockback", Targets = ActionTargets.Hostile)]
+        [Option("用于循环、接近目标和抵消击退", Targets = ActionTargets.Hostile)]
         Both,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum YatenStrategy
     {
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay,
-        [Option("Backstep out of incoming AoEs")]
+        [Option("后跳躲开即将命中的范围攻击")]
         Dodge
     }
 
     public enum EnpiStrategy
     {
-        [Option("Use when out of melee range", Targets = ActionTargets.Hostile)]
+        [Option("超出近战距离时使用", Targets = ActionTargets.Hostile)]
         Ranged,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum ThirdEyeStrategy
     {
-        [Option("Before raidwides, busters or solo hits")]
+        [Option("在全屏伤害、死刑或单人受击前使用")]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum MeditateStrategy
     {
-        [Option("Use during downtime while standing still")]
+        [Option("在空档期站定使用")]
         Automatic,
-        [Option("Do not use")]
+        [Option("禁用")]
         Delay
     }
 
     public enum EngageStrategy
     {
-        [Option("Walk in and open at the pull")]
+        [Option("走近并在开怪时起手")]
         WalkIn,
-        [Option("Sprint into melee range")]
+        [Option("冲刺进入近战距离")]
         Sprint,
-        [Option("Do not move before the pull")]
+        [Option("开怪前不移动")]
         Manual
     }
 
     public enum PotionStrategy
     {
-        [Option("Do not use automatically")]
+        [Option("不自动使用")]
         Manual,
-        [Option("Optimal: with Ikishoten")]
+        [Option("最优：配合意气冲天")]
         AlignWithBurst,
-        [Option("Follow party raid buffs")]
+        [Option("配合队伍团辅")]
         AlignWithRaidBuffs,
-        [Option("Use ASAP")]
+        [Option("尽快使用")]
         Immediate
     }
 
     public enum OpenerStrategy
     {
-        [Option("Standard opener (Gekko first)")]
+        [Option("标准起手（月光优先）")]
         Standard,
-        [Option("Kasha first (early phasing)")]
+        [Option("花车优先（较早转阶段）")]
         KashaFirst,
-        [Option("No pre-pull or opener rules")]
+        [Option("不使用预读或起手规则")]
         None
     }
 
@@ -159,7 +159,7 @@ public sealed class KageSAM(RotationModuleManager manager, Actor player) : KageS
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("Kage SAM", "Samurai", "Standard rotation (Kage)|Melee", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.SAM), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Kage 武士", "武士", "标准循环（Kage）|近战", "Kagekazu", RotationModuleQuality.Ok, BitMask.Build(Class.SAM), 100).WithStrategies<Strategy>();
     }
 
     private int Kenki;

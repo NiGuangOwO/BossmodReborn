@@ -1,4 +1,4 @@
 ﻿namespace BossMod.Shadowbringers;
 
-[ConfigDisplay(Order = 3, Parent = typeof(ModuleConfig))]
+[ConfigDisplay(Name = "暗影之逆焰", Order = 3, Parent = typeof(ModuleConfig))]
 public sealed class ShadowbringersConfig() : ConfigNode();

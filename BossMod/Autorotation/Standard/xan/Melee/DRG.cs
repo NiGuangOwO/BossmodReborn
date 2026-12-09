@@ -17,22 +17,22 @@ public sealed class DRG(RotationModuleManager manager, Actor player) : Attackxan
         [Track(UiPriority = -10, Actions = [AID.Jump, AID.HighJump, AID.MirageDive, AID.DragonfireDive, AID.Stardiver])]
         public Track<DiveStrategy> Dive;
 
-        [Track("Phantom Samurai: Use Iainuki on cooldown", UiPriority = -10, MinLevel = 100, Action = PhantomID.Iainuki)]
+        [Track("辅助武士：居合斩转好就用", UiPriority = -10, MinLevel = 100, Action = PhantomID.Iainuki)]
         public Track<EnabledByDefault> Iainuki;
 
-        [Track("Phantom Samurai: Use Zeninage under raid buffs (coffer required)", UiPriority = -10, MinLevel = 100, Action = PhantomID.Zeninage)]
+        [Track("辅助武士：团辅期间使用扔钱（需要宝箱）", UiPriority = -10, MinLevel = 100, Action = PhantomID.Zeninage)]
         public Track<EnabledByDefault> Zeninage;
 
-        [Track("Lance Charge", InternalName = "LC", Action = AID.LanceCharge)]
+        [Track("猛枪", InternalName = "LC", Action = AID.LanceCharge)]
         public Track<LanceChargeStrategy> LanceCharge;
 
-        [Track("High Jump/Mirage Dive", Actions = [AID.Jump, AID.HighJump, AID.MirageDive])]
+        [Track("高跳／幻象冲", Actions = [AID.Jump, AID.HighJump, AID.MirageDive])]
         public Track<HJMDStrategy> HJMD;
 
-        [Track("Hold GCD", Context = StrategyContext.Plan)]
+        [Track("暂停 GCD", Context = StrategyContext.Plan)]
         public Track<DelayStrategy> HoldGCD;
 
-        [Track("Behavior for HP-locked targets")]
+        [Track("锁血目标的输出策略")]
         public Track<FillerStrategy> Filler;
 
         readonly Targeting IStrategyCommon.Targeting => Targeting.Value;
@@ -41,55 +41,55 @@ public sealed class DRG(RotationModuleManager manager, Actor player) : Attackxan
 
     public enum DiveStrategy
     {
-        [Option("Use dives according to standard rotation")]
+        [Option("按标准循环使用跳跃技")]
         Allow,
-        [Option("Only use dives that do not change your position")]
+        [Option("仅使用不会改变站位的跳跃技")]
         NoMove,
-        [Option("Only use dives that do not pause your movement (i.e., only Mirage Dive)")]
+        [Option("仅使用不会停下移动的跳跃技，即幻象冲")]
         NoLock
     }
 
     public enum LanceChargeStrategy
     {
-        [Option("Use on cooldown, once Power Surge is active")]
+        [Option("龙枪生效后转好就用")]
         Automatic,
-        [Option("Don't use", Cooldown = 20)] // so plan UI shows how long it will last if we use it at the end of the window
+        [Option("禁用", Cooldown = 20)] // so plan UI shows how long it will last if we use it at the end of the window
         Delay,
-        [Option("Use ASAP", Effect = 20, Cooldown = 60)]
+        [Option("尽快使用", Effect = 20, Cooldown = 60)]
         Force
     }
 
     public enum HJMDStrategy
     {
-        [Option("Use ASAP if buffs are active, or if Lance Charge is on cooldown", Targets = ActionTargets.Hostile)]
+        [Option("有增益或猛枪正在冷却时尽快使用", Targets = ActionTargets.Hostile)]
         AfterBuffs,
-        [Option("Use High Jump ASAP; hold Mirage Dive until buffs", Effect = 15, Cooldown = 30, Targets = ActionTargets.Hostile)]
+        [Option("尽快使用高跳，幻象冲留到爆发期", Effect = 15, Cooldown = 30, Targets = ActionTargets.Hostile)]
         HoldMD,
-        [Option("Do not use either")]
+        [Option("两项均禁用")]
         Delay,
-        [Option("Use ASAP", Effect = 15, Cooldown = 30, Targets = ActionTargets.Hostile)]
+        [Option("尽快使用", Effect = 15, Cooldown = 30, Targets = ActionTargets.Hostile)]
         Force
     }
 
     public enum DelayStrategy
     {
-        [Option("Keep GCD rolling")]
+        [Option("保持 GCD 运转")]
         None,
-        [Option("Delay GCD until end of current plan entry", Cooldown = 30)] // so plan UI shows how long the combo timer will last
+        [Option("暂停 GCD，直至当前规划条目结束", Cooldown = 30)] // so plan UI shows how long the combo timer will last
         Delay
     }
 
     public enum FillerStrategy
     {
-        [Option("Use standard rotation")]
+        [Option("使用标准循环")]
         None,
-        [Option("Only use combo starter (True Thrust, Raiden Thrust, Doom Spike, Draconian Fury) so that next non-filler GCD will grant Power Surge")]
+        [Option("只用连击起手（直刺、龙眼雷电、死天枪、龙眼苍穹），让后续第一个非填充 GCD 获得自身增益")]
         ForceTT
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("xan DRG", "Dragoon", "Standard rotation (xan)|Melee", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.DRG, Class.LNC), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("xan DRG", "龙骑士", "标准循环 (xan)|近战", "xan", RotationModuleQuality.Basic, BitMask.Build(Class.DRG, Class.LNC), 100).WithStrategies<Strategy>();
     }
 
     public int Eyes;

@@ -56,7 +56,7 @@ sealed class DebugCastMovement(WorldState ws, AIHints hints, ActionManagerEx ame
         ImGui.TextWrapped("Fake AOE: repeatedly drops a circle under the player so the active movement system has to dodge with no leeway. With RSR casting, expect one interrupted cast per drop followed by an instant - never back-to-back interrupts.");
 
         var enabled = FakeAoeTest.Enabled;
-        if (ImGui.Checkbox("Enable fake AOE under player", ref enabled))
+        if (ImGui.Checkbox("在玩家脚下生成模拟 AOE", ref enabled))
         {
             FakeAoeTest.Enabled = enabled;
             FakeAoeTest.Reset();
@@ -94,7 +94,7 @@ sealed class DebugCastMovement(WorldState ws, AIHints hints, ActionManagerEx ame
         // casts interrupted back to back are the signature of a cast/interrupt loop
         ImGui.TextUnformatted($"Recent casts: {count}, interrupted: {interrupted}, longest back-to-back interrupt streak: {longestStreak}{(longestStreak >= 3 ? " (might be a loop)" : "")}");
         ImGui.SameLine();
-        if (ImGui.Button("Clear##casthistory"))
+        if (ImGui.Button("清除##casthistory"))
         {
             tracker.Clear();
             return; // count above is stale now; the table is drawn again next frame
@@ -106,7 +106,7 @@ sealed class DebugCastMovement(WorldState ws, AIHints hints, ActionManagerEx ame
             return;
         }
 
-        ImGui.TableSetupColumn("Action");
+        ImGui.TableSetupColumn("技能");
         ImGui.TableSetupColumn("Ago");
         ImGui.TableSetupColumn("Duration");
         ImGui.TableSetupColumn("Outcome");

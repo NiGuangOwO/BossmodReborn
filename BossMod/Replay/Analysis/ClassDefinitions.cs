@@ -282,7 +282,7 @@ sealed class ClassDefinitions
                         : data.LimitBreakLevel > 0 && data.OwningClasses.NumSetBits() > 1 ? GroupLimitBreaks
                         : data.IsBozjaHolster ? "Bozja action"
                         : data.IsPhantomAction ? "Phantom action"
-                        : data.OwningClasses.Any() ? $"Class: {FormatClassMask(data.OwningClasses, ' ')}"
+                        : data.OwningClasses.Any() ? $"职业：{FormatClassMask(data.OwningClasses, ' ')}"
                         : "???",
                     ActionType.Item => "Item",
                     ActionType.General => "General actions",
@@ -440,7 +440,7 @@ sealed class ClassDefinitions
                 DrawEntries(tree, nl.Value);
             }
             if (_appDelay.TryGetValue(na.ID, out var m))
-                tree.LeafNode($"Application delay: {m.Average:f3} ({m.Values.Count} samples)", m.Values.Count < 10 ? 0xFF00FFFF : 0xFFFFFFFF);
+                tree.LeafNode($"生效延迟：{m.Average:f3}（{m.Values.Count} 个样本）", m.Values.Count < 10 ? 0xFF00FFFF : 0xFFFFFFFF);
             foreach (var ns in tree.Node("Statuses applied to self", na.AppliedStatusesToSource.Count == 0))
             {
                 tree.LeafNodes(na.AppliedStatusesToSource, Utils.StatusString);
@@ -467,7 +467,7 @@ sealed class ClassDefinitions
     {
         var ns = "ClassShared";
 
-        if (ImGui.MenuItem("Generate AID enum"))
+        if (ImGui.MenuItem("生成 AID 枚举"))
         {
             var writer = new AIDWriter(ns);
             writer.Add("None", 0);
@@ -484,7 +484,7 @@ sealed class ClassDefinitions
             ImGui.SetClipboardText(writer.Result());
         }
 
-        if (ImGui.MenuItem("Generate definitions constructor"))
+        if (ImGui.MenuItem("生成定义构造函数"))
         {
             var writer = new DefinitionWriter(ns);
             writer.Add(_actionData[ActionDefinitions.IDSprint]);
@@ -503,32 +503,32 @@ sealed class ClassDefinitions
 
     private void CtxMenuClass(ClassData cd)
     {
-        if (ImGui.MenuItem("Generate full definition"))
+        if (ImGui.MenuItem("生成完整定义"))
         {
             ImGui.SetClipboardText(GenerateClassDefinition(cd, false));
         }
 
-        if (ImGui.MenuItem("Generate definition stub"))
+        if (ImGui.MenuItem("生成本地定义存根"))
         {
             ImGui.SetClipboardText(GenerateClassDefinition(cd, true));
         }
 
-        if (ImGui.MenuItem("Generate AID enum"))
+        if (ImGui.MenuItem("生成 AID 枚举"))
         {
             ImGui.SetClipboardText(GenerateClassAID(cd));
         }
 
-        if (ImGui.MenuItem("Generate TraitID enum"))
+        if (ImGui.MenuItem("生成 TraitID 枚举"))
         {
             ImGui.SetClipboardText(GenerateClassTraitID(cd));
         }
 
-        if (ImGui.MenuItem("Generate SID enum"))
+        if (ImGui.MenuItem("生成 SID 枚举"))
         {
             ImGui.SetClipboardText(GenerateClassSID(cd));
         }
 
-        if (ImGui.MenuItem("Generate definitions constructor"))
+        if (ImGui.MenuItem("生成定义构造函数"))
         {
             ImGui.SetClipboardText(GenerateClassRegistration(cd));
         }
