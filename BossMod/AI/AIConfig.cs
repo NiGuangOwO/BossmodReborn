@@ -43,13 +43,13 @@ sealed class AIConfig : ConfigNode
     [PropertyDisplay("跟随当前目标", tooltip: "存在当前目标时，跟随该目标。上方的跟随开关仍决定何时跟随。")]
     public bool FollowTarget = true;
 
-    [PropertyDisplay("到目标的最大距离（近战）", tooltip: "近战和坦克与目标碰撞圈边缘保持的最大距离。")]
+    [PropertyDisplay("到目标的最大距离（近战）", tooltip: "近战和坦克超出此距离时才会因跟随而接近目标。距离从目标碰撞圈边缘算起。")]
     [PropertySlider(0f, 30f, Speed = 0.1f)]
     public float MaxDistanceToTarget = 2.6f;
 
-    [PropertyDisplay("到目标的最大距离（远程）", tooltip: "远程和治疗与目标碰撞圈边缘保持的最大距离。")]
+    [PropertyDisplay("到目标的最大距离（远程）", tooltip: "远程和治疗超出此距离时才会因跟随而接近目标。距离从目标碰撞圈边缘算起，设为 0 时沿用近战设置。")]
     [PropertySlider(0f, 25f, Speed = 0.1f)]
-    public float MinDistance = 0f;
+    public float MinDistance = 0f; // Legacy config key for the ranged follow distance.
 
     [PropertyDisplay("身位", tooltip: "选择在目标周围的站位。适用于仅身位模式，也适用于完整移动模式下跟随目标且未使用 AI 自动循环预设的情况。目标正在攻击你时会跳过侧面和背面，目标读条时除外。")]
     [PropertyCombo(["任意", "侧面", "背面", "正面"])]

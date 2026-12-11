@@ -288,22 +288,19 @@ sealed class AIBehaviour(AIController ctrl, RotationModuleManager autorot, Prese
                 var positional = _config.FollowRSRDesiredPositional && hints.RSRDesiredPositional != Positional.Any
                     ? hints.RSRDesiredPositional
                     : _config.DesiredPositional;
-                var mindist = _config.MinDistance;
-                var maxdist = _config.MaxDistanceToTarget;
+                var maxDistance = player.Role is Role.Melee or Role.Tank || _config.MinDistance <= 0f
+                    ? _config.MaxDistanceToTarget
+                    : _config.MinDistance;
                 if (positional is Positional.Rear or Positional.Flank && (target.CastInfo == null && target.NameID != 541u && target.TargetID == player.InstanceID || target.Omnidirectional)) // if player is target, rear/flank is usually impossible unless target is casting
                 {
                     positional = Positional.Any;
                 }
 
-                hints.GoalZones.Add(AIHints.GoalSingleTarget(master, positional, positional != Positional.Any ? 2.6f : maxdist));
-
-                if (mindist != default && target.InstanceID != player.InstanceID && interactTarget == null)
+                var goal = AIHints.GoalSingleTarget(target, positional, maxDistance);
+                // Check the actual position so discretizing the goal cannot pull the player off an acceptable spot.
+                if (goal(player.Position) < (positional == Positional.Any ? 1f : 2f))
                 {
-                    var hitboxradius = target.HitboxRadius;
-                    var maxAdj = hitboxradius + maxdist;
-                    var min = hitboxradius + mindist;
-                    var max = maxAdj > min ? maxAdj : min + 1f;
-                    hints.GoalZones.Add(AIHints.GoalDonut(target.Position, min, max, 2f));
+                    hints.GoalZones.Add(goal);
                 }
             }
             return await Task.Run(() => NavigationDecision.Build(_naviCtx, WorldState.CurrentTime, autorot.Hints, player, autorot.Bossmods.WorldState.Client.MoveSpeed, forbiddenZoneCushion: _config.PreferredDistance)).ConfigureAwait(false);

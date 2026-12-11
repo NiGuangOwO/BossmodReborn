@@ -31,9 +31,9 @@ sealed class AIManager : IDisposable
         ("followtarget on/off", "设置跟随当前目标开关。"),
         ("targetmaster", "切换是否将跟随对象设为焦点目标。"),
         ("positional X", "设置身位，可用 any、flank、rear 或 front。"),
-        ("maxdistancetarget X", "设置与目标的距离（码），默认 2.6。"),
+        ("maxdistancetarget X", "设置近战和坦克跟随目标的最大距离（码），默认 2.6。"),
         ("maxdistanceslot X", "设置跟随距离（码），默认 1。"),
-        ("mindistance X", "设置与目标的最小距离（码），默认 0。"),
+        ("mindistance X", "设置远程和治疗跟随目标的最大距离（码），0 表示沿用近战设置。"),
         ("prefdistance X", "设置与危险区域的额外距离（码），默认 0。"),
         ("movedelay X", "设置移动反应延迟（秒），默认 0。"),
         ("forbidactions", "切换 AI 自动循环是否使用技能。"),
@@ -259,7 +259,7 @@ sealed class AIManager : IDisposable
                 break;
             case "MINDISTANCE":
                 var cfgMinDT = _config.MinDistance;
-                HandleMinDistanceCommand(messageData);
+                HandleRangedMaxDistanceCommand(messageData);
                 configModified = cfgMinDT != _config.MinDistance;
                 break;
             case "PREFDISTANCE":
@@ -759,7 +759,7 @@ sealed class AIManager : IDisposable
         _config.MaxDistanceToTarget = distance;
         if (_config.EchoToChat)
         {
-            Service.ChatGui.Print($"[BMRAI] Max distance to target set to {distance.ToString(System.Globalization.CultureInfo.InvariantCulture)}y");
+            Service.ChatGui.Print($"[BMRAI] 近战到目标的最大距离已设为 {distance.ToString(System.Globalization.CultureInfo.InvariantCulture)} 码");
         }
     }
 
@@ -790,7 +790,7 @@ sealed class AIManager : IDisposable
         }
     }
 
-    private void HandleMinDistanceCommand(string[] messageData)
+    private void HandleRangedMaxDistanceCommand(string[] messageData)
     {
         if (messageData.Length < 2)
         {
@@ -813,7 +813,7 @@ sealed class AIManager : IDisposable
         _config.MinDistance = distance;
         if (_config.EchoToChat)
         {
-            Service.ChatGui.Print($"[BMRAI] 到目标的最小距离已设为 {distance.ToString(System.Globalization.CultureInfo.InvariantCulture)} 码");
+            Service.ChatGui.Print($"[BMRAI] 远程到目标的最大距离已设为 {distance.ToString(System.Globalization.CultureInfo.InvariantCulture)} 码");
         }
     }
 
