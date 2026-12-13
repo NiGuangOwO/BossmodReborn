@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Ultimate.FRU;
+namespace BossMod.Dawntrail.Ultimate.FRU;
 
 [ConfigDisplay(Order = 0x200, Parent = typeof(DawntrailConfig))]
 public sealed class FRUConfig() : ConfigNode()
@@ -8,16 +8,16 @@ public sealed class FRUConfig() : ConfigNode()
         [PropertyDisplay("Role + fixed tethers (short tether S, long tether N, T1/M1 flex)")]
         RoleFixedTethers,
 
-        [PropertyDisplay("Role only (T1/M1 swap with the highest priority tethered player)")]
+        [PropertyDisplay("仅按分工（T1/M1 与连线玩家中优先级最高者交换）")]
         RoleOnly
     }
 
     public enum NAURFallOfFaithConga
     {
-        [PropertyDisplay("Light party conga R1-H1-M1-T1-T2-M2-H2-R2 (G1 W, G2 E)")]
+        [PropertyDisplay("按小队排队 R1-H1-M1-T1-T2-M2-H2-R2（1 队西，2 队东）")]
         LightParty,
 
-        [PropertyDisplay("Role conga H1-H2-T1-T2-M1-M2-R1-R2 (supports W, DPS E)")]
+        [PropertyDisplay("按职能排队 H1-H2-T1-T2-M1-M2-R1-R2（坦克和治疗西，输出东）")]
         Role
     }
 

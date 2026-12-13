@@ -1,4 +1,4 @@
-﻿using Dalamud.Interface;
+using Dalamud.Interface;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -148,7 +148,7 @@ public sealed class BossModuleConfig : ConfigNode
     [JsonIgnore]
     internal HashSet<uint>? _suppressedPrePullHintOIDs;
 
-    [SectionStart("3D world projection", icon: FontAwesomeIcon.Cube)]
+    [SectionStart("投影到 3D 场景", icon: FontAwesomeIcon.Cube)]
     [PropertyDisplay("将雷达投影到 3D 世界中")]
     public bool ProjectRadarInto3DWorld = false;
 
