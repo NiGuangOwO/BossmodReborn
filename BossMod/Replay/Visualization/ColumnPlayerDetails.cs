@@ -1,8 +1,9 @@
 ﻿using BossMod.Autorotation;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
+using RebornMaterial;
 
-namespace BossMod.ReplayVisualization;
+namespace BossMod.Replays.Visualization;
 
 // TODO: currently it assumes that there's only one instance that can edit db, it won't refresh if plan is edited and saved in a different instance...
 public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
@@ -126,19 +127,23 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
             UpdateSelectedPlan(plans, DrawPlanSelector(_moduleInfo.ModuleType, plans, _selectedPlan));
             if (_planner != null)
             {
-                ImGui.TextUnformatted($"GUID: {_planner.Plan.Guid}");
+                ImGui.TextUnformatted($"Plan: {_planner.Plan.Name} ({_planner.Plan.Class})");
                 _planner.DrawCommonControls();
 
                 var haveDifferentPhaseTimes = false;
                 for (var i = 0; i < _tree.Phases.Count; ++i)
                 {
-                    _planner.Modified |= ImGui.SliderFloat($"{_tree.Phases[i].Name}###phase-duration-{i}", ref _planner.Plan.PhaseDurations.Ref(i), 0, _tree.Phases[i].MaxTime, $"%.1f (replay: {_tree.Phases[i].Duration:f1} / {_tree.Phases[i].MaxTime:f1})");
+                    ref var duration = ref _planner.Plan.PhaseDurations.Ref(i);
+                    _planner.Modified |= M3Widgets.Slider($"###phase-duration-{i}", ref duration, 0, _tree.Phases[i].MaxTime,
+                        $"{duration:f1} (replay: {_tree.Phases[i].Duration:f1} / {_tree.Phases[i].MaxTime:f1})", ImGui.CalcItemWidth());
+                    ImGui.SameLine();
+                    ImGui.TextUnformatted(_tree.Phases[i].Name);
                     haveDifferentPhaseTimes |= _planner.Plan.PhaseDurations[i] != _tree.Phases[i].Duration;
                 }
 
                 using (ImRaii.Disabled(!haveDifferentPhaseTimes))
                 {
-                    if (ImGui.Button("将阶段时长同步到回放"))
+                    if (UIMisc.M3Button("Sync phase durations to replay"))
                     {
                         for (var i = 0; i < _tree.Phases.Count; ++i)
                         {
@@ -161,7 +166,7 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
 
         var isDefault = selection == list.SelectedIndex;
         ImGui.SameLine();
-        if (ImGui.Checkbox("默认", ref isDefault))
+        if (UIMisc.Checkbox("Default", ref isDefault))
         {
             list.SelectedIndex = isDefault ? selection : -1;
             _planDatabase.ModifyManifest(moduleType, _playerClass);
@@ -199,7 +204,7 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
             selection = plans.Plans.Count - 1;
         }
         ImGui.SameLine();
-        if (UIMisc.Button("Delete", 0, (!ImGui.GetIO().KeyShift, "Hold shift to delete"), (_planner == null, "No preset is selected")) && _moduleInfo != null && _selectedPlan >= 0)
+        if (UIMisc.Button("删除", 0, (!ImGui.GetIO().KeyShift, "按住 Shift 以删除"), (_planner == null, "No preset is selected")) && _moduleInfo != null && _selectedPlan >= 0)
         {
             var plans = _planDatabase.GetPlans(_moduleInfo.ModuleType, _playerClass);
             _planDatabase.ModifyPlan(plans.Plans[_selectedPlan], null);
@@ -231,7 +236,7 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
     private void DrawResourceColumnToggle(IToggleableColumn col, string name)
     {
         var visible = col.Visible;
-        if (ImGui.Checkbox(name, ref visible))
+        if (UIMisc.Checkbox(name, ref visible))
         {
             col.Visible = visible;
             _resourceSep.Width = _hp.Visible || (_gauge?.Visible ?? false) ? 1 : 0;

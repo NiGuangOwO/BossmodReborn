@@ -1,7 +1,7 @@
 using BossMod.Data;
 using Dalamud.Bindings.ImGui;
 
-namespace BossMod.ReplayAnalysis;
+namespace BossMod.Replays.Analysis;
 
 sealed class ClassDefinitions
 {
@@ -50,12 +50,18 @@ sealed class ClassDefinitions
         public string AppliedByString()
         {
             if (Actions.Count == 0)
+            {
                 return "";
+            }
+
             var sb = new System.Text.StringBuilder();
             foreach (var aid in Actions)
             {
                 if (sb.Length > 0)
+                {
                     sb.Append(", ");
+                }
+
                 sb.Append(aid.Name());
             }
             return sb.ToString();
@@ -81,7 +87,7 @@ sealed class ClassDefinitions
         {
             var found = false;
             var min = 0.0;
-            for (int i = 0; i < targets.Count; ++i)
+            for (var i = 0; i < targets.Count; ++i)
             {
                 var ct = targets[i].ConfirmationTarget;
                 if (ct != default)
@@ -106,12 +112,18 @@ sealed class ClassDefinitions
     private static string FormatClassMask(BitMask mask, char separator)
     {
         if (mask.None())
+        {
             return "";
+        }
+
         var sb = new System.Text.StringBuilder();
         foreach (var bit in mask.SetBits())
         {
             if (sb.Length > 0)
+            {
                 sb.Append(separator);
+            }
+
             sb.Append((Class)bit);
         }
         return sb.ToString();
@@ -121,8 +133,13 @@ sealed class ClassDefinitions
     {
         List<ActionData> list = [];
         foreach (var a in _actionData.Values)
+        {
             if (!a.IsRoleAction && a.LimitBreakLevel == 0 && a.OwningClasses.NumSetBits() > 1)
+            {
                 list.Add(a);
+            }
+        }
+
         return list;
     }
 
@@ -130,21 +147,35 @@ sealed class ClassDefinitions
     {
         List<ActionData> list = [];
         foreach (var a in actions)
+        {
             if (multiClass ? a.OwningClasses.NumSetBits() > 1 : a.OwningClasses.NumSetBits() == 1)
+            {
                 list.Add(a);
+            }
+        }
+
         return list;
     }
 
     private static string FormatAnimLockKeys(Dictionary<int, List<Entry>> dict, int defaultKey)
     {
-        if (dict.Count == 0 || (dict.Count == 1 && dict.ContainsKey(defaultKey)))
+        if (dict.Count == 0 || dict.Count == 1 && dict.ContainsKey(defaultKey))
+        {
             return "";
+        }
+
         var parts = new string[dict.Count];
-        int idx = 0;
+        var idx = 0;
         foreach (var k in dict.Keys)
+        {
             parts[idx++] = (k * 0.001f).ToString("f3");
+        }
+
         if (parts.Length > 1)
+        {
             Array.Sort(parts, StringComparer.Ordinal);
+        }
+
         return string.Join('/', parts);
     }
 
@@ -180,7 +211,9 @@ sealed class ClassDefinitions
             foreach (var a in actionSheet)
             {
                 if (!a.IsPvP && ((int)a.ClassJob.RowId != -1 || a.IsRoleAction) && a.ClassJobLevel > 0 && cjcSheet.GetRow(a.ClassJobCategory.RowId).ReadBoolColumn((int)i + 1))
+                {
                     RegisterAction(new ActionID(ActionType.Spell, a.RowId), a, classData, out _);
+                }
             }
 
             RegisterLimitBreak(row.LimitBreak1.RowId, classData, 1);
@@ -190,7 +223,9 @@ sealed class ClassDefinitions
             foreach (var t in traitSheet)
             {
                 if (cjcSheet.GetRow(t.ClassJobCategory.RowId).ReadBoolColumn((int)i + 1))
+                {
                     classData.Traits.Add(t);
+                }
             }
             classData.Traits.Sort(static (a, b) => a.Level.CompareTo(b.Level));
         }
@@ -208,11 +243,14 @@ sealed class ClassDefinitions
         // add any actions observed in replays
         foreach (var r in replays)
         {
-            for (int idx = 0; idx < r.Actions.Count; ++idx)
+            for (var idx = 0; idx < r.Actions.Count; ++idx)
             {
                 var a = r.Actions[idx];
                 if (a.SourceSequence == 0)
+                {
                     continue;
+                }
+
                 var alock = (int)MathF.Round(a.AnimationLock * 1000);
                 _byLock.GetOrAdd(alock).GetOrAdd(a.ID).Add(new(r, a));
 
@@ -440,7 +478,10 @@ sealed class ClassDefinitions
                 DrawEntries(tree, nl.Value);
             }
             if (_appDelay.TryGetValue(na.ID, out var m))
+            {
                 tree.LeafNode($"生效延迟：{m.Average:f3}（{m.Values.Count} 个样本）", m.Values.Count < 10 ? 0xFF00FFFF : 0xFFFFFFFF);
+            }
+
             foreach (var ns in tree.Node("Statuses applied to self", na.AppliedStatusesToSource.Count == 0))
             {
                 tree.LeafNodes(na.AppliedStatusesToSource, Utils.StatusString);
@@ -470,7 +511,7 @@ sealed class ClassDefinitions
         if (ImGui.MenuItem("生成 AID 枚举"))
         {
             var writer = new AIDWriter(ns);
-            writer.Add("None", 0);
+            writer.Add("无", 0);
             writer.Add("Sprint", ActionDefinitions.IDSprint.ID);
             for (var c = ClassCategory.Tank; c <= ClassCategory.Limited; ++c)
             {
@@ -560,7 +601,7 @@ sealed class ClassDefinitions
     private string GenerateClassAID(ClassData cd)
     {
         var writer = new AIDWriter(cd.ID.ToString());
-        writer.Add("None", 0);
+        writer.Add("无", 0);
         writer.Add("Sprint", "ClassShared.AID.Sprint");
         writer.Group("", CollectActionsByOwnedCount(cd.Actions, false), false);
         writer.Group("Shared", CollectActionsByOwnedCount(cd.Actions, true), false, true);
@@ -570,7 +611,7 @@ sealed class ClassDefinitions
     private string GenerateClassTraitID(ClassData cd)
     {
         var writer = new EnumWriter("TraitID");
-        writer.Add("None", 0);
+        writer.Add("无", 0);
         foreach (var trait in cd.Traits)
         {
             writer.Add(TraitIDName(cd.ID.ToString(), trait), trait.RowId, $"L{trait.Level}");
@@ -582,7 +623,7 @@ sealed class ClassDefinitions
     private string GenerateClassSID(ClassData cd)
     {
         var writer = new EnumWriter("SID");
-        writer.Add("None", 0);
+        writer.Add("无", 0);
         foreach (var (sid, data) in cd.Statuses)
         {
             writer.Add(StatusIDName(cd.ID.ToString(), sid), sid, $"applied by {data.AppliedByString()} to {data.AppliedToString()}");
@@ -597,7 +638,9 @@ sealed class ClassDefinitions
         foreach (var a in cd.Actions)
         {
             if (a.OwningClasses.NumSetBits() == 1)
+            {
                 writer.Add(a);
+            }
         }
 
         return writer.Result();
@@ -791,11 +834,16 @@ sealed class ClassDefinitions
         private float AnimLock(Dictionary<int, List<Entry>> entries, int expected, float usual)
         {
             if (entries.Count == 0)
+            {
                 return expected != 0 ? expected * 0.001f : usual;
+            }
+
             if (entries.Count == 1)
             {
                 foreach (var k in entries.Keys)
+                {
                     return k * 0.001f;
+                }
             }
             return usual;
         }

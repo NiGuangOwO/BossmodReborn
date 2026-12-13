@@ -38,9 +38,6 @@ public sealed class AutoDDConfig : ConfigNode
     [PropertyDisplay("自动选中怪物行为逻辑")]
     public ClearBehavior AutoClear = ClearBehavior.Leveling;
 
-    [PropertyDisplay("禁止在非 BOSS 楼层使用 DoT 技能（仅影响 BMR 自动循环）")]
-    public bool ForbidDOTs = false;
-
     [PropertyDisplay("暂停导航前可拉的最大怪物数量（0 = 战斗中不进行导航）")]
     [PropertySlider(0, 15)]
     public int MaxPull = 0;
@@ -73,6 +70,7 @@ public sealed class AutoDDConfig : ConfigNode
             ImGui.TextWrapped("This feature is disabled in parties.");
 
             for (var i = 1; i < (int)PomanderID.Count; ++i)
+            {
                 using (ImRaii.PushId($"pom{i}"))
                 {
                     var row = Service.LuminaRow<DeepDungeonItem>((uint)i)!.Value;
@@ -85,10 +83,16 @@ public sealed class AutoDDConfig : ConfigNode
                         Modified.Fire();
                     }
                     if (ImGui.IsItemHovered())
+                    {
                         ImGui.SetTooltip(row.Name.ToString());
+                    }
+
                     if (i % 8 > 0)
+                    {
                         ImGui.SameLine();
+                    }
                 }
+            }
 
             ImGui.Text(""); // undo last sameline
         }
