@@ -31,7 +31,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         public readonly List<Use> Uses = [];
     }
 
-    private static readonly M3Segment[] _modes = [new("My plan", FontAwesomeIcon.User, "Edit this plan, one column per cooldown"), new("Whole party", FontAwesomeIcon.Users, "Every job's active plan (or its first plan) for this fight, read-only")];
+    private static readonly M3Segment[] _modes = [new("我的规划", FontAwesomeIcon.User, "编辑此规划，每列对应一个技能"), new("全队", FontAwesomeIcon.Users, "只读显示各职业在本场战斗中启用的规划，若未启用则显示第一份")];
 
     private static uint PartyColor => M3.U32(M3.Scheme.Primary);
     private static uint PersonalColor => M3.U32(M3.Scheme.Tertiary);
@@ -64,7 +64,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         var rows = _rows = BuildRows();
         if (rows.Count == 0)
         {
-            M3Widgets.EmptyState("##nomechanics", "No mechanics to list", _allMechanics ? "The selected branches have no named mechanics." : "The selected branches have no raid-wides, tank-busters or knockbacks. Tick 'All mechanics' to list every named mechanic.", FontAwesomeIcon.Table);
+            M3Widgets.EmptyState("##nomechanics", "没有可列出的机制", _allMechanics ? "所选分支没有具名机制。" : "所选分支没有全屏攻击、坦克死刑或击退。勾选“全部机制”即可查看所有具名机制。", FontAwesomeIcon.Table);
             return;
         }
 
@@ -91,28 +91,28 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
             _party = mode == 1;
         }
         ImGui.SameLine(0, M3.Space3);
-        M3Widgets.LabeledCheckbox("All mechanics", ref _allMechanics, tooltip: "Lists every named mechanic instead of only raid-wides, tank-busters and knockbacks");
+        M3Widgets.LabeledCheckbox("全部机制", ref _allMechanics, tooltip: "列出全部具名机制，而不只显示全屏攻击、坦克死刑和击退");
         if (!_party)
         {
             ImGui.SameLine(0, M3.Space3);
-            M3Widgets.LabeledCheckbox("All tracks", ref _allTracks, tooltip: "Shows every track with a usable option instead of only mitigation and tracks with entries");
+            M3Widgets.LabeledCheckbox("全部轨道", ref _allTracks, tooltip: "显示所有含可用选项的轨道，而不只显示减伤和已有条目的轨道");
         }
         ImGui.SameLine(0, M3.Space3);
-        M3Widgets.LabeledCheckbox("Color by type", ref _tintRows, tooltip: "Tints each row by mechanic type: tank-busters, raid-wides and knockbacks. A mechanic with several types uses the first of those three.");
+        M3Widgets.LabeledCheckbox("按类型着色", ref _tintRows, tooltip: "按坦克死刑、全屏攻击和击退为每行着色。机制有多种类型时，按上述顺序取第一种。");
 
-        LegendItem(PartyColor, "party mitigation");
+        LegendItem(PartyColor, "团队减伤");
         ImGui.SameLine(0, M3.Space2);
-        LegendItem(PersonalColor, "personal mitigation");
+        LegendItem(PersonalColor, "个人减伤");
         ImGui.SameLine(0, M3.Space2);
-        LegendItem(OtherColor, "other");
+        LegendItem(OtherColor, "其他");
         if (_tintRows)
         {
             ImGui.SameLine(0, M3.Space3);
-            LegendItem(TankbusterRowColor, "tank-buster", true);
+            LegendItem(TankbusterRowColor, "坦克死刑", true);
             ImGui.SameLine(0, M3.Space2);
-            LegendItem(RaidwideRowColor, "raid-wide", true);
+            LegendItem(RaidwideRowColor, "全屏攻击", true);
             ImGui.SameLine(0, M3.Space2);
-            LegendItem(KnockbackRowColor, "knockback", true);
+            LegendItem(KnockbackRowColor, "击退", true);
         }
         ImGui.Dummy(new(0, M3.Space1));
     }
@@ -290,12 +290,12 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
                 }
                 if (start <= press && press < start + e.CooldownLength)
                 {
-                    col.CooldownConflict[r] = $"On cooldown until {start + e.CooldownLength:f1}s (used at {start:f1}s)";
+                    col.CooldownConflict[r] = $"冷却至 {start + e.CooldownLength:f1} 秒（于 {start:f1} 秒使用）";
                     break;
                 }
                 if (press < start && start < press + cooldown)
                 {
-                    col.CooldownConflict[r] = $"Pressing here would leave it on cooldown for the use at {start:f1}s";
+                    col.CooldownConflict[r] = $"此时使用将导致技能在 {start:f1} 秒时仍处于冷却中";
                     break;
                 }
             }
@@ -322,7 +322,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         var s = ImGuiHelpers.GlobalScale;
         ImGui.TableSetupScrollFreeze(3, 1);
         ImGui.TableSetupColumn("时间", ImGuiTableColumnFlags.WidthFixed, 46 * s);
-        ImGui.TableSetupColumn("Mechanic", ImGuiTableColumnFlags.WidthFixed, 230 * s);
+        ImGui.TableSetupColumn("机制", ImGuiTableColumnFlags.WidthFixed, 230 * s);
         ImGui.TableSetupColumn(coverageHeader, ImGuiTableColumnFlags.WidthFixed, 120 * s);
     }
 
@@ -330,9 +330,9 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
     {
         ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
         ImGui.TableSetColumnIndex(0);
-        M3Table.Header("Time", center: false);
+        M3Table.Header("时间", center: false);
         ImGui.TableSetColumnIndex(1);
-        M3Table.Header("Mechanic", "Click a mechanic for the full list of cooldowns you can add before it", false);
+        M3Table.Header("机制", "点击机制，查看可在该机制前使用的所有技能", false);
         ImGui.TableSetColumnIndex(2);
         M3Table.Header(coverageHeader, coverageTooltip, false);
     }
@@ -349,7 +349,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         ImGui.TextUnformatted(FormatTime(planner.Tree.Phases[row.Node.PhaseID].StartTime));
         ImGui.TableSetColumnIndex(1);
         var phase = planner.Tree.Phases[row.Node.PhaseID];
-        M3Text.Draw(phase.Name.Length > 0 ? phase.Name : $"Phase {row.Node.PhaseID + 1}", M3TextStyle.Label);
+        M3Text.Draw(phase.Name.Length > 0 ? phase.Name : $"阶段 {row.Node.PhaseID + 1}", M3TextStyle.Label);
     }
 
     private void DrawTimeAndMechanic(Row row, bool clickable)
@@ -374,7 +374,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
             if (ImGui.IsItemHovered())
             {
                 HoveredPressTime = planner.PressTimeFor(row.Node);
-                M3Tooltip.Show("Click for the full list of cooldowns you can add before this mechanic");
+                M3Tooltip.Show("点击查看可在此机制前使用的所有技能");
             }
         }
         else
@@ -409,7 +409,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         var columns = BuildColumns(rows);
         if (columns.Count == 0)
         {
-            M3Widgets.EmptyState("##notracks", "No mitigation tracks", "This plan has no mitigation tracks for the job. Tick 'All tracks' to see the rest, or add modules with the Tracks button.", FontAwesomeIcon.Columns);
+            M3Widgets.EmptyState("##notracks", "无减伤轨道", "本规划没有该职业的减伤轨道。勾选“全部轨道”查看其他轨道，或通过“轨道”按钮添加模块。", FontAwesomeIcon.Columns);
             return;
         }
 
@@ -420,13 +420,13 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         {
             return;
         }
-        SetupFixedColumns("Coverage");
+        SetupFixedColumns("减伤覆盖");
         foreach (var col in columns)
         {
             ImGui.TableSetupColumn(col.Track.Config.UIName, ImGuiTableColumnFlags.WidthFixed, ColumnWidth(col.Track.Config.UIName));
         }
 
-        DrawFixedHeaders("Coverage", "Mitigation from this plan that is active when the mechanic hits; 'none' marks a raid-wide (or a tank-buster for tanks) with nothing planned");
+        DrawFixedHeaders("减伤覆盖", "机制命中时，本规划中仍生效的减伤。未安排减伤的全屏攻击（坦克还包括死刑）标为“无”");
         for (var ci = 0; ci < columns.Count; ++ci)
         {
             var col = columns[ci];
@@ -438,9 +438,9 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
                 var opt = col.Track.Config.Options[col.Option];
                 var kind = col.Kind switch
                 {
-                    MitigationCatalog.Kind.Party => "party mitigation",
-                    MitigationCatalog.Kind.Personal => "personal mitigation",
-                    _ => "not mitigation"
+                    MitigationCatalog.Kind.Party => "团队减伤",
+                    MitigationCatalog.Kind.Personal => "个人减伤",
+                    _ => "非减伤技能"
                 };
                 var rsr = col.Track.ReadableByRotationSolver ? "" : "\nRotation Solver Reborn can't read this track; it is only pressed while BossMod presses planned actions";
                 M3Tooltip.Show($"{col.Track.Config.UIName} ({planner.ModuleName(col.Module)})\nClicking a cell adds '{opt.UIName}', {kind}\nCooldown {opt.Cooldown:f0}s, effect {opt.Effect:f0}s{rsr}");
@@ -460,7 +460,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
             ImGui.TableSetColumnIndex(2);
             if (planner.NodeIssue(row.Node) != null)
             {
-                DrawColoredText("none", WarningColor);
+                DrawColoredText("无", WarningColor);
             }
             else
             {
@@ -610,7 +610,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         if (earlier != null)
         {
             var press = earlier.Window.TimeSinceGlobalStart(col.Track.Tree);
-            lines.Add($"Still active from {col.Track.Describe(earlier)} pressed at {press:f1}s");
+            lines.Add($"{press:f1} 秒使用的 {col.Track.Describe(earlier)} 仍在生效");
         }
         if (conflict != null && anchored == null)
         {
@@ -623,8 +623,8 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
                 lines.Add("");
             }
             lines.Add(anchored != null
-                ? "Click to remove, Ctrl+click to select it for the inspector, right-click for more"
-                : $"Click to press '{col.Track.Config.Options[col.Option].UIName}' {PlanTemplates.LeadTime:f0}s before {MechanicName(row.Node)}, right-click for other options");
+                ? "点击移除，按住 Ctrl 点击可选中并查看详情，右键查看更多选项"
+                : $"点击可在 {MechanicName(row.Node)} 前 {PlanTemplates.LeadTime:f0} 秒使用“{col.Track.Config.Options[col.Option].UIName}”，右键查看更多选项");
         }
         return string.Join("\n", lines);
     }
@@ -663,13 +663,13 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
                 continue;
             }
             var option = oi;
-            if (M3Menu.Item($"##add{oi}", $"Add '{opt.UIName}'", FontAwesomeIcon.Plus))
+            if (M3Menu.Item($"##add{oi}", $"添加“{opt.UIName}”", FontAwesomeIcon.Plus))
             {
                 _pending = () => planner.AddForMechanic(track, option, node);
             }
             foreach (var e in anchored)
             {
-                if (e.Value is StrategyValueTrack t && t.Option != oi && M3Menu.Item($"##chg{oi}_{e.GetHashCode()}", $"Change to '{opt.UIName}'", FontAwesomeIcon.ExchangeAlt))
+                if (e.Value is StrategyValueTrack t && t.Option != oi && M3Menu.Item($"##chg{oi}_{e.GetHashCode()}", $"改为“{opt.UIName}”", FontAwesomeIcon.ExchangeAlt))
                 {
                     _pending = () =>
                     {
@@ -688,11 +688,11 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
             {
                 var label = track.Describe(e);
                 var key = e.GetHashCode();
-                if (M3Menu.Item($"##sel{key}", $"Select {label}", FontAwesomeIcon.MousePointer))
+                if (M3Menu.Item($"##sel{key}", $"选择 {label}", FontAwesomeIcon.MousePointer))
                 {
                     _pending = () => planner.SelectElement(track, e, false);
                 }
-                if (M3Menu.Item($"##dis{key}", $"{(e.Disabled ? "Enable" : "Disable")} {label}", e.Disabled ? FontAwesomeIcon.Eye : FontAwesomeIcon.EyeSlash))
+                if (M3Menu.Item($"##dis{key}", $"{(e.Disabled ? "启用" : "禁用")} {label}", e.Disabled ? FontAwesomeIcon.Eye : FontAwesomeIcon.EyeSlash))
                 {
                     _pending = () =>
                     {
@@ -701,7 +701,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
                         track.Commit();
                     };
                 }
-                if (M3Menu.Item($"##rem{key}", $"Remove {label}", FontAwesomeIcon.Trash))
+                if (M3Menu.Item($"##rem{key}", $"移除 {label}", FontAwesomeIcon.Trash))
                 {
                     _pending = () => planner.RemoveElement(track, e);
                 }
@@ -785,7 +785,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         var columns = BuildParty();
         if (columns.Count <= 1)
         {
-            M3Text.Draw("No other job has a plan for this fight yet.", M3TextStyle.Muted);
+            M3Text.Draw("其他职业尚无本场战斗的规划。", M3TextStyle.Muted);
         }
 
         var flags = ImGuiTableFlags.ScrollX | ImGuiTableFlags.ScrollY | ImGuiTableFlags.BordersInner | ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingFixedFit;
@@ -795,13 +795,13 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         {
             return;
         }
-        SetupFixedColumns("Party coverage");
+        SetupFixedColumns("全队减伤覆盖");
         foreach (var col in columns)
         {
             ImGui.TableSetupColumn(col.Job.ToString(), ImGuiTableColumnFlags.WidthFixed, 150 * ImGuiHelpers.GlobalScale);
         }
 
-        DrawFixedHeaders("Party coverage", "Mitigation from every job's plan that is active when the mechanic hits; 'none' marks a raid-wide without party mitigation or a tank-buster without any tank cooldown");
+        DrawFixedHeaders("全队减伤覆盖", "机制命中时，各职业规划中仍生效的减伤。若全屏攻击没有团队减伤，或坦克死刑没有坦克减伤，则标为“无”");
         for (var ci = 0; ci < columns.Count; ++ci)
         {
             var col = columns[ci];
@@ -840,7 +840,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
             ImGui.TableSetColumnIndex(2);
             if (missing)
             {
-                DrawColoredText("none", WarningColor);
+                DrawColoredText("无", WarningColor);
             }
             else
             {

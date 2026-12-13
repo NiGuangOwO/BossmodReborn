@@ -10,14 +10,14 @@ public sealed class ActionTweaksConfig : ConfigNode
     [PropertyDisplay("移除瞬发技能因延迟引起的额外动画锁定延迟（请阅读提示！）", tooltip: "请不要与XivAlexander或NoClippy一起使用——如果检测到这些工具，它应会自动禁用，但请务必先检查！")]
     public bool RemoveAnimationLockDelay = false;
 
-    [PropertyDisplay("最大动画锁模拟延迟（请阅读提示！）", tooltip: "Configures the maximum simulated delay in milliseconds when using animation lock removal - this is required and cannot be reduced to zero. 20ms allows triple-weaving; 26ms or more prevents it. The minimum of 20ms has been accepted by FFLogs and should not cause issues with your logs.", depends: nameof(RemoveAnimationLockDelay))]
+    [PropertyDisplay("最大动画锁模拟延迟（请阅读提示！）", tooltip: "移除动画锁延迟时模拟的最大延迟（毫秒），不能设为 0。20 毫秒允许在一个公共冷却内插入三个能力技，26 毫秒及以上可避免这种情况。原作者说明 FFLogs 接受的最低值为 20 毫秒。", depends: nameof(RemoveAnimationLockDelay))]
     [PropertySlider(20, 50, Speed = 0.1f)]
     public int AnimationLockDelayMax = 20;
 
-    [PropertyDisplay("移除因帧率引起的额外冷却延迟", tooltip: "Adjusts cooldowns and animation locks so queued actions go off immediately, whatever your framerate")]
+    [PropertyDisplay("移除因帧率引起的额外冷却延迟", tooltip: "调整冷却和动画锁，使队列中的技能不受帧率影响，在可用时立即执行。")]
     public bool RemoveCooldownDelay = false;
 
-    [PropertyDisplay("为手动按下的技能使用自定义队列", tooltip: "Sends the actions you press through BossMod's own queue, so they don't clash with the actions BossMod presses itself (cooldown plans, automovement) and can't make you triple-weave or drift your GCD.\nRequired for smart ability targeting, dash safety on manual dashes, the camera-aligned dash options and the pre-pull safeguards in the job sections.\nActions pressed by Rotation Solver Reborn don't go through this queue.")]
+    [PropertyDisplay("为手动按下的技能使用自定义队列", tooltip: "将手动按下的技能送入 BossMod 队列，避免与冷却规划或自动移动冲突，防止一次插入三个能力技或拖延公共冷却。\n智能选目标、手动突进保护、按镜头方向突进及各职业的开怪前保护均需开启此项。\nRotation Solver Reborn 使用的技能不经过此队列。")]
     public bool UseManualQueue2 = false;
 
     public enum ModifierKey
@@ -47,23 +47,23 @@ public sealed class ActionTweaksConfig : ConfigNode
     [PropertyDisplay("咏唱时阻止移动", tooltip: "Rotation Solver Reborn 的自动循环运行时忽略此设置", tags: ["slidecast"])]
     public bool PreventMovingWhileCasting = false;
 
-    [PropertyDisplay("按住此键可在读条时允许移动", tooltip: "While this is held, you can move even though movement while casting is prevented.", tags: ["slidecast"], depends: nameof(PreventMovingWhileCasting))]
+    [PropertyDisplay("按住此键可在读条时允许移动", tooltip: "即使已开启咏唱时阻止移动，按住此键仍可移动。", tags: ["slidecast"], depends: nameof(PreventMovingWhileCasting))]
     public ModifierKey MoveEscapeHatch = ModifierKey.None;
 
-    [PropertyDisplay("Pyretic safety threshold", tooltip: "Prevents movement, and the actions BossMod presses (custom queueing, cooldown plans, automovement), when pyretic-like mechanics are imminent. Set to 0 to disable, otherwise increase the threshold depending on your ping.", format: "%.2f s")]
+    [PropertyDisplay("热病保护阈值", tooltip: "即将出现热病类机制时阻止移动和 BossMod 执行的技能（包括自定义队列、冷却规划及自动移动）。设为 0 关闭，可根据网络延迟适当提高阈值。", format: "%.2f s")]
     [PropertySlider(0, 10, Speed = 0.01f)]
     public float PyreticThreshold = 1.0f;
 
     public bool SmartTargeting = false;
 
-    [PropertyDisplay("Auto misdirection threshold", tooltip: "Prevents movement under misdirection if the angle between normal and misdirected movement is greater than this threshold. Set to 180 to disable.", format: "%.0f°")]
+    [PropertyDisplay("方向偏差保护阈值", tooltip: "移动方向受干扰时，若实际方向与正常方向的夹角超过此阈值，则阻止移动。设为 180 度关闭。", format: "%.0f°")]
     [PropertySlider(0, 180)]
     public float MisdirectionThreshold = 180f;
 
     [PropertyDisplay("使用技能后恢复角色面向")]
     public bool RestoreRotation = false;
 
-    [PropertyDisplay("尽量避免冲入 AOE", tooltip: "Stops BossMod from pressing a targeted dash (like WAR Onslaught) from a cooldown plan or automovement if it would move you into a dangerous area. May not work as expected in instances that do not have modules.\n\nThis option will also apply to manually pressed dashes if you have \"Use custom queueing for manually pressed actions\" enabled.")]
+    [PropertyDisplay("尽量避免冲入 AOE", tooltip: "若指向目标的突进会使你进入危险区域，则阻止冷却规划或自动移动使用该技能。没有战斗模块的副本中可能无法正常生效。\n\n启用手动技能自定义队列后，也适用于手动突进。")]
     public bool DashSafety = true;
 
     [PropertyDisplay("将上一个选项应用于所有冲刺，而不仅仅是缩短距离的冲刺", tooltip: "包括后跳（例如武士的必杀剑·夜天）、瞬移（例如忍者的缩地）和固定距离的冲刺（例如龙骑士的回避跳跃）", depends: nameof(DashSafety))]
@@ -73,7 +73,7 @@ public sealed class ActionTweaksConfig : ConfigNode
     [PropertyDisplay("对鼠标悬停的目标使用技能")]
     public bool PreferMouseover = false;
 
-    [PropertyDisplay("允许禁止选中目标", tooltip: "Some modules want to prevent attacking certain targets, for example to prevent an early enrage. Blocks the actions BossMod presses (including custom queueing), stops auto-attacks and cancels casts at forbidden targets. Auto-attacks and cast cancelling also apply while automovement is active, even with this off.")]
+    [PropertyDisplay("允许禁止选中目标", tooltip: "部分模块会禁止攻击特定目标，例如防止提前狂暴。阻止 BossMod 对这些目标使用技能（包括自定义队列），停止自动攻击并中断咏唱。自动移动期间，即使关闭此项，仍会停止自动攻击并中断咏唱。")]
     public bool PreventForbiddenTargets2 = false;
 
     public enum GroundTargetingMode

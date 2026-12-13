@@ -26,7 +26,7 @@ public class TargetingRenderer : TrackRenderer
             value.Option = 0;
             modified = true;
         }
-        if (UIMisc.Radio("Automatically pick best target", opt != Targeting.Manual))
+        if (UIMisc.Radio("自动选择最佳目标", opt != Targeting.Manual))
         {
             if (opt != Targeting.Auto)
             {
@@ -37,14 +37,14 @@ public class TargetingRenderer : TrackRenderer
         using (ImRaii.Disabled(opt == Targeting.Manual))
         {
             ImGui.Indent();
-            if (UIMisc.Checkbox("Make sure player's target is hit", ref trypri))
+            if (UIMisc.Checkbox("确保命中玩家当前目标", ref trypri))
             {
                 value.Option = trypri ? 3 : 1;
                 modified = true;
             }
             using (ImRaii.Disabled(!trypri))
             {
-                if (UIMisc.Checkbox("Do nothing if the player doesn't have a target", ref forcepri))
+                if (UIMisc.Checkbox("玩家没有目标时不执行", ref forcepri))
                 {
                     value.Option = forcepri ? 2 : 3;
                     modified = true;

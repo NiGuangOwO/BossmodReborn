@@ -84,7 +84,7 @@ public sealed class ColumnPlannerTrackStrategy(Timeline timeline, StateMachineTr
         {
             Timeline.AddTooltip([Config.Options[DefaultOverride.Option].DisplayName]);
             Timeline.AddTooltip([
-                "This value applies to the whole encounter, but will be overridden by entries.",
+                "此值适用于整场战斗，具体条目的设置优先。",
                 $"It can be changed by selecting \"{Name}\" at the top of the timeline."
             ]);
         }

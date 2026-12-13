@@ -60,7 +60,7 @@ public sealed class AutoTarget(IRotationModuleHost manager, Actor player) : Pres
             .AddOption(Flag.Disabled)
             .AddOption(Flag.Enabled);
 
-        res.DefineInt(Track.MaxTargets, "Maximum targets to pull (0 = no max)", minValue: 0, maxValue: 30, uiPriority: -130);
+        res.DefineInt(Track.MaxTargets, "最多拉怪数量（0 表示不限）", minValue: 0, maxValue: 30, uiPriority: -130);
 
         res.Define(Track.Zodiac).As<Flag>("Zodiac", "优先选择当前黄道文书要求的怪物", renderer: typeof(DefaultOffRenderer), uiPriority: -95)
             .AddOption(Flag.Disabled)

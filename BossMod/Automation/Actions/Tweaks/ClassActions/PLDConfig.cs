@@ -3,10 +3,10 @@
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class PLDConfig : ConfigNode
 {
-    [PropertyDisplay("预读阶段禁止过早使用圣灵", tooltip: "Stops a Holy Spirit you press during the countdown from going off too early. Only works while 'Use custom queueing for manually pressed actions' is on.")]
+    [PropertyDisplay("预读阶段禁止过早使用圣灵", tooltip: "防止倒计时期间按下的技能过早生效。仅在启用手动技能自定义队列时生效。")]
     public bool ForbidEarlyHolySpirit = true;
 
-    [PropertyDisplay("预读阶段禁止过早使用投盾（未习得圣灵时）", tooltip: "Stops a Shield Lob you press during the countdown from going off too early. Only works while 'Use custom queueing for manually pressed actions' is on.")]
+    [PropertyDisplay("预读阶段禁止过早使用投盾（未习得圣灵时）", tooltip: "防止倒计时期间按下的技能过早生效。仅在启用手动技能自定义队列时生效。")]
     public bool ForbidEarlyShieldLob = true;
 
     public enum WingsBehavior : uint
@@ -24,6 +24,6 @@ class PLDConfig : ConfigNode
         CameraForward = 3,
     }
 
-    [PropertyDisplay("武装戍卫方向", tooltip: "Only works while 'Use custom queueing for manually pressed actions' is on.")]
+    [PropertyDisplay("武装戍卫方向", tooltip: "仅在启用手动技能自定义队列时生效。")]
     public WingsBehavior Wings = WingsBehavior.Default;
 }

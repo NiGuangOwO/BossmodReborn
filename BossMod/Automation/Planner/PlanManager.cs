@@ -11,7 +11,7 @@ public sealed class PlanManager : IRotationModuleHost, IDisposable
         set
         {
             DirtyActiveModules(field != value);
-            SuspendReason = value ? field ? SuspendReason : "Suspended manually" : "";
+            SuspendReason = value ? field ? SuspendReason : "已手动暂停" : "";
             field = value;
         }
     }
@@ -282,14 +282,14 @@ public sealed class PlanManager : IRotationModuleHost, IDisposable
         {
             // player enters combat while countdown is in progress => force disable
             Service.Log("[RMM] Player ninja pulled => suspend plan");
-            Suspend("Suspended: pulled before the countdown ended");
+            Suspend("已暂停：倒计时结束前开怪");
         }
 
         // some jank: we can't check value of this.Planner because the expected plan isn't loaded until either countdown starts or boss is pulled, and BMM doesn't activate the module until after this event fires, so the best we can do is check what the plan is expected to be
         else if (actor.InCombat && WorldState.Client.CountdownRemaining == null && Config.PlannedPullSafety && Bossmods.LoadedModules is [var mod] && Plans.GetPlans(mod.GetType(), actor.Class).SelectedIndex >= 0)
         {
             Service.Log("[RMM] Boss pulled without countdown => suspend plan");
-            Suspend("Suspended: pulled without a countdown");
+            Suspend("已暂停：未倒计时就开怪");
         }
     }
 
@@ -305,7 +305,7 @@ public sealed class PlanManager : IRotationModuleHost, IDisposable
         {
             // player died in combat => force disable (otherwise there's a risk of dying immediately after rez)
             Service.Log("[RMM] Player died in combat => suspend plan");
-            Suspend("Suspended: you died in combat");
+            Suspend("已暂停：你在战斗中死亡");
         }
         // else: player either died outside combat (no need to touch anything) or rez'd (unless player cleared override, we stay in force disable mode)
     }
@@ -340,7 +340,7 @@ public sealed class PlanManager : IRotationModuleHost, IDisposable
         if (cast.Action.ID == 6276u && Config.SuspendPlanOnLuring)
         {
             Service.Log("[RMM] Luring Trap triggered => suspend plan");
-            Suspend("Suspended: a Luring Trap was triggered");
+            Suspend("已暂停：触发诱饵陷阱");
         }
     }
 }

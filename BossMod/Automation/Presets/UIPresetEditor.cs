@@ -79,7 +79,7 @@ public sealed class UIPresetEditor
     {
         using (ImRaii.Disabled(_sourcePresetDefault))
         {
-            if (M3Widgets.TextField("##preset_name", "Name", ref Preset.Name, 250 * ImGuiHelpers.GlobalScale, 256))
+            if (M3Widgets.TextField("##preset_name", "名称", ref Preset.Name, 250 * ImGuiHelpers.GlobalScale, 256))
             {
                 Modified = true;
                 NameConflict = CheckNameConflict();
@@ -176,7 +176,7 @@ public sealed class UIPresetEditor
 
         using var d = ImRaii.Disabled(_sourcePresetDefault);
 
-        if (UIMisc.M3Button("Add##module", width.X))
+        if (UIMisc.M3Button("添加##module", width.X))
         {
             ImGui.OpenPopup("add_module");
         }
@@ -241,7 +241,7 @@ public sealed class UIPresetEditor
         var width = new Vector2(ImGui.GetContentRegionAvail().X, 0);
         var ms = Preset.Modules[_selectedModuleIndex];
 
-        UIMisc.Checkbox("Show hidden tracks", ref _showHiddenTracks);
+        UIMisc.Checkbox("显示隐藏的轨道", ref _showHiddenTracks);
 
         using var _ = ImRaii.PushStyle(ImGuiStyleVar.CellPadding, new Vector2(5, 5));
         using var table = ImRaii.Table("preset_options", 2, ImGuiTableFlags.BordersInnerH);
@@ -310,7 +310,7 @@ public sealed class UIPresetEditor
         ImGui.Text("快捷键覆盖");
         ImGui.TableNextColumn();
         ImGui.Dummy(new(1, 24));
-        using (var combo = M3Widgets.BeginCombo("###selectover", "Add new...", 200 * ImGuiHelpers.GlobalScale, placeholder: true))
+        using (var combo = M3Widgets.BeginCombo("###selectover", "新增…", 200 * ImGuiHelpers.GlobalScale, placeholder: true))
         {
             if (combo.IsOpen)
             {
@@ -347,7 +347,7 @@ public sealed class UIPresetEditor
             ImGui.SameLine();
             Modified |= DrawModifier(ref val.Mod, Preset.Modifier.Alt, "Alt");
             ImGui.SameLine();
-            if (UIMisc.M3Button("Delete override"))
+            if (UIMisc.M3Button("删除覆盖设置"))
             {
                 ms.SerializedSettings.RemoveAt(i);
             }

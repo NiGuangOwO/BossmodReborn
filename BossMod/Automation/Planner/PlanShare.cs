@@ -56,7 +56,7 @@ public static class PlanShare
             }
             if (node is not JsonObject obj || !obj.ContainsKey(nameof(Plan.Encounter)))
             {
-                error = "The clipboard doesn't contain a cooldown plan.";
+                error = "剪贴板中没有冷却规划。";
                 return null;
             }
 
@@ -70,7 +70,7 @@ public static class PlanShare
             var plan = node.Deserialize<Plan>(Serialization.BuildSerializationOptions());
             if (plan == null)
             {
-                error = "The plan is for an encounter that isn't supported.";
+                error = "此规划对应的战斗暂不受支持。";
                 return null;
             }
             plan.Guid = Guid.NewGuid().ToString();
@@ -78,7 +78,7 @@ public static class PlanShare
         }
         catch (Exception ex)
         {
-            error = $"Couldn't read the plan: {ex.Message}";
+            error = $"无法读取规划：{ex.Message}";
             return null;
         }
     }

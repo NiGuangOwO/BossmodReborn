@@ -30,7 +30,7 @@ public sealed class PlanPartyWindow : RebornWindow
     private readonly string _encounterName;
     private readonly List<string> _jobs = [];
 
-    public PlanPartyWindow(PlanDatabase db, Plan current, StateMachine sm) : base($"Party plans: {current.Encounter.Name}###partyplans{current.Encounter.FullName}", true, new(1200, 900))
+    public PlanPartyWindow(PlanDatabase db, Plan current, StateMachine sm) : base($"全队规划：{current.Encounter.Name}###partyplans{current.Encounter.FullName}", true, new(1200, 900))
     {
         var info = BossModuleRegistry.FindByType(current.Encounter);
         _encounterName = info is { NameID: not 0 } ? ModuleViewer.BNpcName(info.NameID) : current.Encounter.Name;
@@ -68,13 +68,13 @@ public sealed class PlanPartyWindow : RebornWindow
 
     public override void Draw()
     {
-        M3Text.Draw($"Party plans for {_encounterName}", M3TextStyle.Heading);
-        M3Text.Draw("Each job's active plan (or its first plan), using the phase timings of the plan you're editing. Empty tracks are hidden. Read-only.", M3TextStyle.Muted, true);
+        M3Text.Draw($"{_encounterName} 的全队规划", M3TextStyle.Heading);
+        M3Text.Draw("按当前编辑的规划的阶段时间，显示各职业启用的规划（若未启用则显示第一份）。空轨道已隐藏，仅供查看。", M3TextStyle.Muted, true);
         ImGui.Dummy(new(0, M3.Space2));
 
         if (_jobs.Count <= 1)
         {
-            M3Widgets.Banner("##alone", "No other job has a plan for this fight yet; create them from the Cooldown plans page.", M3Severity.Info, FontAwesomeIcon.InfoCircle);
+            M3Widgets.Banner("##alone", "其他职业尚无本场战斗的规划。可在冷却规划页面创建。", M3Severity.Info, FontAwesomeIcon.InfoCircle);
             ImGui.Dummy(new(0, M3.Space1));
         }
 

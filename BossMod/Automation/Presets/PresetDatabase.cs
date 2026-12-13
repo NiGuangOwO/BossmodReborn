@@ -85,7 +85,7 @@ public sealed class PresetDatabase
         try
         {
             PlanPresetConverter.PresetSchema.Save(_dbPath, jwriter => JsonSerializer.Serialize(jwriter, UserPresets, Serialization.BuildSerializationOptions()));
-            Service.Log($"Database saved successfully to '{_dbPath.FullName}'");
+            Service.Log($"数据库已保存至“{_dbPath.FullName}”");
         }
         catch (Exception ex)
         {

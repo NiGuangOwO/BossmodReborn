@@ -23,6 +23,6 @@ public sealed class ZoneModuleConfig : ConfigNode
     [PropertyDisplay("锁定区域模块窗口移动和鼠标交互")]
     public bool Lock = false;
 
-    [PropertyDisplay("使区域模块窗口透明", tooltip: "Removes the black background from zone module windows. Transparency works only on the game's monitor.")]
+    [PropertyDisplay("使区域模块窗口透明", tooltip: "移除区域模块窗口的黑色背景。透明效果仅在游戏所在的显示器上生效。")]
     public bool TransparentMode = false;
 }

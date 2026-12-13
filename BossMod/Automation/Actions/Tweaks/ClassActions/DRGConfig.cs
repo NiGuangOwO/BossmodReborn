@@ -19,6 +19,6 @@ class DRGConfig : ConfigNode
         CameraForward = 3,
     }
 
-    [PropertyDisplay("回避跳跃方向", tooltip: "Only works while 'Use custom queueing for manually pressed actions' is on.")]
+    [PropertyDisplay("回避跳跃方向", tooltip: "仅在启用手动技能自定义队列时生效。")]
     public ElusiveJumpBehavior ElusiveJump = ElusiveJumpBehavior.Default;
 }

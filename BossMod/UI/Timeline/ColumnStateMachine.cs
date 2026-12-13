@@ -126,7 +126,7 @@ public abstract class ColumnStateMachine(Timeline timeline, StateMachineTree tre
                 }
                 if (NodeClicked != null)
                 {
-                    tooltip.Add("Click to add a cooldown for this mechanic");
+                    tooltip.Add("点击为此机制添加技能");
                     ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
                     if (ImGui.IsMouseClicked(ImGuiMouseButton.Left) && ImGui.IsWindowHovered())
                     {

@@ -34,7 +34,7 @@ public sealed class BossModuleConfig : ConfigNode
     [PropertyDisplay("在任务搜索器中标记支持的任务", tooltip: "普通任务和高难度任务中，受模块支持的任务会在等级要求旁显示 BMR 标记。\n颜色表示该任务可加载的 Boss 模块中的最低成熟度：红色 = 开发中，蓝色 = 社区贡献，绿色 = 已验证，金色 = 支持 AI。")]
     public bool ShowDutyFinderIndicator = true;
 
-    [PropertyDisplay("最大加载距离", tooltip: "A boss module loads only when its boss is within this many yalms of you. Outside duties, a loaded module also unloads once its boss is farther away than this. Values below 100 y are treated as 100 y.", format: "%.0f y")]
+    [PropertyDisplay("最大加载距离", tooltip: "仅当 Boss 距你不超过此距离时才加载战斗模块。副本外若超出此距离，已加载的模块也会卸载。低于 100 码按 100 码处理。", format: "%.0f y")]
     [PropertySlider(100f, 500f, Speed = 0.1f, Logarithmic = true)]
     public float MaxLoadDistance = 500f;
 
@@ -65,7 +65,7 @@ public sealed class BossModuleConfig : ConfigNode
     [PropertyDisplay("如果旋转地图关闭，则将地图旋转 180°")]
     public bool FlipArena = false;
 
-    [PropertyDisplay("为雷达提供额外的旋转空间", tooltip: "Extra space on the sides of the radar, so its edges aren't clipped while it rotates with your camera, and so the cardinal directions have room.", format: "%.2fx")]
+    [PropertyDisplay("为雷达提供额外的旋转空间", tooltip: "在雷达两侧留出空间，避免跟随镜头旋转时裁切边缘，并为方向标记留出位置。", format: "%.2fx")]
     [PropertySlider(1f, 2f, Speed = 0.1f, Logarithmic = true)]
     public float SlackForRotations = 1.5f;
 
@@ -73,7 +73,7 @@ public sealed class BossModuleConfig : ConfigNode
     [PropertyDisplay("在雷达中显示场地边框")]
     public bool ShowBorder = true;
 
-    [PropertyDisplay("当玩家处于危险时更改场地边框颜色", tooltip: "Draws the arena border in the Enemy color while you stand where a mechanic is likely to hit you.", depends: nameof(ShowBorder))]
+    [PropertyDisplay("当玩家处于危险时更改场地边框颜色", tooltip: "站在可能被机制命中的位置时，以敌人颜色绘制场地边框。", depends: nameof(ShowBorder))]
     public bool ShowBorderRisk = true;
 
     [PropertyDisplay("在各种雷达标记上显示轮廓和阴影")]
@@ -158,7 +158,7 @@ public sealed class BossModuleConfig : ConfigNode
     [PropertyDisplay("在 3D 世界中绘制场地轮廓", tooltip: "如果启用将雷达投影到 3D 世界，则也可以绘制轮廓", depends: nameof(ProjectRadarInto3DWorld))]
     public bool EnableArenaOutlineIn3DWorld = true;
 
-    [PropertyDisplay("允许在 3D 世界中绘制文本和图标广告牌", tooltip: "If projecting the radar into the 3D world is enabled, text and icons can also be drawn", depends: nameof(ProjectRadarInto3DWorld))]
+    [PropertyDisplay("允许在 3D 世界中绘制文本和图标广告牌", tooltip: "开启将雷达投影到游戏场景后，可同时绘制文字和图标。", depends: nameof(ProjectRadarInto3DWorld))]
     public bool EnableTextIconBillboards = true;
 
     [PropertyDisplay("广告牌高度偏移", tooltip: "广告牌应出现在地面上方多少 yalms。包括视线、文本和图标。", depends: nameof(EnableTextIconBillboards), format: "%.1f y")]

@@ -281,7 +281,7 @@ public abstract class ColumnPlannerTrack(Timeline timeline, StateMachineTree tre
             var early = prev.Window.TimeSinceGlobalStart(Tree) + prev.CooldownLength - cur.Window.TimeSinceGlobalStart(Tree);
             if (early > 0.05f)
             {
-                cur.Issue ??= $"Used again {early:f1}s before its cooldown is ready (if the action has charges, this may be fine)";
+                cur.Issue ??= $"距冷却结束还有 {early:f1} 秒就再次使用（充能技能可能不受影响）";
             }
         }
     }
@@ -384,7 +384,7 @@ public abstract class ColumnPlannerTrack(Timeline timeline, StateMachineTree tre
         }
         else if (!ReadOnly)
         {
-            tooltip.Add("Click to select, drag to move, right-click to disable, shift-right-click to delete");
+            tooltip.Add("点击选中，拖动移动，右键禁用，按住 Shift 右键删除");
         }
 
         Timeline.AddTooltip(tooltip);

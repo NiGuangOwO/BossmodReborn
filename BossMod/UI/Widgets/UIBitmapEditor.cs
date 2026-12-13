@@ -81,7 +81,7 @@ public class UIBitmapEditor
     {
         DrawModeButtons();
         DrawUndoRedoButtons();
-        UIMisc.HelpMarker("Wheel to zoom, shift-wheel to change brush size");
+        UIMisc.HelpMarker("滚轮缩放，按住 Shift 滚动调整笔刷大小");
         ImGui.SameLine();
         ImGui.TextUnformatted($"Brush radius: {BrushRadius}");
         if (HoveredPixel.x >= 0 && HoveredPixel.y >= 0)

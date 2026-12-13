@@ -76,12 +76,12 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase presets, PlanDatabase 
             CompleteChangeCurrentPreset();
         }
         ImGui.SameLine();
-        if (UIMisc.M3Button("Discard"))
+        if (UIMisc.M3Button("放弃更改"))
         {
             CompleteChangeCurrentPreset();
         }
         ImGui.SameLine();
-        if (UIMisc.M3Button("Cancel") || !modalOpen)
+        if (UIMisc.M3Button("取消") || !modalOpen)
         {
             _pendingSelectPresetIndex = -1;
         }
@@ -122,7 +122,7 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase presets, PlanDatabase 
         }
 
         ImGui.SameLine();
-        ImGui.TextUnformatted("Preset");
+        ImGui.TextUnformatted("预设");
 
         ImGui.SameLine();
         if (DrawSaveCurrentPresetButton())
@@ -155,7 +155,7 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase presets, PlanDatabase 
         }
 
         ImGui.SameLine();
-        if (UIMisc.Button("删除", 0, (_selectedPresetDefault, "Default presets can't be deleted."), (!ImGui.GetIO().KeyShift, "按住 Shift 删除"), (_selectedPresetIndex < 0, "未选择预设")))
+        if (UIMisc.Button("删除", 0, (_selectedPresetDefault, "无法删除默认预设。"), (!ImGui.GetIO().KeyShift, "按住 Shift 删除"), (_selectedPresetIndex < 0, "未选择预设")))
         {
             DeleteCurrentPreset();
         }
@@ -301,7 +301,7 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase presets, PlanDatabase 
                 var plan = PlanShare.Decode(text, out var error);
                 Service.Notifications.AddNotification(new()
                 {
-                    Content = plan != null ? $"Imported plan '{plan.Name}' for L{plan.Level} {plan.Class}" : error
+                    Content = plan != null ? $"已导入 {plan.Level} 级 {plan.Class} 的规划“{plan.Name}”" : error
                 });
                 if (plan != null)
                 {
@@ -332,7 +332,7 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase presets, PlanDatabase 
         }
         catch (Exception ex)
         {
-            Service.Logger.Warning(ex, $"Failed to parse preset");
+            Service.Logger.Warning(ex, $"无法解析预设");
             Service.Notifications.AddNotification(new()
             {
                 Title = "导入预设时出错",
