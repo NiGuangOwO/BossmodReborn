@@ -110,19 +110,23 @@ public sealed class AIHintsBuilder : IDisposable
             FakeAoeTest.Apply(_ws, player, hints);
         }
         hints.Normalize();
+        var now = _ws.CurrentTime;
+        var isPyretic = hints.ImminentSpecialMode.mode == AIHints.SpecialMode.Pyretic;
+        var finish = hints.ImminentSpecialMode.finish;
+        var pyreticActivation = isPyretic ? hints.ImminentSpecialMode.activation : DateTime.MaxValue;
+        if (isPyretic && _config.PyreticThreshold > 0f && pyreticActivation < now.AddSeconds(_config.PyreticThreshold))
+        {
+            hints.ForceCancelCastMechanic = true;
+        }
         if (_rsr != null)
         {
             var rsrInstalled = _rsr.IsInstalled;
             hints.RSRDesiredPositional = rsrInstalled ? _rsr.DesiredPositional : Positional.Any;
             if (rsrInstalled)
             {
-                var now = _ws.CurrentTime;
                 var soon = now.AddSeconds(0.75d);
                 var hasForbiddenDirection = hints.ForbiddenDirections.Count > 0;
                 var forbiddenDirActivation = hasForbiddenDirection ? hints.ForbiddenDirections.Ref(0).activation : DateTime.MaxValue;
-                var isPyretic = hints.ImminentSpecialMode.mode == AIHints.SpecialMode.Pyretic;
-                var finish = hints.ImminentSpecialMode.finish;
-                var pyreticActivation = isPyretic ? hints.ImminentSpecialMode.activation : DateTime.MaxValue;
 
                 if (hasForbiddenDirection && forbiddenDirActivation < soon || isPyretic && pyreticActivation < soon)
                 {
@@ -134,7 +138,7 @@ public sealed class AIHintsBuilder : IDisposable
                         _rsrNoCastingExpiry = desiredExpiry;
                         _rsrNoCastingUntil = now.AddSeconds(Math.Clamp(duration * 0.5f, 0f, 0.25f));
                     }
-                    if (isPyretic)
+                    if (isPyretic && pyreticActivation < soon)
                     {
                         hints.ForceCancelCastMechanic = true;
                     }

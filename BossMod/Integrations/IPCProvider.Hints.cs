@@ -61,6 +61,47 @@ sealed partial class IPCProvider
             return float.MaxValue;
         });
 
+        Register("Hints.NextKnockbackIn", () =>
+        {
+            var module = bossmod.ActiveModule;
+            var player = bossmod.WorldState.Party.Player();
+            if (module == null || player == null)
+            {
+                return float.MaxValue;
+            }
+
+            var now = bossmod.WorldState.CurrentTime;
+            var earliest = DateTime.MaxValue;
+            var components = module.Components;
+            for (var i = 0; i < components.Count; ++i)
+            {
+                if (components[i] is not Components.GenericKnockback kb || kb.MaxCasts <= 0)
+                {
+                    continue;
+                }
+
+                var sources = kb.ActiveKnockbacks(PartyState.PlayerSlot, player);
+                for (var j = 0; j < sources.Length; ++j)
+                {
+                    ref readonly var s = ref sources[j];
+                    if (s.IgnoreImmunes || s.Activation == default)
+                    {
+                        continue;
+                    }
+                    if (s.Shape != null && !s.Shape.Check(player.Position, s.Origin, s.Direction))
+                    {
+                        continue;
+                    }
+                    if (s.Activation < earliest)
+                    {
+                        earliest = s.Activation;
+                    }
+                }
+            }
+
+            return earliest == DateTime.MaxValue ? float.MaxValue : (float)(earliest - now).TotalSeconds;
+        });
+
         Register("Hints.SpecialModeIn", () =>
         {
             return hints.ImminentSpecialMode == default
