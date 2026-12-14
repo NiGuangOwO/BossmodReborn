@@ -108,9 +108,13 @@ public sealed class ActionTweaksConfig : ConfigNode
         try
         {
             const string rsrName = "Rotation Solver Reborn";
+            const string aeAssistName = "AEAssist4";
             foreach (var p in Service.PluginInterface.InstalledPlugins)
             {
-                if ((p.Name.Equals(rsrName, StringComparison.OrdinalIgnoreCase) || p.InternalName.Equals(rsrName, StringComparison.OrdinalIgnoreCase)) && p.IsLoaded)
+                if (p.IsLoaded && (p.Name.Equals(rsrName, StringComparison.OrdinalIgnoreCase)
+                    || p.InternalName.Equals(rsrName, StringComparison.OrdinalIgnoreCase)
+                    || p.Name.Equals(aeAssistName, StringComparison.OrdinalIgnoreCase)
+                    || p.InternalName.Equals(aeAssistName, StringComparison.OrdinalIgnoreCase)))
                 {
                     _rsrEnabled = true;
                     break;

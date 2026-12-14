@@ -85,7 +85,7 @@ sealed class AIConfig : ConfigNode
     [PropertyRadio]
     public Positional DesiredPositional = Positional.Any;
 
-    [PropertyDisplay("使用 Rotation Solver Reborn 请求的身位", tooltip: "Rotation Solver Reborn 请求身位时，优先使用其请求。")]
+    [PropertyDisplay("使用 Rotation Solver Reborn / AEAssist4 请求的身位", tooltip: "Rotation Solver Reborn 或 AEAssist4 请求身位时，优先使用其请求。")]
     public bool FollowRSRDesiredPositional = true;
 
     [SectionStart("高级", icon: FontAwesomeIcon.Cogs)]

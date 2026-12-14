@@ -22,6 +22,8 @@ public sealed class AIHintsBuilder : IDisposable
     private float _cachedObstacleRes;
     private DateTime _rsrNoCastingUntil;
     private DateTime _rsrNoCastingExpiry;
+    private DateTime _aeNoCastingUntil;
+    private DateTime _aeNoCastingExpiry;
 
     private static readonly uint[] invincibleStatuses =
     [
@@ -121,24 +123,55 @@ public sealed class AIHintsBuilder : IDisposable
         if (_rsr != null)
         {
             var rsrInstalled = _rsr.IsInstalled;
-            hints.RSRDesiredPositional = rsrInstalled ? _rsr.DesiredPositional : Positional.Any;
-            if (rsrInstalled)
+            var aeInstalled = _rsr.IsAEAssistInstalled;
+            hints.RSRDesiredPositional = rsrInstalled || aeInstalled ? _rsr.DesiredPositional : Positional.Any;
+            if (rsrInstalled || aeInstalled)
             {
                 var soon = now.AddSeconds(0.75d);
                 var hasForbiddenDirection = hints.ForbiddenDirections.Count > 0;
                 var forbiddenDirActivation = hasForbiddenDirection ? hints.ForbiddenDirections.Ref(0).activation : DateTime.MaxValue;
+                var gazeSoon = hasForbiddenDirection && forbiddenDirActivation < soon;
+                var pyreticSoon = isPyretic && pyreticActivation < soon;
 
-                if (hasForbiddenDirection && forbiddenDirActivation < soon || isPyretic && pyreticActivation < soon)
+                if (gazeSoon || pyreticSoon)
                 {
-                    var duration = finish != default ? (float)(finish - now).TotalSeconds : _config.PyreticThreshold;
-                    var desiredExpiry = now.AddSeconds(duration);
-                    if (now >= _rsrNoCastingUntil || desiredExpiry > _rsrNoCastingExpiry.AddSeconds(0.25d))
+                    if (rsrInstalled)
                     {
-                        _rsr.TriggerSpecialStateWithDuration(RotationSolverRebornModule.SpecialCommandType.NoCasting, duration);
-                        _rsrNoCastingExpiry = desiredExpiry;
-                        _rsrNoCastingUntil = now.AddSeconds(Math.Clamp(duration * 0.5f, 0f, 0.25f));
+                        var duration = finish != default ? (float)(finish - now).TotalSeconds : _config.PyreticThreshold;
+                        var desiredExpiry = now.AddSeconds(duration);
+                        if (now >= _rsrNoCastingUntil || desiredExpiry > _rsrNoCastingExpiry.AddSeconds(0.25d))
+                        {
+                            _rsr.TriggerSpecialStateWithDuration(RotationSolverRebornModule.SpecialCommandType.NoCasting, duration);
+                            _rsrNoCastingExpiry = desiredExpiry;
+                            _rsrNoCastingUntil = now.AddSeconds(Math.Clamp(duration * 0.5f, 0f, 0.25f));
+                        }
                     }
-                    if (isPyretic && pyreticActivation < soon)
+
+                    if (aeInstalled)
+                    {
+                        var aeDuration = 0f;
+                        if (pyreticSoon)
+                        {
+                            aeDuration = MathF.Max(aeDuration, finish != default ? (float)(finish - now).TotalSeconds : _config.PyreticThreshold);
+                        }
+                        if (gazeSoon)
+                        {
+                            var fallbackGazeDuration = _config.PyreticThreshold > 0f ? _config.PyreticThreshold : 0.75f;
+                            aeDuration = MathF.Max(aeDuration, MathF.Max((float)(forbiddenDirActivation - now).TotalSeconds + 0.35f, fallbackGazeDuration));
+                        }
+                        if (aeDuration > 0f)
+                        {
+                            var desiredExpiry = now.AddSeconds(aeDuration);
+                            if (now >= _aeNoCastingUntil || desiredExpiry > _aeNoCastingExpiry.AddSeconds(0.25d))
+                            {
+                                _rsr.TriggerAEAssistNoCasting(aeDuration);
+                                _aeNoCastingExpiry = desiredExpiry;
+                                _aeNoCastingUntil = now.AddSeconds(Math.Clamp(aeDuration * 0.5f, 0f, 0.25f));
+                            }
+                        }
+                    }
+
+                    if (pyreticSoon)
                     {
                         hints.ForceCancelCastMechanic = true;
                     }

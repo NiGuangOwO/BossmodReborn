@@ -229,42 +229,56 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
     private void DrawRSR()
     {
         ImGui.TextUnformatted($"RSR installed: {rsr.IsInstalled}");
-        if (!rsr.IsInstalled)
+        if (rsr.IsInstalled)
         {
-            return;
-        }
-
-        if (ImGui.Button("暂停（NoCasting）"))
-        {
-            rsr.PauseRSR();
-        }
-
-        ImGui.SameLine();
-        if (ImGui.Button("解除暂停（EndSpecial）"))
-        {
-            rsr.UnPauseRSR();
-        }
-
-        ImGui.Separator();
-        ImGui.TextUnformatted("TriggerSpecialStateWithDuration:");
-        var cmds = GeneratedEnumMetadata.Values<RotationSolverRebornModule.SpecialCommandType>();
-        var len = cmds.Length;
-        for (var i = 0; i < len; ++i)
-        {
-            var cmd = cmds[i];
-            if (cmd == RotationSolverRebornModule.SpecialCommandType.EndSpecial)
+            if (ImGui.Button("暂停（NoCasting）"))
             {
-                continue;
-            }
-
-            if (ImGui.Button($"{cmd}##rsr"))
-            {
-                rsr.TriggerSpecialStateWithDuration(cmd, 7f);
+                rsr.PauseRSR();
             }
 
             ImGui.SameLine();
+            if (ImGui.Button("解除暂停（EndSpecial）"))
+            {
+                rsr.UnPauseRSR();
+            }
+
+            ImGui.Separator();
+            ImGui.TextUnformatted("TriggerSpecialStateWithDuration:");
+            var cmds = GeneratedEnumMetadata.Values<RotationSolverRebornModule.SpecialCommandType>();
+            var len = cmds.Length;
+            for (var i = 0; i < len; ++i)
+            {
+                var cmd = cmds[i];
+                if (cmd == RotationSolverRebornModule.SpecialCommandType.EndSpecial)
+                {
+                    continue;
+                }
+
+                if (ImGui.Button($"{cmd}##rsr"))
+                {
+                    rsr.TriggerSpecialStateWithDuration(cmd, 7f);
+                }
+
+                ImGui.SameLine();
+            }
+            ImGui.NewLine();
         }
-        ImGui.NewLine();
+
+        ImGui.Separator();
+        ImGui.TextUnformatted($"AEAssist4 installed: {rsr.IsAEAssistInstalled}, autorotation active: {rsr.IsAEAssistInstalled && rsr.IsAEAssistAutorotationActive}, positional: {rsr.DesiredPositional}");
+        if (rsr.IsAEAssistInstalled)
+        {
+            if (ImGui.Button("暂停 AEAssist4 (7s)"))
+            {
+                rsr.TriggerAEAssistNoCasting(7f);
+            }
+
+            ImGui.SameLine();
+            if (ImGui.Button("解除 AEAssist4 暂停"))
+            {
+                rsr.EndAEAssistNoCasting();
+            }
+        }
     }
 
     private unsafe void DrawStatuses()

@@ -25,6 +25,8 @@ sealed class DebugCastMovement(WorldState ws, AIHints hints, ActionManagerEx ame
 
         var rsrInstalled = rsr.IsInstalled;
         ImGui.TextUnformatted($"RSR: installed={rsrInstalled}, autorotation active={rsrInstalled && rsr.IsAutorotationActive}");
+        var aeInstalled = rsr.IsAEAssistInstalled;
+        ImGui.TextUnformatted($"AEAssist4: installed={aeInstalled}, autorotation active={aeInstalled && rsr.IsAEAssistAutorotationActive}, desired positional={rsr.DesiredPositional}");
         ImGui.TextUnformatted($"Prevent movement while casting: config={ActionManagerEx.Config.PreventMovingWhileCasting}, effective={amex.PreventMovingWhileCasting}, input blocked now={move.MovementBlocked}");
 
         // live client state vs worldstate: the worldstate only shows our own casts once the server has confirmed them

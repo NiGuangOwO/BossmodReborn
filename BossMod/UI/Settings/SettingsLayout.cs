@@ -194,10 +194,10 @@ internal static class SettingsLayout
 
     private static void SmartTargetingRow(ActionTweaksConfig config)
     {
-        var rsrEnabled = ActionTweaksConfig.IsRSREnabled();
+        var externalRotationEnabled = ActionTweaksConfig.IsRSREnabled();
         const string supporting = "常规目标（鼠标悬停或主目标）不适用于技能时，自动选择合适目标（例如将退避用于另一名坦克）。";
-        var row = M3SettingRow.Begin("智能选择技能目标", rsrEnabled ? $"{supporting}\n当前已加载 Rotation Solver Reborn，此设置不生效。" : $"{supporting}\n仅在开启手动技能自定义队列时生效。加载 Rotation Solver Reborn 后无效。",
-            M3Widgets.SwitchSize(), rsrEnabled ? M3.Scheme.Error : null);
+        var row = M3SettingRow.Begin("智能选择技能目标", externalRotationEnabled ? $"{supporting}\n当前已加载 Rotation Solver Reborn 或 AEAssist4，此设置不生效。" : $"{supporting}\n仅在开启手动技能自定义队列时生效。加载 Rotation Solver Reborn 或 AEAssist4 后无效。",
+            M3Widgets.SwitchSize(), externalRotationEnabled ? M3.Scheme.Error : null);
         ImGui.SetCursorScreenPos(row.ControlPosition);
         if (M3Widgets.Switch("##SmartTargeting", ref config.SmartTargeting))
         {
