@@ -66,17 +66,17 @@ internal static class SettingsLayout
                 {
                     var config = (BossModuleConfig)node;
                     ImGui.TextUnformatted("提示预览");
-                    using (ImRaii.PushColor(ImGuiCol.Text, Colors.TextColor11))
+                    using (ImRaii.PushColor(ImGuiCol.Text, MaterialUI.TextColor(Colors.TextColor11)))
                     {
                         UIText.DrawHint("即将受到全屏伤害", config);
                     }
 
-                    using (ImRaii.PushColor(ImGuiCol.Text, Colors.Danger))
+                    using (ImRaii.PushColor(ImGuiCol.Text, MaterialUI.TextColor(Colors.Danger)))
                     {
                         UIText.DrawHint("离开范围攻击区域！", config);
                     }
 
-                    using (ImRaii.PushColor(ImGuiCol.Text, Colors.Safe))
+                    using (ImRaii.PushColor(ImGuiCol.Text, MaterialUI.TextColor(Colors.Safe)))
                     {
                         UIText.DrawHint("已处于安全位置", config);
                     }
@@ -180,7 +180,14 @@ internal static class SettingsLayout
         {
             Icon = FontAwesomeIcon.Film,
             Description = "录制战斗以反馈问题、开发模块和制作冷却规划",
-            Tags = ["record", "log"],
+            Tags = ["record", "log", "upload"],
+            SectionExtras = static (_, section, _, _) =>
+            {
+                if (section == "上传")
+                {
+                    Service.ReplayUploader?.Draw();
+                }
+            },
         },
 
         [typeof(DeveloperConfig)] = new()
@@ -188,7 +195,14 @@ internal static class SettingsLayout
             Name = "开发者",
             Icon = FontAwesomeIcon.Code,
             Description = "供 BossMod Reborn 开发者使用的设置",
-            Tags = ["developer settings", "obstacle"],
+            Tags = ["developer settings", "obstacle", "replay library", "download", "packets", "dump"],
+            SectionExtras = static (_, section, _, _) =>
+            {
+                if (section == "回放库")
+                {
+                    Service.ReplayLibrary?.Draw();
+                }
+            },
         },
     };
 

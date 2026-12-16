@@ -80,6 +80,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
     private readonly PlansPage _plansPage;
     private readonly ConfigRoot _root;
     private bool _appearanceSavePending;
+    private bool _openPending;
     private readonly WorldState _ws;
     private readonly UIPresetDatabaseEditor? _presets;
     private readonly List<Page> _pages = [];
@@ -121,6 +122,12 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
 
         foreach (var (t, n) in nodes)
         {
+#if !DEBUG
+            if (t == typeof(Pathfinding.DeveloperConfig))
+            {
+                continue;
+            }
+#endif
             var props = GeneratedConfigMetadata.Get(t).Display;
             var layout = SettingsLayout.For(t);
             n.Name = layout?.Name ?? props?.Name ?? GenerateNodeName(t);
@@ -165,9 +172,12 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
         _page = _pages[0];
     }
 
+    protected override bool HasPendingAppearanceSave => _appearanceSavePending;
+
     internal override bool SaveAppearance(bool notify = true)
     {
-        var changed = _root.Get<InterfaceConfig>().SaveWindowAppearance(this, _appearanceSavePending, notify);
+        var changed = InterfaceConfig.SaveWindowAppearance(WindowAppearanceId, this, _appearanceSavePending, notify);
+        RecordSavedAppearance();
         _appearanceSavePending = false;
         return changed;
     }
@@ -197,7 +207,17 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
     public void Open(string page = "")
     {
         ShowPage(page);
-        OpenAndRestore();
+        _openPending = true;
+    }
+
+    public override void PreOpenCheck()
+    {
+        if (_openPending)
+        {
+            _openPending = false;
+            OpenAndRestore();
+        }
+        base.PreOpenCheck();
     }
 
     public void ShowPage(string id)
@@ -422,10 +442,10 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
             }
 
             var top = tileMin.Y + (size - titleHeight - versionHeight - 2f * Scale) * 0.5f;
-            drawList.AddText(titleFont, titleSize, new Vector2(textX, top), M3.U32(s.OnSurface), title);
+            drawList.AddText(titleFont, titleSize, new Vector2(textX, top), M3.TextU32(s.OnSurface), title);
             using (ImRaii.PushFont(M3.LabelSmall))
             {
-                drawList.AddText(new(textX, top + titleHeight + 2f * Scale), M3.U32(s.OnSurfaceVariant, 0.9f), version);
+                drawList.AddText(new(textX, top + titleHeight + 2f * Scale), M3.TextU32(s.OnSurfaceVariant, 0.9f), version);
             }
         }
 
@@ -561,6 +581,14 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
                 _appearanceSavePending = true;
             }
 
+            var contrast = config.TextContrast * 100f;
+            if (M3Widgets.RowDragFloat("文字对比度", ref contrast, M3.MinTextContrast * 100f, M3.MaxTextContrast * 100f, "%.0f%%",
+                "提高文字和说明相对于背景的亮度。0% 为默认效果。", step: M3Appearance.ContrastStepPercent))
+            {
+                config.TextContrast = MathF.Round(contrast) / 100f;
+                _appearanceSavePending = true;
+            }
+
             var element = config.ElementScale;
             if (M3Widgets.RowDragFloat("控件大小", ref element, 0.75f, 2f, "%.2fx",
                 "调整按钮、开关、输入框等控件的大小。", step: 0.05f))
@@ -643,7 +671,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
 
             var opacity = (WindowOpacity ?? 1f) * 100f;
             if (M3Widgets.RowDragFloat("窗口不透明度", ref opacity, 10f, 100f, "%.0f%%",
-                "调整窗口及其内容的透明度。", step: 5f))
+                "调整窗口和控件的透明度，文字保持不透明以便阅读。", step: 5f))
             {
                 var normalized = MathF.Round(opacity) / 100f;
                 WindowOpacity = normalized >= 0.995f ? null : normalized;

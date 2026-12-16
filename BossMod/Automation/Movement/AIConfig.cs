@@ -14,7 +14,7 @@ public enum AIMovementMode
 readonly record struct TargetDistanceRange(float Minimum, float Maximum)
 {
     public const float Limit = 30f;
-    public static readonly TargetDistanceRange MeleeDefault = new(0f, 2.6f);
+    public static readonly TargetDistanceRange MeleeDefault = new(0f, 2.5f);
     public static readonly TargetDistanceRange RangedDefault = new(0f, 15f);
 
     public static TargetDistanceRange DefaultFor(Role role) => role is Role.Healer or Role.Ranged ? RangedDefault : MeleeDefault;
@@ -99,6 +99,13 @@ sealed class AIConfig : ConfigNode
 
     [PropertyDisplay("使用障碍物地图", tooltip: "寻路时使用地图识别墙壁和断崖。仅在移动卡住时关闭，例如在部分深层迷宫中。")]
     public bool UseObstacleMaps = true;
+
+#if DEBUG
+    [PropertyDisplay("使用 NavReborn 动态避障", tooltip: "在没有模块或障碍地图覆盖的区域，利用 NavReborn 提供的可通行地形绕开墙壁和悬崖。需要加载 NavReborn。", depends: nameof(UseObstacleMaps))]
+    public bool UseNavReborn = true;
+#else
+    public bool UseNavReborn => false;
+#endif
 
     [PropertyDisplay("将按键广播到其他游戏窗口", tooltip: "适用于多开，部分电脑可能出现卡顿。仅在需要时启用。")]
     public bool BroadcastToSlaves = false;

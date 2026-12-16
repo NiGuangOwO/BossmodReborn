@@ -152,6 +152,9 @@ public sealed class BossModuleConfig : ConfigNode
     [PropertyDisplay("将雷达投影到 3D 世界中")]
     public bool ProjectRadarInto3DWorld = false;
 
+    [PropertyDisplay("直播安全模式下的世界叠加层", tooltip: "通过 Dalamud 绘制世界叠加层，适用于 Masked Carnivale 等采集工具。叠加层可能显示在游戏界面上方。", depends: nameof(ProjectRadarInto3DWorld))]
+    public bool StreamSafeWorldOverlays = true;
+
     [PropertyDisplay("在 3D 世界中显示角色三角", tooltip: "显示普通角色三角。禁用时，机制标记（包括击退目的地）仍保持可见。", depends: nameof(ProjectRadarInto3DWorld))]
     public bool ShowActorTrianglesIn3DWorld = true;
 

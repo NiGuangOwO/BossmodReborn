@@ -12,7 +12,7 @@ public sealed class ReplayManagementConfig : ConfigNode
     [PropertyDisplay("进入或录制没有模块的副本时显示聊天提醒")]
     public bool ImportantDutyAlert = true;
 
-    [PropertyDisplay("副本开始/结束或野外模块启停时自动录制回放")]
+    [PropertyDisplay("自动录制副本、探索区战斗和野外遭遇战")]
     public bool AutoRecord2 = true;
 
     [PropertyDisplay("观看战斗回放时自动录制", depends: nameof(AutoRecord2))]
@@ -25,24 +25,21 @@ public sealed class ReplayManagementConfig : ConfigNode
     [PropertySlider(0, 1000)]
     public int MaxReplays = 0;
 
+    [PropertyDisplay("最多保留的通关片段数", tooltip: "设为 0 则保留所有通关片段。")]
+    [PropertySlider(0, 1000)]
+    public int MaxClears = 0;
+
+    [PropertyDisplay("最多保留的出错录像数", tooltip: "设为 0 则保留所有出错录像。")]
+    [PropertySlider(0, 1000)]
+    public int MaxErrors = 0;
+
     [PropertyDisplay("录制日志格式")]
     public ReplayLogFormat WorldLogFormat = ReplayLogFormat.BinaryCompressed;
 
-    [SectionStart("数据包", icon: FontAwesomeIcon.NetworkWired)]
-    [PropertyDisplay("在回放中记录并存储服务器数据包")]
-    public bool RecordServerPackets = false;
+    [SectionStart("上传", icon: FontAwesomeIcon.CloudUploadAlt)]
+    [PropertyDisplay("上传前将回放匿名化", tooltip: "上传的副本会替换玩家姓名和内容 ID。本地原始回放不会改变。")]
+    public bool AnonymizeUploads = true;
 
-    [PropertyDisplay("录制时过滤高频服务器数据包（移动、体力／魔力、背包）", depends: nameof(RecordServerPackets))]
-    public bool FilterNoisyServerPackets = false;
-
-    [PropertyDisplay("将服务器数据包导出到 dalamud.log")]
-    public bool DumpServerPackets = false;
-
-    [PropertyDisplay("导出到 dalamud.log 时忽略其他玩家的数据包", depends: nameof(DumpServerPackets))]
-    public bool DumpServerPacketsPlayerOnly = false;
-
-    [PropertyDisplay("将客户端数据包导出到 dalamud.log")]
-    public bool DumpClientPackets = false;
     public string ReplayFolder = "";
     public float ViewerSplit = 0.45f;
     public int ViewerLanes = 831;
