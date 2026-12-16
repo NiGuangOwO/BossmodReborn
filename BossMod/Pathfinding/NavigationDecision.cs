@@ -33,6 +33,7 @@ public struct NavigationDecision
     public long PathfindTime;
 
     public const float ActivationTimeCushion = 1f; // reduce time between now and activation by this value in seconds; increase for more conservativeness
+    public const float GoalZoneMinMaxG = 1f; // minimum PixelMaxG at player position to rasterize goal zones and danger cushion
 
     public static NavigationDecision Build(Context ctx, DateTime currentTime, AIHints hints, Actor player, float playerSpeed = 6f, float forbiddenZoneCushion = default)
     {
@@ -55,7 +56,7 @@ public struct NavigationDecision
             {
                 var gridPos = ctx.Map.WorldToGrid(pos);
                 var inBounds = ctx.Map.InBounds(gridPos.x, gridPos.y);
-                if (!inBounds || ctx.Map.PixelMaxG[ctx.Map.GridToIndex(gridPos)] >= 1f) // prioritize safety over uptime
+                if (!inBounds || ctx.Map.PixelMaxG[ctx.Map.GridToIndex(gridPos)] >= GoalZoneMinMaxG) // prioritize safety over uptime
                 {
                     if (hints.GoalZones.Count != 0)
                     {

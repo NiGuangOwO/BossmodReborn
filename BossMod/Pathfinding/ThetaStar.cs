@@ -13,7 +13,8 @@ public sealed class ThetaStar
         SemiSafeAsStart, // the path is semi-safe (no cell along the path has negative leeway or max-g lower than starting cell), destination is unsafe with same max-g as starting cell (starting cell will have this score if its max-g is > 0)
         UnsafeImprove, // the path is unsafe (there are cells along the path with negative leeway, but no max-g lower than starting cell), destination is at least better than start
         SemiSafeImprove, // the path is semi-safe (no cell along the path has negative leeway or max-g lower than starting cell), destination is unsafe but better than start
-        Safe, // the path reaches safe cell and is fully safe (no cell along the path has negative leeway) (starting cell will have this score if it's safe)
+        SafeWorsePrio, // the path reaches safe cell with a lower goal priority than starting cell and is fully safe (no cell along the path has negative leeway)
+        Safe, // the path reaches safe cell with same goal priority as starting cell and is fully safe (no cell along the path has negative leeway) (starting cell will have this score if it's safe)
         SafeBetterPrio, // the path reaches safe cell with a higher goal priority than starting cell (but less than max) and is fully safe (no cell along the path has negative leeway)
         SafeMaxPrio // the path reaches safe cell with max goal priority and is fully safe (no cell along the path has negative leeway)
     }
@@ -31,6 +32,8 @@ public sealed class ThetaStar
         public readonly float FScore => GScore + HScore;
     }
 
+    public const float GoalCrossingMinLeeway = NavigationDecision.GoalZoneMinMaxG + 0.25f;
+
     private Map _map = new();
     private Node[] _nodes = [];
     private readonly List<int> _openList = [];
@@ -38,6 +41,10 @@ public sealed class ThetaStar
     private float _deltaGDiag;
 
     public int StartNodeIndex;
+    private int _startX;
+    private int _startY;
+    private float _startFracX;
+    private float _startFracY;
     private float _startMaxG;
     private float _startPrio;
     private Score _startScore;
@@ -76,6 +83,10 @@ public sealed class ThetaStar
         var startFrac = map.WorldToGridFrac(startPos);
         var gridPos = Map.FracToGrid(startFrac);
         var start = map.ClampToGrid(gridPos);
+        _startX = start.x;
+        _startY = start.y;
+        _startFracX = Math.Clamp(startFrac.X, start.x, start.x + 1f);
+        _startFracY = Math.Clamp(startFrac.Y, start.y, start.y + 1f);
         StartNodeIndex = _bestIndex = _fallbackIndex = _map.GridToIndex(start.x, start.y);
         var gridPosX = gridPos.x;
         var gridPosY = gridPos.y;
@@ -149,6 +160,10 @@ public sealed class ThetaStar
             (gx, gy) = _map.IndexToGrid(grandParentIndex);
         }
         var parentPixG = _map.PixelMaxG[pIdx];
+        if (parentPixG == float.MaxValue && (p.Score == Score.UnsafeImprove || p.Score == Score.Safe && p.PathMinG < float.MaxValue && p.PathLeeway < NavigationDecision.GoalZoneMinMaxG))
+        {
+            return true;
+        }
 
         // neighbor loop with bounds checks and packed cost
         for (var i = 0; i < 8; ++i)
@@ -190,7 +205,8 @@ public sealed class ThetaStar
         {
             ref var nd = ref _nodes[_bestIndex]; // instead of only looking for the perfect cell we search for a cell that is reasonably better
             var isLeeWayOverZero = nd.PathLeeway > 0f;
-            if (isLeeWayOverZero && nd.Score >= Score.SafeMaxPrio || !isLeeWayOverZero && nd.Score > _startScore && pixelMaxG[_bestIndex] > pixelMaxG[StartNodeIndex] + 2f || nd.HScore <= 0f)
+            if (isLeeWayOverZero && (nd.Score >= Score.SafeMaxPrio || nd.Score >= Score.SafeWorsePrio && _startMaxG < NavigationDecision.GoalZoneMinMaxG && nd.HScore <= 0f)
+                || _startScore <= Score.UnsafeAsStart && nd.Score > _startScore && (pixelMaxG[_bestIndex] > pixelMaxG[StartNodeIndex] + 2f || nd.HScore <= 0f))
             {
                 break;
             }
@@ -222,49 +238,40 @@ public sealed class ThetaStar
                 current = ref _nodes[parentIndex];
             }
 
-            // TODO: this is very similar to LineOfSight, try to unify implementations...
             var (x2, y2) = _map.IndexToGrid(destIndex);
             var (x1, y1) = _map.IndexToGrid(parentIndex);
-            var dx = x2 - x1;
-            var dy = y2 - y1;
-            var sx = dx > 0 ? 1 : -1;
-            var sy = dy > 0 ? 1 : -1;
-            var hsx = 0.5f * sx;
-            var hsy = 0.5f * sy;
+            var dxRaw = x2 - x1;
+            var dyRaw = y2 - y1;
+            var sx = dxRaw > 0 ? 1 : -1;
+            var sy = dyRaw > 0 ? 1 : -1;
+            var dx = Math.Abs(dxRaw);
+            var dy = Math.Abs(dyRaw);
             var indexDeltaX = sx;
             var indexDeltaY = sy * _map.Width;
 
-            var ab = new Vector2(dx, dy);
-            ab /= ab.Length();
-            var invx = ab.X != 0f ? 1f / ab.X : float.MaxValue; // either can be infinite, but not both; we want to avoid actual infinities here, because 0*inf = NaN (and we'd rather have it be 0 in this case)
-            var invy = ab.Y != 0f ? 1f / ab.Y : float.MaxValue;
+            ulong nextX = (uint)dy;
+            ulong nextY = (uint)dx;
+            var deltaX = 2ul * (uint)dy;
+            var deltaY = 2ul * (uint)dx;
 
             while (x1 != x2 || y1 != y2)
             {
-                var tx = hsx * invx; // if negative, we'll never intersect it
-                var ty = hsy * invy;
-                if (tx < 0f || x1 == x2)
-                {
-                    tx = float.MaxValue;
-                }
-                if (ty < 0f || y1 == y2)
-                {
-                    ty = float.MaxValue;
-                }
                 var nextIndex = parentIndex;
-                if (tx < ty)
+                if (x1 != x2 && (y1 == y2 || nextX < nextY))
                 {
+                    nextX += deltaX;
                     x1 += sx;
                     nextIndex += indexDeltaX;
                 }
                 else
                 {
+                    nextY += deltaY;
                     y1 += sy;
                     nextIndex += indexDeltaY;
                 }
 
                 ref var next = ref _nodes[nextIndex];
-                if (next.Score < _startScore)
+                if (next.OpenHeapIndex == 0 || next.Score < _startScore)
                 {
                     return parentIndex;
                 }
@@ -278,13 +285,21 @@ public sealed class ThetaStar
     public Score CalculateScore(float pixMaxG, float pathMinG, float pathLeeway, int pixelIndex)
     {
         var destSafe = pixMaxG == float.MaxValue;
-        var pathSafe = pathLeeway > 0f;
+        var enteringDangerFromSafe = _startMaxG == float.MaxValue && pathMinG < float.MaxValue;
+        var pathSafe = pathLeeway > (enteringDangerFromSafe ? GoalCrossingMinLeeway : 0f);
         var destBetter = pixMaxG > _startMaxG;
 
         if (destSafe && pathSafe)
         {
+            if (pathMinG < float.MaxValue && pathLeeway < NavigationDecision.GoalZoneMinMaxG)
+            {
+                return Score.Safe;
+            }
             var prio = _map.PixelPriority[pixelIndex];
-            return prio == _map.MaxPriority ? Score.SafeMaxPrio : prio > _startPrio ? Score.SafeBetterPrio : Score.Safe;
+            return prio == _map.MaxPriority ? Score.SafeMaxPrio
+                : prio > _startPrio ? Score.SafeBetterPrio
+                : prio < _startPrio ? Score.SafeWorsePrio
+                : Score.Safe;
         }
 
         if (pathMinG == _startMaxG) // TODO: some small threshold? should be solved by preprocessing...
@@ -306,6 +321,26 @@ public sealed class ThetaStar
         }
 
         const float Eps = 1e-5f;
+        if (nodeL.Score == Score.Safe)
+        {
+            var lowL = nodeL.PathMinG < float.MaxValue && nodeL.PathLeeway < NavigationDecision.GoalZoneMinMaxG;
+            var lowR = nodeR.PathMinG < float.MaxValue && nodeR.PathLeeway < NavigationDecision.GoalZoneMinMaxG;
+            if (lowL != lowR)
+            {
+                return lowR ? -1 : +1;
+            }
+            if (lowL)
+            {
+                if (nodeL.PathLeeway > nodeR.PathLeeway + Eps)
+                {
+                    return -1;
+                }
+                if (nodeR.PathLeeway > nodeL.PathLeeway + Eps)
+                {
+                    return +1;
+                }
+            }
+        }
         // TODO: should we use leeway here or distance?..
         //return nodeL.PathLeeway > nodeR.PathLeeway;
         var gl = nodeL.GScore;
@@ -641,6 +676,61 @@ public sealed class ThetaStar
             return true;
         }
 
+        if (x0 == _startX && y0 == _startY && dx != 0 && dy != 0)
+        {
+            const double cornerEps = 1e-6d;
+            double sx = _startFracX;
+            double sy = _startFracY;
+            var invVx = 1d / Math.Abs(x1 + 0.5d - sx);
+            var invVy = 1d / Math.Abs(y1 + 0.5d - sy);
+            var tMaxX = (stepX > 0 ? x0 + 1d - sx : sx - x0) * invVx;
+            var tMaxY = (stepY > 0 ? y0 + 1d - sy : sy - y0) * invVy;
+
+            while (true)
+            {
+                if (!CheckCellAndUpdate(x, y, cumulativeG, ref lineOfSightMinG, ref lineOfSightLeeway))
+                {
+                    return false;
+                }
+
+                if (x == x1 && y == y1)
+                {
+                    lineOfSightDist = MathF.Sqrt((float)dx * dx + (float)dy * dy);
+                    return true;
+                }
+
+                if (x != x1 && (y == y1 || tMaxX + cornerEps < tMaxY))
+                {
+                    tMaxX += invVx;
+                    x += stepX;
+                    cumulativeG += _deltaGSide;
+                }
+                else if (y != y1 && (x == x1 || tMaxY + cornerEps < tMaxX))
+                {
+                    tMaxY += invVy;
+                    y += stepY;
+                    cumulativeG += _deltaGSide;
+                }
+                else
+                {
+                    var gAtCorner = cumulativeG + _deltaGSide;
+                    if (!CheckCellAndUpdate(x + stepX, y, gAtCorner, ref lineOfSightMinG, ref lineOfSightLeeway))
+                    {
+                        return false;
+                    }
+                    if (!CheckCellAndUpdate(x, y + stepY, gAtCorner, ref lineOfSightMinG, ref lineOfSightLeeway))
+                    {
+                        return false;
+                    }
+                    tMaxX += invVx;
+                    tMaxY += invVy;
+                    x += stepX;
+                    y += stepY;
+                    cumulativeG += _deltaGDiag;
+                }
+            }
+        }
+
         while (true)
         {
             if (!CheckCellAndUpdate(x, y, cumulativeG, ref lineOfSightMinG, ref lineOfSightLeeway))
@@ -708,17 +798,23 @@ public sealed class ThetaStar
             return; // impassable
         }
 
-        // diagonal corner-cutting check
+        // diagonal corner-cutting check (supercover: also account for danger in both side-adjacent cells, matching LineOfSight)
+        var stepMinPixG = Math.Min(destPixG, parentPixG);
         if (dx != 0 && dy != 0)
         {
             var sideX = parentIndex + dx; // (px + sign(dx), py)
             var sideY = parentIndex + dy * _map.Width; // (px, py + sign(dy))
-            if (!Passable(pixelMaxG, sideX) || !Passable(pixelMaxG, sideY))
+            if ((uint)sideX >= (uint)pixelMaxG.Length || (uint)sideY >= (uint)pixelMaxG.Length)
             {
                 return;
             }
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            static bool Passable(float[] g, int idx) => (uint)idx < (uint)g.Length && g[idx] >= 0f;
+            var sideXPixG = pixelMaxG[sideX];
+            var sideYPixG = pixelMaxG[sideY];
+            if (sideXPixG < 0f || sideYPixG < 0f)
+            {
+                return;
+            }
+            stepMinPixG = Math.Min(stepMinPixG, Math.Min(sideXPixG, sideYPixG));
         }
 
         // avoid accidental teleports
@@ -743,8 +839,8 @@ public sealed class ThetaStar
         var stepCost = deltaGrid; // either _deltaGSide or _deltaGDiag
         var candidateG = currentParentNode.GScore + stepCost;
 
-        var candidateLeeway = Math.Min(currentParentNode.PathLeeway, Math.Min(destPixG, parentPixG) - candidateG);
-        var candidateMinG = Math.Min(currentParentNode.PathMinG, destPixG);
+        var candidateLeeway = Math.Min(currentParentNode.PathLeeway, stepMinPixG - candidateG);
+        var candidateMinG = Math.Min(currentParentNode.PathMinG, stepMinPixG);
 
         var altNode = new Node
         {
@@ -767,13 +863,15 @@ public sealed class ThetaStar
             ref var grandparentnode = ref _nodes[grandParentIndex];
             if (LineOfSight(gx, gy, nodeX, nodeY, grandparentnode.GScore, out var losLeeway, out var losDist, out var losMinG))
             {
-                var losScore = CalculateScore(destPixG, losMinG, losLeeway, nodeIndex);
+                var combinedLeeway = Math.Min(grandparentnode.PathLeeway, losLeeway);
+                var combinedMinG = Math.Min(grandparentnode.PathMinG, losMinG);
+                var losScore = CalculateScore(destPixG, combinedMinG, combinedLeeway, nodeIndex);
                 if (losScore >= altnode.Score)
                 {
                     altnode.GScore = grandparentnode.GScore + _deltaGSide * losDist;
                     altnode.ParentIndex = grandParentIndex;
-                    altnode.PathLeeway = losLeeway;
-                    altnode.PathMinG = losMinG;
+                    altnode.PathLeeway = combinedLeeway;
+                    altnode.PathMinG = combinedMinG;
                     altnode.Score = losScore;
                 }
             }
