@@ -85,6 +85,8 @@ public sealed class RotationSolverRebornModule : IDisposable
     private long _nextInstalledCheckMs;
     private bool _isAutorotationActive;
     private long _nextAutorotationCheckMs;
+    private bool _isAEAssistAutorotationActive;
+    private long _nextAEAssistAutorotationCheckMs;
 
     private void RefreshInstalledPlugins()
     {
@@ -199,14 +201,27 @@ public sealed class RotationSolverRebornModule : IDisposable
     {
         get
         {
-            try
+            if (!IsAEAssistInstalled)
             {
-                return _aeAutorotationActive.HasFunction && _aeAutorotationActive.InvokeFunc();
-            }
-            catch
-            {
+                _isAEAssistAutorotationActive = false;
+                _nextAEAssistAutorotationCheckMs = 0;
                 return false;
             }
+
+            var now = Environment.TickCount64;
+            if (now >= _nextAEAssistAutorotationCheckMs)
+            {
+                _nextAEAssistAutorotationCheckMs = now + 100;
+                try
+                {
+                    _isAEAssistAutorotationActive = _aeAutorotationActive.HasFunction && _aeAutorotationActive.InvokeFunc();
+                }
+                catch
+                {
+                    _isAEAssistAutorotationActive = false;
+                }
+            }
+            return _isAEAssistAutorotationActive;
         }
     }
 

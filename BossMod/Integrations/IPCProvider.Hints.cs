@@ -29,6 +29,7 @@ sealed partial class IPCProvider
         Register("Hints.ArenaRadius", () => hints.PathfindMapBounds.Radius);
         Register("Hints.PredictedDamagePlayers", () => hints.PredictedDamage.Count == 0 ? 0ul : hints.PredictedDamage[0].Players.Raw);
         Register("Hints.ForbiddenDirectionsCount", () => hints.ForbiddenDirections.Count);
+        Register("Hints.ForbiddenDirectionsNextActivation", () => hints.ForbiddenDirections.Count == 0 ? float.MaxValue : (float)(hints.ForbiddenDirections[0].activation - bossmod.WorldState.CurrentTime).TotalSeconds);
         Register("Hints.ShouldCleansePlayers", () => hints.ShouldCleanse.Raw);
         Register("Hints.InteractWithTargetOID", () => hints.InteractWithTarget?.InstanceID ?? 0ul);
         Register("Hints.RecommendedPositional", () => (int)hints.RecommendedPositional.Pos);
@@ -59,6 +60,19 @@ sealed partial class IPCProvider
                 }
             }
             return float.MaxValue;
+        });
+
+        Register("Hints.NextTankbusterDamagePlayers", () =>
+        {
+            var predicted = hints.PredictedDamage;
+            for (var i = 0; i < predicted.Count; ++i)
+            {
+                if (predicted[i].Type == AIHints.PredictedDamageType.Tankbuster)
+                {
+                    return predicted[i].Players.Raw;
+                }
+            }
+            return 0ul;
         });
 
         Register("Hints.NextKnockbackIn", () =>

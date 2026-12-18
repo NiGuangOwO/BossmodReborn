@@ -122,7 +122,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         _movementOverride = new(_dalamud);
         _amex = new(_ws, _hints, _movementOverride, _rsr);
         _wsSync = new(_ws, _amex);
-        _planner = new(_planDB, _bossmod, _hints, rotationSolverActive: () => _rsr.IsAutorotationActive);
+        _planner = new(_planDB, _bossmod, _hints, rotationSolverActive: () => _rsr.IsAutorotationActive || _rsr.IsAEAssistAutorotationActive);
         _ai = new(_ws, _hints, _bossmod, _presetDB, _planner, _amex, _movementOverride);
         _broadcast = new();
         _ipc = new(_bossmod, _hints, _planner, _movementOverride, _ai, _hintsBuilder.Obstacles);
