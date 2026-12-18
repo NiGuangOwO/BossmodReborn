@@ -4,7 +4,79 @@
 public sealed class DMUConfig : ConfigNode
 {
     [SectionStart("Strategy Settings")]
-    [PropertyDisplay("P1 众神之像1 策略")]
+    [PropertyDisplay("使用 WTFDIG 打法（Kefkabin 或 LPDU）", tooltip: "覆盖下方的策略和分工设置。需要先分配小队职责。")]
+    public bool UseNAUR;
+
+    public enum NAURArrows
+    {
+        [PropertyDisplay("Merry-Go-Round （大方框，顺时针）")]
+        MerryGoRound,
+
+        [PropertyDisplay("Filipino （四个斜角各一个小方框）")]
+        Filipino,
+
+        [PropertyDisplay("Static Freaky （大方框，在箭头圈内分摊击退）")]
+        StaticFreaky,
+    }
+
+    public enum NAURForsaken
+    {
+        [PropertyDisplay("Kroxy-Rinon （AAABBBBA，坦克和近战机动）")]
+        KroxyRinon,
+
+        [PropertyDisplay("South Adjust （AAABBBBA，塔内后排玩家机动）")]
+        SouthAdjust,
+
+        [PropertyDisplay("p3Z / Meow （AAABBBBA，第一组分摊跟随搭档）")]
+        P3Z,
+
+        [PropertyDisplay("LPDU （AAABBBBA，第一组固定，近战机动）")]
+        LPDU,
+    }
+
+    public enum NAURBowels
+    {
+        [PropertyDisplay("用 LB3 硬吃")]
+        LB3Cheese,
+
+        [PropertyDisplay("SG3K （不用 LB）")]
+        SG3K,
+
+        [PropertyDisplay("Eq0 （场边死）")]
+        Eq0,
+
+        [PropertyDisplay("LPDU （场中死）")]
+        LPDU,
+    }
+
+    public enum NAURBlackHole
+    {
+        [PropertyDisplay("D>S>A（旧版）")]
+        DSA,
+
+        [PropertyDisplay("DSA 双接（第 1、4 组各由一人接双线）")]
+        DSADouble,
+
+        [PropertyDisplay("S>D>A")]
+        SDA,
+
+        [PropertyDisplay("LPDU （D>S>A，按职责踩塔）")]
+        LPDU,
+    }
+
+    [PropertyDisplay("WTFDIG P1 箭头", depends: nameof(UseNAUR))]
+    public NAURArrows NAURArrowsStrategy = NAURArrows.MerryGoRound;
+
+    [PropertyDisplay("WTFDIG P2 遗弃末世", depends: nameof(UseNAUR))]
+    public NAURForsaken NAURForsakenStrategy = NAURForsaken.KroxyRinon;
+
+    [PropertyDisplay("WTFDIG P3 水晶（Bowels/LC）", depends: nameof(UseNAUR))]
+    public NAURBowels NAURBowelsStrategy = NAURBowels.LB3Cheese;
+
+    [PropertyDisplay("WTFDIG P3 黑洞", depends: nameof(UseNAUR))]
+    public NAURBlackHole NAURBlackHoleStrategy = NAURBlackHole.DSA;
+
+    [PropertyDisplay("P1 众神之像1 策略", separator: true)]
     public P1GravenImage1Strategy P1GravenImage1 = P1GravenImage1Strategy.GravenImage1LPDU;
 
     public enum P1GravenImage1Strategy
@@ -71,6 +143,12 @@ public sealed class DMUConfig : ConfigNode
 
         [PropertyDisplay("Freaky arrow 顺时针 box（Merry Go Round）")]
         Freaky_Arrow,
+
+        [PropertyDisplay("Static Freaky （顺时针方框，在箭头圈内分摊击退）")]
+        Static_Freaky,
+
+        [PropertyDisplay("Filipino （四个斜角各一个小方框，固定接线位置）")]
+        Filipino_Box,
     }
 
     [PropertyDisplay("P1 唰啦啦传送 策略")]
@@ -107,6 +185,12 @@ public sealed class DMUConfig : ConfigNode
 
         [PropertyDisplay("美服 Kroxy-Rinon（341 近战机动）")]
         Kroxy_Rinon_Melee_Flex,
+
+        [PropertyDisplay("美服 South Adjust（塔内后排玩家机动）")]
+        South_Adjust,
+
+        [PropertyDisplay("LPDU （第一组固定，近战机动）")]
+        LPDU,
     }
 
     [PropertyDisplay("P2 遗弃末世 策略")]
@@ -147,8 +231,14 @@ public sealed class DMUConfig : ConfigNode
         [PropertyDisplay("美服 Kefka Bin（八人分摊，坦克 LB3）")]
         KefkaBinLB3,
 
-        [PropertyDisplay("欧服 LPDU")]
+        [PropertyDisplay("欧服 LPDU（场中死）")]
         LPDU,
+
+        [PropertyDisplay("SG3K （不用 LB）")]
+        SG3K,
+
+        [PropertyDisplay("欧服 Eq0（场边死）")]
+        Eq0,
     }
 
     [PropertyDisplay("P3 水晶策略")]
@@ -164,6 +254,9 @@ public sealed class DMUConfig : ConfigNode
 
         [PropertyDisplay("S>D>A")]
         SDA,
+
+        [PropertyDisplay("DSA 双接（第一名 DPS 接第 1 组双线，第三名坦克或治疗接第 4 组双线）")]
+        DSADouble,
     }
 
     [PropertyDisplay("P3 黑洞顺序")]
@@ -240,4 +333,52 @@ public sealed class DMUConfig : ConfigNode
     [PropertyDisplay("P1 超驱动第二次引导", tooltip: "负责引导第二次超驱动的坦克")]
     [PropertyCombo("MT", "OT")]
     public bool P1HyperDriveBait2OT = false;
+
+    public P1GravenImage1Strategy GravenImage1 => UseNAUR ? P1GravenImage1Strategy.GravenImage1LPDU : P1GravenImage1;
+    public GroupAssignmentUnique WaveCannonAssignment => UseNAUR ? DMUNaur.WaveCannon : P1WaveCannonAssignment;
+    public P1DoubleTroubleStrategy DoubleTrouble => UseNAUR ? P1DoubleTroubleStrategy.DoubleTroubleKefkaBin : P1DoubleTrouble;
+    public P1GravenImage2Strategy GravenImage2 => UseNAUR ? P1GravenImage2Strategy.GravenImage2KefkaBin : P1GravenImage2;
+    public P1TeleTrouncingStrategy TeleTrouncing => !UseNAUR ? P1TeleTrouncing : NAURArrowsStrategy switch
+    {
+        NAURArrows.Filipino => P1TeleTrouncingStrategy.Filipino_Box,
+        NAURArrows.StaticFreaky => P1TeleTrouncingStrategy.Static_Freaky,
+        _ => P1TeleTrouncingStrategy.Freaky_Arrow
+    };
+    public bool TeleTrouncingStaticSpots => UseNAUR || P1TeleTrouncingStaticSpots || P1TeleTrouncing == P1TeleTrouncingStrategy.Filipino_Box;
+    public P1GravenImage3Strategy GravenImage3 => UseNAUR ? P1GravenImage3Strategy.GravenImage3KefkaBin : P1GravenImage3;
+    public P2ForsakenStrategy Forsaken => !UseNAUR ? P2Forsaken : NAURForsakenStrategy switch
+    {
+        NAURForsaken.SouthAdjust => P2ForsakenStrategy.South_Adjust,
+        NAURForsaken.P3Z => P2ForsakenStrategy.Meow_Markerless,
+        NAURForsaken.LPDU => P2ForsakenStrategy.LPDU,
+        _ => P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex
+    };
+    public P2ForsakenFinalBaitStrategy ForsakenFinalBait => UseNAUR ? P2ForsakenFinalBaitStrategy.AtWaymarkA : P2ForsakenFinalBait;
+    public P2TrineStrategy Trine => UseNAUR ? P2TrineStrategy.MidTrines : P2Trine;
+    public bool DecisiveBattleSwapTanks => !UseNAUR && P3DecisiveBattleSwapTanks;
+    public P3CrystalsStrategy Crystals => !UseNAUR ? P3Crystals : NAURBowelsStrategy switch
+    {
+        NAURBowels.SG3K => P3CrystalsStrategy.SG3K,
+        NAURBowels.Eq0 => P3CrystalsStrategy.Eq0,
+        NAURBowels.LPDU => P3CrystalsStrategy.LPDU,
+        _ => P3CrystalsStrategy.KefkaBinLB3
+    };
+    public P3BlackHoleStrategy BlackHole => !UseNAUR ? P3BlackHole : NAURBlackHoleStrategy switch
+    {
+        NAURBlackHole.DSADouble => P3BlackHoleStrategy.DSADouble,
+        NAURBlackHole.SDA => P3BlackHoleStrategy.SDA,
+        _ => P3BlackHoleStrategy.DSA
+    };
+    public P3BlackHoleAimStrategy BlackHoleAim => UseNAUR ? P3BlackHoleAimStrategy.Clockwise : P3BlackHoleAim;
+    public P3StompAMoleStrategy StompAMole => !UseNAUR ? P3StompAMole : NAURBlackHoleStrategy == NAURBlackHole.LPDU ? P3StompAMoleStrategy.LPDURole : P3StompAMoleStrategy.KefkaBinSplit;
+    public P5Strategy FinalPhaseStrat => UseNAUR ? P5Strategy.KefkaBin : P5Strat;
+    public GroupAssignmentUnique MaddeningOrchestraPriority => UseNAUR ? DMUNaur.MaddeningOrchestra : P5MaddeningOrchestraPriority;
+
+    public override bool IsFieldEnabled(string fieldName) => !UseNAUR || fieldName switch
+    {
+        nameof(P1GravenImage1) or nameof(P1WaveCannonAssignment) or nameof(P1DoubleTrouble) or nameof(P1GravenImage2) or nameof(P1TeleTrouncing) or nameof(P1TeleTrouncingStaticSpots)
+            or nameof(P1GravenImage3) or nameof(P2Forsaken) or nameof(P2ForsakenFinalBait) or nameof(P2Trine) or nameof(P3DecisiveBattleSwapTanks) or nameof(P3Crystals)
+            or nameof(P3BlackHole) or nameof(P3BlackHoleAim) or nameof(P3StompAMole) or nameof(P5Strat) or nameof(P5MaddeningOrchestraPriority) => false,
+        _ => true
+    };
 }
