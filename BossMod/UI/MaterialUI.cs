@@ -47,6 +47,7 @@ internal static class MaterialUI
         M3Brand.FallbackIcon = FontAwesomeIcon.Dragon;
         M3Brand.SetLogoResource(typeof(MaterialUI).Assembly, "BossMod.RebornUI.Images.Logo.png");
         ApplyDensityIfNeeded();
+        Loc.Update(dalamud, _interfaceConfig.Language);
         _dalamud = dalamud;
 
         dalamud.UiBuilder.Draw += BeginFrame;
@@ -147,6 +148,7 @@ internal static class MaterialUI
         ModuleViewer.ResetIconCache();
         _lastRotationPresetName = null;
         _lastRotationStatus = "";
+        Loc.Reset();
         _interfaceConfig = null;
         _dalamud = null;
         _frameFailed = false;
@@ -175,6 +177,10 @@ internal static class MaterialUI
         try
         {
             ApplyDensityIfNeeded();
+            if (_dalamud is { } dalamud && _interfaceConfig is { } config)
+            {
+                Loc.Update(dalamud, config.Language);
+            }
             M3.BeginFrame();
         }
         catch (Exception ex)

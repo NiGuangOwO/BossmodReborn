@@ -565,6 +565,14 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
         using (M3Card.Begin("appearance_theme", "主题", FontAwesomeIcon.Palette,
             subtitle: "对所有 BossMod Reborn 窗口生效。"))
         {
+            var language = (int)config.Language;
+            if (M3Widgets.RowCombo("翻译语言###Language", ref language, SettingsRenderer.EnumLabels(typeof(UILanguage)),
+                "仅影响接入翻译表的文本，国服固定中文保持不变。"))
+            {
+                config.Language = (UILanguage)language;
+                _appearanceSavePending = true;
+            }
+
             var accent = config.AccentColor.ToFloat4();
             if (M3Widgets.RowColorChoices("强调色", ref accent, SettingsLayout.AccentChoices,
                 "所有配色均由此颜色生成。选择预设色，或点击最后一个色块自定义颜色。"))

@@ -8,6 +8,9 @@ namespace BossMod.RebornUI;
 public sealed class InterfaceConfig : ConfigNode, IM3Settings
 {
     [SectionStart("主题", icon: FontAwesomeIcon.Palette)]
+    [PropertyDisplay("翻译语言", tooltip: "仅影响接入翻译表的文本，国服固定中文保持不变。")]
+    public UILanguage Language = UILanguage.ChineseSimplified;
+
     [PropertyDisplay("强调色", tooltip: "界面配色由此颜色生成。可选择预设颜色，也可点击最后一个色块自定义颜色。")]
     public Color AccentColor = Color.FromRGBA(0x5BA7B7FF);
 

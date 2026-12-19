@@ -325,7 +325,7 @@ internal static class SettingsRenderer
         }
         else
         {
-            var row = new RowText(field.Label, field.Meta.Name, transient ? TransientTooltip(field.Tooltip) : field.Tooltip, enabled, transient ? M3.Scheme.Tertiary : null);
+            var row = new RowText(Loc.T(field.Label), field.Meta.Name, transient ? TransientTooltip(Loc.T(field.Tooltip)) : Loc.T(field.Tooltip), enabled, transient ? M3.Scheme.Tertiary : null);
             modified = DrawProperty(row, node, field, value, root, ws);
         }
 
@@ -451,7 +451,7 @@ internal static class SettingsRenderer
         var labels = EnumLabels(type);
         if (field.Options is { } options && options.Length == labels.Length)
         {
-            labels = options;
+            labels = Loc.T(options);
         }
 
         var index = GeneratedEnumMetadata.IndexOf(type, v);
@@ -820,11 +820,11 @@ internal static class SettingsRenderer
         return string.Concat(format.AsSpan(0, start), value.ToString($"F{digits}"), format.AsSpan(end + 1));
     }
 
-    private static string[] EnumLabels(Type type)
+    public static string[] EnumLabels(Type type)
     {
         if (_enumLabels.TryGetValue(type, out var labels))
         {
-            return labels;
+            return Loc.T(labels);
         }
 
         var values = GeneratedEnumMetadata.Values(type);
@@ -833,6 +833,6 @@ internal static class SettingsRenderer
         {
             labels[i] = GeneratedEnumMetadata.DisplayName(type, (Enum)values.GetValue(i)!);
         }
-        return _enumLabels[type] = labels;
+        return Loc.T(_enumLabels[type] = labels);
     }
 }
