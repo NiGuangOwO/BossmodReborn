@@ -36,7 +36,7 @@ public sealed class GroupAssignmentFourUnique : GroupAssignment
 [ConfigDisplay(Order = 0x200, Parent = typeof(ShadowbringersConfig))]
 public sealed class TEAConfig() : ConfigNode()
 {
-    [PropertyDisplay("使用 NAUR 攻略（Elinabin，naurffxiv.com/ultimate/tea）", tooltip: "需先分配小队职能。G1 为 MT/H1/M1/R1。启用后覆盖下方分配：人偶 M1 西南、M2 东南、R1 西北、R2 东北；1/2/5/6 号从西到东北；Nisi 配对 MT-M1、OT-R2、H1-R1、H2-M2。时间停止时远线自由分配（BJ 侧靠墙，CC 侧靠标点）；时空潜行阵列时双坦和判决确定：集团罪的目标站在 True Heart 左侧；H1 在南、H2 在北引导阿尔法之剑。另提供 P1 万变水波、P2 起手八方站位、大地导弹、地雷和超级跳跃的引导提示。")]
+    [PropertyDisplay("使用 NAUR 攻略（Elinabin，naurffxiv.com/ultimate/tea）", tooltip: "需先分配小队职能。G1 为 MT/H1/M1/R1。启用后覆盖下方分配：人偶 M1 西南、M2 东南、R1 西北、R2 东北；1/2/5/6 号从西到东北；Nisi 配对 MT-M1、OT-R2、H1-R1、H2-M2。时间停止时远线自由分配（BJ 侧靠墙，CC 侧靠标点）；时空潜行阵列时双坦和判决确定：集团罪的目标站在「真心」左侧；H1 在南、H2 在北引导阿尔法之剑。另提供 P1 万变水波、P2 起手八方站位、大地导弹、地雷和超级跳跃的引导提示。")]
     public bool UseNAUR;
 
     [PropertyDisplay("P1：人偶分配（中间龙卷 = 相对南）", separator: true)]
