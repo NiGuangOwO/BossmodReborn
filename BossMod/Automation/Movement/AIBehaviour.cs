@@ -389,9 +389,11 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
                     positional = Positional.Any;
                 }
 
+                var hasActiveConstraints = hints.ForbiddenZones.Count != 0 || hints.GoalZones.Count != 0;
                 var goal = AIHints.GoalSingleTarget(target, positional, maxdist);
                 // Check the actual position so discretizing the goal cannot pull the player off an acceptable spot.
-                if (goal(player.Position) < (positional == Positional.Any ? 1f : 2f))
+                // Keep the goal active when forbidden zones or other goals are present so crossing maxdist/positional boundaries cannot flip-flop between push-out and pull-in.
+                if (hasActiveConstraints || goal(player.Position) < (positional == Positional.Any ? 1f : 2f))
                 {
                     hints.GoalZones.Add(goal);
                 }
@@ -400,7 +402,7 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
                     var inner = target.HitboxRadius + mindist;
                     var outer = target.HitboxRadius + maxdist;
                     var distanceSq = (player.Position - target.Position).LengthSq();
-                    if (distanceSq < inner * inner || distanceSq > outer * outer)
+                    if (hasActiveConstraints || distanceSq < inner * inner || distanceSq > outer * outer)
                     {
                         hints.GoalZones.Add(p =>
                         {

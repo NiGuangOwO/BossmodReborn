@@ -222,6 +222,11 @@ public sealed class ThetaStar
             return _bestIndex; // we've found something better than start
         }
 
+        if (_startMaxG == float.MaxValue)
+        {
+            return StartNodeIndex; // already safe and no better safe cell is reachable - stay put instead of hugging danger/cushion boundary
+        }
+
         if (_fallbackIndex != StartNodeIndex)
         {
             // find first parent of best-among-worst that is at least as good as start

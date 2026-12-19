@@ -107,98 +107,103 @@ public struct NavigationDecision
     {
         var clamped = Math.Clamp(forbiddenZoneCushion, 0f, 3f);
         var d = (int)(clamped / map.Resolution);
-        if (d <= 0)
+        var width = map.Width;
+        var height = map.Height;
+        if (d <= 0 || width <= 0 || height <= 0)
         {
             return;
         }
 
-        var width = map.Width;
-        var height = map.Height;
         var pixelMaxG = map.PixelMaxG;
         var pixelPriority = map.PixelPriority;
+        var numPixels = width * height;
+        var rowNear = ArrayPool<byte>.Shared.Rent(numPixels);
+        var colNear = ArrayPool<byte>.Shared.Rent(numPixels);
+        var dist = ArrayPool<int>.Shared.Rent(width);
 
-        map.MaxPriority = -1f;
-
-        var partitions = Partitioner.Create(0, height);
-
-        var globalMax = float.NegativeInfinity;
-
-        Parallel.ForEach(partitions, static () => float.NegativeInfinity, (range, _, localMax) =>
+        try
+        {
+            // Pass 1: mark cells horizontally within Chebyshev distance d of any non-safe cell.
+            var partitions = Partitioner.Create(0, height);
+            Parallel.ForEach(partitions, range =>
             {
                 var y1 = range.Item1;
                 var y2 = range.Item2;
                 for (var y = y1; y < y2; ++y)
                 {
                     var rowBase = y * width;
-
-                    var topY = y - d;
-                    if (topY < 0)
-                    {
-                        topY = 0;
-                    }
-                    var botY = y + d;
-                    if (botY >= height)
-                    {
-                        botY = height - 1;
-                    }
-                    var topBase = topY * width;
-                    var curBase = rowBase;
-                    var botBase = botY * width;
-
+                    var lastDanger = -d - 1;
                     for (var x = 0; x < width; ++x)
                     {
                         var idx = rowBase + x;
-
-                        // only penalize safe cells near danger
-                        if (pixelMaxG[idx] == float.MaxValue)
+                        if (pixelMaxG[idx] != float.MaxValue)
                         {
-                            var leftX = x - d;
-                            if (leftX < 0)
-                            {
-                                leftX = 0;
-                            }
-                            var rightX = x + d;
-                            if (rightX >= width)
-                            {
-                                rightX = width - 1;
-                            }
-
-                            // check the 8 clamped neighbors (Chebyshev ring at distance d)
-                            if (pixelMaxG[topBase + leftX] != float.MaxValue ||
-                                pixelMaxG[topBase + x] != float.MaxValue ||
-                                pixelMaxG[topBase + rightX] != float.MaxValue ||
-                                pixelMaxG[curBase + leftX] != float.MaxValue ||
-                                pixelMaxG[curBase + rightX] != float.MaxValue ||
-                                pixelMaxG[botBase + leftX] != float.MaxValue ||
-                                pixelMaxG[botBase + x] != float.MaxValue ||
-                                pixelMaxG[botBase + rightX] != float.MaxValue)
-                            {
-                                pixelPriority[idx] -= 0.125f;
-                            }
+                            lastDanger = x;
                         }
+                        rowNear[idx] = x - lastDanger <= d ? (byte)1 : (byte)0;
+                    }
 
-                        // track local maximum priority
-                        var p = pixelPriority[idx];
-                        if (p > localMax)
+                    lastDanger = width + d;
+                    for (var x = width - 1; x >= 0; --x)
+                    {
+                        var idx = rowBase + x;
+                        if (pixelMaxG[idx] != float.MaxValue)
                         {
-                            localMax = p;
+                            lastDanger = x;
+                        }
+                        if (lastDanger - x <= d)
+                        {
+                            rowNear[idx] = 1;
                         }
                     }
                 }
-                return localMax;
-            },
-            localMax =>
-            {
-                float init, newVal;
-                do
-                {
-                    init = globalMax;
-                    newVal = localMax > init ? localMax : init;
-                }
-                while (init != Interlocked.CompareExchange(ref globalMax, newVal, init));
             });
 
-        map.MaxPriority = globalMax;
+            // Pass 2a: vertical top-down scan.
+            Array.Fill(dist, d + 1, 0, width);
+            for (var y = 0; y < height; ++y)
+            {
+                var rowBase = y * width;
+                for (var x = 0; x < width; ++x)
+                {
+                    var idx = rowBase + x;
+                    var dd = rowNear[idx] != 0 ? 0 : dist[x] + 1;
+                    dist[x] = dd;
+                    colNear[idx] = dd <= d ? (byte)1 : (byte)0;
+                }
+            }
+
+            // Pass 2b: vertical bottom-up scan, penalize safe cells within Chebyshev distance d, and track max priority.
+            Array.Fill(dist, d + 1, 0, width);
+            var globalMax = float.NegativeInfinity;
+            for (var y = height - 1; y >= 0; --y)
+            {
+                var rowBase = y * width;
+                for (var x = 0; x < width; ++x)
+                {
+                    var idx = rowBase + x;
+                    var ud = rowNear[idx] != 0 ? 0 : dist[x] + 1;
+                    dist[x] = ud;
+                    if (pixelMaxG[idx] == float.MaxValue && (colNear[idx] != 0 || ud <= d))
+                    {
+                        pixelPriority[idx] -= 0.125f;
+                    }
+                    var p = pixelPriority[idx];
+                    if (p > globalMax)
+                    {
+                        globalMax = p;
+                    }
+                }
+            }
+
+            map.MaxPriority = globalMax;
+        }
+        finally
+        {
+            ArrayPool<int>.Shared.Return(dist, clearArray: false);
+            ArrayPool<byte>.Shared.Return(colNear, clearArray: false);
+            ArrayPool<byte>.Shared.Return(rowNear, clearArray: false);
+        }
     }
 
     private static void RasterizeForbiddenZones(Map map, (ShapeDistance shapeDistance, DateTime activation, ulong source)[] zones, DateTime current)
