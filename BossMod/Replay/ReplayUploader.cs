@@ -17,10 +17,20 @@ public sealed class ReplayUploader : IDisposable
 {
     public const string ServiceUrl = "https://bmr-replay-upload.bmr-replay-uploader.workers.dev";
     public const string UploadEndpoint = ServiceUrl + "/upload";
+    private const string StatusEndpoint = ServiceUrl + "/status";
+    private const string FormUrl = "https://forms.gle/azKuE9mfbz9qG8EBA";
     public const long MaxUploadBytes = 95L * 1024 * 1024;
     private const int RecentCount = 5;
     private const int InfoMaxEntries = 20000;
     private const int MaxNameLength = 150;
+
+    private enum ConnectionState
+    {
+        Disconnected,
+        Connecting,
+        Connected,
+        Unavailable
+    }
 
     private enum UploadState
     {
@@ -110,6 +120,7 @@ public sealed class ReplayUploader : IDisposable
     private readonly CancellationTokenSource _cancel = new();
     private readonly SemaphoreSlim _uploadThrottle = new(1);
     private readonly List<Entry> _entries = [];
+    private volatile ConnectionState _connection;
     private string? _scanDirectory;
     private string? _scanTarget;
     private bool _scanAll;
@@ -161,6 +172,12 @@ public sealed class ReplayUploader : IDisposable
         else
         {
             M3Text.Draw("当前未启用匿名上传，回放中会包含玩家姓名。仅项目维护者可查看，其他模块开发者无法查看。", M3TextStyle.Warning, wrap: true);
+        }
+
+        if (_connection != ConnectionState.Connected)
+        {
+            DrawConnection();
+            return;
         }
 
         var flow = new M3Flow();
@@ -220,6 +237,61 @@ public sealed class ReplayUploader : IDisposable
         }
         if (_section == 0 ? _recent.Count == 0 : _groups.Count == 0)
             M3Text.Draw(_scan != null || _indexing ? "正在检查录像…" : "此分类下没有录像。", M3TextStyle.Muted);
+    }
+
+    private void DrawConnection()
+    {
+        var connection = _connection;
+        var connecting = connection == ConnectionState.Connecting;
+        if (connection == ConnectionState.Unavailable)
+        {
+            M3Text.Draw("上传服务器维护中，暂时无法上传", M3TextStyle.Warning, wrap: true);
+            if (M3Widgets.Button("##form", "打开 Google 表单上传回放", M3ButtonStyle.Tonal, FontAwesomeIcon.ExternalLinkAlt, tooltip: FormUrl))
+            {
+                var error = RebornUI.HomePage.OpenLink(FormUrl);
+                if (error.Length > 0)
+                {
+                    M3Snackbar.Show(error, severity: M3Severity.Error);
+                }
+            }
+        }
+        if (M3Widgets.Button("##connect", connecting ? "正在连接…" : "连接上传服务器", M3ButtonStyle.Tonal, FontAwesomeIcon.Plug, enabled: !connecting,
+            tooltip: "检查 BossMod Reborn 能否连接到上传服务器。"))
+        {
+            _connection = ConnectionState.Connecting;
+            var cancel = _cancel.Token;
+            _ = Task.Run(async () => _connection = await TestConnection(cancel).ConfigureAwait(false) ? ConnectionState.Connected : ConnectionState.Unavailable, cancel);
+        }
+    }
+
+    private async Task<bool> TestConnection(CancellationToken cancel)
+    {
+        try
+        {
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancel);
+            timeout.CancelAfter(TimeSpan.FromSeconds(15));
+            using var response = await _http.GetAsync(StatusEndpoint, timeout.Token).ConfigureAwait(false);
+            if (!response.IsSuccessStatusCode)
+            {
+                Service.Log($"[ReplayUploader] Connection check returned {(int)response.StatusCode}.");
+                return false;
+            }
+            using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(timeout.Token).ConfigureAwait(false));
+            var available = doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty("uploads", out var uploads) && uploads.ValueKind == JsonValueKind.True;
+            if (!available)
+            {
+                Service.Log("[ReplayUploader] The server is not accepting uploads.");
+            }
+            return available;
+        }
+        catch (Exception ex)
+        {
+            if (!cancel.IsCancellationRequested)
+            {
+                Service.Log($"[ReplayUploader] Connection check failed: {ex.Message}");
+            }
+            return false;
+        }
     }
 
     private void DrawEntry(Entry entry)
@@ -702,6 +774,10 @@ public sealed class ReplayUploader : IDisposable
                     break;
                 case >= HttpStatusCode.BadRequest and < HttpStatusCode.InternalServerError:
                     entry.Set(UploadState.Rejected, $"服务器拒绝了此回放：{ServerError(body) ?? response.ReasonPhrase ?? "原因未知"}。");
+                    break;
+                case HttpStatusCode.ServiceUnavailable when ServerError(body) == "maintenance":
+                    entry.Set(UploadState.Failed, "上传服务器维护中，暂时无法上传");
+                    _connection = ConnectionState.Unavailable;
                     break;
                 default:
                     entry.Set(UploadState.Failed, $"上传服务器不可用（{(int)response.StatusCode}），请稍后重试。");

@@ -3,7 +3,10 @@
 [ConfigDisplay(Order = 0x210, Parent = typeof(StormbloodConfig))]
 public sealed class UWUConfig() : ConfigNode()
 {
-    [PropertyDisplay("突破极限踩圈分工")]
+    [PropertyDisplay("使用 NAUR 攻略（naurffxiv.com/ultimate/uwu）", tooltip: "需先分配小队职能。启用后覆盖下方相关设置。突破极限由 H1（迦楼罗）、法系（伊弗利特）、M1（泰坦）依次踩圈。R1/R2 中的法系接东侧中高压，按 M1 → M2 → OT 消除低气压。第二次寒风之歌用美服站位，炎狱之楔按 Z 字击杀，牢狱按头顶标记排列。R1 和 R2 引导究极神兵地火，爆击之究极幻想按 2-2-1-1 撞球，以太波动按美服常规撞球。")]
+    public bool UseNAUR;
+
+    [PropertyDisplay("突破极限踩圈分工", separator: true)]
     [GroupDetails(["迦楼罗", "伊弗利特", "泰坦"])]
     [GroupPreset("H1 -> R2 -> M1", [-1, -1, 0, -1, 2, -1, -1, 1])]
     public GroupAssignment3 BeyondLimits = new() { Assignments = [-1, -1, 0, -1, 2, -1, -1, 1] };
@@ -91,6 +94,25 @@ public sealed class UWUConfig() : ConfigNode()
 
     [PropertyDisplay("AI 自动使用极限技", tooltip: "转场时由持有突破极限的法系、治疗和近战使用 LB3，对究极神兵使用坦克 LB3")]
     public bool AutoLimitBreaks = false;
+
+    public GroupAssignment3 BeyondLimitsAssignment(PartyState party) => UseNAUR ? UWUNaur.BeyondLimits(party) : BeyondLimits;
+    public PartyRolesConfig.Assignment MesohighEast(PartyState party) => UseNAUR ? UWUNaur.CasterAssignment(party) : P1MesohighEast;
+    public GroupAssignment3 FrictionAssignment => UseNAUR ? UWUNaur.Friction : P1Friction;
+    public bool FastAwaken => !UseNAUR && P1FastAwaken;
+    public bool MistralSongFixedLocation => UseNAUR || P1MistralSongFixedLocation;
+    public MistralSong2Strategy MistralSong2 => UseNAUR ? MistralSong2Strategy.NA : P1MistralSong2;
+    public NailKillOrder NailOrder => UseNAUR ? NailKillOrder.ZNails : P2NailOrder;
+    public bool GaolsUseSigns => UseNAUR || P3GaolsUseSigns;
+    public EruptionBaiters UltimaEruptionBaiters => UseNAUR ? EruptionBaiters.R1R2 : P4EruptionBaiters;
+    public AnnihilationOrbs AnnihilationOrbSoaks => UseNAUR ? AnnihilationOrbs.Orbs2211 : P4AnnihilationOrbs;
+    public AethericBoomOrbs AethericBoom => UseNAUR ? AethericBoomOrbs.Standard : P5AethericBoom;
+
+    public override bool IsFieldEnabled(string fieldName) => !UseNAUR || fieldName switch
+    {
+        nameof(BeyondLimits) or nameof(P1Friction) or nameof(P1FastAwaken) or nameof(P1MistralSongFixedLocation) or nameof(P1MistralSong2) or nameof(P1MesohighEast)
+            or nameof(P2NailOrder) or nameof(P3GaolsUseSigns) or nameof(P4EruptionBaiters) or nameof(P4AnnihilationOrbs) or nameof(P5AethericBoom) => false,
+        _ => true
+    };
 }
 
 // exactly one role assigned to each of three groups, everyone else unassigned
