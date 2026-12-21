@@ -6,6 +6,7 @@ sealed class A11ByregotStates : StateMachineBuilder
     {
         DeathPhase(0u, SinglePhase)
             .ActivateOnEnter<ArenaChanges>()
+            .ActivateOnEnter<OrdealOfThunder>()
             .ActivateOnEnter<ByregotWard>()
             .ActivateOnEnter<ByregotStrikeJump>()
             .ActivateOnEnter<ByregotStrikeKnockback>()
@@ -41,7 +42,7 @@ sealed class A11ByregotStates : StateMachineBuilder
 
     private void OrdealOfThunder(uint id, float delay)
     {
-        Cast(id, AID.OrdealOfThunder, delay, 5f, "Raidwide")
+        Cast(id, AID.OrdealOfThunder, delay, 5f, "全屏伤害")
             .SetHint(StateMachine.StateHint.Raidwide);
     }
 
@@ -86,7 +87,7 @@ sealed class A11ByregotStates : StateMachineBuilder
     {
         Cast(id, AID.Reproduce, delay, 3f);
         ComponentCondition<Reproduce>(id + 0x10u, 5f, static comp => comp.Lines.Count != 0);
-        ComponentCondition<Reproduce>(id + 0x20u, 7f, static comp => comp.NumCasts > 0, "Exaflares start");
+        ComponentCondition<Reproduce>(id + 0x20u, 7f, static comp => comp.NumCasts > 0, "地火开始");
         ComponentCondition<Reproduce>(id + 0x30u, 6.6f, static comp => comp.Lines.Count == 0, "Exaflares resolve")
             .ExecOnExit<Reproduce>(static comp => comp.NumCasts = 0);
     }

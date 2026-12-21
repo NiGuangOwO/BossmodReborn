@@ -210,7 +210,7 @@ sealed class T07DoomtrainStates : StateMachineBuilder
     {
         Cast(id, AID.ArcaneRevelationVisual, delay, 2f, "魔法阵展开")
             .ActivateOnEnter<HailOfThunder>();
-        ComponentCondition<HailOfThunder>(id + 0x2u, 14.1f, static comp => comp.NumCasts != 0, "圆形范围攻击 1");
+        ComponentCondition<HailOfThunder>(id + 0x2u, 14.1f, static comp => comp.NumCasts != 0, "圆形范围攻击 1", 4f);
         ComponentCondition<HailOfThunder>(id + 0x3u, 14f, static comp => comp.NumCasts > 1, "圆形范围攻击 2")
             .DeactivateOnExit<HailOfThunder>();
     }

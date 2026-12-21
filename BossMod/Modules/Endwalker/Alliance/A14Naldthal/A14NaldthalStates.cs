@@ -5,6 +5,7 @@ public sealed class A14NaldthalStates : StateMachineBuilder
     public A14NaldthalStates(BossModule module) : base(module)
     {
         DeathPhase(default, SinglePhase)
+            .ActivateOnEnter<AsAboveSoBelow>()
             .ActivateOnEnter<HeavensTrialCone>()
             .ActivateOnEnter<HeavensTrialStack>()
             .ActivateOnEnter<GoldenTenet>()
@@ -58,13 +59,13 @@ public sealed class A14NaldthalStates : StateMachineBuilder
 
     private State AsAboveSoBelow(uint id, float delay)
     {
-        return CastMulti(id, [AID.AsAboveSoBelowNald, AID.AsAboveSoBelowThal], delay, 5f, "Raidwide")
+        return CastMulti(id, [AID.AsAboveSoBelowNald, AID.AsAboveSoBelowThal], delay, 5f, "全屏伤害")
             .SetHint(StateMachine.StateHint.Raidwide);
     }
 
     private void HellsTrial(uint id, float delay)
     {
-        Cast(id, AID.HellsTrial, delay, 5f, "Raidwide")
+        Cast(id, AID.HellsTrial, delay, 5f, "全屏伤害")
             .SetHint(StateMachine.StateHint.Raidwide);
     }
 
@@ -115,14 +116,14 @@ public sealed class A14NaldthalStates : StateMachineBuilder
     {
         // unfortunately, one of the boss casts ends 1s earlier - just use actual casts instead
         CastStartMulti(id, [AID.OnceAboveEverBelowThalNald, AID.OnceAboveEverBelowThal, AID.OnceAboveEverBelowNaldThal, AID.OnceAboveEverBelowNald], delay);
-        ComponentCondition<OnceAboveEverBelow>(id + 2u, 12.6f, static comp => comp.NumCasts != 0, "Exaflares start")
+        ComponentCondition<OnceAboveEverBelow>(id + 2u, 12.6f, static comp => comp.NumCasts != 0, "地火开始")
             .SetHint(StateMachine.StateHint.BossCastEnd);
     }
 
     private void OnceAboveEverBelow(uint id, float delay)
     {
         OnceAboveEverBelowStart(id, delay);
-        ComponentCondition<OnceAboveEverBelow>(id + 0x10u, 6f, static comp => comp.NumCasts > 30, "Exaflares end");
+        ComponentCondition<OnceAboveEverBelow>(id + 0x10u, 6f, static comp => comp.NumCasts > 30, "地火结束");
     }
 
     private void OnceAboveEverBelowHeavensTrialOrStygianTenet(uint id, float delay)
@@ -201,14 +202,14 @@ public sealed class A14NaldthalStates : StateMachineBuilder
             resolve = ComponentCondition<FortuneFluxOrder>(id + 0x130u, 1.5f, static comp => comp.NumComplete > 2, "AOE/Knockback 3");
         }
         resolve
-            .ExecOnExit<FortuneFluxOrder>(static comp => comp.NumComplete = 0);
+            .ExecOnExit<FortuneFluxOrder>(static comp => comp.Reset());
     }
 
     private void SoulMeasure(uint id, float delay)
     {
         Cast(id, AID.SoulsMeasure, delay, 6f);
         Targetable(id + 0x10u, false, 1.1f, "Boss disappears");
-        ComponentCondition<SoulVessel>(id + 0x20u, 20.6f, static comp => comp.ActiveActorsCount != 0, "Adds appear")
+        ComponentCondition<SoulVessel>(id + 0x20u, 20.6f, static comp => comp.ActiveActorsCount != 0, "小怪出现")
             .SetHint(StateMachine.StateHint.DowntimeEnd);
         ComponentCondition<SoulVessel>(id + 0x30u, 100, static comp => comp.ActiveActorsCount == 0, "Adds enrage")
             .DeactivateOnExit<Twingaze>()
@@ -216,7 +217,7 @@ public sealed class A14NaldthalStates : StateMachineBuilder
             .DeactivateOnExit<SoulVessel>()
             .SetHint(StateMachine.StateHint.DowntimeStart);
         Cast(id + 0x100u, AID.Balance, 5.2f, 12.5f, "Balance check");
-        ComponentCondition<TippedScales>(id + 0x110u, 38.2f, static comp => comp.NumCasts > 0, "Raidwide")
+        ComponentCondition<TippedScales>(id + 0x110u, 38.2f, static comp => comp.NumCasts > 0, "全屏伤害")
             .DeactivateOnExit<TippedScales>();
         Targetable(id + 0x120, true, 8.1f, "Boss reappears");
     }

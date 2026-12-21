@@ -48,7 +48,7 @@ internal static class AIControls
             return ("已开启，移动暂停", M3Severity.Warning);
         }
 
-        if (_config.MovementMode == AIMovementMode.PositionalOnly)
+        if (_config.EffectiveMovementMode == AIMovementMode.PositionalOnly)
         {
             return ("已开启，仅身位", M3Severity.Success);
         }
@@ -63,7 +63,7 @@ internal static class AIControls
     }
 
     public static string ShortStatus(AIManager ai)
-        => ai.Beh == null ? "关闭" : _config.ForbidMovement ? "暂停" : _config.MovementMode == AIMovementMode.PositionalOnly ? "身位" : "开启";
+        => ai.Beh == null ? "关闭" : _config.ForbidMovement ? "暂停" : _config.EffectiveMovementMode == AIMovementMode.PositionalOnly ? "身位" : "开启";
 
     public static void SetEnabled(AIManager ai, bool enabled)
     {

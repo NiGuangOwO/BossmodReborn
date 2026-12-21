@@ -50,6 +50,10 @@ sealed class AIConfig : ConfigNode
     [PropertyRadio]
     public AIMovementMode MovementMode = AIMovementMode.Full;
 
+    public AIMovementMode? MovementModeOverride { get; set; }
+
+    public AIMovementMode EffectiveMovementMode => MovementModeOverride ?? MovementMode;
+
     [PropertyDisplay("暂停移动", tooltip: "暂停一切自动移动。目标选择和预设仍然生效。其他插件也可暂时开启此选项。")]
     public bool ForbidMovement = false;
 

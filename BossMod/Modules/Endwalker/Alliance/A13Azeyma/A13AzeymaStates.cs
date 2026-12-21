@@ -6,6 +6,7 @@ public sealed class A13AzeymaStates : StateMachineBuilder
     {
         DeathPhase(0, SinglePhase)
             .ActivateOnEnter<ArenaChanges>()
+            .ActivateOnEnter<WardensProminence>()
             .ActivateOnEnter<WardensWarmth>()
             .ActivateOnEnter<SolarWingsL>()
             .ActivateOnEnter<SolarWingsR>()
@@ -50,7 +51,7 @@ public sealed class A13AzeymaStates : StateMachineBuilder
 
     private State WardensProminence(uint id, float delay)
     {
-        return Cast(id, AID.WardensProminence, delay, 6f, "Raidwide")
+        return Cast(id, AID.WardensProminence, delay, 6f, "全屏伤害")
             .SetHint(StateMachine.StateHint.Raidwide);
     }
 

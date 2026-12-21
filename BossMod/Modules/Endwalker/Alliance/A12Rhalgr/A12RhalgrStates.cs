@@ -5,6 +5,7 @@ sealed class A12RhalgrStates : StateMachineBuilder
     public A12RhalgrStates(BossModule module) : base(module)
     {
         DeathPhase(0u, SinglePhase)
+            .ActivateOnEnter<LightningReign>()
             .ActivateOnEnter<DestructiveBolt>()
             .ActivateOnEnter<HandOfTheDestroyer>()
             .ActivateOnEnter<BrokenWorld>()
@@ -45,7 +46,7 @@ sealed class A12RhalgrStates : StateMachineBuilder
 
     private void LightningReign(uint id, float delay)
     {
-        Cast(id, AID.LightningReign, delay, 5f, "Raidwide")
+        Cast(id, AID.LightningReign, delay, 5f, "全屏伤害")
             .SetHint(StateMachine.StateHint.Raidwide);
     }
 
