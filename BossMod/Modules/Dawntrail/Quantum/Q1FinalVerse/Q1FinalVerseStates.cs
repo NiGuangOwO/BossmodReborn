@@ -120,7 +120,7 @@ sealed class Q1FinalVerseStates : StateMachineBuilder
             .SetHint(StateMachine.StateHint.Raidwide);
 
         Cast(id + 0x300000u, AID.FeveredFlame, 15.3f, 4f);
-        ComponentCondition<Flameborn>(id + 0x300010u, 3.3f, static comp => comp.ActiveActorsCount != 0, "火球出现");
+        ComponentCondition<Flameborn>(id + 0x300010u, 3.3f, static comp => comp.ActiveActorsCount != 0, "火焰分身出现");
         ScourgingBlazeDirections(id + 0x310000u, 8.8f)
             .ActivateOnExit<BoundsOfSinTowers>();
         BladeOfFirstLight(id + 0x320000u, 16f, 4.9f);
