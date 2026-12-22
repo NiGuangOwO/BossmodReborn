@@ -29,6 +29,7 @@ readonly record struct TargetDistanceRange(float Minimum, float Maximum)
 
 readonly record struct RoleDistanceThresholds(TargetDistanceRange Tank, TargetDistanceRange Healer, TargetDistanceRange Melee, TargetDistanceRange Ranged);
 
+[ConfigKey("ai")]
 [ConfigDisplay(Name = "自动移动", Order = 7)]
 sealed class AIConfig : ConfigNode
 {

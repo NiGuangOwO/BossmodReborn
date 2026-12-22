@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 
 namespace BossMod;
 
+[ConfigKey("bossmodules")]
 [ConfigDisplay(Name = "Boss模块和雷达", Order = 1)]
 public sealed class BossModuleConfig : ConfigNode
 {
@@ -190,9 +191,8 @@ public sealed class BossModuleConfig : ConfigNode
     [PropertyDisplay("在游戏中显示移动提示", tooltip: "使用较少，但可以在游戏中显示箭头，指示在某些机制中移动的位置")]
     public bool ShowWorldArrows = false;
 
-    public override void Deserialize(JsonElement j, JsonSerializerOptions ser)
+    public override void ValuesReplaced()
     {
-        base.Deserialize(j, ser);
         _disabledModuleOIDs = null;
         _expansionEnabledStates = null;
         _categoryEnabledStates = null;

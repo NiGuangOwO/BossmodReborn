@@ -1,10 +1,11 @@
-﻿using Dalamud.Bindings.ImGui;
+using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
 using Lumina.Excel.Sheets;
 
 namespace BossMod.Global.DeepDungeon;
 
+[ConfigKey("deepdungeon")]
 [ConfigDisplay(Name = "自动深层迷宫（实验性）", Parent = typeof(ModuleConfig))]
 public sealed class AutoDDConfig : ConfigNode
 {

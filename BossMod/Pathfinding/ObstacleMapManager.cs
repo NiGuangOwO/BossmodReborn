@@ -5,6 +5,7 @@ using System.Threading;
 
 namespace BossMod.Pathfinding;
 
+[ConfigKey("developer")]
 [ConfigDisplay(Name = "开发者设置", Order = 9)]
 public sealed class DeveloperConfig : ConfigNode
 {

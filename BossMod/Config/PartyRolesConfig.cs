@@ -1,7 +1,8 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 
 namespace BossMod;
 
+[ConfigKey("partyroles")]
 [ConfigDisplay(Name = "队伍角色分配", Order = 2)]
 public class PartyRolesConfig : ConfigNode
 {
@@ -365,9 +366,8 @@ public class PartyRolesConfig : ConfigNode
         _ => 99
     };
 
-    public override void Deserialize(JsonElement j, JsonSerializerOptions ser)
+    public override void ValuesReplaced()
     {
-        base.Deserialize(j, ser);
         MainTankPriority = NormalizeTankPriority(MainTankPriority, _defaultMainTankPriority);
         OffTankPriority = NormalizeTankPriority(OffTankPriority, _defaultOffTankPriority);
         Assignments.Remove(0);

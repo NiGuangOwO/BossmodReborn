@@ -1,5 +1,6 @@
-﻿namespace BossMod.Stormblood.Foray.Pyros;
+namespace BossMod.Stormblood.Foray.Pyros;
 
+[ConfigKey("foray.pyros")]
 [ConfigDisplay(Name = "涌火之地", Parent = typeof(EurekaConfig))]
 public class PyrosConfig : ConfigNode
 {

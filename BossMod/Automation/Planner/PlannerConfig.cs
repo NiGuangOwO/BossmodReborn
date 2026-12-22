@@ -1,7 +1,8 @@
-﻿using Dalamud.Interface;
+using Dalamud.Interface;
 
 namespace BossMod.Autorotation;
 
+[ConfigKey("planner")]
 [ConfigDisplay(Name = "冷却规划", Order = 5)]
 public sealed class PlannerConfig : ConfigNode
 {

@@ -1,5 +1,6 @@
-﻿namespace BossMod;
+namespace BossMod;
 
+[ConfigKey("actions.outofcombat")]
 [ConfigDisplay(Name = "脱战自动实用操作", Parent = typeof(ActionTweaksConfig), Order = -10, Tags = ["peloton"])]
 class OutOfCombatActionsConfig : ConfigNode
 {

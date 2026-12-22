@@ -1,7 +1,8 @@
-﻿using Dalamud.Interface;
+using Dalamud.Interface;
 
 namespace BossMod;
 
+[ConfigKey("replays")]
 [ConfigDisplay(Name = "回放", Order = 0)]
 public sealed class ReplayManagementConfig : ConfigNode
 {

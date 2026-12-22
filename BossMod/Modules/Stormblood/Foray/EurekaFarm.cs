@@ -1,4 +1,4 @@
-﻿using Dalamud.Bindings.ImGui;
+using Dalamud.Bindings.ImGui;
 using System.Reflection;
 
 namespace BossMod.Stormblood.Foray;
@@ -13,6 +13,7 @@ public sealed class NMAttribute(uint nameID, uint prepNameID, uint fateID = 0) :
     public string Label => $"{ModuleViewer.BNpcName(nameID)} ({ModuleViewer.BNpcName(prepNameID)})";
 }
 
+[ConfigKey("foray.eureka")]
 [ConfigDisplay(Name = "优雷卡", Parent = typeof(StormbloodConfig))]
 public class EurekaConfig : ConfigNode
 {

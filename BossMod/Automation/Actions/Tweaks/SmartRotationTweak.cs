@@ -1,5 +1,6 @@
-﻿namespace BossMod;
+namespace BossMod;
 
+[ConfigKey("actions.smartrotation")]
 [ConfigDisplay(Name = "智能角色定位", Parent = typeof(ActionTweaksConfig), Order = -20)]
 class SmartRotationConfig : ConfigNode
 {
