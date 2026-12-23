@@ -76,7 +76,6 @@ public sealed class FRUConfig() : ConfigNode()
     [PropertyDisplay("NAUR P4 Akh Morn", depends: nameof(UseNAUR))]
     public NAURAkhMorn NAURAkhMornStrategy = NAURAkhMorn.TankOut;
 
-    // TODO: fixed tethers option
     [PropertyDisplay("P1 罪壤刺（轻锐小队连线）：分组分配与机动优先级（数字越小越机动）", separator: true)]
     [GroupDetails(["N prio 1", "N prio 2", "N prio 3", "N prio 4", "S prio 1", "S prio 2", "S prio 3", "S prio 4"])]
     [GroupPreset("Supports N, DD S", [0, 1, 2, 3, 4, 5, 6, 7])]

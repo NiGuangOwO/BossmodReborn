@@ -7,7 +7,6 @@ namespace BossMod;
 public sealed class ActionTweaksConfig : ConfigNode
 {
     [SectionStart("技能", icon: FontAwesomeIcon.Bolt)]
-    // TODO: consider exposing max-delay to config; 0 would mean 'remove all delay', max-value would mean 'disable'
     [PropertyDisplay("移除瞬发技能因延迟引起的额外动画锁定延迟（请阅读提示！）", tooltip: "请不要与XivAlexander或NoClippy一起使用——如果检测到这些工具，它应会自动禁用，但请务必先检查！")]
     public bool RemoveAnimationLockDelay = false;
 
