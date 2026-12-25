@@ -374,7 +374,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
                 ImGui.Separator();
             }
 
-            if (ImGui.MenuItem("跳转到时间戳", "双击"))
+            if (ImGui.MenuItem("Jump to timestamp", "double click"))
             {
                 scrollTo(o.Timestamp);
             }

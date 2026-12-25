@@ -9,20 +9,20 @@ public sealed class ClassBRDUtility(IRotationModuleHost manager, Actor player) :
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("辅助技能：BRD", "为冷却规划提供辅助技能。仅可用于规划。", "冷却规划辅助", "veyn", RotationModuleQuality.Excellent, BitMask.Build((int)Class.BRD), 100);
+        var res = new RotationModuleDefinition("Utility: BRD", "Cooldown Planner support for Utility Actions.\nNOTE: This is NOT a rotation preset! All Utility modules are STRICTLY for cooldown-planning usage.", "Utility for planner", "veyn", RotationModuleQuality.Excellent, BitMask.Build((int)Class.BRD), 100);
         DefineShared(res, IDLimitBreak3);
 
-        DefineSimpleConfig(res, Track.WardensPaean, "WardensPaean", "光阴神的礼赞凯歌", -10, BRD.AID.WardensPaean, 30);
+        DefineSimpleConfig(res, Track.WardensPaean, "WardensPaean", "Dispel", -10, BRD.AID.WardensPaean, 30);
 
-        res.Define(Track.Troubadour).As<TroubOption>("Troubadour", "行吟", 500)
-            .AddOption(TroubOption.None, "禁用自动使用")
-            .AddOption(TroubOption.Use87, "使用行吟（120 秒 CD），无视同类的远程团体减伤", 120, 15, ActionTargets.Self, 62, 87)
-            .AddOption(TroubOption.Use87IfNotActive, "同类远程团体减伤未生效时使用行吟（120 秒 CD）", 90, 15, ActionTargets.Self, 62, 87)
-            .AddOption(TroubOption.Use88, "使用行吟（90 秒 CD），无视同类的远程团体减伤", 90, 15, ActionTargets.Self, 88)
-            .AddOption(TroubOption.Use88IfNotActive, "同类远程团体减伤未生效时使用行吟（90 秒 CD）", 90, 15, ActionTargets.Self, 88)
+        res.Define(Track.Troubadour).As<TroubOption>("Troubadour", "Troub", 500)
+            .AddOption(TroubOption.None, "Do not use automatically")
+            .AddOption(TroubOption.Use87, "Use Troubadour (120s CD), regardless if equivalent ranged buff is already active", 120, 15, ActionTargets.Self, 62, 87)
+            .AddOption(TroubOption.Use87IfNotActive, "Use Troubadour (120s CD), unless equivalent ranged buff is already active", 90, 15, ActionTargets.Self, 62, 87)
+            .AddOption(TroubOption.Use88, "Use Troubadour (90s CD), regardless if equivalent ranged buff is already active", 90, 15, ActionTargets.Self, 88)
+            .AddOption(TroubOption.Use88IfNotActive, "Use Troubadour (90s CD), unless equivalent ranged buff is already active", 90, 15, ActionTargets.Self, 88)
             .AddAssociatedActions(BRD.AID.Troubadour);
 
-        DefineSimpleConfig(res, Track.NaturesMinne, "NaturesMinne", "大地神的抒情恋歌", 400, BRD.AID.NaturesMinne, 15);
+        DefineSimpleConfig(res, Track.NaturesMinne, "NaturesMinne", "Minne", 400, BRD.AID.NaturesMinne, 15);
 
         return res;
     }

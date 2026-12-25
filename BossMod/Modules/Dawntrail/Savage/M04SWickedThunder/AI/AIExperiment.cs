@@ -15,14 +15,14 @@ sealed class AIExperiment(IRotationModuleHost manager, Actor player) : AIRotatio
     {
         var res = new RotationModuleDefinition("AI Experiment", "Experimental encounter-specific rotation", "Encounter AI", "veyn", RotationModuleQuality.WIP, new(~1ul), 100, 1, RotationModuleOrder.Movement, typeof(M04SWickedThunder));
         res.Define(Track.ElectrifyingWitchHunt).As<ElectrifyingWitchHuntStrategy>("ElectrifyingWitchHunt", "EWH")
-            .AddOption(ElectrifyingWitchHuntStrategy.None, "不执行")
+            .AddOption(ElectrifyingWitchHuntStrategy.None, "Do nothing")
             .AddOption(ElectrifyingWitchHuntStrategy.NWNear, "NW prefer near (MT spot)");
         res.Define(Track.WNWitchHunt).As<WNWitchHuntStrategy>("WNWitchHuntStrategy", "WNWH")
-            .AddOption(WNWitchHuntStrategy.None, "不执行")
+            .AddOption(WNWitchHuntStrategy.None, "Do nothing")
             .AddOption(WNWitchHuntStrategy.BaitFirstAny, "Bait first any")
             .AddOption(WNWitchHuntStrategy.BaitFirstNear, "Bait first near (first or second)");
         res.Define(Track.IonClusterPlatform).As<IonClusterPlatformStrategy>("IonClusterPlatformStrategy", "IonPlatform")
-            .AddOption(IonClusterPlatformStrategy.None, "不执行")
+            .AddOption(IonClusterPlatformStrategy.None, "Do nothing")
             .AddOption(IonClusterPlatformStrategy.MaxUptime, "Max uptime");
         return res;
     }

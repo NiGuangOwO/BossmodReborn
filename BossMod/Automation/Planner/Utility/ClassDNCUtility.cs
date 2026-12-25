@@ -9,20 +9,20 @@ public sealed class ClassDNCUtility(IRotationModuleHost manager, Actor player) :
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("辅助技能：DNC", "为冷却规划提供辅助技能。仅可用于规划。", "冷却规划辅助", "xan", RotationModuleQuality.Excellent, BitMask.Build((int)Class.DNC), 100);
+        var res = new RotationModuleDefinition("Utility: DNC", "Cooldown Planner support for Utility Actions.\nNOTE: This is NOT a rotation preset! All Utility modules are STRICTLY for cooldown-planning usage.", "Utility for planner", "xan", RotationModuleQuality.Excellent, BitMask.Build((int)Class.DNC), 100);
         DefineShared(res, IDLimitBreak3);
 
-        DefineSimpleConfig(res, Track.CuringWaltz, "CuringWaltz", "治疗之华尔兹", 400, DNC.AID.CuringWaltz);
+        DefineSimpleConfig(res, Track.CuringWaltz, "CuringWaltz", "C.Waltz", 400, DNC.AID.CuringWaltz);
 
-        res.Define(Track.ShieldSamba).As<SambaOption>("Shield Samba", "防守之桑巴", 500)
-            .AddOption(SambaOption.None, "禁用自动使用")
-            .AddOption(SambaOption.Use87, "使用防守之桑巴（120 秒 CD），无视同类的远程团体减伤", 120, 15, ActionTargets.Self, 56, 87)
-            .AddOption(SambaOption.Use87IfNotActive, "同类远程团体减伤未生效时使用防守之桑巴（120 秒 CD）", 90, 15, ActionTargets.Self, 56, 87)
-            .AddOption(SambaOption.Use88, "使用防守之桑巴（90 秒 CD），无视同类远程团体减伤", 90, 15, ActionTargets.Self, 88)
-            .AddOption(SambaOption.Use88IfNotActive, "同类远程团体减伤未生效时使用防守之桑巴（90 秒 CD）", 90, 15, ActionTargets.Self, 88)
+        res.Define(Track.ShieldSamba).As<SambaOption>("Shield Samba", "S.Samba", 500)
+            .AddOption(SambaOption.None, "Do not use automatically")
+            .AddOption(SambaOption.Use87, "Use Shield Samba (120s CD), regardless if equivalent ranged buff is already active", 120, 15, ActionTargets.Self, 56, 87)
+            .AddOption(SambaOption.Use87IfNotActive, "Use Shield Samba  (120s CD), unless equivalent ranged buff is already active", 90, 15, ActionTargets.Self, 56, 87)
+            .AddOption(SambaOption.Use88, "Use Shield Samba  (90s CD), regardless if equivalent ranged buff is already active", 90, 15, ActionTargets.Self, 88)
+            .AddOption(SambaOption.Use88IfNotActive, "Use Shield Samba  (90s CD), unless equivalent ranged buff is already active", 90, 15, ActionTargets.Self, 88)
             .AddAssociatedActions(DNC.AID.ShieldSamba);
 
-        DefineSimpleConfig(res, Track.Improvisation, "Improvisation", "即兴表演", 300, DNC.AID.Improvisation, 15);
+        DefineSimpleConfig(res, Track.Improvisation, "Improvisation", "Improv", 300, DNC.AID.Improvisation, 15);
 
         return res;
     }

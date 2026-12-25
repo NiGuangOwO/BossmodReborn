@@ -10,7 +10,7 @@ public sealed class ReplayParserLog : IDisposable
     private sealed class ReplayLimitException(string message) : IOException(message);
 
     private static int CheckedCount(ulong count, int max = 4096)
-        => count <= (ulong)max ? (int)count : throw new ReplayLimitException("回放字段超出大小限制。");
+        => count <= (ulong)max ? (int)count : throw new ReplayLimitException("Replay field exceeds the size limit.");
 
     private sealed class LibraryStream(Stream source, int limitMiB) : Stream
     {
@@ -30,7 +30,7 @@ public sealed class ReplayParserLog : IDisposable
             var read = source.Read(buffer[..(int)Math.Min(buffer.Length, _remaining + 1)]);
             if ((_remaining -= read) < 0)
             {
-                throw new ReplayLimitException($"回放解压后超过 {limitMiB} MiB 的限制。");
+                throw new ReplayLimitException($"Replay exceeds the {limitMiB} MiB decompression limit.");
             }
             return read;
         }
@@ -412,7 +412,7 @@ public sealed class ReplayParserLog : IDisposable
                 {
                     if (library && (curOp >= 5_000_000 || GC.GetAllocatedBytesForCurrentThread() - allocated > 1536L * 1024 * 1024))
                     {
-                        throw new ReplayLimitException("回放超出处理上限。");
+                        throw new ReplayLimitException("Replay exceeds the processing limit.");
                     }
                     if ((++curOp & 0x3ff) == 0)
                     {
@@ -426,17 +426,17 @@ public sealed class ReplayParserLog : IDisposable
             }
             catch (Exception ex) when (ex is EndOfStreamException or InvalidDataException)
             {
-                error = $"接近结尾处被截断（{ex.Message}）";
-                Service.Log($"回放 {path} 在接近末尾时被截断（{ex.Message}），返回可读取的部分");
+                error = $"truncated near the end ({ex.Message})";
+                Service.Log($"Replay {path} truncated near EOF ({ex.Message}); returning partial replay");
             }
             catch (Exception ex) when (ex is not (OperationCanceledException or ReplayLimitException))
             {
-                error = $"读取 {curOp} 条记录后无法继续（{ex.Message}）";
-                Service.Log($"回放 {path} 读取 {curOp} 条记录后无法继续（{ex.Message}），返回可读取的部分");
+                error = $"could not be read after {curOp} entries ({ex.Message})";
+                Service.Log($"Replay {path} could not be fully read after {curOp} entries ({ex.Message}); returning partial replay");
             }
             if (cancel.IsCancellationRequested)
             {
-                error ??= "已取消";
+                error ??= "cancelled";
                 return new();
             }
             return builder.Finish();
@@ -444,7 +444,7 @@ public sealed class ReplayParserLog : IDisposable
         catch (Exception e)
         {
             error = e.Message;
-            Service.Log($"读取 {path} 失败：{e}");
+            Service.Log($"Failed to read {path}: {e}");
             return new();
         }
     }
@@ -475,14 +475,14 @@ public sealed class ReplayParserLog : IDisposable
                 {
                     if (GC.GetAllocatedBytesForCurrentThread() - allocated > 128L * 1024 * 1024)
                     {
-                        throw new ReplayLimitException("回放元数据超出处理上限。");
+                        throw new ReplayLimitException("Replay metadata exceeds the processing limit.");
                     }
                     ++entries;
                 }
             }
             catch (Exception e) when (parser._version > 0 && e is not ReplayLimitException)
             {
-                Service.Log($"回放 {path} 在第 {entries} 条记录后损坏（{e.Message}），仅使用文件头");
+                Service.Log($"Replay {path} is damaged after {entries} entries ({e.Message}); using the header only");
             }
             if (parser._version < 2 || parser._tsStart == default)
             {
@@ -493,7 +493,7 @@ public sealed class ReplayParserLog : IDisposable
         }
         catch (Exception e)
         {
-            Service.Log($"读取 {path} 的回放信息失败：{e.Message}");
+            Service.Log($"Failed to read replay info from {path}: {e.Message}");
             return null;
         }
     }
@@ -516,7 +516,7 @@ public sealed class ReplayParserLog : IDisposable
                 }
                 else if (library)
                 {
-                    throw new InvalidDataException("应为压缩格式的回放库文件。");
+                    throw new InvalidDataException("Expected a compressed library replay.");
                 }
                 else if (headerMagic == ReplayLogFormatMagic.RawBinary)
                 {

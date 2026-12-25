@@ -63,18 +63,18 @@ sealed class ReplayTimelineWindow : UIWindow
 
     private void DrawConfig()
     {
-        UICombo.Enum("状态文本", ref _colStates.TextDisplay);
-        foreach (var _ in _configTree.Node("敌人咏唱列"))
+        UICombo.Enum("State text", ref _colStates.TextDisplay);
+        foreach (var _ in _configTree.Node("Enemy casts columns"))
         {
             _colCastEvents.DrawConfig(_configTree);
         }
 
-        foreach (var n in _configTree.Node("敌人详情"))
+        foreach (var n in _configTree.Node("Enemy details"))
         {
             _colEnemies.DrawConfig(_configTree);
         }
 
-        foreach (var n in _configTree.Node("玩家详情"))
+        foreach (var n in _configTree.Node("Player details"))
         {
             _colPlayers.DrawConfig(_configTree);
         }

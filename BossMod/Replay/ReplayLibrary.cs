@@ -160,7 +160,7 @@ public sealed class ReplayLibrary : IDisposable
 
     public void Draw()
     {
-        M3Text.Draw("浏览和下载玩家上传的匿名回放。使用此功能需要向项目维护者索取邀请码。", M3TextStyle.Muted, wrap: true);
+        M3Text.Draw("Browse and download anonymized replays that players have uploaded. You need an invite code from the project maintainer to use this.", M3TextStyle.Muted, wrap: true);
 
         var token = Token();
         if (token == null)
@@ -211,10 +211,10 @@ public sealed class ReplayLibrary : IDisposable
 
     private void DrawRedeem()
     {
-        M3Widgets.TextField("##invite_code", "邀请码", ref _inviteCode, ContentWidth(), 64);
+        M3Widgets.TextField("##invite_code", "Invite code", ref _inviteCode, ContentWidth(), 64);
         var flow = new M3Flow();
         var code = _inviteCode.Trim();
-        if (ReplayManager.ActionButton(ref flow, "##redeem", _busy ? "正在兑换…" : "兑换", M3ButtonStyle.Filled, FontAwesomeIcon.Key, !_busy && code.Length > 0))
+        if (ReplayManager.ActionButton(ref flow, "##redeem", _busy ? "Redeeming…" : "Redeem", M3ButtonStyle.Filled, FontAwesomeIcon.Key, !_busy && code.Length > 0))
         {
             _busy = true;
             _status = null;
@@ -234,19 +234,19 @@ public sealed class ReplayLibrary : IDisposable
         }
 
         var label = _config.ReplayLibraryLabel;
-        M3Text.Draw(label.Length > 0 ? $"已登录为 {label}" : "已登录", M3TextStyle.Label);
+        M3Text.Draw(label.Length > 0 ? $"Signed in as {label}" : "Signed in", M3TextStyle.Label);
         var flow = new M3Flow();
-        if (ReplayManager.ActionButton(ref flow, "##refresh", _busy ? "加载中…" : "刷新", M3ButtonStyle.Tonal, FontAwesomeIcon.SyncAlt, !_busy))
+        if (ReplayManager.ActionButton(ref flow, "##refresh", _busy ? "Loading…" : "Refresh", M3ButtonStyle.Tonal, FontAwesomeIcon.SyncAlt, !_busy))
         {
             StartLoad(token);
         }
-        if (ReplayManager.ActionButton(ref flow, "##open_library", "打开文件夹", M3ButtonStyle.Outlined, FontAwesomeIcon.FolderOpen))
+        if (ReplayManager.ActionButton(ref flow, "##open_library", "Open folder", M3ButtonStyle.Outlined, FontAwesomeIcon.FolderOpen))
         {
             OpenFolder();
         }
-        flow.Next(M3Widgets.ButtonWidth(FontAwesomeIcon.SignOutAlt, "长按移除密钥"));
-        if (M3Widgets.HoldButton("##forget_key", "长按移除密钥", icon: FontAwesomeIcon.SignOutAlt, enabled: !_busy,
-            tooltip: "从本机移除回放库密钥。再次使用回放库需要新的邀请码。"))
+        flow.Next(M3Widgets.ButtonWidth(FontAwesomeIcon.SignOutAlt, "Hold to forget key"));
+        if (M3Widgets.HoldButton("##forget_key", "Hold to forget key", icon: FontAwesomeIcon.SignOutAlt, enabled: !_busy,
+            tooltip: "Removes your library key from this PC. You will need a new invite code to use the library again."))
         {
             ForgetKey("");
             return;
@@ -263,20 +263,20 @@ public sealed class ReplayLibrary : IDisposable
         }
 
         M3Widgets.Divider();
-        if (M3Widgets.TextField("##library_search", "按副本、职业或日期搜索", ref _search, ContentWidth(), 128))
+        if (M3Widgets.TextField("##library_search", "Search by duty, job or date", ref _search, ContentWidth(), 128))
         {
             _shown = PageSize;
             _filteredSource = null;
         }
 
-        if (M3Widgets.Chip("##library_clears", "通关", _clearsOnly))
+        if (M3Widgets.Chip("##library_clears", "Clears", _clearsOnly))
         {
             _clearsOnly = !_clearsOnly;
             _filteredSource = null;
             _shown = PageSize;
         }
         ImGui.SameLine();
-        if (M3Widgets.Chip("##library_errors", "模块错误", _errorsOnly))
+        if (M3Widgets.Chip("##library_errors", "Module errors", _errorsOnly))
         {
             _errorsOnly = !_errorsOnly;
             _filteredSource = null;
@@ -303,19 +303,19 @@ public sealed class ReplayLibrary : IDisposable
         }
 
         M3Widgets.Divider();
-        M3Text.Draw(matches == items.Count ? $"已加载 {items.Count} 个回放" : $"已加载 {items.Count} 个回放，其中 {matches} 个匹配", M3TextStyle.Muted);
-        if (drawn < matches && M3Widgets.Button("##show_more", $"再显示 {Math.Min(PageSize, matches - drawn)} 个", M3ButtonStyle.Text, FontAwesomeIcon.ChevronDown))
+        M3Text.Draw(matches == items.Count ? $"{items.Count} replays loaded" : $"{matches} of {items.Count} loaded replays match", M3TextStyle.Muted);
+        if (drawn < matches && M3Widgets.Button("##show_more", $"Show {Math.Min(PageSize, matches - drawn)} more", M3ButtonStyle.Text, FontAwesomeIcon.ChevronDown))
         {
             _shown += PageSize;
         }
         if (!_busy && _cursor != null)
         {
-            M3Text.Draw("还有更多回放。搜索和排序仅适用于已加载的页面。", M3TextStyle.Muted, wrap: true);
-            if (M3Widgets.Button("##continue", "加载下一页", M3ButtonStyle.Tonal, FontAwesomeIcon.Download))
+            M3Text.Draw("More replays are available. Search and sorting only cover the pages loaded so far.", M3TextStyle.Muted, wrap: true);
+            if (M3Widgets.Button("##continue", "Load next page", M3ButtonStyle.Tonal, FontAwesomeIcon.Download))
             {
                 StartLoad(token, true);
             }
-            if (!_busy && M3Widgets.Button("##load_all", "加载剩余页面", M3ButtonStyle.Text, FontAwesomeIcon.Download))
+            if (!_busy && M3Widgets.Button("##load_all", "Load remaining pages", M3ButtonStyle.Text, FontAwesomeIcon.Download))
             {
                 StartLoad(token, true, true);
             }
@@ -339,14 +339,14 @@ public sealed class ReplayLibrary : IDisposable
         using var id = ImRaii.PushId(item.File);
         M3Widgets.Divider();
         M3Text.Draw(item.Duty, M3TextStyle.Label);
-        var start = item.Start is { } s ? s.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) : "日期未知";
-        M3Text.Draw($"{start} · {FormatDuration(item.DurationSeconds)} · {ReplayUploader.FormatSize(item.Size)} · 上传于 {item.Uploaded.ToLocalTime():yyyy-MM-dd}", M3TextStyle.Muted);
+        var start = item.Start is { } s ? s.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) : "unknown date";
+        M3Text.Draw($"{start} · {FormatDuration(item.DurationSeconds)} · {ReplayUploader.FormatSize(item.Size)} · uploaded {item.Uploaded.ToLocalTime():yyyy-MM-dd}", M3TextStyle.Muted);
         M3Text.Draw(item.DisplayName, M3TextStyle.Faint, wrap: true);
         if (item.Kind.Length > 0)
-            M3Text.Draw($"{item.Kind} · {item.Errors} 个错误 · {item.Crashes} 次崩溃 · BMR {item.Version}", M3TextStyle.Muted, wrap: true);
+            M3Text.Draw($"{item.Kind} · {item.Errors} errors · {item.Crashes} crashes · BMR {item.Version}", M3TextStyle.Muted, wrap: true);
         if (item.Damaged)
         {
-            M3Text.Draw("此日志上传时已被截断或损坏。", M3TextStyle.Warning, wrap: true);
+            M3Text.Draw("This log was cut off or damaged when it was uploaded.", M3TextStyle.Warning, wrap: true);
         }
 
         var (state, message, savedPath) = item.Snapshot();
@@ -361,9 +361,9 @@ public sealed class ReplayLibrary : IDisposable
                 break;
             case DownloadState.Downloading:
                 var progress = Math.Clamp(Volatile.Read(ref item.Progress), 0f, 1f);
-                M3Text.Draw($"下载中（{progress:P0}）", M3TextStyle.Muted);
+                M3Text.Draw($"Downloading ({progress:P0})", M3TextStyle.Muted);
                 M3Widgets.LinearProgress(new(ContentWidth(), 4f * M3.Scale), progress);
-                if (M3Widgets.Button("##cancel", "取消", M3ButtonStyle.Text, FontAwesomeIcon.Times))
+                if (M3Widgets.Button("##cancel", "Cancel", M3ButtonStyle.Text, FontAwesomeIcon.Times))
                 {
                     item.CancelDownload();
                 }
@@ -380,7 +380,7 @@ public sealed class ReplayLibrary : IDisposable
 
         if (state is DownloadState.Idle or DownloadState.Failed or DownloadState.Invalid)
         {
-            var label = state == DownloadState.Invalid ? "修复" : state == DownloadState.Failed ? "重试" : "下载";
+            var label = state == DownloadState.Invalid ? "Repair" : state == DownloadState.Failed ? "Retry" : "Download";
             if (M3Widgets.Button("##download", label, M3ButtonStyle.Tonal, FontAwesomeIcon.Download))
             {
                 if (_downloads.TryAdd(item.Path, item))
@@ -393,7 +393,7 @@ public sealed class ReplayLibrary : IDisposable
         }
         else if (state is DownloadState.Done or DownloadState.OpenFailed && savedPath != null)
         {
-            if (M3Widgets.Button("##view", state == DownloadState.Done ? "查看" : "重新打开", M3ButtonStyle.Tonal, FontAwesomeIcon.Play, tooltip: "在回放查看器中打开此回放。"))
+            if (M3Widgets.Button("##view", state == DownloadState.Done ? "View" : "Retry viewing", M3ButtonStyle.Tonal, FontAwesomeIcon.Play, tooltip: "Opens this replay in the replay viewer."))
             {
                 StartCheck(item, true);
             }
@@ -403,7 +403,7 @@ public sealed class ReplayLibrary : IDisposable
     private static string FormatDuration(int seconds)
     {
         var t = TimeSpan.FromSeconds(Math.Max(0, seconds));
-        return t.TotalHours >= 1 ? $"{(int)t.TotalHours} 小时 {t.Minutes} 分" : $"{t.Minutes} 分 {t.Seconds:00} 秒";
+        return t.TotalHours >= 1 ? $"{(int)t.TotalHours}h {t.Minutes}m" : $"{t.Minutes}m {t.Seconds:00}s";
     }
 
     private DirectoryInfo TargetDirectory()
@@ -422,8 +422,8 @@ public sealed class ReplayLibrary : IDisposable
         }
         catch (Exception ex)
         {
-            Service.Log($"[ReplayLibrary] 打开文件夹失败：{ex.Message}");
-            _status = new("无法打开文件夹，请手动打开。", M3Severity.Error);
+            Service.Log($"[ReplayLibrary] Failed to open folder: {ex.Message}");
+            _status = new("Could not open the folder. Open it manually.", M3Severity.Error);
         }
     }
 
@@ -460,13 +460,13 @@ public sealed class ReplayLibrary : IDisposable
             var body = await response.Content.ReadAsStringAsync(cancel).ConfigureAwait(false);
             if (!response.IsSuccessStatusCode)
             {
-                _status = new(ReplayUploader.ServerError(body) is { } error ? Capitalize(error) + "." : $"兑换失败（{(int)response.StatusCode}）。", M3Severity.Error);
+                _status = new(ReplayUploader.ServerError(body) is { } error ? Capitalize(error) + "." : $"Redeeming failed ({(int)response.StatusCode}).", M3Severity.Error);
                 return;
             }
             var result = JsonSerializer.Deserialize<RedeemResponse>(body, _json);
             if (result?.Token is not { Length: > 0 } token)
             {
-                _status = new("服务器返回了意外的响应。", M3Severity.Error);
+                _status = new("The server sent an unexpected answer.", M3Severity.Error);
                 return;
             }
             var label = result.Label ?? "";
@@ -478,15 +478,15 @@ public sealed class ReplayLibrary : IDisposable
                 }
                 SaveKey(token, label);
                 _inviteCode = "";
-                _status = new("邀请码兑换成功。密钥已保存到当前 Windows 用户账户。", M3Severity.Success);
+                _status = new("Invite code redeemed. This key is now saved for your Windows user.", M3Severity.Success);
             }).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
         {
             if (!cancel.IsCancellationRequested)
             {
-                Service.Log($"[ReplayLibrary] 兑换失败：{ex.Message}");
-                _status = new("无法连接回放服务器，请检查网络后重试。", M3Severity.Error);
+                Service.Log($"[ReplayLibrary] Redeem failed: {ex.Message}");
+                _status = new("Could not reach the replay server. Check your connection and try again.", M3Severity.Error);
             }
         }
         finally
@@ -522,7 +522,7 @@ public sealed class ReplayLibrary : IDisposable
                 }
                 if (!response.IsSuccessStatusCode)
                 {
-                    _status = new($"无法加载回放列表（{(int)response.StatusCode}）。", M3Severity.Error);
+                    _status = new($"Could not load the replay list ({(int)response.StatusCode}).", M3Severity.Error);
                     return;
                 }
                 var page = JsonSerializer.Deserialize<ListResponse>(body, _json);
@@ -561,7 +561,7 @@ public sealed class ReplayLibrary : IDisposable
                 }
                 if (cursor != null && cursor == page?.Cursor)
                 {
-                    throw new JsonException("服务器返回了重复的回放分页游标。");
+                    throw new JsonException("The server repeated a replay cursor.");
                 }
                 cursor = page?.Cursor;
                 if (cursor == null || !all && items.Count >= minimum || items.Count >= nextPublish)
@@ -585,8 +585,8 @@ public sealed class ReplayLibrary : IDisposable
         {
             if (!cancel.IsCancellationRequested)
             {
-                Service.Log($"[ReplayLibrary] 加载列表失败：{ex.Message}");
-                _status = new("无法连接回放服务器，请检查网络后重试。", M3Severity.Error);
+                Service.Log($"[ReplayLibrary] Loading the list failed: {ex.Message}");
+                _status = new("Could not reach the replay server. Check your connection and try again.", M3Severity.Error);
             }
         }
         finally
@@ -599,7 +599,7 @@ public sealed class ReplayLibrary : IDisposable
     {
         if (!cancel.IsCancellationRequested && Token() == token)
         {
-            ForgetKey("密钥已失效，请向项目维护者索取新的邀请码。");
+            ForgetKey("Your key is no longer valid. Ask the project maintainer for a new invite code.");
         }
     });
 
@@ -617,7 +617,7 @@ public sealed class ReplayLibrary : IDisposable
         var clear = Number(meta, "clear") == 1;
         var errors = Number(meta, "errors");
         var crashes = Number(meta, "crashes");
-        var kind = meta.ContainsKey("clear") ? Number(meta, "clip") == 1 ? "通关片段" : clear ? "通关 · 完整录像" : "完整录像" : "";
+        var kind = meta.ContainsKey("clear") ? Number(meta, "clip") == 1 ? "Clear pull" : clear ? "Clear · Full recording" : "Full recording" : "";
         var isDamaged = meta.TryGetValue("damaged", out var damaged) && damaged == "1";
         var sha = meta.GetValueOrDefault("sha256") ?? "";
         if (sha.Length == 0 && file.Length == 68)
@@ -648,7 +648,7 @@ public sealed class ReplayLibrary : IDisposable
             Errors = errors,
             Crashes = crashes,
             Kind = kind,
-            Version = meta.GetValueOrDefault("recordedVersion", "未知"),
+            Version = meta.GetValueOrDefault("recordedVersion", "unknown"),
             SearchText = $"{duty} {kind} {(errors > 0 || crashes > 0 ? "errors" : "")} {display} {file} {start:yyyy-MM-dd}{(isDamaged ? " damaged" : "")}".ToLowerInvariant(),
         };
         return item;
@@ -659,7 +659,7 @@ public sealed class ReplayLibrary : IDisposable
 
     private void StartCheck(Item item, bool open)
     {
-        item.Set(DownloadState.Checking, "正在校验回放…");
+        item.Set(DownloadState.Checking, "Verifying replay…");
         var cancel = _cancel.Token;
         _ = Task.Run(async () =>
         {
@@ -668,21 +668,21 @@ public sealed class ReplayLibrary : IDisposable
             {
                 if (await CheckExisting(item, cancel).ConfigureAwait(false) && open)
                 {
-                    item.Set(DownloadState.Opening, "正在打开回放…");
+                    item.Set(DownloadState.Opening, "Opening replay…");
                     await Service.Framework.RunOnFrameworkThread(() =>
                     {
                         if (!cancel.IsCancellationRequested)
                         {
                             _openReplay(item.Path, error => item.Set(error == null ? DownloadState.Done : DownloadState.OpenFailed,
-                                error == null ? "回放校验通过。" : $"无法打开回放。{error}", item.Path));
+                                error == null ? "Replay verified." : $"Could not open replay. {error}", item.Path));
                         }
                     }).ConfigureAwait(false);
                 }
             }
             catch (Exception ex) when (!cancel.IsCancellationRequested)
             {
-                Service.Log($"[ReplayLibrary] 校验失败：{ex.Message}");
-                item.Set(DownloadState.Failed, "无法读取本地回放，请检查文件后重试。");
+                Service.Log($"[ReplayLibrary] Verification failed: {ex.Message}");
+                item.Set(DownloadState.Failed, "Could not read the local replay. Check the file and retry.");
             }
             finally
             {
@@ -702,10 +702,10 @@ public sealed class ReplayLibrary : IDisposable
         if (file.Length != item.Size || ReplayUploader.ReadMagic(item.Path) != ReplayLogFormatMagic.CompressedBinary ||
             !string.Equals(Convert.ToHexString(await SHA256.HashDataAsync(file, cancel).ConfigureAwait(false)), item.Sha256, StringComparison.OrdinalIgnoreCase))
         {
-            item.Set(DownloadState.Invalid, "本地文件校验失败。修复时会备份原文件并重新下载。");
+            item.Set(DownloadState.Invalid, "The local file failed verification. Repair keeps a backup of it and downloads a fresh copy.");
             return false;
         }
-        item.Set(DownloadState.Done, "回放校验通过。", item.Path);
+        item.Set(DownloadState.Done, "Replay verified.", item.Path);
         return true;
     }
 
@@ -730,7 +730,7 @@ public sealed class ReplayLibrary : IDisposable
             using var response = await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancel).ConfigureAwait(false);
             if (response.StatusCode == HttpStatusCode.Unauthorized)
             {
-                item.Set(DownloadState.Failed, "密钥已失效。");
+                item.Set(DownloadState.Failed, "Your key is no longer valid.");
                 await Revoke(token, cancel).ConfigureAwait(false);
                 return;
             }
@@ -738,14 +738,14 @@ public sealed class ReplayLibrary : IDisposable
             {
                 var body = await response.Content.ReadAsStringAsync(cancel).ConfigureAwait(false);
                 item.Set(repair ? DownloadState.Invalid : DownloadState.Failed, response.StatusCode == HttpStatusCode.NotFound
-                    ? "服务器上已不存在此回放。"
-                    : $"下载失败：{ReplayUploader.ServerError(body) ?? ((int)response.StatusCode).ToString(CultureInfo.InvariantCulture)}。");
+                    ? "This replay is no longer on the server."
+                    : $"Download failed: {ReplayUploader.ServerError(body) ?? ((int)response.StatusCode).ToString(CultureInfo.InvariantCulture)}.");
                 return;
             }
 
             if (response.Content.Headers.ContentLength is long total && total != item.Size)
             {
-                item.Set(repair ? DownloadState.Invalid : DownloadState.Failed, "回放大小已变化，请刷新列表后重试。");
+                item.Set(repair ? DownloadState.Invalid : DownloadState.Failed, "Replay size changed. Refresh the list and retry.");
                 return;
             }
             var invTotal = 1f / item.Size;
@@ -766,7 +766,7 @@ public sealed class ReplayLibrary : IDisposable
                     }
                     if (written + read > item.Size)
                     {
-                        item.Set(repair ? DownloadState.Invalid : DownloadState.Failed, "下载内容超过了预期的回放大小。");
+                        item.Set(repair ? DownloadState.Invalid : DownloadState.Failed, "Download exceeded the expected replay size.");
                         return;
                     }
                     hasher.AppendData(buffer, 0, read);
@@ -778,12 +778,12 @@ public sealed class ReplayLibrary : IDisposable
 
             if (ReplayUploader.ReadMagic(part) != ReplayLogFormatMagic.CompressedBinary)
             {
-                item.Set(repair ? DownloadState.Invalid : DownloadState.Failed, "下载的文件不是 BossMod 回放。");
+                item.Set(repair ? DownloadState.Invalid : DownloadState.Failed, "The downloaded file is not a BossMod replay.");
                 return;
             }
             if (written != item.Size || !string.Equals(Convert.ToHexStringLower(hasher.GetHashAndReset()), item.Sha256, StringComparison.OrdinalIgnoreCase))
             {
-                item.Set(repair ? DownloadState.Invalid : DownloadState.Failed, "下载的文件已损坏，请重试。");
+                item.Set(repair ? DownloadState.Invalid : DownloadState.Failed, "The download was corrupted. Try again.");
                 return;
             }
             cancel.ThrowIfCancellationRequested();
@@ -800,18 +800,18 @@ public sealed class ReplayLibrary : IDisposable
             {
                 File.Move(part, final);
             }
-            item.Set(DownloadState.Done, $"已保存至 {final}", final);
+            item.Set(DownloadState.Done, $"Saved to {final}", final);
         }
         catch (OperationCanceledException)
         {
-            item.Set(repair ? DownloadState.Invalid : DownloadState.Failed, transfer.IsCancellationRequested ? "下载已取消。" : "下载超时，请重试。");
+            item.Set(repair ? DownloadState.Invalid : DownloadState.Failed, transfer.IsCancellationRequested ? "Download cancelled." : "Download timed out. Try again.");
         }
         catch (Exception ex)
         {
-            Service.Log($"[ReplayLibrary] 下载 {item.File} 失败：{ex.Message}");
+            Service.Log($"[ReplayLibrary] Download of {item.File} failed: {ex.Message}");
             item.Set(repair ? DownloadState.Invalid : DownloadState.Failed, ex is HttpRequestException
-                ? "无法连接回放服务器，请重试。"
-                : "无法保存文件，请检查回放文件夹。");
+                ? "Could not reach the replay server. Try again."
+                : "Could not save the file. Check the replay folder.");
         }
         finally
         {
@@ -826,7 +826,7 @@ public sealed class ReplayLibrary : IDisposable
             }
             catch (Exception ex)
             {
-                Service.Log($"[ReplayLibrary] 删除 {part} 失败：{ex.Message}");
+                Service.Log($"[ReplayLibrary] Failed to delete {part}: {ex.Message}");
             }
         }
     }
@@ -906,7 +906,7 @@ internal static unsafe partial class ProtectedText
                 : CryptUnprotectData(&inBlob, null, &entropyBlob, null, null, UiForbidden, &outBlob);
             if (!ok)
             {
-                Service.Log($"[ReplayLibrary] Windows 数据保护失败，错误码 {Marshal.GetLastPInvokeError()}");
+                Service.Log($"[ReplayLibrary] Windows data protection failed with error {Marshal.GetLastPInvokeError()}");
                 return null;
             }
             try

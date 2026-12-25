@@ -590,7 +590,7 @@ sealed class AbilityInfo : CommonEnumInfo
             {
                 if (ImGui.BeginPopupContextItem("casts-ctx"))
                 {
-                    if (ImGui.MenuItem("复制 (WPos, Angle) 数组"))
+                    if (ImGui.MenuItem("Copy (WPos, Angle) array"))
                     {
                         data.Casts.Sort(static (a, b) => a.Item3.Time.Start.CompareTo(b.Item3.Time.Start));
                         var inv = CultureInfo.InvariantCulture;
@@ -679,12 +679,12 @@ sealed class AbilityInfo : CommonEnumInfo
 
     public void DrawContextMenu()
     {
-        if (ImGui.MenuItem("为 Boss 模块生成枚举"))
+        if (ImGui.MenuItem("Generate enum for boss module"))
         {
             ImGui.SetClipboardText(EnumText("AID", EnumMembers(false)));
         }
 
-        if (ImGui.MenuItem("生成首领模块的合并枚举（保留已有成员）"))
+        if (ImGui.MenuItem("Generate merged enum for boss module (keeps existing values)"))
         {
             var seen = new HashSet<ulong>();
             foreach (var aid in _data.Keys)
@@ -697,7 +697,7 @@ sealed class AbilityInfo : CommonEnumInfo
             ImGui.SetClipboardText(EnumText("AID", EnumMembers(false), _aidType, seen));
         }
 
-        if (ImGui.MenuItem("为 Boss 模块生成缺失的枚举值"))
+        if (ImGui.MenuItem("Generate missing enum values for boss module"))
         {
             ImGui.SetClipboardText(MemberLinesText(EnumMembers(true)));
         }

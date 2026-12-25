@@ -1,47 +1,47 @@
-using Dalamud.Interface;
+﻿using Dalamud.Interface;
 
 namespace BossMod.Autorotation;
 
 [ConfigKey("planner")]
-[ConfigDisplay(Name = "冷却规划", Order = 5)]
+[ConfigDisplay(Name = "Cooldown planner", Order = 5)]
 public sealed class PlannerConfig : ConfigNode
 {
-    [SectionStart("界面", icon: FontAwesomeIcon.Desktop)]
-    [PropertyDisplay("显示冷却规划窗口")]
+    [SectionStart("Interface", icon: FontAwesomeIcon.Desktop)]
+    [PropertyDisplay("Show cooldown plan window")]
     public bool ShowUI = false;
 
     public enum DtrStatus
     {
-        [PropertyDisplay("禁用")]
+        [PropertyDisplay("Disabled")]
         None,
-        [PropertyDisplay("仅文字")]
+        [PropertyDisplay("Text only")]
         TextOnly,
-        [PropertyDisplay("带图标")]
+        [PropertyDisplay("With icon")]
         Icon
     }
 
-    [PropertyDisplay("在服务器信息栏显示预设和规划状态")]
+    [PropertyDisplay("Show preset and plan status in server bar")]
     [PropertyRadio]
     public DtrStatus ShowDTR = DtrStatus.None;
 
-    [PropertyDisplay("显示身位提示", tooltip: "使用有身位要求的技能时，提示应移动到目标侧面还是背面。")]
+    [PropertyDisplay("Show positional hints in world", tooltip: "For positional abilities, shows whether to move to your target's flank or rear.")]
     public bool ShowPositionals = false;
 
-    [SectionStart("自动暂停", icon: FontAwesomeIcon.PauseCircle)]
-    [PropertyDisplay("死亡时暂停冷却规划")]
+    [SectionStart("Suspending automatically", icon: FontAwesomeIcon.PauseCircle)]
+    [PropertyDisplay("Suspend the cooldown plan on death")]
     public bool SuspendPlanOnDeath = true;
 
-    [PropertyDisplay("触发诱饵陷阱时暂停冷却规划", tooltip: "仅适用于深层迷宫")]
+    [PropertyDisplay("Suspend the cooldown plan if a Luring Trap is triggered", tooltip: "Only applicable in Deep Dungeons")]
     public bool SuspendPlanOnLuring = false;
 
-    [PropertyDisplay("脱战时恢复已暂停的冷却规划")]
+    [PropertyDisplay("Resume a suspended cooldown plan when exiting combat")]
     public bool ResumePlanOnCombatEnd = true;
 
-    [SectionStart("防止提前开怪", icon: FontAwesomeIcon.ShieldAlt)]
-    [PropertyDisplay("提前开怪阈值", tooltip: "倒计时剩余时间大于此值时，若有人与 Boss 进入战斗，则视为提前开怪并暂停冷却规划。", format: "%.1f s")]
+    [SectionStart("Pull safety", icon: FontAwesomeIcon.ShieldAlt)]
+    [PropertyDisplay("Early pull threshold", tooltip: "If someone enters combat with a boss while the countdown is longer than this value, it's considered a ninja-pull and the cooldown plan is suspended", format: "%.1f s")]
     [PropertySlider(0, 30, Speed = 1)]
     public float EarlyPullThreshold = 1.5f;
 
-    [PropertyDisplay("未经倒计时开怪时暂停冷却规划", tooltip: "仅当您启用了冷却规划时生效。")]
+    [PropertyDisplay("Suspend the cooldown plan if the boss is pulled without a countdown", tooltip: "Only applies if you have a cooldown plan active.")]
     public bool PlannedPullSafety = true;
 }

@@ -11,7 +11,7 @@ public sealed class ColumnPlannerTrackTarget(Timeline timeline, StateMachineTree
     protected override void RefreshElement(Element e) => e.Window.Color = Timeline.Colors.PlannerWindow[0];
 
     protected override List<string> DescribeElement(Element e) => [
-            $"备注: {e.Value.Comment}",
-            $"目标: {UIStrategyValue.PreviewTarget((StrategyValueTrack)e.Value, moduleInfo)}"
+            $"Comment: {e.Value.Comment}",
+            $"Target: {UIStrategyValue.PreviewTarget((StrategyValueTrack)e.Value, moduleInfo)}"
         ];
 }

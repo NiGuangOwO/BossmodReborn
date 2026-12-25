@@ -15,7 +15,7 @@ internal sealed class ReplayRadarWindow : UIWindow
     private bool _shouldRecenter;
 
     public ReplayRadarWindow(string replayPath, Func<BossModule?> module, Func<ZoneModule?> zone, Func<int> povSlot, Action<BossModule> prepare)
-        : base($"回放雷达（{Path.GetFileNameWithoutExtension(replayPath)}）###replay_radar_{replayPath}", false, new(400f, 400f))
+        : base($"Replay radar ({Path.GetFileNameWithoutExtension(replayPath)})###replay_radar_{replayPath}", false, new(400f, 400f))
     {
         _module = module;
         _zone = zone;
@@ -90,7 +90,7 @@ internal sealed class ReplayRadarWindow : UIWindow
         var pov = _povSlot();
         if (module == null || module.Raid[pov] == null)
         {
-            M3Text.Draw(module == null ? "此处没有激活的首领模块。" : "当前视角的玩家不在场景中。", M3TextStyle.Muted);
+            M3Text.Draw(module == null ? "No boss module is active here." : "The point-of-view player is not in the world.", M3TextStyle.Muted);
             return;
         }
 

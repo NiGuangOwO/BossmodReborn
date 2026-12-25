@@ -3,7 +3,7 @@
 sealed class BladeOfFirstLight(BossModule module) : Components.SimpleAOEGroups(module, [(uint)AID.BladeOfFirstLight1, (uint)AID.BladeOfFirstLight2], new AOEShapeRect(30f, 7.5f));
 sealed class Eruption(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Eruption, 6f);
 sealed class UnholyDarkness(BossModule module) : Components.RaidwideCasts(module, [(uint)AID.UnholyDarkness1, (uint)AID.UnholyDarkness2]);
-sealed class ChainsOfCondemnationDamage(BossModule module) : Components.RaidwideCasts(module, [(uint)AID.ChainsOfCondemnation1, (uint)AID.ChainsOfCondemnation2], "全屏伤害 + 保持静止");
+sealed class ChainsOfCondemnationDamage(BossModule module) : Components.RaidwideCasts(module, [(uint)AID.ChainsOfCondemnation1, (uint)AID.ChainsOfCondemnation2], "Raidwide + stay still");
 sealed class SelfDestruct(BossModule module) : Components.RaidwideCast(module, (uint)AID.SelfDestruct);
 sealed class ManifoldLashingsTail(BossModule module) : Components.SimpleAOEs(module, (uint)AID.ManifoldLashingsEnd, new AOEShapeRect(42f, 4.5f));
 sealed class Vodoriga(BossModule module) : Components.Adds(module, (uint)OID.VodorigaMinion);

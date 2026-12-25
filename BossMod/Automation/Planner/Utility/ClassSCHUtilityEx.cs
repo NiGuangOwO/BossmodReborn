@@ -13,27 +13,27 @@ public sealed class ClassSCHUtilityEx(IRotationModuleHost manager, Actor player)
 
     public enum SpreadloStrategy
     {
-        [Option("禁用")]
+        [Option("Don't use")]
         None,
-        [Option("使用鼓舞激励之策＋展开战术", Targets = ActionTargets.Self | ActionTargets.Party, Effect = 30, MinLevel = 56)]
+        [Option("Use Adloquium + Deployment Tactics", Targets = ActionTargets.Self | ActionTargets.Party, Effect = 30, MinLevel = 56)]
         Basic,
-        [Option("秘策 → 扩散鼓舞", Targets = ActionTargets.Self | ActionTargets.Party, Effect = 30, MinLevel = 74)]
+        [Option("Recitation -> Spreadlo", Targets = ActionTargets.Self | ActionTargets.Party, Effect = 30, MinLevel = 74)]
         Recite,
-        [Option("生命回生法 → 秘策 → 扩散鼓舞", Targets = ActionTargets.Self | ActionTargets.Party, Effect = 30, MinLevel = 86)]
+        [Option("Protraction -> Recitation -> Spreadlo", Targets = ActionTargets.Self | ActionTargets.Party, Effect = 30, MinLevel = 86)]
         Protract
     }
 
     public enum ShieldStrategy
     {
-        [Option("禁用")]
+        [Option("Disabled")]
         Disabled,
-        [Option("为符合条件且没有对应护盾的队员补盾，使其持续到规划条目结束", Targets = ActionTargets.Self | ActionTargets.Party, DefaultPriority = ActionQueue.Priority.High + 500)]
+        [Option("Apply shield to matching party members, if missing; ensure shield lasts until plan entry end", Targets = ActionTargets.Self | ActionTargets.Party, DefaultPriority = ActionQueue.Priority.High + 500)]
         Enabled
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("辅助技能：SCH（补充）", "SCH 的补充辅助技能", "冷却规划辅助", "xan", RotationModuleQuality.Ok, BitMask.Build(Class.SCH), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Utility: SCH (extra)", "Extra stuff for SCH", "Utility for planner", "xan", RotationModuleQuality.Ok, BitMask.Build(Class.SCH), 100).WithStrategies<Strategy>();
     }
 
     bool HaveSwift;

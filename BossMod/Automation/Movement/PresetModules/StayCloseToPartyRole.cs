@@ -18,18 +18,18 @@ public sealed class StayCloseToPartyRole(IRotationModuleHost manager, Actor play
 
     public static RotationModuleDefinition Definition()
     {
-        RotationModuleDefinition def = new("靠近指定职责的队员", "用于 AutoDuty 预设。", "AI", "erdelf", RotationModuleQuality.Basic, new(~0ul), 1000);
+        RotationModuleDefinition def = new("Misc AI: Stay within range of party role", "Module for use by AutoDuty preset.", "AI", "erdelf", RotationModuleQuality.Basic, new(~0ul), 1000);
 
-        var roleRef = def.Define(Tracks.Role).As<Role>("Role", "优先靠近的队伍职责");
+        var roleRef = def.Define(Tracks.Role).As<Role>("Role", "Role to stay close to");
 
         foreach (var role in Enum.GetValues<Role>())
         {
             roleRef.AddOption(role);
         }
 
-        var rangeRef = def.Define(Tracks.Range).As<RangeDefinition>("range", "与队员的距离", renderer: typeof(FakeFloatRenderer));
+        var rangeRef = def.Define(Tracks.Range).As<RangeDefinition>("range", "Range to ally", renderer: typeof(FakeFloatRenderer));
 
-        rangeRef.AddOption(RangeDefinition.OnHitbox, "站在目标判定圈边缘（±1 码）");
+        rangeRef.AddOption(RangeDefinition.OnHitbox, "Stay on edge of hitbox (+/- 1 unit)");
         for (var f = 1.1f; f <= 30f; f = MathF.Round(f + 0.1f, 1))
         {
             rangeRef.AddOption((RangeDefinition)(f * 10f - 10f), internalNameOverride: f.ToString(CultureInfo.InvariantCulture));

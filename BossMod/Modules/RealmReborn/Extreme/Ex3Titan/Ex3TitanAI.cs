@@ -12,9 +12,9 @@ sealed class Ex3TitanAIRotation(IRotationModuleHost manager, Actor player) : AIR
     {
         var res = new RotationModuleDefinition("AI Experiment", "Experimental encounter-specific rotation", "Encounter AI", "veyn", RotationModuleQuality.WIP, new(~1ul), 1000, 1, RotationModuleOrder.Movement, typeof(Ex3Titan));
         res.Define(Track.Movement).As<MovementStrategy>("Movement", "Movement")
-            .AddOption(MovementStrategy.None, "禁止自动移动")
+            .AddOption(MovementStrategy.None, "No automatic movement")
             .AddOption(MovementStrategy.Pathfind, "Use standard pathfinding to move")
-            .AddOption(MovementStrategy.Explicit, "移动至指定位置", supportedTargets: ActionTargets.Area);
+            .AddOption(MovementStrategy.Explicit, "Move to specific point", supportedTargets: ActionTargets.Area);
         return res;
     }
 

@@ -162,7 +162,7 @@ internal static class ConfigValues
                         value = false;
                         return true;
                     default:
-                        error = $"“{text}”不是 true、false、on 或 off。";
+                        error = $"'{text}' is not true, false, on or off.";
                         return false;
                 }
             }
@@ -180,7 +180,7 @@ internal static class ConfigValues
                     value = parsed;
                     return true;
                 }
-                error = $"“{text}”不是有效值，可选：{string.Join(", ", Enum.GetNames(type))}。";
+                error = $"'{text}' is not one of: {string.Join(", ", Enum.GetNames(type))}.";
                 return false;
             }
 
@@ -200,7 +200,7 @@ internal static class ConfigValues
         }
         catch (Exception e)
         {
-            error = $"无法将“{text}”解析为 {type.Name}：{e.Message}";
+            error = $"'{text}' can't be read as {type.Name}: {e.Message}";
             return false;
         }
     }

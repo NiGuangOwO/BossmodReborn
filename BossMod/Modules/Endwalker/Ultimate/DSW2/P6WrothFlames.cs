@@ -159,16 +159,16 @@ sealed class P6SpreadingEntangledFlames(BossModule module) : Components.UniformS
 
         if (_assignments.MissingRoles)
         {
-            hints.Add("请先设置小队分工，以分配邪念之炎站位！");
+            hints.Add("Set party roles for Wroth assignments!");
         }
         else if (_assignments.Recovery)
         {
-            hints.Add("邪念之炎补位：确认仍存活的分摊搭档！");
+            hints.Add("Wroth recovery: check surviving stack partners!");
         }
 
         if (_assignments.IncompleteSigns)
         {
-            hints.Add("分摊标记不完整，按职能优先级分配！");
+            hints.Add("Incomplete pair markers: using role priority!");
         }
     }
 

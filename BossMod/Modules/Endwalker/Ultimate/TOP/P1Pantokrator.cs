@@ -241,7 +241,7 @@ sealed class P1DiffuseWaveCannonKyrios : Components.GenericBaitAway
             return;
         }
 
-        hints.Add("与另一名坦克重合并开启无敌！", !IsBaitTarget(actor));
+        hints.Add("Stack with the other tank and use invulnerability!", !IsBaitTarget(actor));
         foreach (ref var bait in CollectionsMarshal.AsSpan(CurrentBaits))
         {
             if (bait.Target == actor && PlayersClippedBy(ref bait).Exists(p => p.Role != Role.Tank))

@@ -149,7 +149,7 @@ public sealed class CooldownPlannerColumns : Timeline.ColumnGroup
                 using var tooltip = ImRaii.Tooltip();
                 if (tooltip.Alive)
                 {
-                    ImGui.TextUnformatted("按住 Shift 删除");
+                    ImGui.TextUnformatted("Hold shift to remove");
                     UIRotationModule.DescribeModule(m.Type, m.Definition);
                 }
             }

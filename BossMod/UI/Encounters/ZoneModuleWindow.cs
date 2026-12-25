@@ -9,7 +9,7 @@ public sealed class ZoneModuleWindow : UIWindow
     private readonly ZoneModuleManager _zmm;
     private bool _wasOpen;
 
-    public ZoneModuleWindow(ZoneModuleManager zmm) : base("区域模块###Zone module", false, new(400f, 400f))
+    public ZoneModuleWindow(ZoneModuleManager zmm) : base("Zone module###Zone module", false, new(400f, 400f))
     {
         _zmm = zmm;
         RespectCloseHotkey = false;

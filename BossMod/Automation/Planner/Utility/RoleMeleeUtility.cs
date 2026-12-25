@@ -8,26 +8,26 @@ public abstract class RoleMeleeUtility(IRotationModuleHost manager, Actor player
 
     protected static void DefineShared(RotationModuleDefinition def, ActionID lb3)
     {
-        DefineSimpleConfig(def, SharedTrack.Sprint, "Sprint", "冲刺", 100, ClassShared.AID.Sprint, 10);
+        DefineSimpleConfig(def, SharedTrack.Sprint, "Sprint", "", 100, ClassShared.AID.Sprint, 10);
 
         DefineLimitBreak(def, SharedTrack.LB, ActionTargets.Hostile)
             .AddAssociatedActions(ClassShared.AID.Braver, ClassShared.AID.Bladedance)
             .AddAssociatedAction(lb3);
 
         // note: true north is a special case, even though it's a role action, it has custom handling by rotational modules
-        DefineSimpleConfig(def, SharedTrack.SecondWind, "SecondWind", "内丹", 20, ClassShared.AID.SecondWind);
-        DefineSimpleConfig(def, SharedTrack.LegSweep, "LegSweep", "扫腿", -150, ClassShared.AID.LegSweep, 3);
-        DefineSimpleConfig(def, SharedTrack.Bloodbath, "Bloodbath", "浴血", -50, ClassShared.AID.Bloodbath, 20);
+        DefineSimpleConfig(def, SharedTrack.SecondWind, "SecondWind", "S.Wind", 20, ClassShared.AID.SecondWind);
+        DefineSimpleConfig(def, SharedTrack.LegSweep, "LegSweep", "Stun", -150, ClassShared.AID.LegSweep, 3);
+        DefineSimpleConfig(def, SharedTrack.Bloodbath, "Bloodbath", "", -50, ClassShared.AID.Bloodbath, 20);
 
         // TODO: combine standard/ex options
         // TODO: add 'if-not-active' strategy with configurable min-time-left
-        def.Define(SharedTrack.Feint).As<FeintOption>("Feint", "牵制", 250)
-            .AddOption(FeintOption.None, "禁用自动使用")
-            .AddOption(FeintOption.Use, "使用牵制（10 秒）", 90, 10, ActionTargets.Hostile, 22, 97)
-            .AddOption(FeintOption.UseEx, "使用牵制（15 秒）", 90, 15, ActionTargets.Hostile, 98)
+        def.Define(SharedTrack.Feint).As<FeintOption>("Feint", "", 250)
+            .AddOption(FeintOption.None, "Do not use automatically")
+            .AddOption(FeintOption.Use, "Use Feint (10s)", 90, 10, ActionTargets.Hostile, 22, 97)
+            .AddOption(FeintOption.UseEx, "Use Feint (15s)", 90, 15, ActionTargets.Hostile, 98)
             .AddAssociatedActions(ClassShared.AID.Feint);
 
-        DefineSimpleConfig(def, SharedTrack.ArmsLength, "ArmsLength", "亲疏自行", 300, ClassShared.AID.ArmsLength, 6); // note: secondary effect 15s
+        DefineSimpleConfig(def, SharedTrack.ArmsLength, "ArmsLength", "ArmsL", 300, ClassShared.AID.ArmsLength, 6); // note: secondary effect 15s
     }
 
     protected void ExecuteShared(StrategyValues strategy, ActionID lb3, Actor? primaryTarget)

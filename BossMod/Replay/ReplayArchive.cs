@@ -24,7 +24,7 @@ internal sealed record ReplayIndex(long Bytes, long Modified, ReplaySummary? Sum
         }
         catch (Exception ex)
         {
-            Service.Log($"读取回放索引失败：{ex.Message}");
+            Service.Log($"Failed to read replay index: {ex.Message}");
         }
         return null;
     }
@@ -42,7 +42,7 @@ internal sealed record ReplayIndex(long Bytes, long Modified, ReplaySummary? Sum
         }
         catch (Exception ex)
         {
-            Service.Log($"保存回放索引失败：{ex.Message}");
+            Service.Log($"Failed to save replay index: {ex.Message}");
         }
         return entry;
     }
@@ -83,7 +83,7 @@ internal sealed class ReplayArchive : IDisposable
         if (!_queue.Writer.TryWrite(new(path, summary, config.MaxReplays, config.MaxClears, config.MaxErrors)))
         {
             Pending.TryRemove(path, out _);
-            Service.Log("回放队列已满，已保留原始录像。");
+            Service.Log("Replay queue full, kept the original recording.");
         }
     }
 
@@ -120,7 +120,7 @@ internal sealed class ReplayArchive : IDisposable
                 }
                 catch (Exception ex)
                 {
-                    Service.Log($"无法从 {path} 提取通关片段：{ex.Message}");
+                    Service.Log($"Could not extract a clear from {path}: {ex.Message}");
                 }
                 Trim(new(root), item.Root);
                 Trim(new(Path.Combine(root, "Errors")), item.Errors);
@@ -128,7 +128,7 @@ internal sealed class ReplayArchive : IDisposable
             }
             catch (Exception ex)
             {
-                Service.Log($"回放处理已停止。原始录像保留在 {path}：{ex.Message}");
+                Service.Log($"Replay processing stopped. Original retained at {path}: {ex.Message}");
             }
             finally
             {
@@ -190,7 +190,7 @@ internal sealed class ReplayArchive : IDisposable
                         if (time >= from && recorder == null && ws.CurrentCFCID == original.Duty)
                         {
                             if (time >= original.PullStart)
-                                throw new InvalidDataException("缺少开战前的状态。");
+                                throw new InvalidDataException("Missing pre-pull state.");
                             ws.Execute(op);
                             start = end = time;
                             recorder = new(ws, ReplayLogFormat.BinaryCompressed, true, staging, original.Session.ToString("N"), false);
@@ -203,12 +203,12 @@ internal sealed class ReplayArchive : IDisposable
                         end = time;
                     }
                     if (recorder != null && op is WorldState.OpDirectorUpdate { UpdateID: 0x40000005 })
-                        throw new InvalidDataException("上一次团灭与通关片段重叠。");
+                        throw new InvalidDataException("Previous wipe overlaps clear.");
                     ws.Execute(op);
                     return true;
                 }, cancel);
                 if (recorder == null || end < original.Clear - TimeSpan.TicksPerSecond)
-                    throw new InvalidDataException("录像在通关前结束。");
+                    throw new InvalidDataException("Recording ended before clear.");
                 var faults = Array.FindAll(original.Faults, f => f.At >= start && f.At <= end);
                 var crashes = Array.FindAll(faults, f => f.Crash).Length;
                 clip = original with { Clip = true, Start = start, End = Math.Max(original.Clear, end), Pulls = 1, Wipes = 0,
@@ -225,7 +225,7 @@ internal sealed class ReplayArchive : IDisposable
             cancel.ThrowIfCancellationRequested();
             if (error != null || check.Summary?.Session != original.Session || check.Ops.Count == 0 ||
                 ReplayParserLog.ReadInfo(temp!, 20000)?.CFCID != original.Duty || check.Actions.Count == 0)
-                throw new InvalidDataException(error ?? "通关片段校验失败。");
+                throw new InvalidDataException(error ?? "Clear verification failed.");
             var target = Path.Combine(dir.FullName, "Clear_" + Path.GetFileName(path));
             if (File.Exists(target))
                 target = Path.Combine(dir.FullName, $"Clear_{original.Session:N}_{Path.GetFileName(path)}");

@@ -1,172 +1,172 @@
-using Dalamud.Interface;
+﻿using Dalamud.Interface;
 
 namespace BossMod;
 
 [ConfigKey("colors")]
 [AllowTransparency]
-[ConfigDisplay(Name = "配色方案", Order = -1)]
+[ConfigDisplay(Name = "Color scheme", Order = -1)]
 public sealed class ColorConfig : ConfigNode
 {
-    [SectionStart("场地", icon: FontAwesomeIcon.Bullseye)]
-    [PropertyDisplay("场地: 背景")]
+    [SectionStart("Arena", icon: FontAwesomeIcon.Bullseye)]
+    [PropertyDisplay("Arena: background")]
     public Color ArenaBackground = new(0xc00f0f0f);
 
-    [PropertyDisplay("场地: 边框")]
+    [PropertyDisplay("Arena: border")]
     public Color ArenaBorder = new(0xffffffff);
 
-    [PropertyDisplay("场地: 典型危险区域 (AOE)")]
+    [PropertyDisplay("Arena: typical danger zone (AOE)")]
     public Color ArenaAOE = new(0x80008080);
 
-    [PropertyDisplay("场地: 典型安全区域")]
+    [PropertyDisplay("Arena: typical safe zone")]
     public Color ArenaSafeFromAOE = new(0x80008000);
 
     // TODO: imminent aoes and dangerous players should use separate color
-    [PropertyDisplay("场地: 典型危险前景元素（连线等）")]
+    [PropertyDisplay("Arena: typical danger foreground element (tether, etc)")]
     public Color ArenaDanger = new(0xff00ffff);
 
-    [PropertyDisplay("场地: 典型安全前景元素（连线等）")]
+    [PropertyDisplay("Arena: typical safe foreground element (tether, etc)")]
     public Color ArenaSafe = new(0xff00ff00);
 
-    [PropertyDisplay("场地: 敌人")]
+    [PropertyDisplay("Arena: enemy")]
     public Color ArenaEnemy = new(0xff0000ff);
 
-    [PropertyDisplay("场地: 非敌人的重要物件（不可选中的连线源、可交互物体等）")]
+    [PropertyDisplay("Arena: non-enemy important object (untargetable origin of a tether, interactible object, etc)")]
     public Color ArenaObject = new(0xff0080ff);
 
-    [PropertyDisplay("场地: 陷阱")]
+    [PropertyDisplay("Arena: trap")]
     public Color ArenaTrap = new(0x80000080);
 
-    [PropertyDisplay("场地: 光照")]
+    [PropertyDisplay("Arena: light")]
     public Color ArenaLight = new(0xffffffff);
 
-    [PropertyDisplay("场地: 需要特殊关注的脆弱目标")]
+    [PropertyDisplay("Arena: vulnerable, needs special attention")]
     public Color ArenaVulnerable = new(0xffff00ff);
 
-    [PropertyDisplay("场地: 即将变为脆弱的目标")]
+    [PropertyDisplay("Arena: future vulnerable")]
     public Color ArenaFutureVulnerable = new(0x80ff00ff);
 
-    [PropertyDisplay("场地: 近战范围指示器")]
+    [PropertyDisplay("Arena: melee range indicator")]
     public Color ArenaMeleeRangeIndicator = new(0xffff0000);
 
-    [PropertyDisplay("场地: 其他")]
+    [PropertyDisplay("Arena: other")]
     public Color[] ArenaOther = [new(0xffff0080), new(0xff8080ff), new(0xff80ff80), new(0xffff8040), new(0xff40c0c0), new(0x40008080), new(0xffffff00), new(0xffff8000), new(0xffffa080)];
 
-    [PropertyDisplay("轮廓和阴影")]
+    [PropertyDisplay("Outlines and shadows")]
     public Color Shadows = new(0xFF000000);
 
-    [PropertyDisplay("场地: 玩家角色")]
+    [PropertyDisplay("Arena: player character")]
     public Color ArenaPC = new(0xff00ff00);
 
-    [PropertyDisplay("场地: 重要玩家（机制相关）")]
+    [PropertyDisplay("Arena: interesting player, important for a mechanic")]
     public Color ArenaPlayerInteresting = new(0xffc0c0c0);
 
-    [PropertyDisplay("场地: 普通/无关玩家（可根据设置被职能颜色覆盖）")]
+    [PropertyDisplay("Arena: generic/irrelevant player (can be overridden by role-specific colors, depending on settings)")]
     public Color ArenaPlayerGeneric = new(0xff808080);
 
-    [PropertyDisplay("场地: 非当前队伍/团队的玩家（通常不绘制）")]
+    [PropertyDisplay("Arena: player not in current party/alliance (usually not drawn on map)")]
     public Color ArenaPlayerReallyGeneric = new(0x80808080);
 
-    [PropertyDisplay("场地: 普通/无关 坦克")]
+    [PropertyDisplay("Arena: generic/irrelevant tank")]
     public Color ArenaPlayerGenericTank = Color.FromComponents(30, 50, 110);
 
-    [PropertyDisplay("场地: 普通/无关 治疗")]
+    [PropertyDisplay("Arena: generic/irrelevant healer")]
     public Color ArenaPlayerGenericHealer = Color.FromComponents(30, 110, 50);
 
-    [PropertyDisplay("场地: 普通/无关 近战")]
+    [PropertyDisplay("Arena: generic/irrelevant melee")]
     public Color ArenaPlayerGenericMelee = Color.FromComponents(110, 30, 30);
 
-    [PropertyDisplay("场地: 普通/无关 法系")]
+    [PropertyDisplay("Arena: generic/irrelevant caster")]
     public Color ArenaPlayerGenericCaster = Color.FromComponents(70, 30, 110);
 
-    [PropertyDisplay("场地: 普通/无关 远敏")]
+    [PropertyDisplay("Arena: generic/irrelevant phys. ranged")]
     public Color ArenaPlayerGenericPhysRanged = Color.FromComponents(110, 90, 30);
 
-    [PropertyDisplay("场地: 普通/无关 焦点目标")]
+    [PropertyDisplay("Arena: generic/irrelevant focus target")]
     public Color ArenaPlayerGenericFocus = Color.FromComponents(0, 255, 255);
 
-    [PropertyDisplay("场景标记A")]
+    [PropertyDisplay("Waymark: A")]
     public Color WaymarkA = new(0xff964ee5);
 
-    [PropertyDisplay("场景标记B")]
+    [PropertyDisplay("Waymark: B")]
     public Color WaymarkB = new(0xff11a2c6);
 
-    [PropertyDisplay("场景标记C")]
+    [PropertyDisplay("Waymark: C")]
     public Color WaymarkC = new(0xffe29f30);
 
-    [PropertyDisplay("场景标记D")]
+    [PropertyDisplay("Waymark: D")]
     public Color WaymarkD = new(0xffbc567a);
 
-    [PropertyDisplay("场景标记1")]
+    [PropertyDisplay("Waymark: 1")]
     public Color Waymark1 = new(0xff964ee5);
 
-    [PropertyDisplay("场景标记2")]
+    [PropertyDisplay("Waymark: 2")]
     public Color Waymark2 = new(0xff11a2c6);
 
-    [PropertyDisplay("场景标记3")]
+    [PropertyDisplay("Waymark: 3")]
     public Color Waymark3 = new(0xffe29f30);
 
-    [PropertyDisplay("场景标记4")]
+    [PropertyDisplay("Waymark: 4")]
     public Color Waymark4 = new(0xffbc567a);
 
-    [PropertyDisplay("方位: 北")]
+    [PropertyDisplay("Cardinal: North")]
     public Color CardinalN = new(0xff0000ff);
 
-    [PropertyDisplay("方位: 东")]
+    [PropertyDisplay("Cardinal: East")]
     public Color CardinalE = new(0xffffffff);
 
-    [PropertyDisplay("方位: 南")]
+    [PropertyDisplay("Cardinal: South")]
     public Color CardinalS = new(0xffffffff);
 
-    [PropertyDisplay("方位: 西")]
+    [PropertyDisplay("Cardinal: West")]
     public Color CardinalW = new(0xffffffff);
 
-    [PropertyDisplay("身位颜色")]
+    [PropertyDisplay("Positional colors")]
     public Color[] PositionalColors = [new(0xff00ff00), new(0xff0000ff), new(0xffffffff), new(0xff00ffff)];
 
-    [SectionStart("冷却规划", icon: FontAwesomeIcon.CalendarAlt)]
-    [PropertyDisplay("规划器: 背景")]
+    [SectionStart("Cooldown planner", icon: FontAwesomeIcon.CalendarAlt)]
+    [PropertyDisplay("Planner: background")]
     public Color PlannerBackground = new(0x80362b00);
 
-    [PropertyDisplay("规划器: 背景高亮")]
+    [PropertyDisplay("Planner: background highlight")]
     public Color PlannerBackgroundHighlight = new(0x80423607);
 
-    [PropertyDisplay("规划器: 冷却")]
+    [PropertyDisplay("Planner: cooldown")]
     public Color PlannerCooldown = new(0x80756e58);
 
-    [PropertyDisplay("规划器: 选项备选颜色")]
+    [PropertyDisplay("Planner: fallback color for options")]
     public Color PlannerFallback = new(0x80969483);
 
-    [PropertyDisplay("规划器: 效果")]
+    [PropertyDisplay("Planner: effect")]
     public Color PlannerEffect = new(0x8000ff00);
 
-    [PropertyDisplay("规划器: 窗口")]
+    [PropertyDisplay("Planner: window")]
     public Color[] PlannerWindow = [new(0x800089b5), new(0x80164bcb), new(0x802f32dc), new(0x808236d3), new(0x80c4716c), new(0x80d28b26), new(0x8098a12a), new(0x80009985)];
 
-    [PropertyDisplay("按钮按压颜色")]
+    [PropertyDisplay("Button push colors")]
     public Color[] ButtonPushColor = [new(0xff000080), new(0xff008080), new(0xff000050), new(0xff000060), new(0xff005050), new(0xff006060)];
 
-    [PropertyDisplay("文字颜色")]
+    [PropertyDisplay("Text colors")]
     public Color[] TextColors = [new(0xffffffff), new(0xff00ffff), new(0xff0000ff),
      new(0xff00ff00), new(0xff0080ff), new(0xffff00ff), new(0x80808080), new(0x80800080),
      new(0x80ffffff), new(0x8000ff00), new(0xffffff00), new(0x800000ff), new(0xff404040),
      new(0xffff0000), new(0xff000000), new(0x80008080), new(0x8080ff80), new(0xffc0c0c0)];
 
-    [PropertyDisplay("碰撞调试颜色")]
+    [PropertyDisplay("Collision debug colors")]
     public Color[] CollisionColors = [new(0xff00ff00), new(0xff00ffff), new(0xff0000ff)];
 
-    [PropertyDisplay("寻路调试颜色")]
+    [PropertyDisplay("Pathfinding debug colors")]
     public Color[] PathfindingColors = [new(0xff007fff), new(0xff808080), new(0xff0000ff), new(0xffff0080)];
 
-    [PropertyDisplay("寻路调试颜色 5")]
+    [PropertyDisplay("Pathfinding debug colors 5")]
     public Color PathfindingColors5 = new(0xffff0000);
 
-    [PropertyDisplay("寻路调试颜色 6")]
+    [PropertyDisplay("Pathfinding debug colors 6")]
     public Color PathfindingColors6 = new(0xffffffff);
 
-    [PropertyDisplay("寻路调试颜色 7")]
+    [PropertyDisplay("Pathfinding debug colors 7")]
     public Color PathfindingColors7 = new(0x80164bcb);
 
-    [PropertyDisplay("寻路调试颜色 8")]
+    [PropertyDisplay("Pathfinding debug colors 8")]
     public Color PathfindingColors8 = new(0x808236d3);
 
     public static ColorConfig DefaultConfig => new();

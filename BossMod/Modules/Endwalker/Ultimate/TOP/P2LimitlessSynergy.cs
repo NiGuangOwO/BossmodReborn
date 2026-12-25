@@ -43,7 +43,7 @@ sealed class P2NaurBladedanceTanks(BossModule module) : BossComponent(module)
         if (Assigned(slot) is { } a)
         {
             var mt = Service.Config.Get<PartyRolesConfig>()[Raid.Members[slot].ContentId] == PartyRolesConfig.Assignment.MT;
-            hints.Add($"NAUR：从正北起{(mt ? "逆时针" : "顺时针")}接第一只小怪的线，沿场边顺时针拉线", false);
+            hints.Add($"NAUR: take the tether from the add first {(mt ? "CCW" : "CW")} from north, drag it clockwise along the wall", false);
         }
     }
 

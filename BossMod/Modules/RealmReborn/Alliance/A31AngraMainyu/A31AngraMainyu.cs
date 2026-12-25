@@ -4,7 +4,7 @@ class DoubleVision(BossModule module) : Components.RaidwideCast(module, (uint)AI
 class MortalGaze1(BossModule module) : Components.CastGaze(module, (uint)AID.MortalGaze1);
 sealed class MortalGaze2(BossModule module) : Components.CastGaze(module, (uint)AID.MortalGaze2);
 sealed class Stare(BossModule module) : Components.Cleave(module, (uint)AID.Stare, new AOEShapeRect(63.2f, 4f), activeWhileCasting: false);
-sealed class EyesOnMe(BossModule module) : Components.RaidwideCast(module, (uint)AID.EyesOnMe, "全屏伤害（优先击杀绝恶之魔）");
+sealed class EyesOnMe(BossModule module) : Components.RaidwideCast(module, (uint)AID.EyesOnMe, "Raidwide (kill Daewa)");
 sealed class Paralyze(BossModule module) : Components.CastInterruptHint(module, (uint)AID.Paralyze, showNameInHint: true);
 sealed class Adds(BossModule module) : Components.AddsMulti(module, [(uint)OID.FinalHourglass, (uint)OID.GrimReaper, (uint)OID.AngraMainyusDaewa], 1);
 
@@ -115,7 +115,7 @@ abstract class PlayerCountCircle(BossModule module, uint iconID, uint resolve, i
         }
         else
         {
-            hints.Add(requireMultipleOf == 2 ? $"{count} 是偶数，快离开！" : $"{count} 是 3 的倍数，快离开！");
+            hints.Add(requireMultipleOf == 2 ? $"{count} is even - GTFO!" : $"{count} is a multiple of 3 - GTFO!");
         }
     }
 

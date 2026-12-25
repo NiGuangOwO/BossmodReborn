@@ -1,4 +1,4 @@
-using Dalamud.Bindings.ImGui;
+﻿using Dalamud.Bindings.ImGui;
 using System.Reflection;
 
 namespace BossMod.Stormblood.Foray;
@@ -14,18 +14,18 @@ public sealed class NMAttribute(uint nameID, uint prepNameID, uint fateID = 0) :
 }
 
 [ConfigKey("foray.eureka")]
-[ConfigDisplay(Name = "优雷卡", Parent = typeof(StormbloodConfig))]
+[ConfigDisplay(Name = "Eureka", Parent = typeof(StormbloodConfig))]
 public class EurekaConfig : ConfigNode
 {
-    [PropertyDisplay("寻找新怪物拉取的最大范围")]
+    [PropertyDisplay("Max range to look for new mobs to pull")]
     [PropertySlider(20, 100, Speed = 0.1f)]
     public float MaxPullDistance = 30f;
 
-    [PropertyDisplay("一次最多拉取的怪物数量（0 = 不限）")]
+    [PropertyDisplay("Max number of mobs to pull at once (0 for no limit)")]
     [PropertySlider(0, 30, Speed = 0.1f)]
     public int MaxPullCount = 10;
 
-    [PropertyDisplay("显示自动刷怪窗口")]
+    [PropertyDisplay("Show auto farm window")]
     public bool ShowAutoFarmWindow = false;
 
     public bool AssistMode;

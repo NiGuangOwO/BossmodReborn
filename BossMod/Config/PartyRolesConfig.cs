@@ -1,17 +1,17 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 
 namespace BossMod;
 
 [ConfigKey("partyroles")]
-[ConfigDisplay(Name = "队伍角色分配", Order = 2)]
+[ConfigDisplay(Name = "Party roles assignment", Order = 2)]
 public class PartyRolesConfig : ConfigNode
 {
     public enum Assignment { MT, OT, H1, H2, M1, M2, R1, R2, Unassigned }
 
-    [PropertyDisplay("进入副本时自动分配职能")]
+    [PropertyDisplay("Automatically assign roles when entering a duty")]
     public bool AutoAssignOnDutyEnter = true;
 
-    [PropertyDisplay("首选自动分配职能", tooltip: "仅在自动分配职能时生效（点击自动分配按钮或进入副本时）。如果你的职业符合该职能，自动分配会优先将其分配给你；否则按常规方式分配。")]
+    [PropertyDisplay("Preferred auto-assigned role", tooltip: "Used only when roles are auto-assigned, either with the auto-assign button or when entering a duty. If your job fits this role, auto-assign prefers to give it to you; otherwise roles are assigned as usual.")]
     public Assignment PreferredAutoAssignedRole = Assignment.Unassigned;
 
     public Dictionary<ulong, Assignment> Assignments = [];

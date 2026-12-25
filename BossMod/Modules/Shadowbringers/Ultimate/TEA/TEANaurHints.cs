@@ -20,7 +20,7 @@ abstract class TEANaurSpots(BossModule module) : BossComponent(module)
     {
         if (Config.UseNAUR && Spots[slot] is { } s)
         {
-            hints.Add($"NAUR：{s.hint}", false);
+            hints.Add($"NAUR: {s.hint}", false);
         }
     }
 
@@ -50,74 +50,74 @@ sealed class P1NaurProteans(BossModule module) : TEANaurSpots(module)
 
     private static readonly (PartyRolesConfig.Assignment role, float n, float e, string hint)[] _set1Bait =
     [
-        (PartyRolesConfig.Assignment.MT, -2.5f, 2.5f, "引导首领的万变水波：南"),
-        (PartyRolesConfig.Assignment.OT, -2.5f, -2.5f, "引导首领的万变水波：南"),
-        (PartyRolesConfig.Assignment.H1, 7.5f, 6.5f, "引导首领的万变水波：北"),
-        (PartyRolesConfig.Assignment.H2, 7.5f, -6.5f, "引导首领的万变水波：北"),
-        (PartyRolesConfig.Assignment.M1, 0f, -3.5f, "引导首领的万变水波：北"),
-        (PartyRolesConfig.Assignment.M2, 0f, 3.5f, "引导首领的万变水波：北"),
-        (PartyRolesConfig.Assignment.R1, 7.5f, -6.5f, "引导首领的万变水波：北"),
-        (PartyRolesConfig.Assignment.R2, 7.5f, 6.5f, "引导首领的万变水波：北"),
+        (PartyRolesConfig.Assignment.MT, -2.5f, 2.5f, "bait boss protean south"),
+        (PartyRolesConfig.Assignment.OT, -2.5f, -2.5f, "bait boss protean south"),
+        (PartyRolesConfig.Assignment.H1, 7.5f, 6.5f, "bait boss protean north"),
+        (PartyRolesConfig.Assignment.H2, 7.5f, -6.5f, "bait boss protean north"),
+        (PartyRolesConfig.Assignment.M1, 0f, -3.5f, "bait boss protean north"),
+        (PartyRolesConfig.Assignment.M2, 0f, 3.5f, "bait boss protean north"),
+        (PartyRolesConfig.Assignment.R1, 7.5f, -6.5f, "bait boss protean north"),
+        (PartyRolesConfig.Assignment.R2, 7.5f, 6.5f, "bait boss protean north"),
     ];
 
     private static readonly (PartyRolesConfig.Assignment role, float n, float e, string hint)[] _set1Melee =
     [
-        (PartyRolesConfig.Assignment.MT, -2.5f, 2.5f, "引导首领的万变水波：东南"),
-        (PartyRolesConfig.Assignment.OT, -2.5f, -2.5f, "引导首领的万变水波：西南"),
-        (PartyRolesConfig.Assignment.H1, 7.5f, 6.5f, "外侧：东北，引导水圈"),
-        (PartyRolesConfig.Assignment.H2, 7.5f, -6.5f, "外侧：西北，引导水圈"),
-        (PartyRolesConfig.Assignment.M1, 0f, -3.5f, "引导首领的万变水波：西"),
-        (PartyRolesConfig.Assignment.M2, 0f, 3.5f, "引导首领的万变水波：东"),
-        (PartyRolesConfig.Assignment.R1, 7.5f, -6.5f, "外侧：西北，引导水圈"),
-        (PartyRolesConfig.Assignment.R2, 7.5f, 6.5f, "外侧：东北，引导水圈"),
+        (PartyRolesConfig.Assignment.MT, -2.5f, 2.5f, "bait boss protean southeast"),
+        (PartyRolesConfig.Assignment.OT, -2.5f, -2.5f, "bait boss protean southwest"),
+        (PartyRolesConfig.Assignment.H1, 7.5f, 6.5f, "out northeast, bait puddle"),
+        (PartyRolesConfig.Assignment.H2, 7.5f, -6.5f, "out northwest, bait puddle"),
+        (PartyRolesConfig.Assignment.M1, 0f, -3.5f, "bait boss protean west"),
+        (PartyRolesConfig.Assignment.M2, 0f, 3.5f, "bait boss protean east"),
+        (PartyRolesConfig.Assignment.R1, 7.5f, -6.5f, "out northwest, bait puddle"),
+        (PartyRolesConfig.Assignment.R2, 7.5f, 6.5f, "out northeast, bait puddle"),
     ];
 
     private static readonly (PartyRolesConfig.Assignment role, float n, float e, string hint)[] _set1Ranged =
     [
-        (PartyRolesConfig.Assignment.MT, -4.5f, 4.5f, "近战极限距离：东南"),
-        (PartyRolesConfig.Assignment.OT, -3.5f, -4f, "近战极限距离：西南"),
-        (PartyRolesConfig.Assignment.H1, 1.8f, 1.5f, "引导首领的万变水波：东北"),
-        (PartyRolesConfig.Assignment.H2, 2.5f, -2f, "引导首领的万变水波：西北"),
-        (PartyRolesConfig.Assignment.M1, -3.5f, -3.5f, "近战极限距离：西南"),
-        (PartyRolesConfig.Assignment.M2, -3.5f, 4.5f, "近战极限距离：东南"),
-        (PartyRolesConfig.Assignment.R1, 0.5f, -2.8f, "引导首领的万变水波：西"),
-        (PartyRolesConfig.Assignment.R2, 0f, 3f, "引导首领的万变水波：东"),
+        (PartyRolesConfig.Assignment.MT, -4.5f, 4.5f, "max melee southeast"),
+        (PartyRolesConfig.Assignment.OT, -3.5f, -4f, "max melee southwest"),
+        (PartyRolesConfig.Assignment.H1, 1.8f, 1.5f, "bait boss protean northeast"),
+        (PartyRolesConfig.Assignment.H2, 2.5f, -2f, "bait boss protean northwest"),
+        (PartyRolesConfig.Assignment.M1, -3.5f, -3.5f, "max melee southwest"),
+        (PartyRolesConfig.Assignment.M2, -3.5f, 4.5f, "max melee southeast"),
+        (PartyRolesConfig.Assignment.R1, 0.5f, -2.8f, "bait boss protean west"),
+        (PartyRolesConfig.Assignment.R2, 0f, 3f, "bait boss protean east"),
     ];
 
     private static readonly (PartyRolesConfig.Assignment role, float n, float e, string hint)[] _set2Bait =
     [
-        (PartyRolesConfig.Assignment.MT, 2f, 2f, "引导首领的万变水波：北"),
-        (PartyRolesConfig.Assignment.OT, 0f, -3f, "引导首领的万变水波：北"),
-        (PartyRolesConfig.Assignment.H1, -10.5f, -7.5f, "引导首领的万变水波：南"),
-        (PartyRolesConfig.Assignment.H2, 8f, -7f, "引导首领的万变水波：北"),
-        (PartyRolesConfig.Assignment.M1, -3f, 0f, "引导首领的万变水波：南"),
-        (PartyRolesConfig.Assignment.M2, 0f, 3f, "引导首领的万变水波：南"),
-        (PartyRolesConfig.Assignment.R1, 5.5f, -8f, "引导首领的万变水波：北"),
-        (PartyRolesConfig.Assignment.R2, -9.5f, 9.5f, "引导首领的万变水波：南"),
+        (PartyRolesConfig.Assignment.MT, 2f, 2f, "bait boss protean north"),
+        (PartyRolesConfig.Assignment.OT, 0f, -3f, "bait boss protean north"),
+        (PartyRolesConfig.Assignment.H1, -10.5f, -7.5f, "bait boss protean south"),
+        (PartyRolesConfig.Assignment.H2, 8f, -7f, "bait boss protean north"),
+        (PartyRolesConfig.Assignment.M1, -3f, 0f, "bait boss protean south"),
+        (PartyRolesConfig.Assignment.M2, 0f, 3f, "bait boss protean south"),
+        (PartyRolesConfig.Assignment.R1, 5.5f, -8f, "bait boss protean north"),
+        (PartyRolesConfig.Assignment.R2, -9.5f, 9.5f, "bait boss protean south"),
     ];
 
     private static readonly (PartyRolesConfig.Assignment role, float n, float e, string hint)[] _set2Melee =
     [
-        (PartyRolesConfig.Assignment.MT, 2f, 2f, "引导首领的万变水波：东北"),
-        (PartyRolesConfig.Assignment.OT, 0f, -3f, "引导首领的万变水波：西"),
-        (PartyRolesConfig.Assignment.H1, -10.5f, -7.5f, "外侧：西南，引导水圈和南侧龙卷"),
-        (PartyRolesConfig.Assignment.H2, 8f, -7f, "外侧：西北，引导水圈和西侧龙卷"),
-        (PartyRolesConfig.Assignment.M1, -3f, 0f, "引导首领的万变水波：南"),
-        (PartyRolesConfig.Assignment.M2, 0f, 3f, "引导首领的万变水波：东"),
-        (PartyRolesConfig.Assignment.R1, 5.5f, -8f, "外侧：西北，引导水圈和西侧龙卷"),
-        (PartyRolesConfig.Assignment.R2, -9.5f, 9.5f, "外侧：东南，引导水圈和东侧龙卷"),
+        (PartyRolesConfig.Assignment.MT, 2f, 2f, "bait boss protean northeast"),
+        (PartyRolesConfig.Assignment.OT, 0f, -3f, "bait boss protean west"),
+        (PartyRolesConfig.Assignment.H1, -10.5f, -7.5f, "out southwest, bait puddles + south tornado"),
+        (PartyRolesConfig.Assignment.H2, 8f, -7f, "out northwest, bait puddles + west tornado"),
+        (PartyRolesConfig.Assignment.M1, -3f, 0f, "bait boss protean south"),
+        (PartyRolesConfig.Assignment.M2, 0f, 3f, "bait boss protean east"),
+        (PartyRolesConfig.Assignment.R1, 5.5f, -8f, "out northwest, bait puddles + west tornado"),
+        (PartyRolesConfig.Assignment.R2, -9.5f, 9.5f, "out southeast, bait puddles + east tornado"),
     ];
 
     private static readonly (PartyRolesConfig.Assignment role, float n, float e, string hint)[] _set2Ranged =
     [
-        (PartyRolesConfig.Assignment.MT, 4f, 4f, "近战极限距离：东北"),
-        (PartyRolesConfig.Assignment.OT, -4f, -4f, "近战极限距离：西南，准备去西侧龙卷"),
-        (PartyRolesConfig.Assignment.H1, -2.5f, 0f, "引导首领的万变水波：南"),
-        (PartyRolesConfig.Assignment.H2, 2f, -2f, "引导首领的万变水波：西北"),
-        (PartyRolesConfig.Assignment.M1, -4f, 4f, "近战极限距离：东南，准备去南侧龙卷"),
-        (PartyRolesConfig.Assignment.M2, 4f, 4f, "近战极限距离：东北，准备去东侧龙卷"),
-        (PartyRolesConfig.Assignment.R1, 0f, -2.5f, "引导首领的万变水波：西"),
-        (PartyRolesConfig.Assignment.R2, 0f, 2.5f, "引导首领的万变水波：东"),
+        (PartyRolesConfig.Assignment.MT, 4f, 4f, "max melee northeast"),
+        (PartyRolesConfig.Assignment.OT, -4f, -4f, "max melee southwest, get ready for west tornado"),
+        (PartyRolesConfig.Assignment.H1, -2.5f, 0f, "bait boss protean south"),
+        (PartyRolesConfig.Assignment.H2, 2f, -2f, "bait boss protean northwest"),
+        (PartyRolesConfig.Assignment.M1, -4f, 4f, "max melee southeast, get ready for south tornado"),
+        (PartyRolesConfig.Assignment.M2, 4f, 4f, "max melee northeast, get ready for east tornado"),
+        (PartyRolesConfig.Assignment.R1, 0f, -2.5f, "bait boss protean west"),
+        (PartyRolesConfig.Assignment.R2, 0f, 2.5f, "bait boss protean east"),
     ];
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -177,7 +177,7 @@ sealed class P1NaurProteans(BossModule module) : TEANaurSpots(module)
         for (var i = 0; i < table.Length; ++i)
         {
             var (role, n, e, hint) = table[i];
-            SetSpot(role, boss + n * _relNorth + e * relEast, next != null ? $"{hint}，然后{next[i].hint}" : hint);
+            SetSpot(role, boss + n * _relNorth + e * relEast, next != null ? $"{hint}, then {next[i].hint}" : hint);
         }
     }
 }
@@ -189,14 +189,14 @@ sealed class P2NaurHints(BossModule module) : TEANaurSpots(module)
 
     private static readonly (PartyRolesConfig.Assignment role, float angle, string hint)[] _clock =
     [
-        (PartyRolesConfig.Assignment.MT, 180f, "八方站位：北"),
-        (PartyRolesConfig.Assignment.OT, 0f, "八方站位：南"),
-        (PartyRolesConfig.Assignment.H1, 90f, "八方站位：东"),
-        (PartyRolesConfig.Assignment.H2, -90f, "八方站位：西"),
-        (PartyRolesConfig.Assignment.M1, 135f, "八方站位：东北"),
-        (PartyRolesConfig.Assignment.M2, -135f, "八方站位：西北"),
-        (PartyRolesConfig.Assignment.R1, 45f, "八方站位：东南"),
-        (PartyRolesConfig.Assignment.R2, -45f, "八方站位：西南"),
+        (PartyRolesConfig.Assignment.MT, 180f, "clock spot north"),
+        (PartyRolesConfig.Assignment.OT, 0f, "clock spot south"),
+        (PartyRolesConfig.Assignment.H1, 90f, "clock spot east"),
+        (PartyRolesConfig.Assignment.H2, -90f, "clock spot west"),
+        (PartyRolesConfig.Assignment.M1, 135f, "clock spot northeast"),
+        (PartyRolesConfig.Assignment.M2, -135f, "clock spot northwest"),
+        (PartyRolesConfig.Assignment.R1, 45f, "clock spot southeast"),
+        (PartyRolesConfig.Assignment.R2, -45f, "clock spot southwest"),
     ];
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -241,19 +241,19 @@ sealed class P2NaurHints(BossModule module) : TEANaurSpots(module)
                 }
                 break;
             case Mechanic.Missiles:
-                SetSpot(PartyRolesConfig.Assignment.OT, center + new WDir(-3.5f, 18.2f), "南墙，物理远程西侧：引导大地导弹，然后向北一步处理地雷");
-                SetSpot(PartyRolesConfig.Assignment.R2, center + new WDir(3f, 18.3f), "南墙，OT 东侧：引导大地导弹，然后向北一步处理地雷");
+                SetSpot(PartyRolesConfig.Assignment.OT, center + new WDir(-3.5f, 18.2f), "south wall, west of phys ranged: bait missile, then step north for the mine");
+                SetSpot(PartyRolesConfig.Assignment.R2, center + new WDir(3f, 18.3f), "south wall, east of OT: bait missile, then step north for the mine");
                 break;
             case Mechanic.SuperJump:
                 foreach (var role in Enum.GetValues<PartyRolesConfig.Assignment>())
                 {
                     if (role == PartyRolesConfig.Assignment.R2)
                     {
-                        SetSpot(role, center + new WDir(18.5f, default), "在东墙引导超级跳跃");
+                        SetSpot(role, center + new WDir(18.5f, default), "bait Super Jump on the east wall");
                     }
                     else if (role != PartyRolesConfig.Assignment.Unassigned)
                     {
-                        SetSpot(role, center + new WDir(-12f, default), "留在西侧，直到末世宣言结束");
+                        SetSpot(role, center + new WDir(-12f, default), "stay west until Apocalyptic Ray ends");
                     }
                 }
                 break;

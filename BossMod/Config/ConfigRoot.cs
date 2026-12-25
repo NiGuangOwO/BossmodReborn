@@ -150,7 +150,7 @@ public sealed class ConfigRoot
         var problems = new List<string>();
         if (ConfigFiles.RecoverFromDowngrade(_path, IsStandardText) is { } downgraded)
         {
-            problems.Add($"旧版本的 BossMod Reborn 覆盖了设置文件。已恢复本版本上次保存的设置，旧文件已保留为 {Path.GetFileName(downgraded)}。");
+            problems.Add($"An older version of BossMod Reborn replaced the settings file. The settings this version saved last were restored, and the older file was kept as {Path.GetFileName(downgraded)}.");
         }
         var loaded = TryLoad(_path, file, problems, true);
         if (!loaded)
@@ -158,12 +158,12 @@ public sealed class ConfigRoot
             var backup = ConfigFiles.BackupPath(_path);
             if (File.Exists(backup) && TryLoad(backup, file, problems, false))
             {
-                problems.Add($"改为加载备份文件 {Path.GetFileName(backup)}。");
+                problems.Add($"Loaded the backup {Path.GetFileName(backup)} instead.");
                 MarkAllDirty();
             }
             else if (problems.Count > 0)
             {
-                problems.Add("所有设置均已重置为默认值。");
+                problems.Add("All settings were reset to their defaults.");
             }
         }
 
@@ -200,7 +200,7 @@ public sealed class ConfigRoot
         {
             LogError($"Could not read {path}: {e.Message}");
             var kept = quarantine ? ConfigFiles.Quarantine(path) : null;
-            problems.Add(kept != null ? $"无法读取 {Path.GetFileName(path)}；已保留为 {Path.GetFileName(kept)}。" : $"无法读取 {Path.GetFileName(path)}。");
+            problems.Add(kept != null ? $"{Path.GetFileName(path)} could not be read; it was kept as {Path.GetFileName(kept)}." : $"{Path.GetFileName(path)} could not be read.");
             return false;
         }
 
@@ -226,7 +226,7 @@ public sealed class ConfigRoot
                         state.Node.ValuesReplaced();
                     }
                     var kept = quarantine ? ConfigFiles.Quarantine(path) : null;
-                    problems.Add(kept != null ? $"无法导入 {Path.GetFileName(path)}；已保留为 {Path.GetFileName(kept)}。" : $"无法导入 {Path.GetFileName(path)}。");
+                    problems.Add(kept != null ? $"{Path.GetFileName(path)} could not be imported; it was kept as {Path.GetFileName(kept)}." : $"{Path.GetFileName(path)} could not be imported.");
                     return false;
                 }
             }
@@ -239,7 +239,7 @@ public sealed class ConfigRoot
         if (root.GetProperty("Format") is not { ValueKind: JsonValueKind.Number } jformat || !jformat.TryGetInt32(out var format) || format > Format)
         {
             _readOnly = true;
-            problems.Add($"{Path.GetFileName(path)} 由更新版本的 BossMod Reborn 写入。在更新插件前，你的设置更改将不会保存。");
+            problems.Add($"{Path.GetFileName(path)} was written by a newer version of BossMod Reborn. Settings you change won't be saved until you update.");
         }
 
         List<string>? failed = null;
@@ -274,7 +274,7 @@ public sealed class ConfigRoot
         if (failed != null)
         {
             var kept = ConfigFiles.Quarantine(path, true);
-            problems.Add($"以下设置组无法加载，已重置为默认值：{string.Join(", ", failed)}。{(kept != null ? $"原文件已保留为 {Path.GetFileName(kept)}。" : "")}");
+            problems.Add($"These settings groups could not be loaded and were reset to their defaults: {string.Join(", ", failed)}.{(kept != null ? $" The file was kept as {Path.GetFileName(kept)}." : "")}");
         }
     }
 
@@ -444,7 +444,7 @@ public sealed class ConfigRoot
         Service.Log($"[Config] Imported the old settings file (version {version}); the original was kept as {Path.GetFileName(ConfigFiles.PreStandardPath(path))}");
         if (partial != null)
         {
-            problems.Add($"以下设置组中的部分设置无法导入，已使用默认值：{string.Join(", ", partial)}。");
+            problems.Add($"Some settings in these groups could not be imported and use their defaults: {string.Join(", ", partial)}.");
         }
     }
 
@@ -512,9 +512,9 @@ public sealed class ConfigRoot
         }
         Service.Notifications.AddNotification(new()
         {
-            Title = "BossMod Reborn 设置",
+            Title = "BossMod Reborn settings",
             Content = string.Join("\n", problems),
-            MinimizedText = "部分设置无法加载。",
+            MinimizedText = "Some settings could not be loaded.",
             Type = Dalamud.Interface.ImGuiNotification.NotificationType.Warning,
             InitialDuration = TimeSpan.FromSeconds(30),
         });
@@ -1021,7 +1021,7 @@ public sealed class ConfigRoot
 
         if (args.Length < 3)
         {
-            result.Add($"缺少 {setting.Path} 的值");
+            result.Add($"Missing value for {setting.Path}");
             return result;
         }
 
@@ -1042,7 +1042,7 @@ public sealed class ConfigRoot
         setting = default;
         if (args.Length == 0)
         {
-            result.Add($"用法：/bmr {ConfigCommand.Usage}");
+            result.Add($"Usage: /bmr {ConfigCommand.Usage}");
             return false;
         }
 
@@ -1065,7 +1065,7 @@ public sealed class ConfigRoot
         {
             if (matching.Count != 1)
             {
-                result.Add(matching.Count == 0 ? $"未找到配置类型 '{args[0]}'。" : $"配置类型 '{args[0]}' 不唯一，请提供更长的匹配串。");
+                result.Add(matching.Count == 0 ? $"Config type '{args[0]}' not found." : $"Ambiguous config type '{args[0]}', pass a longer pattern.");
                 foreach (var state in matching.Count == 0 ? _states : matching)
                 {
                     result.Add($"- {state.Node.GetType().Name} ({state.Key})");
@@ -1077,7 +1077,7 @@ public sealed class ConfigRoot
 
         if (args.Length == 1)
         {
-            result.Add($"{selected.Key} 的可用字段：");
+            result.Add($"Valid fields for {selected.Key}:");
             foreach (var field in selected.Fields)
             {
                 result.Add($"- {field.Name}");
@@ -1104,7 +1104,7 @@ public sealed class ConfigRoot
         {
             if (partial.Count != 1)
             {
-                result.Add(partial.Count == 0 ? $"在 {selected.Key} 中未找到字段 '{args[1]}'。" : $"字段名 '{args[1]}' 不唯一，请提供更长的匹配串。");
+                result.Add(partial.Count == 0 ? $"Field '{args[1]}' not found in {selected.Key}." : $"Ambiguous field name '{args[1]}', pass a longer pattern.");
                 foreach (var i in partial)
                 {
                     result.Add($"- {selected.Fields[i].Name}");

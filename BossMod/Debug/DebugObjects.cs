@@ -19,7 +19,7 @@ public sealed class DebugObjects
 
     public unsafe void DrawObjectTable()
     {
-        ImGui.Checkbox("显示玩家、宠物和坐骑", ref _showCrap);
+        ImGui.Checkbox("Show players, minions and mounts", ref _showCrap);
 
         Span<nint> handlers = stackalloc nint[32];
         IGameObject? selected = null;
@@ -159,7 +159,7 @@ public sealed class DebugObjects
             return;
         }
 
-        ImGui.TableSetupColumn("索引");
+        ImGui.TableSetupColumn("Index");
         ImGui.TableSetupColumn("GameObj");
         ImGui.TableSetupColumn("NamePlateKind");
         ImGui.TableHeadersRow();
@@ -243,12 +243,12 @@ public sealed class DebugObjects
 
     private unsafe void ObjectContextMenu(IGameObject obj)
     {
-        if (ImGui.MenuItem("目标"))
+        if (ImGui.MenuItem("Target"))
         {
             Service.TargetManager.Target = obj;
         }
 
-        if (ImGui.MenuItem("交互"))
+        if (ImGui.MenuItem("Interact"))
         {
             TargetSystem.Instance()->InteractWithObject(Utils.GameObjectInternal(obj));
         }

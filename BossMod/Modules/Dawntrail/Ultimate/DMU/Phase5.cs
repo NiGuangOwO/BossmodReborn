@@ -1101,7 +1101,7 @@ sealed class P5ForsakenRepeat(BossModule module) : Components.RaidwideInstant(mo
     }
 }
 
-sealed class P5Enrage(BossModule module) : Components.RaidwideCast(module, (uint)AID._Ability_ForsakenNull, "狂暴");
+sealed class P5Enrage(BossModule module) : Components.RaidwideCast(module, (uint)AID._Ability_ForsakenNull, "Enrage");
 
 // TODO update to use MapEffects maybe?
 sealed class P5ForsakenGround(BossModule module) : Components.SimpleAOEs(module, (uint)AID.ForsakenGround, new AOEShapeCircle(8.0f))

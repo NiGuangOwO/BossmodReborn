@@ -8,7 +8,7 @@ public abstract class RoleCasterUtility(IRotationModuleHost manager, Actor playe
 
     protected static void DefineShared(RotationModuleDefinition def, ActionID lb3)
     {
-        DefineSimpleConfig(def, SharedTrack.Sprint, "Sprint", "冲刺", 10, ClassShared.AID.Sprint, 10);
+        DefineSimpleConfig(def, SharedTrack.Sprint, "Sprint", "", 10, ClassShared.AID.Sprint, 10);
 
         DefineLimitBreak(def, SharedTrack.LB, ActionTargets.Area, 8)
             .AddAssociatedActions(ClassShared.AID.Skyshard, ClassShared.AID.Starstorm)
@@ -16,23 +16,23 @@ public abstract class RoleCasterUtility(IRotationModuleHost manager, Actor playe
 
         // TODO: combine standard/ex options
         // TODO: add 'if-not-active' strategy with configurable min-time-left
-        def.Define(SharedTrack.Addle).As<AddleOption>("Addle", "昏乱", 250)
-            .AddOption(AddleOption.None, "禁用自动使用")
-            .AddOption(AddleOption.Use, "使用昏乱（10 秒）", 90, 10, ActionTargets.Hostile, 22, 97)
-            .AddOption(AddleOption.UseEx, "使用昏乱（15 秒）", 90, 15, ActionTargets.Hostile, 98)
+        def.Define(SharedTrack.Addle).As<AddleOption>("Addle", "", 250)
+            .AddOption(AddleOption.None, "Do not use automatically")
+            .AddOption(AddleOption.Use, "Use Addle (10s)", 90, 10, ActionTargets.Hostile, 22, 97)
+            .AddOption(AddleOption.UseEx, "Use Addle (15s)", 90, 15, ActionTargets.Hostile, 98)
             .AddAssociatedActions(ClassShared.AID.Addle);
 
-        DefineSimpleConfig(def, SharedTrack.Sleep, "Sleep", "催眠", -10, ClassShared.AID.Sleep);
-        DefineSimpleConfig(def, SharedTrack.LucidDreaming, "LucidDreaming", "醒梦", 30, ClassShared.AID.LucidDreaming, 21);
+        DefineSimpleConfig(def, SharedTrack.Sleep, "Sleep", "", -10, ClassShared.AID.Sleep);
+        DefineSimpleConfig(def, SharedTrack.LucidDreaming, "LucidDreaming", "Lucid D.", 30, ClassShared.AID.LucidDreaming, 21);
 
         // TODO: combine standard/ex options
-        def.Define(SharedTrack.Swiftcast).As<SwiftcastOption>("Swiftcast", "即刻咏唱", 20)
-            .AddOption(SwiftcastOption.None, "禁用自动使用")
-            .AddOption(SwiftcastOption.Use, "使用即刻咏唱（10 秒）", 60, 10, ActionTargets.Self, 22, 93)
-            .AddOption(SwiftcastOption.UseEx, "使用即刻咏唱（15 秒）", 40, 10, ActionTargets.Self, 94)
+        def.Define(SharedTrack.Swiftcast).As<SwiftcastOption>("Swiftcast", "Swiftcast", 20)
+            .AddOption(SwiftcastOption.None, "Do not use automatically")
+            .AddOption(SwiftcastOption.Use, "Use Swiftcast (10s)", 60, 10, ActionTargets.Self, 22, 93)
+            .AddOption(SwiftcastOption.UseEx, "Use Swiftcast (15s)", 40, 10, ActionTargets.Self, 94)
             .AddAssociatedActions(ClassShared.AID.Swiftcast);
 
-        DefineSimpleConfig(def, SharedTrack.Surecast, "Surecast", "沉稳咏唱", 10, ClassShared.AID.Surecast, 6); // note: secondary effect 15s
+        DefineSimpleConfig(def, SharedTrack.Surecast, "Surecast", "", 10, ClassShared.AID.Surecast, 6); // note: secondary effect 15s
     }
 
     protected void ExecuteShared(StrategyValues strategy, ActionID lb3, Actor? primaryTarget)

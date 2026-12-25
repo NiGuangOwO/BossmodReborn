@@ -118,7 +118,7 @@ sealed class RegenHeal(BossModule module) : BossComponent(module)
         {
             if (Module.PrimaryActor.Position.InCircle(zones[i].Position, 8f))
             {
-                hints.Add("把基路伯拉出回血圈！");
+                hints.Add("Pull Kuribu out of the Regen circle!");
                 return;
             }
         }

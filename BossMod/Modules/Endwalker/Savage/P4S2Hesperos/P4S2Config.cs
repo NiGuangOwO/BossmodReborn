@@ -4,12 +4,12 @@
 [ConfigDisplay(Order = 0x142, Parent = typeof(EndwalkerConfig))]
 public sealed class P4S2Config() : ConfigNode()
 {
-    [PropertyDisplay("第四幕：逆时针走 1/8 去踩带黑暗减益的塔")]
+    [PropertyDisplay("Act 4: go 1/8 CCW to soak tower with dark debuff")]
     public bool Act4DarkSoakCCW = false;
 
-    [PropertyDisplay("第四幕：逆时针走 3/8 去解除水流连线")]
+    [PropertyDisplay("Act 4: go 3/8 CCW to break water tether")]
     public bool Act4WaterBreakCCW = false;
 
-    [PropertyDisplay("荆棘悲剧：谢幕：输出优先解除减益")]
+    [PropertyDisplay("Curtain call: DD break debuff first")]
     public bool CurtainCallDDFirst = false;
 }

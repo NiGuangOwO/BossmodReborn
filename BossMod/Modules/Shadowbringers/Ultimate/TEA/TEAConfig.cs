@@ -37,34 +37,34 @@ public sealed class GroupAssignmentFourUnique : GroupAssignment
 [ConfigDisplay(Order = 0x200, Parent = typeof(ShadowbringersConfig))]
 public sealed class TEAConfig() : ConfigNode()
 {
-    [PropertyDisplay("使用 NAUR 攻略（Elinabin，naurffxiv.com/ultimate/tea）", tooltip: "需先分配小队职能。G1 为 MT/H1/M1/R1。启用后覆盖下方分配：人偶 M1 西南、M2 东南、R1 西北、R2 东北；1/2/5/6 号从西到东北；Nisi 配对 MT-M1、OT-R2、H1-R1、H2-M2。时间停止时远线自由分配（BJ 侧靠墙，CC 侧靠标点）；时空潜行阵列时双坦和判决确定：集团罪的目标站在「真心」左侧；H1 在南、H2 在北引导阿尔法之剑。另提供 P1 万变水波、P2 起手八方站位、大地导弹、地雷和超级跳跃的引导提示。")]
+    [PropertyDisplay("Use NAUR strats (Elinabin, naurffxiv.com/ultimate/tea)", tooltip: "Overrides the assignment settings below with NAUR: dolls M1 SW / M2 SE / R1 NW / R2 NE, limit cut W->NE for 1/2/5/6, nisi pairs MT-M1 / OT-R2 / H1-R1 / H2-M2, FFA far tethers in Temporal Stasis (BJ side wall, CC side marker), tanks + Shared Sentence left of True Heart in Inception, H1 south / H2 north Alpha Sword baits, plus position hints for the P1 proteans and the P2 opening clock, missile/mine baits and Super Jump. G1 is MT/H1/M1/R1. Needs party roles to be assigned.")]
     public bool UseNAUR;
 
-    [PropertyDisplay("P1：人偶分配（中间龙卷 = 相对南）", separator: true)]
+    [PropertyDisplay("P1: Doll assignments (middle tornado = relative south)", separator: true)]
     [GroupDetails(["NW", "NE", "SE", "SW", "Ignore"])]
     [GroupPreset("NA standard", [4, 4, 4, 4, 3, 2, 1, 0])]
     //[GroupPreset("Ignore dolls", [4, 4, 4, 4, 4, 4, 4, 4])]
     public GroupAssignmentFourUnique P1DollAssignments = GroupAssignmentFourUnique.Default();
 
-    [PropertyDisplay("P1：将其他玩家的人偶标记为禁止目标", tooltip: "需要有效的「人偶分配」配置（文字不能为黄色）。\n\n在技能调整中启用自定义队列后，会阻止你对禁止目标施放攻击技能。\n\n如有必要，可快速连按两次技能来攻击禁止目标。")]
+    [PropertyDisplay("P1: Mark other players' dolls as forbidden", tooltip: "Requires a valid configuration for 'Doll assignments' (the text must not be yellow).\n\nWill prevent you from attacking with a cast if you have 'Use custom queueing' enabled in the Action Tweaks settings.\n\nIf necessary, you can use actions on forbidden targets by pressing the action twice quickly.")]
     public bool P1DollPullSafety = true;
 
     public enum P2Intermission
     {
-        [PropertyDisplay("不显示任何提示")]
+        [PropertyDisplay("Don't show any hints")]
         None,
 
-        [PropertyDisplay("始终显示 W->NE 提示")]
+        [PropertyDisplay("Always show W->NE hints")]
         AlwaysFirst,
 
-        [PropertyDisplay("1/2/5/6 号从西到东北，3/4/7/8 号从东到西")]
+        [PropertyDisplay("W->NE for 1/2/5/6, E->SW for 3/4/7/8")]
         FirstForOddPairs,
     }
 
-    [PropertyDisplay("间歇：安全点提示")]
+    [PropertyDisplay("Intermission: safespot hints")]
     public P2Intermission P2IntermissionHints = P2Intermission.FirstForOddPairs;
 
-    [PropertyDisplay("P2：nisi 配对分配")]
+    [PropertyDisplay("P2: nisi pair assignments")]
     [GroupDetails(["Pair 1", "Pair 2", "Pair 3", "Pair 4"])]
     [GroupPreset("Melee together", [0, 1, 2, 3, 0, 1, 2, 3])]
     [GroupPreset("DD CCW", [0, 2, 1, 3, 1, 0, 2, 3])]

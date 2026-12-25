@@ -1,7 +1,7 @@
 ﻿
 namespace BossMod.Dawntrail.Raid.M12NLindwurm;
 
-sealed class CruelCoil(BossModule module) : Components.GenericAOEs(module, warningText: "跑出蛇圈！")
+sealed class CruelCoil(BossModule module) : Components.GenericAOEs(module, warningText: "Run out of snek!")
 {
     private bool _active;
     private readonly AOEShapeCircle circle = new(13f);

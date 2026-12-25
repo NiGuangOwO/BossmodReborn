@@ -6,33 +6,33 @@ using System.Threading;
 namespace BossMod.Pathfinding;
 
 [ConfigKey("developer")]
-[ConfigDisplay(Name = "开发者设置", Order = 9)]
+[ConfigDisplay(Name = "Developer settings", Order = 9)]
 public sealed class DeveloperConfig : ConfigNode
 {
-    [PropertyDisplay("障碍物地图：从源加载")]
+    [PropertyDisplay("Obstacle maps: load from source")]
     public bool MapLoadFromSource;
 
-    [PropertyDisplay("障碍物地图：源路径", tooltip: "应为 <仓库根目录>/BossMod/Pathfinding/ObstacleMaps/maplist.json", depends: nameof(MapLoadFromSource))]
+    [PropertyDisplay("Obstacle maps: source path", tooltip: "Should be <repo root>/BossMod/Pathfinding/ObstacleMaps/maplist.json", depends: nameof(MapLoadFromSource))]
     public string MapSourcePath = "";
 
-    [SectionStart("回放数据包", icon: Dalamud.Interface.FontAwesomeIcon.NetworkWired)]
-    [PropertyDisplay("在回放中记录并保存服务器数据包")]
+    [SectionStart("Replay packets", icon: Dalamud.Interface.FontAwesomeIcon.NetworkWired)]
+    [PropertyDisplay("Record and store server packets in the replay")]
     public bool RecordServerPackets = false;
 
-    [PropertyDisplay("录制时过滤高频服务器数据包（移动、体力和魔力、背包）", depends: nameof(RecordServerPackets))]
+    [PropertyDisplay("Filter noisy server packets (movement, HP/MP, inventory) when recording", depends: nameof(RecordServerPackets))]
     public bool FilterNoisyServerPackets = false;
 
-    [PropertyDisplay("将服务器数据包写入 dalamud.log")]
+    [PropertyDisplay("Dump server packets into dalamud.log")]
     public bool DumpServerPackets = false;
 
-    [PropertyDisplay("写入 dalamud.log 时忽略其他玩家的数据包", depends: nameof(DumpServerPackets))]
+    [PropertyDisplay("Ignore packets for other players when dumping to dalamud.log", depends: nameof(DumpServerPackets))]
     public bool DumpServerPacketsPlayerOnly = false;
 
-    [PropertyDisplay("将客户端数据包写入 dalamud.log")]
+    [PropertyDisplay("Dump client packets into dalamud.log")]
     public bool DumpClientPackets = false;
 
-    [SectionStart("回放库", icon: Dalamud.Interface.FontAwesomeIcon.Database)]
-    [PropertyDisplay("将下载的回放保存到 library 子文件夹", tooltip: "下载的回放与自己的录像分开保存，不占用回放数量限额，也不会出现在上传列表中。")]
+    [SectionStart("Replay library", icon: Dalamud.Interface.FontAwesomeIcon.Database)]
+    [PropertyDisplay("Save downloaded replays in a 'library' subfolder", tooltip: "Keeps downloaded replays apart from your own recordings, so they don't count toward the replay limit and don't show up in the upload list.")]
     public bool LibrarySubfolder = true;
 
     public string ReplayLibraryKey = "";

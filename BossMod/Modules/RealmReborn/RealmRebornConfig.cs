@@ -1,5 +1,5 @@
-namespace BossMod.RealmReborn;
+﻿namespace BossMod.RealmReborn;
 
 [ConfigKey("modules.realmreborn")]
-[ConfigDisplay(Name = "重生之境", Order = 0, Parent = typeof(ModuleConfig))]
+[ConfigDisplay(Order = 0, Parent = typeof(ModuleConfig))]
 public sealed class RealmRebornConfig() : ConfigNode();

@@ -28,11 +28,11 @@ internal static class SettingsLayout
 
     public sealed record class Field(M3ColorChoice[]? Choices = null);
 
-    internal static readonly M3ColorChoice[] AccentChoices = M3Appearance.AccentPresets("青色", M3ColorMath.FromRgb(0x5BA7B7));
+    internal static readonly M3ColorChoice[] AccentChoices = M3Appearance.AccentPresets("Teal", M3ColorMath.FromRgb(0x5BA7B7));
 
-    private const string AIMovementSection = "自动移动";
-    private const string AIFollowingSection = "跟随";
-    private const string AIPresetSection = "预设";
+    private const string AIMovementSection = "Automovement";
+    private const string AIFollowingSection = "Following";
+    private const string AIPresetSection = "Presets";
 
     public static Node? For(Type type) => _nodes.GetValueOrDefault(type);
 
@@ -40,45 +40,45 @@ internal static class SettingsLayout
     {
         [typeof(InterfaceConfig)] = new()
         {
-            Name = "外观",
+            Name = Loc.N("Appearance"),
             Icon = FontAwesomeIcon.Palette,
-            Description = "强调色、大小、间距、动画和布局",
+            Description = Loc.N("Accent color, sizes, spacing, animations and layout"),
             Tags = ["interface", "theme", "accent", "scale", "size", "material", "animation", "motion", "window", "opacity", "blur"],
             Fields = new() { [nameof(InterfaceConfig.AccentColor)] = new(Choices: AccentChoices) },
         },
 
         [typeof(BossModuleConfig)] = new()
         {
-            Name = "雷达与提示",
+            Name = Loc.N("Radar and hints"),
             Icon = FontAwesomeIcon.Bullseye,
-            Description = "雷达窗口、提示内容及 Boss 模块权限",
+            Description = Loc.N("The radar window, the hints shown with it, and what boss modules are allowed to do"),
             Tags = ["boss modules and radar", "radar", "hints", "arena", "3d"],
 
             Custom = NoCustom,
             SectionExtras = static (node, section, _, _) =>
             {
-                if (section == "雷达窗口" && M3Widgets.RowButton("雷达窗口位置###recenter", "居中",
-                    "将雷达窗口移回屏幕中央，也可使用 /bmr radar reset。", icon: FontAwesomeIcon.Crosshairs))
+                if (section == "Radar window" && M3Widgets.RowButton($"{Loc.T("Radar window position")}###recenter", Loc.T("Recenter"),
+                    Loc.T("Moves the radar window back to the middle of the screen. Also available as /bmr radar reset."), icon: FontAwesomeIcon.Crosshairs))
                 {
                     Service.BossModWindow?.RecenterWindow();
                 }
-                else if (section == "提示")
+                else if (section == "Hints")
                 {
                     var config = (BossModuleConfig)node;
-                    ImGui.TextUnformatted("提示预览");
+                    ImGui.TextUnformatted(Loc.T("Hint preview"));
                     using (ImRaii.PushColor(ImGuiCol.Text, MaterialUI.TextColor(Colors.TextColor11)))
                     {
-                        UIText.DrawHint("即将受到全屏伤害", config);
+                        UIText.DrawHint(Loc.T("Raidwide damage incoming"), config);
                     }
 
                     using (ImRaii.PushColor(ImGuiCol.Text, MaterialUI.TextColor(Colors.Danger)))
                     {
-                        UIText.DrawHint("离开范围攻击区域！", config);
+                        UIText.DrawHint(Loc.T("Move out of the AoE!"), config);
                     }
 
                     using (ImRaii.PushColor(ImGuiCol.Text, MaterialUI.TextColor(Colors.Safe)))
                     {
-                        UIText.DrawHint("已处于安全位置", config);
+                        UIText.DrawHint(Loc.T("In a safe spot"), config);
                     }
                 }
             },
@@ -86,39 +86,39 @@ internal static class SettingsLayout
 
         [typeof(ModuleConfig)] = new()
         {
-            Name = "战斗设置",
+            Name = Loc.N("Encounter settings"),
             Icon = FontAwesomeIcon.SlidersH,
-            Description = "各场战斗的策略、分工与提示",
+            Description = Loc.N("Strategies, assignments and hints for individual fights"),
             Tags = ["encounter-specific settings", "strategy"],
-            Notice = (M3Severity.Info, FontAwesomeIcon.InfoCircle, "各场战斗的策略与提示。也可在支持的战斗页面点击战斗旁的齿轮按钮打开。"),
+            Notice = (M3Severity.Info, FontAwesomeIcon.InfoCircle, Loc.N("Strategies and hints for individual encounters. The same settings open from the cog button next to each fight in Supported fights.")),
         },
 
         [typeof(PartyRolesConfig)] = new()
         {
-            Name = "队伍职责",
+            Name = Loc.N("Party roles"),
             Icon = FontAwesomeIcon.Users,
-            Description = "为需要职责分工的战斗策略分配队员职责",
+            Description = Loc.N("Which party member plays which role, for encounter strategies that need it"),
             Tags = ["party roles assignment", "mt", "ot", "h1", "h2"],
             Custom = static (node, _, ws) => PartyRolesPanel.Draw((PartyRolesConfig)node, ws),
         },
 
         [typeof(ColorConfig)] = new()
         {
-            Name = "颜色",
+            Name = Loc.N("Colors"),
             Icon = FontAwesomeIcon.Palette,
-            Description = "雷达、冷却规划与调试视图使用的颜色，均可恢复默认值",
+            Description = Loc.N("Colors used on the radar, in the cooldown planner and in debug views. Every color can be reset to its default"),
             Tags = ["color scheme", "colour"],
         },
 
         [typeof(ActionTweaksConfig)] = new()
         {
             Icon = FontAwesomeIcon.Wrench,
-            Description = "调整技能的排队、选目标和执行方式，同时影响手动操作和 BossMod 的冷却规划与自动移动。",
+            Description = Loc.N("Changes to how actions are queued, targeted and executed, whether you press them or BossMod does (cooldown plans, automovement)"),
 
             Custom = NoCustom,
             SectionExtras = static (node, section, _, _) =>
             {
-                if (section == "目标选择")
+                if (section == "Targeting")
                 {
                     SmartTargetingRow((ActionTweaksConfig)node);
                 }
@@ -135,7 +135,7 @@ internal static class SettingsLayout
         [typeof(AIConfig)] = new()
         {
             Icon = FontAwesomeIcon.Robot,
-            Description = "跟随队员、移动到战斗模块找到的安全位置，或仅调整身位。",
+            Description = Loc.N("The automovement that follows a party member, moves to the safe spots the boss modules find, or only handles positionals"),
             Tags = ["ai", "follow", "positional", "movement"],
             SectionLead = static (_, section, _, _) =>
             {
@@ -150,40 +150,40 @@ internal static class SettingsLayout
                 }
                 else if (section == AIFollowingSection && Service.Config.Get<AIConfig>().MovementMode != AIMovementMode.Full)
                 {
-                    M3Widgets.Banner("##ai_following_off", "仅身位模式下已停用跟随。", M3Severity.Info, FontAwesomeIcon.InfoCircle);
+                    M3Widgets.Banner("##ai_following_off", Loc.T("Following is off while Movement is set to Positional only."), M3Severity.Info, FontAwesomeIcon.InfoCircle);
                     ImGui.Dummy(new(0f, M3.Space1));
                 }
                 else if (section == AIPresetSection)
                 {
-                    AIControls.PresetRow(ai, "启用预设后，其移动和选目标模块将覆盖本页设置。选择“无”即可使用本页设置。");
+                    AIControls.PresetRow(ai, Loc.T("When set, the preset's movement and targeting modules override the settings on this page. Leave it on None to use these settings."));
                 }
             },
         },
 
         [typeof(PlannerConfig)] = new()
         {
-            Name = "冷却规划",
+            Name = Loc.N("Cooldown planner"),
             Icon = FontAwesomeIcon.CalendarAlt,
-            Description = "设置冷却规划运行、暂停和恢复的条件。",
+            Description = Loc.N("When cooldown plans run, pause and resume"),
             Tags = ["plan", "planner", "cooldown"],
         },
 
         [typeof(ZoneModuleConfig)] = new()
         {
-            Name = "副本自动化",
+            Name = Loc.N("Duty automation"),
             Icon = FontAwesomeIcon.Route,
-            Description = "可自动完成任务战斗和单人副本的区域模块",
+            Description = Loc.N("Zone modules that can play through quest battles and solo duties"),
             Tags = ["full duty automation", "zone", "quest"],
         },
 
         [typeof(ReplayManagementConfig)] = new()
         {
             Icon = FontAwesomeIcon.Film,
-            Description = "录制战斗以反馈问题、开发模块和制作冷却规划",
+            Description = Loc.N("Recording fights for bug reports, module development and cooldown planning"),
             Tags = ["record", "log", "upload"],
             SectionExtras = static (_, section, _, _) =>
             {
-                if (section == "上传")
+                if (section == "Upload")
                 {
                     Service.ReplayUploader?.Draw();
                 }
@@ -192,13 +192,13 @@ internal static class SettingsLayout
 
         [typeof(DeveloperConfig)] = new()
         {
-            Name = "开发者",
+            Name = Loc.N("Developer"),
             Icon = FontAwesomeIcon.Code,
-            Description = "供 BossMod Reborn 开发者使用的设置",
+            Description = Loc.N("Settings for people working on BossMod Reborn itself"),
             Tags = ["developer settings", "obstacle", "replay library", "download", "packets", "dump"],
             SectionExtras = static (_, section, _, _) =>
             {
-                if (section == "回放库")
+                if (section == "Replay library")
                 {
                     Service.ReplayLibrary?.Draw();
                 }
@@ -208,10 +208,10 @@ internal static class SettingsLayout
 
     private static void SmartTargetingRow(ActionTweaksConfig config)
     {
-        var externalRotationEnabled = ActionTweaksConfig.IsRSREnabled();
-        const string supporting = "常规目标（鼠标悬停或主目标）不适用于技能时，自动选择合适目标（例如将退避用于另一名坦克）。";
-        var row = M3SettingRow.Begin("智能选择技能目标", externalRotationEnabled ? $"{supporting}\n当前已加载 Rotation Solver Reborn 或 AEAssist4，此设置不生效。" : $"{supporting}\n仅在开启手动技能自定义队列时生效。加载 Rotation Solver Reborn 或 AEAssist4 后无效。",
-            M3Widgets.SwitchSize(), externalRotationEnabled ? M3.Scheme.Error : null);
+        var rsrEnabled = ActionTweaksConfig.IsRSREnabled();
+        var supporting = Loc.T("If the usual (mouseover/primary) target is not valid for an action, select the next best target automatically (e.g. co-tank for Shirk).");
+        var row = M3SettingRow.Begin(Loc.T("Smart ability targeting"), rsrEnabled ? Loc.F("{0}\nHas no effect right now: Rotation Solver Reborn is loaded.", supporting) : Loc.F("{0}\nOnly works while custom queueing for manually pressed actions is on, and has no effect while Rotation Solver Reborn is loaded.", supporting),
+            M3Widgets.SwitchSize(), rsrEnabled ? M3.Scheme.Error : null);
         ImGui.SetCursorScreenPos(row.ControlPosition);
         if (M3Widgets.Switch("##SmartTargeting", ref config.SmartTargeting))
         {

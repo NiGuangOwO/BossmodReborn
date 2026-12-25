@@ -32,7 +32,7 @@ internal sealed class DTRProvider : IDisposable
         _ai = ai;
 
         _autorotationEntry.OnClick = _ => _wantOpenPopup = true;
-        _aiEntry.Tooltip = "点击切换自动移动开关";
+        _aiEntry.Tooltip = "Click to turn automovement on or off";
         _aiEntry.OnClick = _ => AIControls.SetEnabled(_ai, _ai.Beh == null);
     }
 

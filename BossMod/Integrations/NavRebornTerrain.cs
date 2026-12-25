@@ -126,7 +126,7 @@ internal sealed class NavRebornTerrain : IDisposable
         }
         catch (Exception ex)
         {
-            Service.LogVerbose($"[AI] NavReborn 地形不可用：{ex.Message}");
+            Service.LogVerbose($"[AI] NavReborn terrain unavailable: {ex.Message}");
             Reset();
             _retryAt = now + 1000;
         }
@@ -150,7 +150,7 @@ internal sealed class NavRebornTerrain : IDisposable
         }
         catch (Exception ex)
         {
-            Service.LogVerbose($"[AI] NavReborn 位图请求失败：{ex.Message}");
+            Service.LogVerbose($"[AI] NavReborn bitmap request failed: {ex.Message}");
             return null;
         }
     }

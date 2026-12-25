@@ -6,15 +6,15 @@ public abstract class ColumnStateMachine(Timeline timeline, StateMachineTree tre
 {
     public enum NodeTextDisplay
     {
-        [PropertyDisplay("无文本")]
+        [PropertyDisplay("No text")]
         None,
 
-        [PropertyDisplay("仅 ID")]
+        [PropertyDisplay("ID only")]
         ID,
 
-        [PropertyDisplay("ID 和名称")]
+        [PropertyDisplay("ID and name")]
         IDName,
-        [PropertyDisplay("名称与机制")]
+        [PropertyDisplay("Name and mechanic")]
         Name,
     }
 
@@ -126,7 +126,7 @@ public abstract class ColumnStateMachine(Timeline timeline, StateMachineTree tre
                 }
                 if (NodeClicked != null)
                 {
-                    tooltip.Add("点击为此机制添加技能");
+                    tooltip.Add("Click to add a cooldown for this mechanic");
                     ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
                     if (ImGui.IsMouseClicked(ImGuiMouseButton.Left) && ImGui.IsWindowHovered())
                     {

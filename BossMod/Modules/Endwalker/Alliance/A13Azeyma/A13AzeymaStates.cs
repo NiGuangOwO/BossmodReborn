@@ -51,7 +51,7 @@ public sealed class A13AzeymaStates : StateMachineBuilder
 
     private State WardensProminence(uint id, float delay)
     {
-        return Cast(id, AID.WardensProminence, delay, 6f, "全屏伤害")
+        return Cast(id, AID.WardensProminence, delay, 6f, "Raidwide")
             .SetHint(StateMachine.StateHint.Raidwide);
     }
 

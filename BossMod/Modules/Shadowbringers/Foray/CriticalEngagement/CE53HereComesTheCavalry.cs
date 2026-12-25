@@ -109,7 +109,7 @@ sealed class RideDownKnockback(BossModule module) : Components.GenericKnockback(
     }
 }
 
-sealed class CallRaze(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.CallRaze, (uint)AID.Raze, 2.1d, "全屏伤害 ×3")
+sealed class CallRaze(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.CallRaze, (uint)AID.Raze, 2.1d, "Raidwide x3")
 {
     private int _remaining;
     private DateTime _lastHit;

@@ -25,13 +25,13 @@ sealed class DebugParty
         }
 
         ImGui.BeginTable("party-custom", 7, ImGuiTableFlags.Resizable);
-        ImGui.TableSetupColumn("索引");
+        ImGui.TableSetupColumn("Index");
         ImGui.TableSetupColumn("ContentId");
         ImGui.TableSetupColumn("EntityId");
-        ImGui.TableSetupColumn("名称");
+        ImGui.TableSetupColumn("Name");
         ImGui.TableSetupColumn("Zone");
         ImGui.TableSetupColumn("World");
-        ImGui.TableSetupColumn("坐标");
+        ImGui.TableSetupColumn("Position");
         ImGui.TableHeadersRow();
         for (var i = 0; i < gm->MemberCount; ++i)
         {

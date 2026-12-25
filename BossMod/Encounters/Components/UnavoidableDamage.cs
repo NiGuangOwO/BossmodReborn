@@ -145,7 +145,7 @@ public abstract class RaidwideInstant(BossModule module, uint aid, double delay 
 
 public abstract class RaidwideTimed : RaidwideInstant
 {
-    protected RaidwideTimed(BossModule module, uint aid, double delay, string hint = "全屏伤害", int? arenaProjectionLayer = null, bool? restrictToArenaProjectionLayer = true)
+    protected RaidwideTimed(BossModule module, uint aid, double delay, string hint = "Raidwide", int? arenaProjectionLayer = null, bool? restrictToArenaProjectionLayer = true)
         : base(module, aid, delay, hint, arenaProjectionLayer, restrictToArenaProjectionLayer)
     {
         Activation = WorldState.FutureTime(delay);

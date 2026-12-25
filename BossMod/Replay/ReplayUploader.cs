@@ -146,7 +146,7 @@ public sealed class ReplayUploader : IDisposable
         }
         catch (Exception ex)
         {
-            Service.Log($"[ReplayUploader] 清理临时文件失败：{ex.Message}");
+            Service.Log($"[ReplayUploader] Failed to clean temporary files: {ex.Message}");
         }
     }
 
@@ -164,14 +164,14 @@ public sealed class ReplayUploader : IDisposable
         ApplyDelete();
         Refresh();
 
-        M3Text.Draw("提交绝境战、当前高难度副本、缺少模块或模块出错的录像，帮助开发者完善模块。只有点击“上传”后才会发送，每个回放都会在发送前检查。", M3TextStyle.Muted, wrap: true);
+        M3Text.Draw(Loc.T("Submit Ultimate, current high-end, missing module or module error recordings to help with development. Nothing is sent until you press Upload, and each replay is checked before it is sent."), M3TextStyle.Muted, wrap: true);
         if (_config.AnonymizeUploads)
         {
-            M3Text.Draw("上传的副本会替换玩家姓名和内容 ID，并移除原始网络数据包和用户标记。本地原始回放不会改变。BossMod Reborn 模块开发者可以下载这些回放。", M3TextStyle.Muted, wrap: true);
+            M3Text.Draw(Loc.T("The uploaded copy replaces player names and content IDs and removes raw network packets and user markers. Your own replay file is not changed. Uploaded replays can be downloaded by BossMod Reborn module developers."), M3TextStyle.Muted, wrap: true);
         }
         else
         {
-            M3Text.Draw("当前未启用匿名上传，回放中会包含玩家姓名。仅项目维护者可查看，其他模块开发者无法查看。", M3TextStyle.Warning, wrap: true);
+            M3Text.Draw(Loc.T("Uploads are not anonymized, so they include player names. They are only visible to the project maintainer, not to other module developers."), M3TextStyle.Warning, wrap: true);
         }
 
         if (_connection != ConnectionState.Connected)
@@ -183,8 +183,8 @@ public sealed class ReplayUploader : IDisposable
         var flow = new M3Flow();
         for (var i = 0; i < Sections.Length; ++i)
         {
-            flow.Next(M3Widgets.ChipWidth(Sections[i]));
-            if (M3Widgets.Chip($"##section{i}", Sections[i], _section == i))
+            flow.Next(M3Widgets.ChipWidth(Loc.T(Sections[i])));
+            if (M3Widgets.Chip($"##section{i}", Loc.T(Sections[i]), _section == i))
             {
                 _section = i;
                 Rebuild();
@@ -196,22 +196,22 @@ public sealed class ReplayUploader : IDisposable
         if (scanning)
         {
             var stopping = _scanCancel is not { IsCancellationRequested: false };
-            if (M3Widgets.Button("##scan", stopping ? "正在停止…" : "停止扫描", M3ButtonStyle.Tonal, FontAwesomeIcon.Stop, enabled: !stopping,
-                tooltip: "停止扫描并保留已找到的录像。"))
+            if (M3Widgets.Button("##scan", stopping ? Loc.T("Stopping…") : Loc.T("Stop scan"), M3ButtonStyle.Tonal, FontAwesomeIcon.Stop, enabled: !stopping,
+                tooltip: Loc.T("Stop scanning. Recordings already found stay in the list.")))
             {
                 StopScan();
             }
         }
-        else if (M3Widgets.Button("##scan", scanned ? "重新扫描" : "扫描", M3ButtonStyle.Tonal, FontAwesomeIcon.Search,
-            tooltip: needsAll ? "搜索整个日志文件夹。录像较多时可能需要一些时间。" : "查找最近的录像。"))
+        else if (M3Widgets.Button("##scan", scanned ? Loc.T("Rescan") : Loc.T("Scan"), M3ButtonStyle.Tonal, FontAwesomeIcon.Search,
+            tooltip: needsAll ? Loc.T("Look through the whole log folder. This can take a while with many recordings.") : Loc.T("Look for your most recent recordings.")))
         {
             RequestScan(needsAll);
         }
         if (_indexing && (_scanAll || !needsAll))
-            M3Text.Draw("正在为较早的录像建立索引…", M3TextStyle.Muted);
+            M3Text.Draw(Loc.T("Indexing older recordings…"), M3TextStyle.Muted);
         if (!scanned && !scanning)
         {
-            M3Text.Draw("点击“扫描”查找录像。", M3TextStyle.Muted);
+            M3Text.Draw(Loc.T("Press Scan to look for recordings."), M3TextStyle.Muted);
             return;
         }
         if (_section == 0)
@@ -236,7 +236,7 @@ public sealed class ReplayUploader : IDisposable
             }
         }
         if (_section == 0 ? _recent.Count == 0 : _groups.Count == 0)
-            M3Text.Draw(_scan != null || _indexing ? "正在检查录像…" : "此分类下没有录像。", M3TextStyle.Muted);
+            M3Text.Draw(_scan != null || _indexing ? Loc.T("Checking recordings…") : Loc.T("No recordings in this section."), M3TextStyle.Muted);
     }
 
     private void DrawConnection()
@@ -245,8 +245,8 @@ public sealed class ReplayUploader : IDisposable
         var connecting = connection == ConnectionState.Connecting;
         if (connection == ConnectionState.Unavailable)
         {
-            M3Text.Draw("上传服务器维护中，暂时无法上传", M3TextStyle.Warning, wrap: true);
-            if (M3Widgets.Button("##form", "打开 Google 表单上传回放", M3ButtonStyle.Tonal, FontAwesomeIcon.ExternalLinkAlt, tooltip: FormUrl))
+            M3Text.Draw(Loc.T("Uploader not currently available due to maintenance"), M3TextStyle.Warning, wrap: true);
+            if (M3Widgets.Button("##form", Loc.T("Open the Google Form uploader"), M3ButtonStyle.Tonal, FontAwesomeIcon.ExternalLinkAlt, tooltip: FormUrl))
             {
                 var error = RebornUI.HomePage.OpenLink(FormUrl);
                 if (error.Length > 0)
@@ -255,8 +255,8 @@ public sealed class ReplayUploader : IDisposable
                 }
             }
         }
-        if (M3Widgets.Button("##connect", connecting ? "正在连接…" : "连接上传服务器", M3ButtonStyle.Tonal, FontAwesomeIcon.Plug, enabled: !connecting,
-            tooltip: "检查 BossMod Reborn 能否连接到上传服务器。"))
+        if (M3Widgets.Button("##connect", connecting ? Loc.T("Connecting…") : Loc.T("Connect to uploader"), M3ButtonStyle.Tonal, FontAwesomeIcon.Plug, enabled: !connecting,
+            tooltip: Loc.T("Check that BossMod Reborn can reach the upload server.")))
         {
             _connection = ConnectionState.Connecting;
             var cancel = _cancel.Token;
@@ -301,29 +301,29 @@ public sealed class ReplayUploader : IDisposable
         var summary = entry.Index?.Summary;
         var loading = entry.Index == null;
         var start = summary == null ? entry.FallbackTime : new DateTime(summary.Start);
-        M3Text.Draw(summary == null ? loading ? "正在读取回放…" : "无法读取回放" : DutyName(summary.Duty, summary.Zone), M3TextStyle.Label);
+        M3Text.Draw(summary == null ? loading ? Loc.T("Reading replay…") : Loc.T("Unreadable replay") : DutyName(summary.Duty, summary.Zone), M3TextStyle.Label);
         M3Text.Draw($"{start:yyyy-MM-dd HH:mm} · {FormatSize(entry.Length)}", M3TextStyle.Muted);
         if (summary != null)
         {
             if (summary.Fate != 0 && Service.LuminaRow<Fate>(summary.Fate) is { } fate)
                 M3Text.Draw(fate.Name.ToString(), M3TextStyle.Label);
-            var kind = summary.Clip ? "通关片段" : summary.Clear > 0 ? "通关 · 完整录像" :
-                summary.Wipes > 0 ? "开荒" : "完整录像";
+            var kind = summary.Clip ? Loc.T("Clear pull") : summary.Clear > 0 ? Loc.T("Clear · Full recording") :
+                summary.Wipes > 0 ? Loc.T("Progression") : Loc.T("Full recording");
             var duration = TimeSpan.FromTicks(summary.End - summary.Start);
-            var pulls = summary.Pulls == 1 ? "战斗 1 次" : $"战斗 {summary.Pulls} 次";
+            var pulls = summary.Pulls == 1 ? Loc.T("1 pull") : Loc.F("{0} pulls", summary.Pulls);
             M3Text.Draw($"{kind} · {duration:hh\\:mm\\:ss} · {pulls}", M3TextStyle.Muted);
             if (entry.Index?.Damaged == true)
-                M3Text.Draw("录像已损坏，只能发送可读取的部分。", M3TextStyle.Warning, wrap: true);
+                M3Text.Draw(Loc.T("Damaged recording. Only the readable part can be sent."), M3TextStyle.Warning, wrap: true);
             if (summary.HasErrors)
             {
-                M3Text.Draw($"{summary.Errors} 个模块错误 · {summary.Crashes} 次崩溃", M3TextStyle.Warning);
+                M3Text.Draw(Loc.F("{0} module errors · {1} crashes", summary.Errors, summary.Crashes), M3TextStyle.Warning);
                 if (summary.Faults.Length > 0)
                     M3Text.Draw($"{summary.Faults[0].Module} · {summary.Faults[0].Component}", M3TextStyle.Muted);
             }
         }
         if (entry.Index?.Uploaded == true)
         {
-            M3Text.Draw("已上传。", M3TextStyle.Success);
+            M3Text.Draw(Loc.T("Already uploaded."), M3TextStyle.Success);
             DrawDelete(entry);
             return;
         }
@@ -331,7 +331,7 @@ public sealed class ReplayUploader : IDisposable
         switch (state)
         {
             case UploadState.Queued:
-                M3Text.Draw("正在等待其他上传完成…", M3TextStyle.Muted);
+                M3Text.Draw(Loc.T("Waiting for another upload to finish…"), M3TextStyle.Muted);
                 break;
             case UploadState.Validating:
                 M3Text.Draw(message, M3TextStyle.Muted);
@@ -339,14 +339,14 @@ public sealed class ReplayUploader : IDisposable
                 break;
             case UploadState.Uploading:
                 var progress = Math.Clamp(Volatile.Read(ref entry.Progress), 0f, 1f);
-                M3Text.Draw($"上传中（{progress:P0}）", M3TextStyle.Muted);
+                M3Text.Draw(Loc.F("Uploading ({0:P0})", progress), M3TextStyle.Muted);
                 M3Widgets.LinearProgress(new(ContentWidth(), 4f * M3.Scale), progress);
                 break;
             case UploadState.Uploaded:
                 M3Text.Draw(message, M3TextStyle.Success, wrap: true);
                 break;
             case UploadState.Duplicate:
-                M3Text.Draw("此回放已上传。", M3TextStyle.Success);
+                M3Text.Draw(Loc.T("This replay was already uploaded."), M3TextStyle.Success);
                 break;
             case UploadState.Rejected:
                 M3Text.Draw(message, M3TextStyle.Error, wrap: true);
@@ -358,9 +358,9 @@ public sealed class ReplayUploader : IDisposable
 
         if (state is UploadState.Ready or UploadState.Failed)
         {
-            var reason = loading ? "正在读取回放…" : Blocked(summary);
+            var reason = loading ? Loc.T("Reading replay…") : Blocked(summary);
             var canUpload = reason == null;
-            if (M3Widgets.Button("##upload", state == UploadState.Failed ? "重试" : "上传", M3ButtonStyle.Tonal, FontAwesomeIcon.CloudUploadAlt, enabled: canUpload,
+            if (M3Widgets.Button("##upload", state == UploadState.Failed ? Loc.T("Retry") : Loc.T("Upload"), M3ButtonStyle.Tonal, FontAwesomeIcon.CloudUploadAlt, enabled: canUpload,
                 tooltip: reason))
             {
                 StartUpload(entry);
@@ -376,8 +376,8 @@ public sealed class ReplayUploader : IDisposable
     {
         if (_deleteErrors.TryGetValue(entry.Path, out var error))
             M3Text.Draw(error, M3TextStyle.Warning, wrap: true);
-        if (M3Widgets.HoldButton("##delete", "删除本地副本", icon: FontAwesomeIcon.TrashAlt, enabled: !ReplayArchive.Busy(entry.Path),
-            tooltip: "长按可从日志文件夹中删除此录像，已上传的副本会保留。"))
+        if (M3Widgets.HoldButton("##delete", Loc.T("Delete local copy"), icon: FontAwesomeIcon.TrashAlt, enabled: !ReplayArchive.Busy(entry.Path),
+            tooltip: Loc.T("Hold to delete this recording from your log folder. The uploaded copy is kept.")))
         {
             _pendingDelete = entry;
         }
@@ -395,8 +395,8 @@ public sealed class ReplayUploader : IDisposable
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Service.Log($"[ReplayUploader] 删除 {entry.Path} 失败：{ex.Message}");
-            _deleteErrors[entry.Path] = "无法删除录像，可能已在其他窗口中打开。";
+            Service.Log($"[ReplayUploader] Failed to delete {entry.Path}: {ex.Message}");
+            _deleteErrors[entry.Path] = Loc.T("Could not delete the recording. It may be open in another window.");
             return;
         }
         _deleteErrors.Remove(entry.Path);
@@ -409,7 +409,7 @@ public sealed class ReplayUploader : IDisposable
 
     internal static string FormatSize(long bytes) => bytes >= 1024 * 1024 ? $"{bytes / (1024f * 1024f):f1} MB" : $"{Math.Max(1, bytes / 1024)} KB";
 
-    private static readonly string[] Sections = ["最近", "绝境战", "高难度任务", "缺少模块", "错误"];
+    private static readonly string[] Sections = [Loc.N("Recent"), Loc.N("Ultimate"), Loc.N("High End"), Loc.N("Missing Modules"), Loc.N("Errors")];
     private int _section;
     private readonly Dictionary<uint, List<Entry>> _groups = [];
     private readonly HashSet<uint> _collapsed = [];
@@ -504,7 +504,7 @@ public sealed class ReplayUploader : IDisposable
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                Service.Log($"无法列出回放：{ex.Message}");
+                Service.Log($"Unable to list replays: {ex.Message}");
             }
         }
         entries.Sort(static (a, b) => b.LastWriteUtc.CompareTo(a.LastWriteUtc));
@@ -543,7 +543,7 @@ public sealed class ReplayUploader : IDisposable
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                Service.Log($"回放索引创建失败：{ex.Message}");
+                Service.Log($"Replay indexing failed: {ex.Message}");
                 entries.RemoveAt(i--);
             }
         }
@@ -591,13 +591,13 @@ public sealed class ReplayUploader : IDisposable
     private string? Blocked(ReplaySummary? s)
     {
         if (s == null)
-            return "无法将此文件作为回放读取。";
+            return Loc.T("This file could not be read as a replay.");
         if (s.Mixed || s.Converted)
-            return "只能提交单个副本的原始录像。";
+            return Loc.T("Only original recordings of a single duty can be submitted.");
         if (!s.HasErrors && !ReplayDuty.Get(s.Duty).ForFate(s.Fate).Eligible)
-            return "目前仅需要绝境战、当前高难度副本、模块不完整或模块出错的录像。";
+            return Loc.T("Only Ultimates, current high-end duties, incomplete modules and module errors are needed.");
         if (Redundant(s))
-            return "请改用从此录像提取的通关片段。";
+            return Loc.T("Use the extracted clear for this recording.");
         return null;
     }
 
@@ -611,7 +611,7 @@ public sealed class ReplayUploader : IDisposable
         {
             return ModuleViewer.FixCase(place.Name);
         }
-        return zone != 0 ? $"区域 {zone}" : "未知地点";
+        return zone != 0 ? Loc.F("Zone {0}", zone) : Loc.T("Unknown location");
     }
 
     private void StartUpload(Entry entry)
@@ -636,12 +636,12 @@ public sealed class ReplayUploader : IDisposable
             }
             catch (OperationCanceledException)
             {
-                entry.Set(UploadState.Failed, "已取消上传。");
+                entry.Set(UploadState.Failed, Loc.T("Upload was cancelled."));
             }
             catch (Exception ex)
             {
-                Service.Log($"[ReplayUploader] 上传 {entry.Path} 失败：{ex}");
-                entry.Set(UploadState.Failed, "上传时发生意外错误，详情请查看 dalamud.log。");
+                Service.Log($"[ReplayUploader] Upload of {entry.Path} failed: {ex}");
+                entry.Set(UploadState.Failed, Loc.T("Upload failed unexpectedly. Check dalamud.log for details."));
             }
             finally
             {
@@ -660,19 +660,19 @@ public sealed class ReplayUploader : IDisposable
 
     private PreparedUpload? Prepare(Entry entry, bool anonymize, CancellationToken cancel)
     {
-        entry.Set(UploadState.Validating, "正在检查回放…");
+        entry.Set(UploadState.Validating, Loc.T("Checking replay…"));
         var file = new FileInfo(entry.Path);
         if (!file.Exists || !entry.Matches(file) || ReplayArchive.Busy(entry.Path) || ReplayIndex.Excluded(file.Name) ||
             entry.Length < 64 || ReplayParserLog.ReadInfo(entry.Path, InfoMaxEntries) is not { } info)
         {
-            entry.Set(UploadState.Rejected, "录像已丢失或更改，请刷新列表。");
+            entry.Set(UploadState.Rejected, Loc.T("Recording missing or changed. Refresh the list."));
             return null;
         }
         var replay = ReplayParserLog.Parse(entry.Path, ref entry.Progress, cancel, out var parseError);
         cancel.ThrowIfCancellationRequested();
         if (replay.Ops.Count == 0)
         {
-            entry.Set(UploadState.Rejected, "此回放没有可读取的记录。");
+            entry.Set(UploadState.Rejected, Loc.T("This replay has no readable entries."));
             return null;
         }
         var summary = ReplaySummary.Analyze(replay, info);
@@ -682,15 +682,15 @@ public sealed class ReplayUploader : IDisposable
             return null;
         }
         var duration = TimeSpan.FromTicks(summary.End - summary.Start);
-        entry.Set(UploadState.Validating, anonymize ? "正在制作匿名副本…" : "正在准备回放…", 0.5f);
+        entry.Set(UploadState.Validating, anonymize ? Loc.T("Making an anonymized copy…") : Loc.T("Preparing replay…"), 0.5f);
         try
         {
             return new(Reencode(replay, _tempDir, anonymize, summary), duration, anonymize, parseError != null);
         }
         catch (Exception ex)
         {
-            Service.Log($"[ReplayUploader] 转换待上传的回放 {entry.Path} 失败：{ex}");
-            entry.Set(UploadState.Rejected, "无法准备待上传的回放，详情请查看 dalamud.log。");
+            Service.Log($"[ReplayUploader] Converting {entry.Path} for upload failed: {ex}");
+            entry.Set(UploadState.Rejected, Loc.T("The replay could not be prepared for upload. Check dalamud.log for details."));
             return null;
         }
     }
@@ -712,12 +712,12 @@ public sealed class ReplayUploader : IDisposable
             var uploadLength = new FileInfo(uploadPath).Length;
             if (info == null || ReadMagic(uploadPath) != ReplayLogFormatMagic.CompressedBinary)
             {
-                entry.Set(UploadState.Rejected, "无法准备待上传的回放。");
+                entry.Set(UploadState.Rejected, Loc.T("The replay could not be prepared for upload."));
                 return;
             }
             if (uploadLength > MaxUploadBytes)
             {
-                entry.Set(UploadState.Rejected, $"回放超过 {MaxUploadBytes / (1024 * 1024)} MB，无法上传。");
+                entry.Set(UploadState.Rejected, Loc.F("The replay is larger than {0} MB and can't be uploaded.", MaxUploadBytes / (1024 * 1024)));
                 return;
             }
 
@@ -760,38 +760,38 @@ public sealed class ReplayUploader : IDisposable
             switch (response.StatusCode)
             {
                 case HttpStatusCode.Created:
-                    entry.Set(UploadState.Uploaded, !prepared.Damaged ? "上传成功，感谢你的帮助！"
-                        : "已上传损坏日志中可读取的部分，感谢你的帮助！");
+                    entry.Set(UploadState.Uploaded, !prepared.Damaged ? Loc.T("Uploaded. Thank you!")
+                        : Loc.T("Uploaded the readable part of this damaged log. Thank you!"));
                     break;
                 case HttpStatusCode.OK:
                     entry.Set(UploadState.Duplicate);
                     break;
                 case HttpStatusCode.TooManyRequests:
-                    entry.Set(UploadState.Failed, "当前上传请求过多，请稍等一分钟再试。");
+                    entry.Set(UploadState.Failed, Loc.T("Too many uploads right now. Try again in a minute."));
                     break;
                 case HttpStatusCode.RequestTimeout:
-                    entry.Set(UploadState.Failed, "上传超时，请稍后重试。");
+                    entry.Set(UploadState.Failed, Loc.T("The upload timed out. Try again later."));
                     break;
                 case >= HttpStatusCode.BadRequest and < HttpStatusCode.InternalServerError:
-                    entry.Set(UploadState.Rejected, $"服务器拒绝了此回放：{ServerError(body) ?? response.ReasonPhrase ?? "原因未知"}。");
+                    entry.Set(UploadState.Rejected, Loc.F("The server refused the replay: {0}.", ServerError(body) ?? response.ReasonPhrase ?? Loc.T("unknown reason")));
                     break;
                 case HttpStatusCode.ServiceUnavailable when ServerError(body) == "maintenance":
-                    entry.Set(UploadState.Failed, "上传服务器维护中，暂时无法上传");
+                    entry.Set(UploadState.Failed, Loc.T("Uploader not currently available due to maintenance"));
                     _connection = ConnectionState.Unavailable;
                     break;
                 default:
-                    entry.Set(UploadState.Failed, $"上传服务器不可用（{(int)response.StatusCode}），请稍后重试。");
+                    entry.Set(UploadState.Failed, Loc.F("The upload server is unavailable ({0}). Try again later.", (int)response.StatusCode));
                     break;
             }
         }
         catch (HttpRequestException ex)
         {
-            Service.Log($"[ReplayUploader] 上传 {entry.Path} 失败：{ex.Message}");
-            entry.Set(UploadState.Failed, "无法连接上传服务器，请检查网络后重试。");
+            Service.Log($"[ReplayUploader] Upload of {entry.Path} failed: {ex.Message}");
+            entry.Set(UploadState.Failed, Loc.T("Could not reach the upload server. Check your connection and try again."));
         }
         catch (TaskCanceledException) when (!cancel.IsCancellationRequested)
         {
-            entry.Set(UploadState.Failed, "上传超时，请稍后重试。");
+            entry.Set(UploadState.Failed, Loc.T("The upload timed out. Try again later."));
         }
         finally
         {
@@ -801,7 +801,7 @@ public sealed class ReplayUploader : IDisposable
             }
             catch (Exception ex)
             {
-                Service.Log($"[ReplayUploader] 删除 {uploadPath} 失败：{ex.Message}");
+                Service.Log($"[ReplayUploader] Failed to delete {uploadPath}: {ex.Message}");
             }
         }
     }

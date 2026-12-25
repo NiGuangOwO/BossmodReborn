@@ -42,8 +42,8 @@ public class UIBitmapEditor
             return;
         }
 
-        ImGui.TableSetupColumn("地图", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoClip, ScreenSize.X);
-        ImGui.TableSetupColumn("控制");
+        ImGui.TableSetupColumn("Map", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoClip, ScreenSize.X);
+        ImGui.TableSetupColumn("Control");
 
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
@@ -81,7 +81,7 @@ public class UIBitmapEditor
     {
         DrawModeButtons();
         DrawUndoRedoButtons();
-        UIMisc.HelpMarker("滚轮缩放，按住 Shift 滚动调整笔刷大小");
+        UIMisc.HelpMarker("Wheel to zoom, shift-wheel to change brush size");
         ImGui.SameLine();
         ImGui.TextUnformatted($"Brush radius: {BrushRadius}");
         if (HoveredPixel.x >= 0 && HoveredPixel.y >= 0)
@@ -113,7 +113,7 @@ public class UIBitmapEditor
     {
         using (ImRaii.Disabled(!CanUndo()))
         {
-            if (ImGui.Button("撤销"))
+            if (ImGui.Button("Undo"))
             {
                 Undo();
             }
@@ -122,7 +122,7 @@ public class UIBitmapEditor
         ImGui.SameLine();
         using (ImRaii.Disabled(!CanRedo()))
         {
-            if (ImGui.Button("重做"))
+            if (ImGui.Button("Redo"))
             {
                 Redo();
             }

@@ -8,10 +8,10 @@ public sealed class P12S1AthenaConfig() : ConfigNode()
     {
         None,
 
-        [PropertyDisplay("辅助从北顺时针，在最终站位中寻找第一个匹配者")]
+        [PropertyDisplay("Supports CW from N, look for first matching person in final spot")]
         Default,
     }
 
-    [PropertyDisplay("灵魂刻印1：解法提示")]
+    [PropertyDisplay("Engravement of Souls 1: resolution hints")]
     public EngravementOfSouls1Strategy Engravement1Hints = EngravementOfSouls1Strategy.Default;
 }

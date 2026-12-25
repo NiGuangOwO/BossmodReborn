@@ -93,7 +93,7 @@ sealed class PluginCommands : IDisposable
                     replayWindow.StopRecording();
                     break;
                 default:
-                    Service.ChatGui.Print($"[BMR] 未知的回放命令：{messageData[1]}");
+                    Service.ChatGui.Print($"[BMR] Unknown replay command: {messageData[1]}");
                     break;
             }
         }

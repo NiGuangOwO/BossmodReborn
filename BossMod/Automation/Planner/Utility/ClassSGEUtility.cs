@@ -14,59 +14,59 @@ public sealed class ClassSGEUtility(IRotationModuleHost manager, Actor player) :
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("辅助技能：SGE", "为冷却规划提供辅助技能。仅可用于规划。", "冷却规划辅助", "Akechi", RotationModuleQuality.Ok, BitMask.Build((int)Class.SGE), 100); //How we're planning our skills listed below
+        var res = new RotationModuleDefinition("Utility: SGE", "Cooldown Planner support for Utility Actions.\nNOTE: This is NOT a rotation preset! All Utility modules are STRICTLY for cooldown-planning usage.", "Utility for planner", "Akechi", RotationModuleQuality.Ok, BitMask.Build((int)Class.SGE), 100); //How we're planning our skills listed below
         DefineShared(res, IDLimitBreak3); //Shared Healer actions
 
-        res.Define(Track.Kardia).As<KardiaOption>("Kardia", "心关", 200) //Kardia & Soteria
-            .AddOption(KardiaOption.None, "禁用自动使用")
-            .AddOption(KardiaOption.Kardia, "使用心关", 5, 0, ActionTargets.Self | ActionTargets.Party, 4)
-            .AddOption(KardiaOption.Soteria, "使用拯救", 60, 15, ActionTargets.Self, 35)
+        res.Define(Track.Kardia).As<KardiaOption>("Kardia", "", 200) //Kardia & Soteria
+            .AddOption(KardiaOption.None, "Do not use automatically")
+            .AddOption(KardiaOption.Kardia, "Use Kardia", 5, 0, ActionTargets.Self | ActionTargets.Party, 4)
+            .AddOption(KardiaOption.Soteria, "Use Soteria", 60, 15, ActionTargets.Self, 35)
             .AddAssociatedActions(SGE.AID.Kardia, SGE.AID.Soteria);
 
-        res.Define(Track.Physis).As<PhysisOption>("Physis", "自生", 200) //Physis
-            .AddOption(PhysisOption.None, "禁用自动使用")
-            .AddOption(PhysisOption.Use, "使用自生", 60, 15, ActionTargets.Self, 20, 59)
-            .AddOption(PhysisOption.UseEx, "使用自生II", 60, 15, ActionTargets.Self, 60)
+        res.Define(Track.Physis).As<PhysisOption>("Physis", "", 200) //Physis
+            .AddOption(PhysisOption.None, "Do not use automatically")
+            .AddOption(PhysisOption.Use, "Use Physis", 60, 15, ActionTargets.Self, 20, 59)
+            .AddOption(PhysisOption.UseEx, "Use Physis II", 60, 15, ActionTargets.Self, 60)
             .AddAssociatedActions(SGE.AID.Physis, SGE.AID.PhysisII);
 
-        DefineSimpleConfig(res, Track.Eukrasia, "Eukrasia", "均衡", 110, SGE.AID.Eukrasia); //Eukrasia (spell only)
+        DefineSimpleConfig(res, Track.Eukrasia, "Eukrasia", "", 110, SGE.AID.Eukrasia); //Eukrasia (spell only)
 
-        res.Define(Track.Diagnosis).As<DiagnosisOption>("Diagnosis", "诊断", 200) //Diagnosis & EukrasianDiagnosis
-            .AddOption(DiagnosisOption.None, "禁用自动使用")
-            .AddOption(DiagnosisOption.Use, "使用普通诊断", 0, 0, ActionTargets.Self | ActionTargets.Party, 2)
-            .AddOption(DiagnosisOption.UseED, "使用均衡诊断", 0, 30, ActionTargets.Self | ActionTargets.Party, 30)
+        res.Define(Track.Diagnosis).As<DiagnosisOption>("Diagnosis", "Diag", 200) //Diagnosis & EukrasianDiagnosis
+            .AddOption(DiagnosisOption.None, "Do not use automatically")
+            .AddOption(DiagnosisOption.Use, "Use normal Diagnosis", 0, 0, ActionTargets.Self | ActionTargets.Party, 2)
+            .AddOption(DiagnosisOption.UseED, "Use Eukrasian Diagnosis", 0, 30, ActionTargets.Self | ActionTargets.Party, 30)
             .AddAssociatedActions(SGE.AID.Diagnosis, SGE.AID.EukrasianDiagnosis);
 
-        res.Define(Track.Prognosis).As<PrognosisOption>("Prognosis", "预后", 200) //Prognosis & EukrasianPrognosis
-            .AddOption(PrognosisOption.None, "禁用自动使用")
-            .AddOption(PrognosisOption.Use, "使用普通预后", 0, 0, ActionTargets.Self, 2)
-            .AddOption(PrognosisOption.UseEP, "使用均衡预后", 0, 30, ActionTargets.Self, 30, 95)
-            .AddOption(PrognosisOption.UseEPEx, "使用均衡预后II", 0, 30, ActionTargets.Self, 96)
+        res.Define(Track.Prognosis).As<PrognosisOption>("Prognosis", "Prog", 200) //Prognosis & EukrasianPrognosis
+            .AddOption(PrognosisOption.None, "Do not use automatically")
+            .AddOption(PrognosisOption.Use, "Use normal Prognosis", 0, 0, ActionTargets.Self, 2)
+            .AddOption(PrognosisOption.UseEP, "Use Eukrasian Prognosis", 0, 30, ActionTargets.Self, 30, 95)
+            .AddOption(PrognosisOption.UseEPEx, "Use Eukrasian Prognosis II", 0, 30, ActionTargets.Self, 96)
             .AddAssociatedActions(SGE.AID.Prognosis, SGE.AID.EukrasianPrognosis, SGE.AID.EukrasianPrognosisII);
 
-        DefineSimpleConfig(res, Track.Druochole, "Druochole", "灵橡清汁", 150, SGE.AID.Druochole); //Druochole
-        DefineSimpleConfig(res, Track.Kerachole, "Kerachole", "坚角清汁", 180, SGE.AID.Kerachole, 15); //Kerachole
-        DefineSimpleConfig(res, Track.Ixochole, "Ixochole", "寄生清汁", 190, SGE.AID.Ixochole); //Ixochole
+        DefineSimpleConfig(res, Track.Druochole, "Druochole", "Druo", 150, SGE.AID.Druochole); //Druochole
+        DefineSimpleConfig(res, Track.Kerachole, "Kerachole", "Kera", 180, SGE.AID.Kerachole, 15); //Kerachole
+        DefineSimpleConfig(res, Track.Ixochole, "Ixochole", "Ixo", 190, SGE.AID.Ixochole); //Ixochole
 
-        res.Define(Track.Zoe).As<ZoeOption>("Zoe", "活化", 200) //Zoe
-            .AddOption(ZoeOption.None, "禁用自动使用")
-            .AddOption(ZoeOption.Use, "使用活化", 120, 30, ActionTargets.Self, 56, 87)
-            .AddOption(ZoeOption.UseEx, "使用强化后的活化", 90, 30, ActionTargets.Self, 88)
+        res.Define(Track.Zoe).As<ZoeOption>("Zoe", "", 200) //Zoe
+            .AddOption(ZoeOption.None, "Do not use automatically")
+            .AddOption(ZoeOption.Use, "Use Zoe", 120, 30, ActionTargets.Self, 56, 87)
+            .AddOption(ZoeOption.UseEx, "Use Enhanced Zoe", 90, 30, ActionTargets.Self, 88)
             .AddAssociatedActions(SGE.AID.Zoe);
 
-        DefineSimpleConfig(res, Track.Pepsis, "Pepsis", "消化", 170, SGE.AID.Pepsis); //Pepsis
-        DefineSimpleConfig(res, Track.Taurochole, "Taurochole", "白牛清汁", 200, SGE.AID.Taurochole, 15); //Taurchole
-        DefineSimpleConfig(res, Track.Haima, "Haima", "输血", 100, SGE.AID.Haima, 15); //Haima
-        DefineSimpleConfig(res, Track.Rhizomata, "Rhizomata", "根素", 230, SGE.AID.Rhizomata); //Rhizomata
-        DefineSimpleConfig(res, Track.Holos, "Holos", "整体论", 240, SGE.AID.Holos, 20); //Holos
-        DefineSimpleConfig(res, Track.Panhaima, "Panhaima", "泛输血", 250, SGE.AID.Panhaima, 15); //Panhaima
-        DefineSimpleConfig(res, Track.Krasis, "Krasis", "混合", 210, SGE.AID.Krasis, 10); //Krasis
-        DefineSimpleConfig(res, Track.Pneuma, "Pneuma", "魂灵风息", 220, SGE.AID.Pneuma); //Pneuma
-        DefineSimpleConfig(res, Track.Philosophia, "Philosophia", "智慧之爱", 260, SGE.AID.Philosophia, 20); //Philosophia
+        DefineSimpleConfig(res, Track.Pepsis, "Pepsis", "", 170, SGE.AID.Pepsis); //Pepsis
+        DefineSimpleConfig(res, Track.Taurochole, "Taurochole", "Tauro", 200, SGE.AID.Taurochole, 15); //Taurchole
+        DefineSimpleConfig(res, Track.Haima, "Haima", "", 100, SGE.AID.Haima, 15); //Haima
+        DefineSimpleConfig(res, Track.Rhizomata, "Rhizomata", "Rhizo", 230, SGE.AID.Rhizomata); //Rhizomata
+        DefineSimpleConfig(res, Track.Holos, "Holos", "", 240, SGE.AID.Holos, 20); //Holos
+        DefineSimpleConfig(res, Track.Panhaima, "Panhaima", "", 250, SGE.AID.Panhaima, 15); //Panhaima
+        DefineSimpleConfig(res, Track.Krasis, "Krasis", "", 210, SGE.AID.Krasis, 10); //Krasis
+        DefineSimpleConfig(res, Track.Pneuma, "Pneuma", "", 220, SGE.AID.Pneuma); //Pneuma
+        DefineSimpleConfig(res, Track.Philosophia, "Philosophia", "Philo", 260, SGE.AID.Philosophia, 20); //Philosophia
 
-        res.Define(Track.Icarus).As<DashStrategy>("Icarus", "神翼", 20)
-            .AddOption(DashStrategy.None, "禁用")
-            .AddOption(DashStrategy.GapClose, "超出近战范围时用来接近目标", 45, 0, ActionTargets.Party | ActionTargets.Hostile, 45)
+        res.Define(Track.Icarus).As<DashStrategy>("Icarus", "", 20)
+            .AddOption(DashStrategy.None, "No use")
+            .AddOption(DashStrategy.GapClose, "Use as gapcloser if outside melee range", 45, 0, ActionTargets.Party | ActionTargets.Hostile, 45)
             .AddAssociatedActions(SGE.AID.Icarus);
 
         return res;

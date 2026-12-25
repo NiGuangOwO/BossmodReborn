@@ -298,13 +298,13 @@ internal sealed unsafe class DebugInput : IDisposable
     {
         ImGui.SliderFloat("Gamepad angle", ref _gamepadAxisOverrideAngle, -180, 180);
         ImGui.SameLine();
-        ImGui.Checkbox("手柄移动", ref _gamepadAxisOverrideEnable);
+        ImGui.Checkbox("Gamepad move", ref _gamepadAxisOverrideEnable);
 
         ImGui.SliderInt("Gamepad value", ref _gamepadButtonValue, -100, 100);
         ImGui.SameLine();
         ImGui.InputInt("Gamepad button", ref _gamepadButtonOverride);
 
-        ImGui.Checkbox("手柄导航", ref _gamepadNavigate);
+        ImGui.Checkbox("Gamepad navigate", ref _gamepadNavigate);
 
         //var input = _amex.InputOverride;
         //Array.Fill(input.GamepadOverrides, 0);

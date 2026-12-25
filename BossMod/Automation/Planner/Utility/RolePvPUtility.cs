@@ -11,52 +11,52 @@ public sealed class RolePvPUtility(IRotationModuleHost manager, Actor player) : 
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("辅助技能：PvP", "PvP 循环模块", "PvP", "Akechi", RotationModuleQuality.Basic, BitMask.Build(
+        var res = new RotationModuleDefinition("Utility: PvP", "PvP Rotation Module", "PvP", "Akechi", RotationModuleQuality.Basic, BitMask.Build(
                 Class.PLD, Class.WAR, Class.DRK, Class.GNB,
                 Class.WHM, Class.SCH, Class.AST, Class.SGE,
                 Class.MNK, Class.DRG, Class.NIN, Class.SAM, Class.RPR, Class.VPR,
                 Class.BRD, Class.MCH, Class.DNC,
                 Class.BLM, Class.SMN, Class.RDM, Class.PCT), 100, 30, PvP: PvPCompatibility.PvPOnly);
 
-        res.Define(Track.Elixir).As<ElixirStrategy>("Elixir", "军用圣灵药", uiPriority: 150)
-            .AddOption(ElixirStrategy.Far, "资源偏低且 50 码内没有目标时允许使用军用圣灵药")
-            .AddOption(ElixirStrategy.Close, "资源偏低且 30 码内没有目标时允许使用军用圣灵药")
-            .AddOption(ElixirStrategy.Forbid, "禁用军用圣灵药")
+        res.Define(Track.Elixir).As<ElixirStrategy>("Elixir", uiPriority: 150)
+            .AddOption(ElixirStrategy.Far, "Allows use of Elixir if resources are low and no targets are nearby within 50 yalms")
+            .AddOption(ElixirStrategy.Close, "Allows use of Elixir if resources are low and no targets are nearby within 30 yalms")
+            .AddOption(ElixirStrategy.Forbid, "Forbid use of Elixir")
             .AddAssociatedActions(ClassShared.AID.ElixirPvP);
 
-        res.Define(Track.Recuperate).As<ThresholdStrategy>("Recuperate", "自愈", uiPriority: 150)
-            .AddOption(ThresholdStrategy.Seventy, "HP 低于 70% 时自动使用自愈")
-            .AddOption(ThresholdStrategy.Fifty, "HP 低于 50% 时自动使用自愈")
-            .AddOption(ThresholdStrategy.Thirty, "HP 低于 30% 时自动使用自愈")
-            .AddOption(ThresholdStrategy.Forbid, "禁用自愈")
+        res.Define(Track.Recuperate).As<ThresholdStrategy>("Recuperate", uiPriority: 150)
+            .AddOption(ThresholdStrategy.Seventy, "Automatically use Recuperate when HP% is under 70%")
+            .AddOption(ThresholdStrategy.Fifty, "Automatically use Recuperate when HP% is under 50%")
+            .AddOption(ThresholdStrategy.Thirty, "Automatically use Recuperate when HP% is under 30%")
+            .AddOption(ThresholdStrategy.Forbid, "Forbid use of Recuperate")
             .AddAssociatedActions(ClassShared.AID.RecuperatePvP);
 
-        res.Define(Track.Guard).As<GuardStrategy>("Guard", "防御", uiPriority: 150)
-            .AddOption(GuardStrategy.Auto, "HP 低于 75% 且被至少 2 个目标选中时自动使用防御，HP 低于 33% 时也使用")
-            .AddOption(GuardStrategy.Two, "HP 未满且被至少 2 个目标选中时自动使用防御")
-            .AddOption(GuardStrategy.Three, "HP 未满且被至少 3 个目标选中时自动使用防御")
-            .AddOption(GuardStrategy.Four, "HP 未满且被至少 4 个目标选中时自动使用防御")
-            .AddOption(GuardStrategy.Seventy, "HP 低于 70% 时自动使用防御")
-            .AddOption(GuardStrategy.Fifty, "HP 低于 50% 时自动使用防御")
-            .AddOption(GuardStrategy.Thirty, "HP 低于 30% 时自动使用防御")
-            .AddOption(GuardStrategy.Forbid, "禁用防御")
+        res.Define(Track.Guard).As<GuardStrategy>("Guard", uiPriority: 150)
+            .AddOption(GuardStrategy.Auto, "Automatically use Guard when HP% is under 75% and two or more targets are targeting you, or when HP% is below 33%")
+            .AddOption(GuardStrategy.Two, "Automatically use Guard when HP is not full and two or more targets are targeting you")
+            .AddOption(GuardStrategy.Three, "Automatically use Guard when HP is not full and three or more targets are targeting you")
+            .AddOption(GuardStrategy.Four, "Automatically use Guard when HP is not full and four or more targets are targeting you")
+            .AddOption(GuardStrategy.Seventy, "Automatically use Guard when HP% is under 70%")
+            .AddOption(GuardStrategy.Fifty, "Automatically use Guard when HP% is under 50%")
+            .AddOption(GuardStrategy.Thirty, "Automatically use Guard when HP% is under 30%")
+            .AddOption(GuardStrategy.Forbid, "Forbid use of Guard")
             .AddAssociatedActions(ClassShared.AID.GuardPvP);
 
-        res.Define(Track.GuardEnd).As<GuardEndStrategy>("Guard End", "结束防御", uiPriority: 150)
-            .AddOption(GuardEndStrategy.Normal, "保留防御至自然结束")
-            .AddOption(GuardEndStrategy.Point25, "提前 0.25 秒结束防御")
-            .AddOption(GuardEndStrategy.Point5, "提前 0.5 秒结束防御")
-            .AddOption(GuardEndStrategy.One, "提前 1 秒结束防御")
+        res.Define(Track.GuardEnd).As<GuardEndStrategy>("Guard End", uiPriority: 150)
+            .AddOption(GuardEndStrategy.Normal, "Do not end Guard early")
+            .AddOption(GuardEndStrategy.Point25, "End Guard 0.25 seconds early")
+            .AddOption(GuardEndStrategy.Point5, "End Guard 0.5 seconds early")
+            .AddOption(GuardEndStrategy.One, "End Guard 1 second early")
             .AddAssociatedActions(ClassShared.AID.GuardPvP);
 
-        res.Define(Track.Purify).As<DefensiveStrategy>("Purify", "净化", uiPriority: 150)
-            .AddOption(DefensiveStrategy.Allow, "身上有可解除的减益时允许使用净化")
-            .AddOption(DefensiveStrategy.Forbid, "禁用净化")
+        res.Define(Track.Purify).As<DefensiveStrategy>("Purify", uiPriority: 150)
+            .AddOption(DefensiveStrategy.Allow, "Allow use of Purify when under any debuff that can be cleansed")
+            .AddOption(DefensiveStrategy.Forbid, "Forbid use of Purify")
             .AddAssociatedActions(ClassShared.AID.PurifyPvP);
 
-        res.Define(Track.Sprint).As<DefensiveStrategy>("Sprint", "疾跑", uiPriority: 150)
-            .AddOption(DefensiveStrategy.Allow, "30 码内没有目标时允许疾跑")
-            .AddOption(DefensiveStrategy.Forbid, "禁用疾跑")
+        res.Define(Track.Sprint).As<DefensiveStrategy>("Sprint", uiPriority: 150)
+            .AddOption(DefensiveStrategy.Allow, "Allow use of Sprint when no target is nearby within 30 yalms")
+            .AddOption(DefensiveStrategy.Forbid, "Forbid use of Sprint")
             .AddAssociatedActions(ClassShared.AID.Sprint);
 
         return res;

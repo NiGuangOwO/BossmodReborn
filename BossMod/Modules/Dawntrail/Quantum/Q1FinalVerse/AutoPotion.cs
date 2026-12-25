@@ -12,7 +12,7 @@ sealed class AutoPotionModule(IRotationModuleHost manager, Actor player) : Rotat
         var res = new RotationModuleDefinition("Auto-Potion", "Automatically use Pilgrim's Potions", "Encounter AI", "xan", RotationModuleQuality.WIP, new(~1ul), 100, 1, RotationModuleOrder.Actions, typeof(Q1FinalVerse));
 
         res.Define(Track.Potion).As<PotionStrategy>("Potion", "Potion")
-            .AddOption(PotionStrategy.None, "禁用")
+            .AddOption(PotionStrategy.None, "Don't use")
             .AddOption(PotionStrategy.Use, "Use potion ASAP");
 
         return res;

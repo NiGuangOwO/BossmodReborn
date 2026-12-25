@@ -4,43 +4,43 @@ using RebornMaterial;
 namespace BossMod.RebornUI;
 
 [ConfigKey("interface")]
-[ConfigDisplay(Name = "界面", Order = -2, Tags = ["theme", "accent", "scale", "size", "material", "animation", "motion"])]
+[ConfigDisplay(Name = "Interface", Order = -2, Tags = ["theme", "accent", "scale", "size", "material", "animation", "motion"])]
 public sealed class InterfaceConfig : ConfigNode, IM3Settings
 {
-    [SectionStart("主题", icon: FontAwesomeIcon.Palette)]
-    [PropertyDisplay("翻译语言", tooltip: "仅影响接入翻译表的文本，国服固定中文保持不变。")]
-    public UILanguage Language = UILanguage.ChineseSimplified;
+    [SectionStart("Theme", icon: FontAwesomeIcon.Palette)]
+    [PropertyDisplay("Language", tooltip: "Language of the settings and other windows. Text without a translation stays in English.")]
+    public UILanguage Language = UILanguage.Auto;
 
-    [PropertyDisplay("强调色", tooltip: "界面配色由此颜色生成。可选择预设颜色，也可点击最后一个色块自定义颜色。")]
+    [PropertyDisplay("Accent color", tooltip: "The whole color scheme is built from this one color. Pick a preset, or the last swatch for your own color.")]
     public Color AccentColor = Color.FromRGBA(0x5BA7B7FF);
 
-    [PropertyDisplay("文字大小", tooltip: "在 Dalamud 字号基础上缩放文字。", format: "%.2fx", step: 0.05f)]
+    [PropertyDisplay("Text size", tooltip: "Scales the text, on top of Dalamud's own font size.", format: "%.2fx", step: 0.05f)]
     [PropertySlider(0.75f, 2f)]
     public float TextScale = 1f;
 
-    [PropertyDisplay("文字对比度", tooltip: "提高文字和说明相对于背景的亮度。0% 为默认效果。", format: "%.0f%", step: 0.05f, factor: 100f)]
+    [PropertyDisplay("Text contrast", tooltip: "Brightens text and descriptions against the background. 0% is the standard look.", format: "%.0f%", step: 0.05f, factor: 100f)]
     [PropertySlider(0f, 1f)]
     public float TextContrast = 0f;
 
-    [PropertyDisplay("控件大小", tooltip: "缩放按钮、开关、输入框等控件。", format: "%.2fx", step: 0.05f)]
+    [PropertyDisplay("Control size", tooltip: "Scales buttons, switches, fields and the other controls.", format: "%.2fx", step: 0.05f)]
     [PropertySlider(0.75f, 2f)]
     public float ElementScale = 1f;
 
-    [PropertyDisplay("间距", tooltip: "缩放控件周围及控件之间的间距，控件大小保持原样。", format: "%.2fx", step: 0.05f)]
+    [PropertyDisplay("Spacing", tooltip: "Scales the space around and between things, without resizing them.", format: "%.2fx", step: 0.05f)]
     [PropertySlider(0.5f, 2f)]
     public float PaddingScale = 1f;
 
-    [PropertyDisplay("动画时长", tooltip: "调整折叠窗口、展开卡片等动画的时长。设为 0% 可关闭动画。", format: "%.0f%", step: 0.05f, factor: 100f)]
+    [PropertyDisplay("Animation length", tooltip: "How long animations take, such as folding a window or opening a card. 0% turns them off.", format: "%.0f%", step: 0.05f, factor: 100f)]
     [PropertySlider(0f, 2f)]
     public float MotionScale = 1f;
 
-    [PropertyDisplay("紧凑布局", tooltip: "缩小内边距和行高，在窗口中显示更多内容。")]
+    [PropertyDisplay("Compact layout", tooltip: "Tighter padding and shorter rows, so more fits on screen.")]
     public bool CompactSettings = false;
 
-    [PropertyDisplay("显示行内说明", tooltip: "在设置项名称下方显示说明。关闭后，将鼠标悬停在设置项上可查看说明。")]
+    [PropertyDisplay("Inline descriptions", tooltip: "Show each setting's description under its name. Turn it off to show descriptions on hover instead.")]
     public bool InlineDescriptions = true;
 
-    [PropertyDisplay("侧边栏仅显示图标", tooltip: "缩窄侧边栏，仅显示图标。将鼠标悬停在图标上可查看名称。")]
+    [PropertyDisplay("Icons-only sidebar", tooltip: "Turn the sidebar into a narrow strip of icons. Hover an icon to see its name.")]
     public bool IconSidebar = false;
 
     public readonly record struct WindowAppearance(float? Opacity, float? Blur);

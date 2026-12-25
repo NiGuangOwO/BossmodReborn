@@ -24,14 +24,14 @@ sealed class WTFDIGPositions(BossModule module) : BossComponent(module)
     {
         if (_config.UseWTFDIG && slot < PartyState.MaxPartySize && Alliance < 0)
         {
-            hints.Add("WTFDIG：未检测到联盟小队，请在设置中手动选择", false);
+            hints.Add("WTFDIG: alliance not detected, select it in the settings", false);
             return;
         }
 
         var (mechanic, note) = UpdateSpots(slot, actor);
         if (mechanic != Mechanic.None && (_spots.Count != 0 || note.Length != 0))
         {
-            hints.Add($"WTFDIG：{Describe(mechanic)}{(note.Length != 0 ? mechanic == Mechanic.Pairs ? $"（与 {note}）" : $"（{note}）" : "")}", false);
+            hints.Add($"WTFDIG: {Describe(mechanic)}{(note.Length != 0 ? mechanic == Mechanic.Pairs ? $" with {note}" : $" ({note})" : "")}", false);
         }
     }
 
@@ -210,16 +210,16 @@ sealed class WTFDIGPositions(BossModule module) : BossComponent(module)
                 return default;
             case Mechanic.InnerTowers:
                 AddInnerTower(strat, role, area);
-                return (mechanic, $"移动优先级 {strat.TilePriority}");
+                return (mechanic, $"movement priority {strat.TilePriority}");
             case Mechanic.VineBreak when inner:
-                return (mechanic, $"东西向拉断，移动优先级 {strat.TilePriority}");
+                return (mechanic, $"stretch east-west, movement priority {strat.TilePriority}");
             case Mechanic.ChaserRun:
-                return (mechanic, "不要超过前方的 AOE");
+                return (mechanic, "don't overtake the AOE ahead");
         }
         var note = AddSpot(strat, role, mechanic, area, actor);
         if (mechanic == Mechanic.Seeds && inner && note.Length == 0)
         {
-            note = $"优先级 {strat.TilePriority}";
+            note = $"priority {strat.TilePriority}";
         }
         return (mechanic, note);
     }
@@ -262,14 +262,14 @@ sealed class WTFDIGPositions(BossModule module) : BossComponent(module)
                 _spots.Add(new(100f + 22f * side, 71.7f));
                 _spots.Add(new(100f + 16f * side, 81.6f));
             }
-            return (Mechanic.LightParty, "每位治疗各带一组分摊");
+            return (Mechanic.LightParty, "one stack per healer");
         }
 
         if (Module.FindComponent<RapidSequenceParticleBeam>()?.Source != null)
         {
             var tank = actor.Role == Role.Tank;
             _spots.Add(side == default ? new(100f, tank ? 73.5f : 82.6f) : new(100f + (tank ? 12f : 17f) * side, tank ? 70.5f : 74f));
-            return (Mechanic.RapidBeam, tank ? "站在最前" : "站在坦克身后");
+            return (Mechanic.RapidBeam, tank ? "in front" : "behind tanks");
         }
 
         if (Module.FindComponent<BladeOfDarkness>() == null && Module.FindComponent<EnaeroEndeath>() is { } knockback)
@@ -280,7 +280,7 @@ sealed class WTFDIGPositions(BossModule module) : BossComponent(module)
                 var aero = sources[0].Kind == Components.GenericKnockback.Kind.AwayFromOrigin;
                 var distance = aero ? 10f : 24f;
                 _spots.Add(side == default ? new(100f, 76.3f + distance) : new(100f + distance * side, 76.3f));
-                return (aero ? Mechanic.Aero : Mechanic.Death, "或使用防击退");
+                return (aero ? Mechanic.Aero : Mechanic.Death, "or use knockback immunity");
             }
         }
         return default;

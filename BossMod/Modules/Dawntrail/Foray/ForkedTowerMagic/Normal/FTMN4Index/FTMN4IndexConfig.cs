@@ -4,9 +4,9 @@
 [ConfigDisplay(Order = 0x174, Parent = typeof(DawntrailConfig))]
 public sealed class FTMN4IndexConfig : ConfigNode
 {
-    [PropertyDisplay("生成时强制 AI 攻击最近的增援")]
+    [PropertyDisplay("Force AI to target closest add when spawned")]
     public bool ForceAddTargeting = false;
 
-    [PropertyDisplay("若无增援且无当前目标，强制 AI 攻击首领")]
+    [PropertyDisplay("Force AI to target boss if no adds and no current target")]
     public bool ForceBossTargeting = false;
 }

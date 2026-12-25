@@ -17,8 +17,8 @@ internal static class ConfigCommand
             "get" => Get(root, rest),
             "set" => Set(root, rest),
             "reset" => Reset(root, rest),
-            "clear-temp" => [$"已清除 {root.ClearTemporary(ConfigRoot.CommandOwner)} 个临时设置值。"],
-            _ => [$"用法：/bmr {Usage}"]
+            "clear-temp" => [$"Cleared {root.ClearTemporary(ConfigRoot.CommandOwner)} temporary values."],
+            _ => [$"Usage: /bmr {Usage}"]
         };
     }
 
@@ -29,7 +29,7 @@ internal static class ConfigCommand
             var lines = new List<string>(root.States.Count);
             foreach (var state in root.States)
             {
-                lines.Add($"{state.Key}（{state.Fields.Length} 项设置）");
+                lines.Add($"{state.Key} ({state.Fields.Length} settings)");
             }
             return lines;
         }
@@ -66,7 +66,7 @@ internal static class ConfigCommand
         var parts = arguments.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (parts.Length < 2)
         {
-            return ["用法：/bmr cfg set <path> <value> [--temp]"];
+            return ["Usage: /bmr cfg set <path> <value> [--temp]"];
         }
 
         var (found, error) = ResolveSetting(root, parts[0]);
@@ -81,7 +81,7 @@ internal static class ConfigCommand
         }
 
         var ok = temporary ? root.SetTemporary(ConfigRoot.CommandOwner, setting, value) : root.Set(setting, value);
-        return ok ? [$"{setting.Path} = {Describe(root, setting)}"] : [$"“{parts[1]}”不是 {setting.Path} 的有效值。"];
+        return ok ? [$"{setting.Path} = {Describe(root, setting)}"] : [$"'{parts[1]}' is not a valid value for {setting.Path}."];
     }
 
     private static List<string> Reset(ConfigRoot root, string name)
@@ -89,7 +89,7 @@ internal static class ConfigCommand
         if (root.FindNode(name.ToLowerInvariant()) is { } node)
         {
             root.ResetNode(node);
-            return [$"已重置 {node.Key} 中的所有设置。"];
+            return [$"Reset every setting in {node.Key}."];
         }
 
         var (found, error) = ResolveSetting(root, name);
@@ -112,9 +112,9 @@ internal static class ConfigCommand
 
         if (root.OverrideOwner(setting) is { } owner)
         {
-            return $"{value}（临时，由 {owner} 设置）";
+            return $"{value} (temporary, set by {owner})";
         }
-        return root.IsStored(setting) ? value : $"{value}（默认值）";
+        return root.IsStored(setting) ? value : $"{value} (default)";
     }
 
     private static (ConfigNodeState? Node, List<string> Error) ResolveNode(ConfigRoot root, string name)
@@ -135,8 +135,8 @@ internal static class ConfigCommand
         return matches.Count switch
         {
             1 => (matches[0], []),
-            0 => (null, [$"没有与“{name}”匹配的配置节点。请使用 /bmr cfg list 查看。"]),
-            _ => (null, [$"“{name}”匹配多个节点：{JoinKeys(matches)}"])
+            0 => (null, [$"No settings node matches '{name}'. Use /bmr cfg list to see them."]),
+            _ => (null, [$"'{name}' matches several nodes: {JoinKeys(matches)}"])
         };
     }
 
@@ -186,7 +186,7 @@ internal static class ConfigCommand
         }
         if (matches.Count == 0)
         {
-            return (null, [$"没有与“{path}”匹配的设置。"]);
+            return (null, [$"No setting matches '{path}'."]);
         }
 
         var shown = Math.Min(matches.Count, 15);
@@ -195,7 +195,7 @@ internal static class ConfigCommand
         {
             paths[i] = matches[i].Path;
         }
-        return (null, [$"“{path}”匹配多个设置：{string.Join(", ", paths)}{(matches.Count > shown ? ", ..." : "")}"]);
+        return (null, [$"'{path}' matches several settings: {string.Join(", ", paths)}{(matches.Count > shown ? ", ..." : "")}"]);
     }
 
     private static string JoinKeys(List<ConfigNodeState> nodes)

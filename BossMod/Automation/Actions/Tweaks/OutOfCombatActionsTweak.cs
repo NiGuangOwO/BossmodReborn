@@ -1,13 +1,13 @@
-namespace BossMod;
+﻿namespace BossMod;
 
 [ConfigKey("actions.outofcombat")]
-[ConfigDisplay(Name = "脱战自动实用操作", Parent = typeof(ActionTweaksConfig), Order = -10, Tags = ["peloton"])]
+[ConfigDisplay(Name = "Automatic out-of-combat utility actions", Parent = typeof(ActionTweaksConfig), Order = -10, Tags = ["peloton"])]
 class OutOfCombatActionsConfig : ConfigNode
 {
-    [PropertyDisplay("启用该功能")]
+    [PropertyDisplay("Enabled")]
     public bool Enabled = false;
 
-    [PropertyDisplay("脱战时自动使用速行", depends: nameof(Enabled))]
+    [PropertyDisplay("Auto use Peloton when moving out of combat", depends: nameof(Enabled))]
     public bool AutoPeloton = false;
 }
 

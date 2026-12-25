@@ -4,27 +4,27 @@
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class PLDConfig : ConfigNode
 {
-    [PropertyDisplay("预读阶段禁止过早使用圣灵", tooltip: "防止倒计时期间按下的技能过早生效。仅在启用手动技能自定义队列时生效。")]
+    [PropertyDisplay("Prevent use of 'Holy Spirit' too early when in pre-pull", tooltip: "Stops a Holy Spirit you press during the countdown from going off too early. Only works while 'Use custom queueing for manually pressed actions' is on.")]
     public bool ForbidEarlyHolySpirit = true;
 
-    [PropertyDisplay("预读阶段禁止过早使用投盾（未习得圣灵时）", tooltip: "防止倒计时期间按下的技能过早生效。仅在启用手动技能自定义队列时生效。")]
+    [PropertyDisplay("Prevent use of 'Shield Lob' too early when in pre-pull (if Holy Spirit is not unlocked)", tooltip: "Stops a Shield Lob you press during the countdown from going off too early. Only works while 'Use custom queueing for manually pressed actions' is on.")]
     public bool ForbidEarlyShieldLob = true;
 
     public enum WingsBehavior : uint
     {
-        [PropertyDisplay("游戏默认（角色相对，向后）")]
+        [PropertyDisplay("Game default (character-relative, backwards)")]
         Default = 0,
 
-        [PropertyDisplay("角色相对，向前")]
+        [PropertyDisplay("Character-relative, forwards")]
         CharacterForward = 1,
 
-        [PropertyDisplay("镜头相对，向后")]
+        [PropertyDisplay("Camera-relative, backwards")]
         CameraBackward = 2,
 
-        [PropertyDisplay("镜头相对，向前")]
+        [PropertyDisplay("Camera-relative, forwards")]
         CameraForward = 3,
     }
 
-    [PropertyDisplay("武装戍卫方向", tooltip: "仅在启用手动技能自定义队列时生效。")]
+    [PropertyDisplay("Passage of Arms direction", tooltip: "Only works while 'Use custom queueing for manually pressed actions' is on.")]
     public WingsBehavior Wings = WingsBehavior.Default;
 }

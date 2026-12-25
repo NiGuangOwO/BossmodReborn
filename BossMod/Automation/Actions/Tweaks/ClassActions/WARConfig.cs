@@ -4,9 +4,9 @@
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class WARConfig : ConfigNode
 {
-    [PropertyDisplay("优先对自己使用死斗；需要启用智能选择目标（允许通过鼠标悬停覆盖目标）", tooltip: "仅在启用手动技能自定义队列时生效。加载 Rotation Solver Reborn 时，智能选目标会自动关闭，此设置无效。")]
+    [PropertyDisplay("Prefer self-targeted holmgang; requires smart targeting to be enabled (and allows overriding target by mouseover)", tooltip: "Only works while 'Use custom queueing for manually pressed actions' is on. Has no effect while Rotation Solver Reborn is loaded, because smart targeting switches itself off then.")]
     public bool HolmgangSelf = true;
 
-    [PropertyDisplay("预读阶段禁止过早使用飞斧", tooltip: "防止倒计时期间按下的技能过早生效。仅在启用手动技能自定义队列时生效。")]
+    [PropertyDisplay("Forbid tomahawk too early in prepull", tooltip: "Stops a Tomahawk you press during the countdown from going off too early. Only works while 'Use custom queueing for manually pressed actions' is on.")]
     public bool ForbidEarlyTomahawk = true;
 }

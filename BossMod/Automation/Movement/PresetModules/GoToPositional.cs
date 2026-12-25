@@ -16,20 +16,20 @@ public sealed class GoToPositional(IRotationModuleHost manager, Actor player) : 
 
     public static RotationModuleDefinition Definition()
     {
-        RotationModuleDefinition def = new("移动至指定身位", "用于搭配其他自动循环插件。", "AI", "erdelf", RotationModuleQuality.Basic, new(~0ul), 1000);
+        RotationModuleDefinition def = new("Misc AI: Goes to specified positional", "Module for use with other rotation plugins.", "AI", "erdelf", RotationModuleQuality.Basic, new(~0ul), 1000);
 
-        var track = def.Define(Tracks.Positional).As<Positional>("Positional", "身位");
+        var track = def.Define(Tracks.Positional).As<Positional>("Positional", "Positional");
 
         for (var i = 0; i < 4; ++i)
         {
             track.AddOption(positionals[i]);
         }
 
-        def.Define(Tracks.EdgeBuffer).As<EdgeBufferStrategy>("EdgeBuffer", "边缘余量", 20)
-            .AddOption(EdgeBufferStrategy.None, "站在身位判定分界线上")
-            .AddOption(EdgeBufferStrategy.Small, "尽量站在边缘内侧 0.5 码处")
-            .AddOption(EdgeBufferStrategy.Medium, "尽量站在边缘内侧 1.5 码处")
-            .AddOption(EdgeBufferStrategy.Large, "尽量站在边缘内侧 3 码处");
+        def.Define(Tracks.EdgeBuffer).As<EdgeBufferStrategy>("EdgeBuffer", "Edge buffer", 20)
+            .AddOption(EdgeBufferStrategy.None, "Stand at positional edges")
+            .AddOption(EdgeBufferStrategy.Small, "Prefer staying 0.5y inside from the edges")
+            .AddOption(EdgeBufferStrategy.Medium, "Prefer staying 1.5y inside from the edges")
+            .AddOption(EdgeBufferStrategy.Large, "Prefer staying 3y inside from the edges");
 
         return def;
     }

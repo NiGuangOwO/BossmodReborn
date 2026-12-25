@@ -17,7 +17,7 @@ sealed class DebugAutorotation(PlanManager autorot)
 
         new AIHintsVisualizer(autorot.Hints, autorot.Bossmods.WorldState, player, 3f, default).Draw(_tree);
 
-        if (ImGui.Button("模拟视线！"))
+        if (ImGui.Button("Gaze!"))
         {
             autorot.Hints.ForbiddenDirections.Add((player.Rotation, 45f.Degrees(), default));
         }

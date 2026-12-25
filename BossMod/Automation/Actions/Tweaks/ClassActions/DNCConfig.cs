@@ -4,6 +4,6 @@
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class DNCConfig : ConfigNode
 {
-    [PropertyDisplay("前冲步与镜头方向对齐", tooltip: "仅在启用手动技能自定义队列时生效。")]
+    [PropertyDisplay("Align En Avant with camera direction", tooltip: "Only works while 'Use custom queueing for manually pressed actions' is on.")]
     public bool AlignDashToCamera = false;
 }

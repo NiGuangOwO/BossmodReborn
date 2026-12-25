@@ -79,7 +79,7 @@ sealed class MagitekMeteor(BossModule module) : Components.SpreadFromCastTargets
 sealed class Shock(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Shock, 8f);
 sealed class LightningBolt(BossModule module) : Components.SimpleAOEs(module, (uint)AID.LightningBolt, 3f);
 sealed class DynamicScrapline(BossModule module) : Components.SimpleAOEGroups(module, [(uint)AID.DynamicScraplineBoss, (uint)AID.DynamicScrapline], new AOEShapeCircle(8f));
-sealed class Explosion(BossModule module) : Components.CastHint(module, (uint)AID.Explosion, "在导弹击中希尔迪布兰德前将其摧毁！");
+sealed class Explosion(BossModule module) : Components.CastHint(module, (uint)AID.Explosion, "Kill the missiles before they reach Hildibrand!");
 
 sealed class MagitekShockRotation(BossModule module) : Components.GenericAOEs(module)
 {

@@ -203,7 +203,7 @@ internal sealed unsafe class WorldOverlayNode : IDisposable
                     }
                     catch (Exception ex)
                     {
-                        Service.Logger.Error(ex, "创建原生世界叠加层失败");
+                        Service.Logger.Error(ex, "Failed to create the native world-overlay addon");
                     }
                 }
             }

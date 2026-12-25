@@ -7,19 +7,19 @@ class DRGConfig : ConfigNode
     // TODO: generalize to common utility
     public enum ElusiveJumpBehavior : uint
     {
-        [PropertyDisplay("游戏默认（角色相对，向后）")]
+        [PropertyDisplay("Game default (character-relative, backwards)")]
         Default = 0,
 
-        [PropertyDisplay("角色相对，向前")]
+        [PropertyDisplay("Character-relative, forwards")]
         CharacterForward = 1,
 
-        [PropertyDisplay("镜头相对，向后")]
+        [PropertyDisplay("Camera-relative, backwards")]
         CameraBackward = 2,
 
-        [PropertyDisplay("镜头相对，向前")]
+        [PropertyDisplay("Camera-relative, forwards")]
         CameraForward = 3,
     }
 
-    [PropertyDisplay("回避跳跃方向", tooltip: "仅在启用手动技能自定义队列时生效。")]
+    [PropertyDisplay("Elusive Jump direction", tooltip: "Only works while 'Use custom queueing for manually pressed actions' is on.")]
     public ElusiveJumpBehavior ElusiveJump = ElusiveJumpBehavior.Default;
 }

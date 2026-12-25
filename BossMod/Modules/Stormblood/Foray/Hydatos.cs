@@ -1,7 +1,7 @@
 namespace BossMod.Stormblood.Foray.Hydatos;
 
 [ConfigKey("foray.hydatos")]
-[ConfigDisplay(Name = "丰水之地", Parent = typeof(EurekaConfig))]
+[ConfigDisplay(Name = "Hydatos", Parent = typeof(EurekaConfig))]
 public class HydatosConfig : ConfigNode
 {
     public NotoriousMonster FarmTarget = NotoriousMonster.None;

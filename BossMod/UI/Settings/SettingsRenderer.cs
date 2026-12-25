@@ -85,7 +85,7 @@ internal static class SettingsRenderer
 
             if (group.Label is { Length: > 0 } label)
             {
-                M3Widgets.SectionLabel(label);
+                M3Widgets.SectionLabel(Loc.T(label));
             }
 
             if (fields == null)
@@ -130,7 +130,7 @@ internal static class SettingsRenderer
             return;
         }
 
-        title ??= last > 0 ? "常规" : null;
+        title ??= last > 0 ? Loc.T("General") : null;
         var shown = 0;
         for (var i = 0; i <= last; ++i)
         {
@@ -141,7 +141,7 @@ internal static class SettingsRenderer
             }
 
             var named = group.Label is { Length: > 0 };
-            var cardTitle = named ? group.Label : shown == 0 ? title : null;
+            var cardTitle = named ? Loc.T(group.Label!) : shown == 0 ? title : null;
             var cardIcon = named ? group.Icon : shown == 0 ? icon : FontAwesomeIcon.None;
             using (M3Card.Begin($"{typeName}#{i}", cardTitle, cardIcon, M3.AccentFor(shown + accentOffset)))
             {
@@ -389,7 +389,7 @@ internal static class SettingsRenderer
             var previous = field.Meta.Getter(node);
             root.Reset(node, field.Meta);
             var label = Loc.T(field.Label);
-            M3Snackbar.Show($"已将“{label}”重置为默认值。", "撤销", () =>
+            M3Snackbar.Show(Loc.F("Reset '{0}' to its default.", label), Loc.T("Undo"), () =>
             {
                 if (root.TryGetSetting(node, field.Meta, out var setting))
                 {
@@ -403,7 +403,7 @@ internal static class SettingsRenderer
     private static string ResetTooltip(ConfigNode node, FieldView field)
     {
         var text = ConfigValues.Format(field.Meta, DefaultValue(node, field.Meta));
-        return text.Length is > 0 and <= 40 ? $"重置为默认值（{text}）。" : "重置为默认值。";
+        return text.Length is > 0 and <= 40 ? Loc.F("Reset to the default ({0}).", text) : Loc.T("Reset to the default.");
     }
 
     private static string OverrideTooltip(FieldView field, string owner, string tooltip)
@@ -424,7 +424,7 @@ internal static class SettingsRenderer
     {
         if (!ReferenceEquals(field.OverrideNote.Owner, owner))
         {
-            field.OverrideNote = (owner, $"当前由 {owner} 临时接管。在此修改仍会保留你的配置值。");
+            field.OverrideNote = (owner, Loc.F("Set by {0} for now. Changing it here keeps your value.", owner));
         }
         return field.OverrideNote.Text;
     }
@@ -438,7 +438,7 @@ internal static class SettingsRenderer
         }
 
         var dependency = view.FieldsByName.TryGetValue(field.Depends!, out var parent) ? Loc.T(parent.Label) : field.Depends!;
-        var note = $"开启“{dependency.TrimEnd(':')}”后可修改此项。";
+        var note = Loc.F("Turn on '{0}' to change this.", dependency.TrimEnd(':'));
         var text = tooltip.Length > 0 ? $"{tooltip}\n{note}" : note;
         field.DisabledText = (tooltip, text);
         return text;
@@ -488,10 +488,11 @@ internal static class SettingsRenderer
         return _defaults.TryGetValue(node.GetType(), out var defaults) ? field.Getter(defaults) : null;
     }
 
-    public static void DrawPrePullHintSetting(BossModuleRegistry.Info info, string label = "显示本场战斗的开怪前提示弹窗")
+    public static void DrawPrePullHintSetting(BossModuleRegistry.Info info, string? label = null)
     {
+        label ??= Loc.T("Show pre-fight hint popup for this encounter");
         var show = BossModuleManager.Config.ShowPrePullHintsFor(info.PrimaryActorOID);
-        var supporting = BossModuleManager.Config.ShowPrePullHints ? null : "已在雷达与提示中关闭所有战斗的开怪前提示弹窗。";
+        var supporting = BossModuleManager.Config.ShowPrePullHints ? null : Loc.T("Pre-fight hint popups are turned off for every encounter in Radar and hints.");
         if (M3Widgets.RowSwitch($"{label}###PrePullHints{info.PrimaryActorOID:X8}", ref show, supporting))
         {
             BossModuleManager.Config.SetShowPrePullHintsFor(info.PrimaryActorOID, show);
@@ -526,7 +527,7 @@ internal static class SettingsRenderer
         if (field.Options is { Length: >= 2 } options)
         {
             var index = v ? 1 : 0;
-            if (DrawComboRow(row, ref index, options))
+            if (DrawComboRow(row, ref index, Loc.T(options)))
             {
                 field.Meta.Setter(node, index != 0);
                 return true;
@@ -720,14 +721,14 @@ internal static class SettingsRenderer
         var controls = new Vector2(button * (hasPresets ? 2 : 1) + (hasPresets ? M3.Space1 : 0), button);
 
         var valid = v.IsValid();
-        var text = valid ? row : row with { LabelColor = M3.Scheme.Error, Supporting = row.Supporting.Length > 0 ? $"{row.Supporting}\nEvery role needs a valid, unique group." : "每个职责都需要有效且不重复的小组。" };
+        var text = valid ? row : row with { LabelColor = M3.Scheme.Error, Supporting = row.Supporting.Length > 0 ? $"{row.Supporting}\n{Loc.T("Every role needs a valid, unique group.")}" : Loc.T("Every role needs a valid, unique group.") };
         var info = BeginRow(text, controls);
 
         var modified = false;
         if (hasPresets)
         {
             var popup = $"##{row.Id}presets";
-            if (M3Widgets.IconButton($"##{row.Id}preset", FontAwesomeIcon.ListUl, "应用预设", enabled: row.Enabled))
+            if (M3Widgets.IconButton($"##{row.Id}preset", FontAwesomeIcon.ListUl, Loc.T("Apply a preset"), enabled: row.Enabled))
             {
                 M3Menu.Open(popup);
             }
@@ -738,7 +739,7 @@ internal static class SettingsRenderer
                 {
                     foreach (var preset in presets)
                     {
-                        if (M3Menu.Item($"##{preset.Name}", preset.Name))
+                        if (M3Menu.Item($"##{preset.Name}", Loc.T(preset.Name)))
                         {
                             var len = Math.Min(preset.Preset.Length, v.Assignments.Length);
                             for (var j = 0; j < len; ++j)
@@ -754,7 +755,7 @@ internal static class SettingsRenderer
             ImGui.SameLine(0f, M3.Space1);
         }
 
-        if (M3Widgets.IconButton($"##{row.Id}expand", expanded ? FontAwesomeIcon.ChevronUp : FontAwesomeIcon.ChevronDown, expanded ? "隐藏分配" : "编辑分配"))
+        if (M3Widgets.IconButton($"##{row.Id}expand", expanded ? FontAwesomeIcon.ChevronUp : FontAwesomeIcon.ChevronDown, expanded ? Loc.T("Hide assignments") : Loc.T("Edit assignments")))
         {
             _expandedGroups[key] = expanded = !expanded;
         }
@@ -779,7 +780,7 @@ internal static class SettingsRenderer
     private static bool DrawGroupAssignmentTable(in RowText row, GroupAssignment v, GroupDetailsAttribute group, ConfigRoot root, WorldState ws)
     {
         var modified = false;
-        var names = group.Names;
+        var names = Loc.T(group.Names);
         var columns = names.Length;
         using var table = ImRaii.Table($"##{row.Id}table", columns + 2, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg);
         if (!table)
@@ -792,8 +793,8 @@ internal static class SettingsRenderer
         {
             ImGui.TableSetupColumn(names[i], ImGuiTableColumnFlags.WidthFixed, MathF.Max(radioWidth, ImGui.CalcTextSize(names[i]).X));
         }
-        ImGui.TableSetupColumn("无", ImGuiTableColumnFlags.WidthFixed, MathF.Max(radioWidth, ImGui.CalcTextSize("无").X));
-        ImGui.TableSetupColumn("职责");
+        ImGui.TableSetupColumn(Loc.T("None"), ImGuiTableColumnFlags.WidthFixed, MathF.Max(radioWidth, ImGui.CalcTextSize(Loc.T("None")).X));
+        ImGui.TableSetupColumn(Loc.T("Role"));
         ImGui.TableHeadersRow();
 
         var assignments = root.Get<PartyRolesConfig>().SlotsPerAssignment(ws.Party);
@@ -892,7 +893,7 @@ internal static class SettingsRenderer
         if (canReset)
         {
             ImGui.SetCursorScreenPos(origin + new Vector2(swatch + M3.Space1, (size.Y - reset) * 0.5f));
-            if (M3Widgets.IconButton($"##{row.Id}reset", FontAwesomeIcon.Undo, "恢复默认值", diameter: reset, enabled: row.Enabled))
+            if (M3Widgets.IconButton($"##{row.Id}reset", FontAwesomeIcon.Undo, Loc.T("Reset to default"), diameter: reset, enabled: row.Enabled))
             {
                 color = fallback!.Value;
                 changed = true;

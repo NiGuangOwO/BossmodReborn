@@ -10,24 +10,24 @@ public sealed class FateUtils(IRotationModuleHost manager, Actor player) : Prese
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("FATE 助手", "协助完成 FATE", "AI", "xan", RotationModuleQuality.Basic, new(~0ul), 1000, 1);
+        var res = new RotationModuleDefinition("FATE helper", "Utilities for completing FATEs", "AI", "xan", RotationModuleQuality.Basic, new(~0ul), 1000, 1);
 
-        res.Define(Track.Handin).As<Flag>("Hand-in", "提交道具")
-            .AddOption(Flag.Enabled, "FATE 道具达到 10 个时自动提交")
-            .AddOption(Flag.Disabled, "不执行");
+        res.Define(Track.Handin).As<Flag>("Hand-in")
+            .AddOption(Flag.Enabled, "Automatically hand in FATE items at 10+")
+            .AddOption(Flag.Disabled, "Do nothing");
 
-        res.Define(Track.Collect).As<Flag>("Collect", "收集道具")
-            .AddOption(Flag.Enabled, "优先收集 FATE 道具")
-            .AddOption(Flag.Disabled, "不执行");
+        res.Define(Track.Collect).As<Flag>("Collect")
+            .AddOption(Flag.Enabled, "Try to collect FATE items instead of engaging in combat")
+            .AddOption(Flag.Disabled, "Do nothing");
 
         res.Define(Track.Sync).As<AIHints.FateSync>("Sync")
-            .AddOption(AIHints.FateSync.None, "不执行")
-            .AddOption(AIHints.FateSync.Enable, "可以进行等级同步时始终同步")
-            .AddOption(AIHints.FateSync.Disable, "可以解除等级同步时始终解除");
+            .AddOption(AIHints.FateSync.None, "Do nothing")
+            .AddOption(AIHints.FateSync.Enable, "Always enable level sync if possible")
+            .AddOption(AIHints.FateSync.Disable, "Always disable level sync if possible");
 
-        res.Define(Track.Chocobo).As<Flag>("Chocobo", "搭档陆行鸟")
-            .AddOption(Flag.Enabled, "剩余不到 60 秒时重新召唤陆行鸟")
-            .AddOption(Flag.Disabled, "不执行");
+        res.Define(Track.Chocobo).As<Flag>("Chocobo")
+            .AddOption(Flag.Enabled, "Resummon chocobo if <60s on timer")
+            .AddOption(Flag.Disabled, "Do nothing");
 
         return res;
     }

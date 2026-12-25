@@ -12,49 +12,49 @@ public sealed class ClassASTUtility(IRotationModuleHost manager, Actor player) :
 
     public static RotationModuleDefinition Definition()
     {
-        var res = new RotationModuleDefinition("辅助技能：AST", "为冷却规划提供辅助技能。仅可用于规划。", "冷却规划辅助", "Akechi", RotationModuleQuality.Ok, BitMask.Build((int)Class.AST), 100);
+        var res = new RotationModuleDefinition("Utility: AST", "Cooldown Planner support for Utility Actions.\nNOTE: This is NOT a rotation preset! All Utility modules are STRICTLY for cooldown-planning usage.", "Utility for planner", "Akechi", RotationModuleQuality.Ok, BitMask.Build((int)Class.AST), 100);
         DefineShared(res, IDLimitBreak3);
 
-        DefineSimpleConfig(res, Track.Helios, "Helios", "阳星", 140, AST.AID.Helios);
-        DefineSimpleConfig(res, Track.Lightspeed, "Lightspeed", "光速", 140, AST.AID.Lightspeed, 15); //Self oGCD, 60s CD (120s total), 2 charges, 15s effect duration
-        DefineSimpleConfig(res, Track.BeneficII, "BeneficII", "福星", 100, AST.AID.BeneficII); //ST GCD heal
-        DefineSimpleConfig(res, Track.EssentialDignity, "EssentialDignity", "先天禀赋", 140, AST.AID.EssentialDignity); //ST oGCD heal, 40s CD (120s Total), 3 charges
-        DefineSimpleConfig(res, Track.AspectedBenefic, "AspectedBenefic", "吉星相位", 100, AST.AID.AspectedBenefic, 15); //ST GCD regen, 15s effect duration
+        DefineSimpleConfig(res, Track.Helios, "Helios", "", 140, AST.AID.Helios);
+        DefineSimpleConfig(res, Track.Lightspeed, "Lightspeed", "L.speed", 140, AST.AID.Lightspeed, 15); //Self oGCD, 60s CD (120s total), 2 charges, 15s effect duration
+        DefineSimpleConfig(res, Track.BeneficII, "BeneficII", "Bene2", 100, AST.AID.BeneficII); //ST GCD heal
+        DefineSimpleConfig(res, Track.EssentialDignity, "EssentialDignity", "E.Dig", 140, AST.AID.EssentialDignity); //ST oGCD heal, 40s CD (120s Total), 3 charges
+        DefineSimpleConfig(res, Track.AspectedBenefic, "AspectedBenefic", "A.Benefic", 100, AST.AID.AspectedBenefic, 15); //ST GCD regen, 15s effect duration
 
-        res.Define(Track.AspectedHelios).As<HeliosOption>("AspectedHelios", "阳星相位", 130) //AoE 15s GCD heal/regen, 15s effect duration
-            .AddOption(HeliosOption.None, "禁用自动使用")
-            .AddOption(HeliosOption.Use, "使用阳星相位", 1, 15, ActionTargets.Self, 40, 95)
-            .AddOption(HeliosOption.UseEx, "使用阳星合相", 1, 15, ActionTargets.Self, 96)
+        res.Define(Track.AspectedHelios).As<HeliosOption>("AspectedHelios", "A.Helios", 130) //AoE 15s GCD heal/regen, 15s effect duration
+            .AddOption(HeliosOption.None, "Do not use automatically")
+            .AddOption(HeliosOption.Use, "Use Aspected Helios", 1, 15, ActionTargets.Self, 40, 95)
+            .AddOption(HeliosOption.UseEx, "Use Helios Conjunction", 1, 15, ActionTargets.Self, 96)
             .AddAssociatedActions(AST.AID.AspectedHelios, AST.AID.HeliosConjunction);
 
-        DefineSimpleConfig(res, Track.Synastry, "Synastry", "星位合图", 200, AST.AID.Synastry, 20); //ST oGCD "kardia"-like heal, 120s CD, 20s effect duration
-        DefineSimpleConfig(res, Track.CollectiveUnconscious, "CollectiveUnconscious", "命运之轮", 100, AST.AID.CollectiveUnconscious, 5); //AoE oGCD mit/regen, 60s CD, 5s mitigation / 15s regen effect durations
-        DefineSimpleConfig(res, Track.CelestialOpposition, "CelestialOpposition", "天星冲日", 100, AST.AID.CelestialOpposition, 15); //AoE oGCD heal/regen, 60s CD, 15s effect duration
+        DefineSimpleConfig(res, Track.Synastry, "Synastry", "", 200, AST.AID.Synastry, 20); //ST oGCD "kardia"-like heal, 120s CD, 20s effect duration
+        DefineSimpleConfig(res, Track.CollectiveUnconscious, "CollectiveUnconscious", "C.Uncon", 100, AST.AID.CollectiveUnconscious, 5); //AoE oGCD mit/regen, 60s CD, 5s mitigation / 15s regen effect durations 
+        DefineSimpleConfig(res, Track.CelestialOpposition, "CelestialOpposition", "C.Oppo", 100, AST.AID.CelestialOpposition, 15); //AoE oGCD heal/regen, 60s CD, 15s effect duration
 
-        res.Define(Track.EarthlyStar).As<StarOption>("EarthlyStar", "地星", 200) //AoE GCD heal, 60s CD, 10s + 10s effect duration
-            .AddOption(StarOption.None, "禁用自动使用")
-            .AddOption(StarOption.Use, "使用地星", 60, 20, ActionTargets.Area, 62)
-            .AddOption(StarOption.End, "使用星体爆轰", 0, 1, ActionTargets.Self, 62)
+        res.Define(Track.EarthlyStar).As<StarOption>("EarthlyStar", "E.Star", 200) //AoE GCD heal, 60s CD, 10s + 10s effect duration
+            .AddOption(StarOption.None, "Do not use automatically")
+            .AddOption(StarOption.Use, "Use Earthly Star", 60, 20, ActionTargets.Area, 62)
+            .AddOption(StarOption.End, "Use Stellar Detonation", 0, 1, ActionTargets.Self, 62)
             .AddAssociatedActions(AST.AID.EarthlyStar, AST.AID.StellarDetonation);
 
-        DefineSimpleConfig(res, Track.CelestialIntersection, "CelestialIntersection", "天星交错", 100, AST.AID.CelestialIntersection, 30); //ST oGCD heal/shield, 30s CD (60s Total), 2 charges
+        DefineSimpleConfig(res, Track.CelestialIntersection, "CelestialIntersection", "C.Inter", 100, AST.AID.CelestialIntersection, 30); //ST oGCD heal/shield, 30s CD (60s Total), 2 charges
 
-        res.Define(Track.Horoscope).As<HoroscopeOption>("Horoscope", "天宫图", 130) //Conditional AoE heal, 60s CD, 30s effect duration
-            .AddOption(HoroscopeOption.None, "禁用自动使用")
-            .AddOption(HoroscopeOption.Use, "使用天宫图", 60, 10, ActionTargets.Self, 76)
-            .AddOption(HoroscopeOption.End, "发动天宫图的治疗效果", 0, 1, ActionTargets.Self, 76)
+        res.Define(Track.Horoscope).As<HoroscopeOption>("Horoscope", "Horo", 130) //Conditional AoE heal, 60s CD, 30s effect duration
+            .AddOption(HoroscopeOption.None, "Do not use automatically")
+            .AddOption(HoroscopeOption.Use, "Use Horoscope", 60, 10, ActionTargets.Self, 76)
+            .AddOption(HoroscopeOption.End, "Use Enhanced Horoscope", 0, 1, ActionTargets.Self, 76)
             .AddAssociatedActions(AST.AID.Horoscope, AST.AID.HoroscopeEnd);
 
-        DefineSimpleConfig(res, Track.NeutralSect, "NeutralSect", "中间学派", 250, AST.AID.NeutralSect, 20); //Self oGCD buffs, 120s CD, 20s heal+ / 30s buffed Aspected casts effect duration
-        DefineSimpleConfig(res, Track.Exaltation, "Exaltation", "擢升", 100, AST.AID.Exaltation, 8); //ST oGCD mit, 60s CD, 8s effect duration
+        DefineSimpleConfig(res, Track.NeutralSect, "NeutralSect", "Sect", 250, AST.AID.NeutralSect, 20); //Self oGCD buffs, 120s CD, 20s heal+ / 30s buffed Aspected casts effect duration  
+        DefineSimpleConfig(res, Track.Exaltation, "Exaltation", "Exalt", 100, AST.AID.Exaltation, 8); //ST oGCD mit, 60s CD, 8s effect duration
 
-        res.Define(Track.Macrocosmos).As<MacrocosmosOption>("Macrocosmos", "大宇宙", 300) //AoE GCD heal (after damage taken), 180s CD, 15s effect duration
-            .AddOption(MacrocosmosOption.None, "禁用自动使用")
-            .AddOption(MacrocosmosOption.Use, "使用大宇宙", 180, 15, ActionTargets.Self, 90, defaultPriority: ActionQueue.Priority.ManualGCD - 1)
-            .AddOption(MacrocosmosOption.End, "使用小宇宙", 0, 1, ActionTargets.Self, 90)
+        res.Define(Track.Macrocosmos).As<MacrocosmosOption>("Macrocosmos", "Macro", 300) //AoE GCD heal (after damage taken), 180s CD, 15s effect duration
+            .AddOption(MacrocosmosOption.None, "Do not use automatically")
+            .AddOption(MacrocosmosOption.Use, "Use Macrocosmos", 180, 15, ActionTargets.Self, 90, defaultPriority: ActionQueue.Priority.ManualGCD - 1)
+            .AddOption(MacrocosmosOption.End, "Use Microcosmos", 0, 1, ActionTargets.Self, 90)
             .AddAssociatedActions(AST.AID.Macrocosmos, AST.AID.MicrocosmosEnd);
 
-        DefineSimpleConfig(res, Track.SunSign, "SunSign", "太阳星座", 290, AST.AID.SunSign, 15); //AoE oGCD mit (only can use when under NeutralSect), 15s effect duration
+        DefineSimpleConfig(res, Track.SunSign, "SunSign", "", 290, AST.AID.SunSign, 15); //AoE oGCD mit (only can use when under NeutralSect), 15s effect duration
 
         return res;
     }

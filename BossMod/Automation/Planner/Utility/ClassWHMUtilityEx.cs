@@ -12,15 +12,15 @@ public sealed class ClassWHMUtilityEx(IRotationModuleHost manager, Actor player)
 
     public enum HealStrategy
     {
-        [Option("不执行")]
+        [Option("Do nothing")]
         None,
-        [Option("在计划条目结束前将指定目标恢复至满血", Targets = ActionTargets.Self | ActionTargets.Party)]
+        [Option("Ensure specified targets are full HP by plan entry end", Targets = ActionTargets.Self | ActionTargets.Party)]
         FullHeal
     }
 
     public static RotationModuleDefinition Definition()
     {
-        return new RotationModuleDefinition("白魔实用技能（扩展）", "白魔法师的额外技能", "时间轴辅助", "xan", RotationModuleQuality.Ok, BitMask.Build(Class.WHM, Class.CNJ), 100).WithStrategies<Strategy>();
+        return new RotationModuleDefinition("Utility: WHM (extra)", "Extra stuff for WHM", "Utility for planner", "xan", RotationModuleQuality.Ok, BitMask.Build(Class.WHM, Class.CNJ), 100).WithStrategies<Strategy>();
     }
 
     public override void Execute(in Strategy strategy, Actor? primaryTarget, float estimatedAnimLockDelay, bool isMoving)

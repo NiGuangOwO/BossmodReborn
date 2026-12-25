@@ -16,11 +16,11 @@ internal sealed partial class SettingsWindow : RebornShellWindow
     public const string PresetsPage = "presets";
     public const string CooldownPlansPage = "cdplans";
 
-    private const string SectionGeneral = "常规";
-    private const string SectionBossModules = "Boss模块";
-    private const string SectionAutomation = "自动化";
-    private const string SectionTools = "工具";
-    private const string SectionOther = "其他";
+    private static readonly string SectionGeneral = Loc.N("General");
+    private static readonly string SectionBossModules = Loc.N("Boss modules");
+    private static readonly string SectionAutomation = Loc.N("Automation");
+    private static readonly string SectionTools = Loc.N("Tools");
+    private static readonly string SectionOther = Loc.N("Other");
 
     private const int MaxSearchResults = 40;
 
@@ -31,11 +31,11 @@ internal sealed partial class SettingsWindow : RebornShellWindow
         MaximumSize = new(5000f, 5000f),
     };
 
-    private static readonly M3WindowAction[] _windowActions =
+    private static M3WindowAction[] LocalizedWindowActions =>
     [
-        new("##window_discord", FontAwesomeIcon.Comments, "加入 Discord"),
+        new("##window_discord", FontAwesomeIcon.Comments, Loc.T("Join the Discord")),
         M3Support.KofiAction,
-        new("##window_github", FontAwesomeIcon.CodeBranch, "BossMod Reborn 的 GitHub 仓库"),
+        new("##window_github", FontAwesomeIcon.CodeBranch, Loc.T("BossMod Reborn on GitHub")),
     ];
 
     private sealed class UINode(ConfigNode? node)
@@ -196,7 +196,7 @@ internal sealed partial class SettingsWindow : RebornShellWindow
         base.PreOpenCheck();
     }
 
-    protected override M3WindowAction[] WindowActions => _windowActions;
+    protected override M3WindowAction[] WindowActions => LocalizedWindowActions;
 
     protected override void OnWindowAction(int index)
     {
@@ -215,14 +215,14 @@ internal sealed partial class SettingsWindow : RebornShellWindow
 
     private void BuildPages()
     {
-        AddPage(new(HomePageId, "主页", FontAwesomeIcon.Home, SectionGeneral, "BossMod Reborn 的功能介绍与求助渠道", _home.Draw));
+        AddPage(new(HomePageId, Loc.N("Home"), FontAwesomeIcon.Home, SectionGeneral, Loc.N("What BossMod Reborn does, and where to get help"), _home.Draw));
         AddNodePage(typeof(InterfaceConfig), SectionGeneral);
         AddNodePage(typeof(ActionTweaksConfig), SectionGeneral);
-        AddPage(new(CommandsPage, "聊天命令", FontAwesomeIcon.Terminal, SectionGeneral, "控制 BossMod Reborn 的聊天命令", DrawCommands));
+        AddPage(new(CommandsPage, Loc.N("Slash commands"), FontAwesomeIcon.Terminal, SectionGeneral, Loc.N("Chat commands for controlling BossMod Reborn"), DrawCommands));
 
         AddNodePage(typeof(BossModuleConfig), SectionBossModules);
-        AddPage(new(FightsPage, "支持的战斗", FontAwesomeIcon.Dungeon, SectionBossModules, "查看支持的战斗、开关模块、打开设置和冷却规划", () => _mv.DrawMaterial(_ws), scrolls: false));
-        AddPage(new(CooldownPlansPage, "冷却规划", FontAwesomeIcon.CalendarAlt, SectionBossModules, "为支持的战斗创建、启用、分享和编辑冷却规划", _plansPage.Draw, scrolls: false));
+        AddPage(new(FightsPage, Loc.N("Supported fights"), FontAwesomeIcon.Dungeon, SectionBossModules, Loc.N("Every encounter with a module; turn modules on or off, open their settings and cooldown plans"), () => _mv.DrawMaterial(_ws), scrolls: false));
+        AddPage(new(CooldownPlansPage, Loc.N("Cooldown plans"), FontAwesomeIcon.CalendarAlt, SectionBossModules, Loc.N("Cooldown plans for every fight that supports them: create, activate, share and edit"), _plansPage.Draw, scrolls: false));
         AddNodePage(typeof(ModuleConfig), SectionBossModules);
         AddNodePage(typeof(PartyRolesConfig), SectionBossModules);
         AddNodePage(typeof(ColorConfig), SectionBossModules);
@@ -230,7 +230,7 @@ internal sealed partial class SettingsWindow : RebornShellWindow
         AddNodePage(typeof(AI.AIConfig), SectionAutomation);
         if (_presets != null)
         {
-            AddPage(new(PresetsPage, "预设", FontAwesomeIcon.LayerGroup, SectionAutomation, "通过预设选择自动移动和目标选择模块，并设置各模块的策略", _presets.Draw));
+            AddPage(new(PresetsPage, Loc.N("Presets"), FontAwesomeIcon.LayerGroup, SectionAutomation, Loc.N("Presets choose automovement's movement and targeting modules and configure their strategies"), _presets.Draw));
         }
         AddNodePage(typeof(PlannerConfig), SectionAutomation);
         AddNodePage(typeof(ZoneModuleConfig), SectionAutomation);
@@ -275,7 +275,7 @@ internal sealed partial class SettingsWindow : RebornShellWindow
 
     protected override bool SupportsSearch => true;
 
-    protected override string SearchHint => "搜索设置";
+    protected override string SearchHint => Loc.T("Search settings");
 
     protected override void OnSearchChanged(string text)
     {
@@ -284,7 +284,7 @@ internal sealed partial class SettingsWindow : RebornShellWindow
     }
 
     protected override string SearchSubtitle(string text)
-        => $"找到 {_searchResults.Count} 组匹配的设置";
+        => _searchResults.Count == 1 ? Loc.T("1 matching group of settings") : Loc.F("{0} matching groups of settings", _searchResults.Count);
 
     protected override void DrawSearchResults(string text) => DrawSearchResultCards();
 
@@ -298,7 +298,7 @@ internal sealed partial class SettingsWindow : RebornShellWindow
 
         if (n.Node != null && SettingsLayout.For(n.Node.GetType())?.Notice is { } notice)
         {
-            M3Widgets.Banner($"##notice_{n.PathText}", notice.Text, notice.Severity, notice.Icon);
+            M3Widgets.Banner($"##notice_{n.PathText}", Loc.T(notice.Text), notice.Severity, notice.Icon);
             ImGui.Dummy(new(0f, M3.Space2));
         }
 
@@ -312,52 +312,52 @@ internal sealed partial class SettingsWindow : RebornShellWindow
 
     private void DrawAppearancePage(InterfaceConfig config)
     {
-        using (M3Card.Begin("appearance_theme", "主题", FontAwesomeIcon.Palette,
-            subtitle: "对所有 BossMod Reborn 窗口生效。"))
+        using (M3Card.Begin("appearance_theme", Loc.T("Theme"), FontAwesomeIcon.Palette,
+            subtitle: Loc.T("Applies to every BossMod Reborn window.")))
         {
             var language = (int)config.Language;
-            if (M3Widgets.RowCombo("翻译语言###Language", ref language, SettingsRenderer.EnumLabels(typeof(UILanguage)),
-                "仅影响接入翻译表的文本，国服固定中文保持不变。"))
+            if (M3Widgets.RowCombo($"{Loc.T("Language")}###Language", ref language, SettingsRenderer.EnumLabels(typeof(UILanguage)),
+                Loc.T("Language of the settings and other windows. Text without a translation stays in English.")))
             {
                 config.Language = (UILanguage)language;
                 _appearanceSavePending = true;
             }
 
             var accent = config.AccentColor.ToFloat4();
-            if (M3Widgets.RowColorChoices("强调色", ref accent, SettingsLayout.AccentChoices,
-                "所有配色均由此颜色生成。选择预设色，或点击最后一个色块自定义颜色。"))
+            if (M3Widgets.RowColorChoices($"{Loc.T("Accent color")}###Accent color", ref accent, SettingsLayout.AccentChoices,
+                Loc.T("The whole color scheme is built from this one color. Pick a preset, or the last swatch for your own color.")))
             {
                 config.AccentColor = Color.FromFloat4(accent with { W = 1f });
                 _appearanceSavePending = true;
             }
 
             var text = config.TextScale;
-            if (M3Widgets.RowDragFloat("文字大小", ref text, 0.75f, 2f, "%.2fx",
-                "在 Dalamud 字号的基础上缩放文字。", step: 0.05f))
+            if (M3Widgets.RowDragFloat($"{Loc.T("Text size")}###Text size", ref text, 0.75f, 2f, "%.2fx",
+                Loc.T("Scales the text, on top of Dalamud's own font size."), step: 0.05f))
             {
                 config.TextScale = MathF.Round(text, 2);
                 _appearanceSavePending = true;
             }
 
             var contrast = config.TextContrast * 100f;
-            if (M3Widgets.RowDragFloat("文字对比度", ref contrast, M3.MinTextContrast * 100f, M3.MaxTextContrast * 100f, "%.0f%%",
-                "提高文字和说明相对于背景的亮度。0% 为默认效果。", step: M3Appearance.ContrastStepPercent))
+            if (M3Widgets.RowDragFloat($"{Loc.T("Text contrast")}###Text contrast", ref contrast, M3.MinTextContrast * 100f, M3.MaxTextContrast * 100f, "%.0f%%",
+                Loc.T("Brightens text and descriptions against the background. 0% is the standard look."), step: M3Appearance.ContrastStepPercent))
             {
                 config.TextContrast = MathF.Round(contrast) / 100f;
                 _appearanceSavePending = true;
             }
 
             var element = config.ElementScale;
-            if (M3Widgets.RowDragFloat("控件大小", ref element, 0.75f, 2f, "%.2fx",
-                "调整按钮、开关、输入框等控件的大小。", step: 0.05f))
+            if (M3Widgets.RowDragFloat($"{Loc.T("Control size")}###Control size", ref element, 0.75f, 2f, "%.2fx",
+                Loc.T("Scales buttons, switches, fields and the other controls."), step: 0.05f))
             {
                 config.ElementScale = MathF.Round(element, 2);
                 _appearanceSavePending = true;
             }
 
             var padding = config.PaddingScale;
-            if (M3Widgets.RowDragFloat("间距", ref padding, 0.5f, 2f, "%.2fx",
-                "调整边距和间距，不改变控件大小。", step: 0.05f))
+            if (M3Widgets.RowDragFloat($"{Loc.T("Spacing")}###Spacing", ref padding, 0.5f, 2f, "%.2fx",
+                Loc.T("Scales the space around and between things, without resizing them."), step: 0.05f))
             {
                 config.PaddingScale = MathF.Round(padding, 2);
                 _appearanceSavePending = true;
@@ -365,10 +365,10 @@ internal sealed partial class SettingsWindow : RebornShellWindow
 
             var dalamudReducedMotion = MaterialUI.ReducedMotion;
             var motion = config.MotionScale * 100f;
-            if (M3Widgets.RowDragFloat("动画时长", ref motion, 0f, 200f, "%.0f%%",
+            if (M3Widgets.RowDragFloat($"{Loc.T("Animation length")}###Animation length", ref motion, 0f, 200f, "%.0f%%",
                 dalamudReducedMotion
-                    ? "已启用 Dalamud 的减少动态效果设置，动画已关闭。"
-                    : "控制折叠窗口、展开卡片等动画的时长。设为 0% 可关闭动画。",
+                    ? Loc.T("Dalamud's Reduced Motion setting is active, so animations are currently off.")
+                    : Loc.T("How long animations take, such as folding a window or opening a card. 0% turns them off."),
                 step: 5f, enabled: !dalamudReducedMotion))
             {
                 config.MotionScale = MathF.Round(motion) / 100f;
@@ -376,31 +376,31 @@ internal sealed partial class SettingsWindow : RebornShellWindow
             }
 
             var compactLayout = config.CompactSettings;
-            if (M3Widgets.RowSwitch("紧凑布局", ref compactLayout,
-                "缩小内边距和行高，以显示更多内容。"))
+            if (M3Widgets.RowSwitch($"{Loc.T("Compact layout")}###Compact layout", ref compactLayout,
+                Loc.T("Tighter padding and shorter rows, so more fits on screen.")))
             {
                 config.CompactSettings = compactLayout;
                 _appearanceSavePending = true;
             }
 
             var inlineDescriptions = config.InlineDescriptions;
-            if (M3Widgets.RowSwitch("直接显示说明", ref inlineDescriptions,
-                "在设置名称下方显示说明。关闭后，鼠标悬停时才显示说明。"))
+            if (M3Widgets.RowSwitch($"{Loc.T("Inline descriptions")}###Inline descriptions", ref inlineDescriptions,
+                Loc.T("Show each setting's description under its name. Turn it off to show descriptions on hover instead.")))
             {
                 config.InlineDescriptions = inlineDescriptions;
                 _appearanceSavePending = true;
             }
 
             var iconSidebar = config.IconSidebar;
-            if (M3Widgets.RowSwitch("侧边栏仅显示图标", ref iconSidebar,
-                "将侧边栏收窄为一列图标。悬停时显示名称。"))
+            if (M3Widgets.RowSwitch($"{Loc.T("Icons-only sidebar")}###Icons-only sidebar", ref iconSidebar,
+                Loc.T("Turn the sidebar into a narrow strip of icons. Hover an icon to see its name.")))
             {
                 config.IconSidebar = iconSidebar;
                 _appearanceSavePending = true;
             }
 
             var isDefault = config is { TextScale: 1f, ElementScale: 1f, PaddingScale: 1f, MotionScale: 1f };
-            if (M3Widgets.Button("##appearance_reset_sizes", "重置大小", M3ButtonStyle.Text, FontAwesomeIcon.Undo, enabled: !isDefault))
+            if (M3Widgets.Button("##appearance_reset_sizes", Loc.T("Reset sizes"), M3ButtonStyle.Text, FontAwesomeIcon.Undo, enabled: !isDefault))
             {
                 config.TextScale = 1f;
                 config.ElementScale = 1f;
@@ -410,41 +410,41 @@ internal sealed partial class SettingsWindow : RebornShellWindow
             }
         }
 
-        using (M3Card.Begin("appearance_window", "窗口", FontAwesomeIcon.WindowMaximize, M3.Scheme.Secondary,
-            subtitle: "也可从右上角的窗口选项菜单中设置。"))
+        using (M3Card.Begin("appearance_window", Loc.T("Window"), FontAwesomeIcon.WindowMaximize, M3.Scheme.Secondary,
+            subtitle: Loc.T("Also available from the window options menu in the top-right bar.")))
         {
             var pinned = IsPinned;
-            if (AllowPinning && M3Widgets.RowSwitch("固定窗口", ref pinned,
-                "锁定窗口位置，并防止按 Esc 关闭窗口。"))
+            if (AllowPinning && M3Widgets.RowSwitch($"{Loc.T("Pin window")}###Pin window", ref pinned,
+                Loc.T("Locks the window in place and keeps Escape from closing it.")))
             {
                 IsPinned = pinned;
             }
 
             var clickthrough = IsClickthrough;
-            if (AllowClickthrough && M3Widgets.RowSwitch("点击穿透", ref clickthrough,
-                "让点击穿透窗口。使用右上角开关可关闭穿透。"))
+            if (AllowClickthrough && M3Widgets.RowSwitch($"{Loc.T("Clickthrough")}###Clickthrough", ref clickthrough,
+                Loc.T("Lets clicks pass through the window. Use the top-right toggle to turn it back off.")))
             {
                 IsClickthrough = clickthrough;
             }
 
             var opacity = (WindowOpacity ?? 1f) * 100f;
-            if (M3Widgets.RowDragFloat("窗口不透明度", ref opacity, 10f, 100f, "%.0f%%",
-                "调整窗口和控件的透明度，文字保持不透明以便阅读。", step: 5f))
+            if (M3Widgets.RowDragFloat($"{Loc.T("Window opacity")}###Window opacity", ref opacity, 10f, 100f, "%.0f%%",
+                Loc.T("Fades the window and its controls. Text stays solid so it remains readable."), step: 5f))
             {
                 var normalized = MathF.Round(opacity) / 100f;
                 WindowOpacity = normalized >= 0.995f ? null : normalized;
             }
 
             var blur = (BackgroundBlur ?? 0f) * 100f;
-            if (AllowBackgroundBlur && M3Widgets.RowDragFloat("背景模糊", ref blur, 0f, 100f, "%.0f%%",
-                "模糊窗口后方的游戏画面。", step: 5f))
+            if (AllowBackgroundBlur && M3Widgets.RowDragFloat($"{Loc.T("Background blur")}###Background blur", ref blur, 0f, 100f, "%.0f%%",
+                Loc.T("Blurs the game world behind the window."), step: 5f))
             {
                 var normalized = MathF.Round(blur) / 100f;
                 BackgroundBlur = normalized <= 0.005f ? null : normalized;
             }
 
             var hasWindowOverrides = IsPinned || IsClickthrough || IsTopMost || BgAlpha.HasValue || WindowOpacity.HasValue || BackgroundBlur.HasValue;
-            if (M3Widgets.Button("##appearance_reset_window", "重置窗口", M3ButtonStyle.Text, FontAwesomeIcon.Undo, enabled: hasWindowOverrides))
+            if (M3Widgets.Button("##appearance_reset_window", Loc.T("Reset window"), M3ButtonStyle.Text, FontAwesomeIcon.Undo, enabled: hasWindowOverrides))
             {
                 IsPinned = false;
                 IsClickthrough = false;
@@ -466,7 +466,7 @@ internal sealed partial class SettingsWindow : RebornShellWindow
             {
                 if (c.Children.Count > 0)
                 {
-                    M3Widgets.SectionLabel(c.Name);
+                    M3Widgets.SectionLabel(Loc.T(c.Name));
                     DrawChildNodes(c.Children);
                 }
                 continue;
@@ -481,7 +481,7 @@ internal sealed partial class SettingsWindow : RebornShellWindow
 
             var expanded = wasExpanded;
             var top = ImGui.GetCursorScreenPos().Y;
-            using (var card = M3ExpandableCard.Begin($"node_{c.PathText}", c.Name, ref expanded, c.Icon, accent))
+            using (var card = M3ExpandableCard.Begin($"node_{c.PathText}", Loc.T(c.Name), ref expanded, c.Icon, accent))
             {
                 if (card.Expanded)
                 {
@@ -548,7 +548,7 @@ internal sealed partial class SettingsWindow : RebornShellWindow
 
     private void Search(UINode n, bool parentMatched)
     {
-        var whole = parentMatched || Utils.TextMatch(n.Name, _searchText) || TagsMatch(n.Tags);
+        var whole = parentMatched || Matches(n.Name) || TagsMatch(n.Tags);
         var hasSettings = n.PrePullHintModules.Count > 0 || n.Node != null && SettingsRenderer.NodeHasSettings(n.Node);
         if (hasSettings)
         {
@@ -566,7 +566,7 @@ internal sealed partial class SettingsWindow : RebornShellWindow
             {
                 foreach (var field in SettingsRenderer.View(n.Node.GetType()).Fields)
                 {
-                    if (field.Section.Length > 0 && Utils.TextMatch(field.Section, _searchText) || Utils.TextMatch(field.Label, _searchText) || TagsMatch(field.Display.Tags))
+                    if (field.Section.Length > 0 && Matches(field.Section) || Matches(field.Label) || TagsMatch(field.Display.Tags))
                     {
                         result.Fields.Add(field.Meta.Name);
                     }
@@ -585,6 +585,14 @@ internal sealed partial class SettingsWindow : RebornShellWindow
         }
     }
 
+    private bool Matches(string text)
+    {
+        var translated = Loc.T(text);
+        return Utils.TextMatch(text, _searchText) || !ReferenceEquals(translated, text) && Utils.TextMatch(translated, _searchText);
+    }
+
+    private static string DisplayPath(UINode n) => n.Parent != null ? $"{DisplayPath(n.Parent)} › {Loc.T(n.Name)}" : Loc.T(n.Name);
+
     private bool TagsMatch(string[] tags)
     {
         foreach (var tag in tags)
@@ -601,7 +609,7 @@ internal sealed partial class SettingsWindow : RebornShellWindow
     {
         if (_searchResults.Count == 0)
         {
-            M3Widgets.EmptyState("##bmr_search_empty", "未找到设置", $"没有匹配 \"{_searchText}\" 的结果，请缩短或更换关键词。", FontAwesomeIcon.Search);
+            M3Widgets.EmptyState("##bmr_search_empty", Loc.T("No settings found"), Loc.F("Nothing matches \"{0}\". Try a shorter or different word.", _searchText), FontAwesomeIcon.Search);
             return;
         }
 
@@ -610,12 +618,12 @@ internal sealed partial class SettingsWindow : RebornShellWindow
         {
             if (++shown > MaxSearchResults)
             {
-                M3Text.Draw($"共 {_searchResults.Count} 组，显示前 {MaxSearchResults} 组。请缩小搜索范围以查看其余结果。", M3TextStyle.Muted, true);
+                M3Text.Draw(Loc.F("Showing the first {0} of {1} groups. Refine the search to see the rest.", MaxSearchResults, _searchResults.Count), M3TextStyle.Muted, true);
                 break;
             }
 
             var root = RootOf(r.Node);
-            using var card = M3Card.Begin($"search_{r.Node.PathText}", r.Node.PathText, root.Icon != FontAwesomeIcon.None ? root.Icon : FontAwesomeIcon.Cog, M3.AccentFor(shown - 1), M3CardStyle.Outlined);
+            using var card = M3Card.Begin($"search_{r.Node.PathText}", DisplayPath(r.Node), root.Icon != FontAwesomeIcon.None ? root.Icon : FontAwesomeIcon.Cog, M3.AccentFor(shown - 1), M3CardStyle.Outlined);
             foreach (var info in r.Hints)
             {
                 SettingsRenderer.DrawPrePullHintSetting(info, PrePullHintSettingLabel(info, r.Node.PrePullHintModules.Count > 1));
@@ -627,7 +635,7 @@ internal sealed partial class SettingsWindow : RebornShellWindow
             }
 
             var page = _nodePages.GetValueOrDefault(root);
-            if (page != null && M3SettingRow.NavigationRow($"##jump_{r.Node.PathText}", $"打开{page.Label}", null, FontAwesomeIcon.ExternalLinkAlt, FontAwesomeIcon.ChevronRight, M3.Scheme.Tertiary))
+            if (page != null && M3SettingRow.NavigationRow($"##jump_{r.Node.PathText}", Loc.F("Open {0}", page.Label), null, FontAwesomeIcon.ExternalLinkAlt, FontAwesomeIcon.ChevronRight, M3.Scheme.Tertiary))
             {
                 for (var n = r.Node; n != root && n != null; n = n.Parent)
                 {
@@ -649,7 +657,7 @@ internal sealed partial class SettingsWindow : RebornShellWindow
     }
 
     private static string PrePullHintSettingLabel(BossModuleRegistry.Info info, bool disambiguate)
-        => disambiguate ? $"显示{GenerateNodeName(info.ModuleType)}的开怪前提示弹窗" : "显示本场战斗的开怪前提示弹窗";
+        => disambiguate ? Loc.F("Show pre-fight hint popup for {0}", GenerateNodeName(info.ModuleType)) : Loc.T("Show pre-fight hint popup for this encounter");
 
     private static Type ExpansionConfigType(BossModuleInfo.Expansion expansion) => expansion switch
     {

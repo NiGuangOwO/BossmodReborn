@@ -5,9 +5,9 @@ namespace BossMod.AI;
 
 public enum AIMovementMode
 {
-    [PropertyDisplay("完整移动")]
+    [PropertyDisplay("Full")]
     Full,
-    [PropertyDisplay("仅身位")]
+    [PropertyDisplay("Positional only")]
     PositionalOnly
 }
 
@@ -30,24 +30,24 @@ readonly record struct TargetDistanceRange(float Minimum, float Maximum)
 readonly record struct RoleDistanceThresholds(TargetDistanceRange Tank, TargetDistanceRange Healer, TargetDistanceRange Melee, TargetDistanceRange Ranged);
 
 [ConfigKey("ai")]
-[ConfigDisplay(Name = "自动移动", Order = 7)]
+[ConfigDisplay(Name = "Automovement", Order = 7)]
 sealed class AIConfig : ConfigNode
 {
-    [SectionStart("界面", icon: FontAwesomeIcon.Desktop)]
-    [PropertyDisplay("显示自动移动窗口", tooltip: "在小窗口内开关自动移动并调整常用设置。也可使用 /bmrai ui。")]
+    [SectionStart("Interface", icon: FontAwesomeIcon.Desktop)]
+    [PropertyDisplay("Show automovement window", tooltip: "A small window to turn automovement on and off and change the settings you use most. Also /bmrai ui.")]
     public bool DrawUI = false;
 
-    [PropertyDisplay("在服务器信息栏中显示状态", tooltip: "显示自动移动状态，点击可切换开关。")]
+    [PropertyDisplay("Show status in the server info bar", tooltip: "Shows whether automovement is on. Click it to turn automovement on or off.")]
     public bool ShowDTR = false;
 
-    [PropertyDisplay("在聊天栏显示 /bmrai 命令反馈")]
+    [PropertyDisplay("Confirm /bmrai commands in chat")]
     public bool EchoToChat = true;
 
-    [SectionStart("自动移动", icon: FontAwesomeIcon.Robot)]
-    [PropertyDisplay("跟随对象", tooltip: "启用自动移动后，AI 会跟随并协助这名队员。通常选自己。", renderer: typeof(AIFollowSlotRenderer))]
+    [SectionStart("Automovement", icon: FontAwesomeIcon.Robot)]
+    [PropertyDisplay("Follow", tooltip: "The party member the AI follows and assists once automovement is on. Usually yourself.", renderer: typeof(AIFollowSlotRenderer))]
     public int FollowSlot = 0;
 
-    [PropertyDisplay("移动模式", tooltip: "完整移动：躲避机制、跟随所选队员或当前目标，并移动到所需身位。\n仅身位：处于近战范围内时，只绕到当前目标侧面或背面。不会躲避机制、跟随队员或主动接近目标。处于危险区域时不会移动。")]
+    [PropertyDisplay("Movement", tooltip: "Full: dodges mechanics, follows the selected party member or your target, and goes to positionals.\nPositional only: only moves you around your target to its flank or rear while you're in melee range. It never dodges mechanics, follows anyone or walks you to the target, and it leaves you alone while you stand in a danger zone.")]
     [PropertyRadio]
     public AIMovementMode MovementMode = AIMovementMode.Full;
 
@@ -55,77 +55,77 @@ sealed class AIConfig : ConfigNode
 
     public AIMovementMode EffectiveMovementMode => MovementModeOverride ?? MovementMode;
 
-    [PropertyDisplay("暂停移动", tooltip: "暂停一切自动移动。目标选择和预设仍然生效。其他插件也可暂时开启此选项。")]
+    [PropertyDisplay("Pause movement", tooltip: "Stops all automovement. Targeting and the preset keep working. Other plugins can turn this on for a while.")]
     public bool ForbidMovement = false;
 
-    [PropertyDisplay("骑乘时待机", tooltip: "骑乘期间，AI 不移动，也不选择目标。")]
+    [PropertyDisplay("Stay idle while mounted", tooltip: "While you're mounted, the AI neither moves nor picks targets.")]
     public bool ForbidAIMovementMounted = false;
 
-    [SectionStart("跟随", icon: FontAwesomeIcon.Users)]
-    [PropertyDisplay("战斗中跟随", tooltip: "跟随对象进入战斗后继续跟随。跟随当前目标也需要启用此选项。")]
+    [SectionStart("Following", icon: FontAwesomeIcon.Users)]
+    [PropertyDisplay("Follow in combat", tooltip: "Keep following while the followed party member is in combat. Following your target needs this too.")]
     public bool FollowDuringCombat = true;
 
-    [PropertyDisplay("Boss 战中跟随", tooltip: "Boss 模块运行期间继续跟随。关闭此项时，站位由 Boss 模块决定。", depends: nameof(FollowDuringCombat))]
+    [PropertyDisplay("Follow during boss fights", tooltip: "Keep following while a boss module is running. When this is off, the boss module alone decides where you stand.", depends: nameof(FollowDuringCombat))]
     public bool FollowDuringActiveBossModule = true;
 
-    [PropertyDisplay("脱战时跟随")]
+    [PropertyDisplay("Follow out of combat")]
     public bool FollowOutOfCombat = false;
 
-    [PropertyDisplay("跟随距离", tooltip: "与跟随对象保持的距离。", format: "%.1f y", step: 0.1f)]
+    [PropertyDisplay("Follow distance", tooltip: "How close to stay to the followed party member.", format: "%.1f y", step: 0.1f)]
     [PropertySlider(0f, 30f, Speed = 0.1f)]
     public float MaxDistanceToSlot = 1f;
 
-    [PropertyDisplay("将跟随对象设为焦点目标")]
+    [PropertyDisplay("Focus target the followed party member")]
     public bool FocusTargetMaster = false;
 
-    [PropertyDisplay("跟随当前目标", tooltip: "存在当前目标时，跟随该目标。上方的跟随开关仍决定何时跟随。")]
+    [PropertyDisplay("Follow your target", tooltip: "When you have a target, stay near it instead of near the followed party member. The follow switches above still decide when this happens.")]
     public bool FollowTarget = true;
 
-    [PropertyDisplay("各职能跟随距离", tooltip: "按职能设置与目标碰撞圈边缘的最小和最大距离。最小距离设为 0 表示不限制。", depends: nameof(FollowTarget), tags: ["Tank", "Healer", "Melee DPS", "Ranged DPS"], renderer: typeof(AIDistanceThresholdsRenderer))]
+    [PropertyDisplay("Distance thresholds", tooltip: "Minimum and maximum gap between your hitbox and the target's hitbox, based on your role. A minimum of 0 turns off the minimum distance.", depends: nameof(FollowTarget), tags: ["Tank", "Healer", "Melee DPS", "Ranged DPS"], renderer: typeof(AIDistanceThresholdsRenderer))]
     public RoleDistanceThresholds DistanceThresholds = new(TargetDistanceRange.MeleeDefault, TargetDistanceRange.RangedDefault, TargetDistanceRange.MeleeDefault, TargetDistanceRange.RangedDefault);
 
-    [SectionStart("身位", icon: FontAwesomeIcon.Crosshairs)]
-    [PropertyDisplay("身位", tooltip: "仅身位模式下生效。完整移动模式跟随当前目标时，若预设未指定身位或距离，也使用此设置。目标攻击你时忽略侧面和背面要求，除非目标正在咏唱。")]
-    [PropertyCombo(["任意", "侧面", "背面", "正面"])]
+    [SectionStart("Positionals", icon: FontAwesomeIcon.Crosshairs)]
+    [PropertyDisplay("Positional", tooltip: "Where to stand around your target. Used by Positional only movement, and by Full movement while following your target unless the preset sets a positional or target range. Flank and rear are skipped while the target is attacking you, unless it's casting.")]
+    [PropertyCombo(["Any", "Flank", "Rear", "Front"])]
     [PropertyRadio]
     public Positional DesiredPositional = Positional.Any;
 
-    [PropertyDisplay("使用 Rotation Solver Reborn / AEAssist4 请求的身位", tooltip: "Rotation Solver Reborn 或 AEAssist4 请求身位时，优先使用其请求。")]
+    [PropertyDisplay("Use Rotation Solver Reborn's positional", tooltip: "Whenever Rotation Solver Reborn asks for a positional, use it instead of the one above.")]
     public bool FollowRSRDesiredPositional = true;
 
-    [SectionStart("高级", icon: FontAwesomeIcon.Cogs)]
-    [PropertyDisplay("移动反应延迟", tooltip: "找到新安全点后，等待多久才开始移动。请设为较低数值，延迟过高可能来不及到达安全位置。机制较快时可再降低。", format: "%.2f s", step: 0.05f)]
+    [SectionStart("Advanced", icon: FontAwesomeIcon.Cogs)]
+    [PropertyDisplay("Reaction delay", tooltip: "How long to wait before moving once a new safe spot is found. Keep this low: too high and you won't reach safety in time. Fights with fast mechanics may need a lower value.", format: "%.2f s", step: 0.05f)]
     [PropertySlider(0f, 2f, Speed = 0.01f)]
     public double MoveDelay = default;
 
-    [PropertyDisplay("与危险区域的额外距离", tooltip: "优先选择至少离危险区域这么远的位置。上限为 3 码，以便寻路仍能找到可用位置。", format: "%.1f y", step: 0.1f)]
+    [PropertyDisplay("Extra distance from danger zones", tooltip: "Prefer spots at least this far from danger zones. Capped at 3 y so pathfinding still finds a spot.", format: "%.1f y", step: 0.1f)]
     [PropertySlider(0f, 3f, Speed = 0.1f)]
     public float PreferredDistance = 0f;
 
-    [PropertyDisplay("使用障碍物地图", tooltip: "寻路时使用地图识别墙壁和断崖。仅在移动卡住时关闭，例如在部分深层迷宫中。")]
+    [PropertyDisplay("Use obstacle maps", tooltip: "Obstacle maps tell pathfinding where walls and ledges are. Only turn this off if movement gets stuck, e.g. in some deep dungeons.")]
     public bool UseObstacleMaps = true;
 
 #if DEBUG
-    [PropertyDisplay("使用 NavReborn 动态避障", tooltip: "在没有模块或障碍地图覆盖的区域，利用 NavReborn 提供的可通行地形绕开墙壁和悬崖。需要加载 NavReborn。", depends: nameof(UseObstacleMaps))]
+    [PropertyDisplay("Use NavReborn for dynamic obstacle avoidance", tooltip: "When no module or obstacle map covers the area, use NavReborn's walkable terrain to plan around walls and ledges. Requires NavReborn to be loaded.", depends: nameof(UseObstacleMaps))]
     public bool UseNavReborn = true;
 #else
     public bool UseNavReborn => false;
 #endif
 
-    [PropertyDisplay("将按键广播到其他游戏窗口", tooltip: "适用于多开，部分电脑可能出现卡顿。仅在需要时启用。")]
+    [PropertyDisplay("Broadcast keypresses to other game windows", tooltip: "Only useful for multiboxing. Can cause hitching on some computers, so leave it off unless you need it.")]
     public bool BroadcastToSlaves = false;
 
-    [SectionStart("预设", icon: FontAwesomeIcon.Bolt)]
-    [PropertyDisplay("使用技能", tooltip: "允许自动移动选择目标并使用疾跑等技能。关闭后仍会自动移动，但需手动选择目标和使用技能。")]
+    [SectionStart("Presets", icon: FontAwesomeIcon.Bolt)]
+    [PropertyDisplay("Use actions", tooltip: "Lets automovement pick targets and use actions such as Sprint. With this off, automovement still moves you but leaves targeting and actions to you.")]
     public bool AllowActions = false;
 
-    [PropertyDisplay("手动选择目标", tooltip: "始终使用你手动选择的目标，不自动选择目标。")]
+    [PropertyDisplay("Manual targeting", tooltip: "Automovement stays on whatever you target instead of picking targets itself.")]
     public bool ManualTarget2 = true;
 
-    [PropertyDisplay("脱战后自动待机", tooltip: "跟随对象脱战并静止一段时间后停止自动选择目标，重新移动后恢复。")]
+    [PropertyDisplay("Go idle out of combat", tooltip: "Once the followed party member has stood still out of combat for a while, the AI stops picking targets. Any movement wakes it up.")]
     public bool AutoAFK = false;
 
-    [PropertyDisplay("待机前等待时间", tooltip: "脱战且静止多少秒后进入待机。", depends: nameof(AutoAFK), format: "%.0f s", step: 1f)]
+    [PropertyDisplay("Idle after", tooltip: "Seconds out of combat without movement before the AI goes idle.", depends: nameof(AutoAFK), format: "%.0f s", step: 1f)]
     [PropertySlider(0f, 300f)]
     public float AFKModeTimer = 10f;
 

@@ -23,7 +23,7 @@ sealed unsafe class DebugMapEffect : IDisposable
 
     public void Draw()
     {
-        if (ImGui.Button("加载当前区域的效果列表"))
+        if (ImGui.Button("Load effect list for current zone"))
         {
             var inst = EventFramework.Instance()->GetContentDirector();
             if (inst == null)
@@ -43,13 +43,13 @@ sealed unsafe class DebugMapEffect : IDisposable
         ImGui.SetNextItemWidth(100 * ImGuiHelpers.GlobalScale);
         ImGui.InputText("ii.ssssssss", ref _current, 12);
         ImGui.SameLine();
-        if (ImGui.Button("执行"))
+        if (ImGui.Button("Execute"))
         {
             ApplyMapEffect();
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("清除历史"))
+        if (ImGui.Button("Clear history"))
         {
             _history.Clear();
         }

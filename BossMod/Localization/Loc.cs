@@ -10,7 +10,7 @@ public sealed class NotLocalizedAttribute : Attribute;
 
 public enum UILanguage
 {
-    [PropertyDisplay("跟随 Dalamud")]
+    [PropertyDisplay("Same as Dalamud")]
     Auto,
 
     [PropertyDisplay("English"), NotLocalized]

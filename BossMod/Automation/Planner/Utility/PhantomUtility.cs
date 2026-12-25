@@ -20,18 +20,18 @@ public class PhantomUtility(IRotationModuleHost manager, Actor player) : Generic
 
     public static RotationModuleDefinition Definition()
     {
-        var def = new RotationModuleDefinition("辅助技能：辅助职业", "为冷却规划提供辅助技能。仅可用于规划。", "冷却规划辅助", "xan", RotationModuleQuality.Ok, new BitMask(~0ul), 100);
+        var def = new RotationModuleDefinition("Utility: Phantom Jobs", "Cooldown Planner support for Utility Actions.\nNOTE: This is NOT a rotation preset! All Utility modules are STRICTLY for cooldown-planning usage.", "Utility for planner", "xan", RotationModuleQuality.Ok, new BitMask(~0ul), 100);
 
-        DefineSimpleConfig(def, Track.Guard, "PGuard", "防护", -10, PhantomID.PhantomGuard, 10);
-        DefineSimpleConfig(def, Track.Pledge, "Pledge", "起誓", -10, PhantomID.Pledge, 10);
-        DefineSimpleConfig(def, Track.Shirahadori, "Shirahadori", "空手接白刃", -10, PhantomID.Shirahadori, 4);
-        DefineSimpleConfig(def, Track.Unicorn, "Unicorn", "魔独角兽", -10, PhantomID.OccultUnicorn, 30);
-        DefineSimpleConfig(def, Track.Bell, "BattleBell", "战斗之铃", -10, PhantomID.BattleBell, 60);
-        DefineSimpleConfig(def, Track.RomeosBallad, "Romeo", "爱之歌", -10, PhantomID.RomeosBallad, 3);
-        DefineSimpleConfig(def, Track.MightyMarch, "MightyMarch", "体力之歌", -10, PhantomID.MightyMarch, 30);
-        DefineSimpleConfig(def, Track.Predict, "Predict", "预言", -10, PhantomID.Predict, 16, ActionQueue.Priority.VeryHigh - 10);
-        DefineSimpleConfig(def, Track.Rejuvenation, "Rejuvenation", "治愈宣告", -10, PhantomID.PhantomRejuvenation, 20);
-        DefineSimpleConfig(def, Track.Invuln, "Invulnerability", "不死宣告", -10, PhantomID.Invulnerability, 8);
+        DefineSimpleConfig(def, Track.Guard, "PGuard", "Phantom Guard", -10, PhantomID.PhantomGuard, 10);
+        DefineSimpleConfig(def, Track.Pledge, "Pledge", "Pledge", -10, PhantomID.Pledge, 10);
+        DefineSimpleConfig(def, Track.Shirahadori, "Shirahadori", "Shira", -10, PhantomID.Shirahadori, 4);
+        DefineSimpleConfig(def, Track.Unicorn, "Unicorn", "Unicorn", -10, PhantomID.OccultUnicorn, 30);
+        DefineSimpleConfig(def, Track.Bell, "BattleBell", "Bell", -10, PhantomID.BattleBell, 60);
+        DefineSimpleConfig(def, Track.RomeosBallad, "Romeo", "Romeo", -10, PhantomID.RomeosBallad, 3);
+        DefineSimpleConfig(def, Track.MightyMarch, "MightyMarch", "March", -10, PhantomID.MightyMarch, 30);
+        DefineSimpleConfig(def, Track.Predict, "Predict", "Predict", -10, PhantomID.Predict, 16, ActionQueue.Priority.VeryHigh - 10);
+        DefineSimpleConfig(def, Track.Rejuvenation, "Rejuvenation", "Rejuv", -10, PhantomID.PhantomRejuvenation, 20);
+        DefineSimpleConfig(def, Track.Invuln, "Invulnerability", "Invuln", -10, PhantomID.Invulnerability, 8);
 
         return def;
     }

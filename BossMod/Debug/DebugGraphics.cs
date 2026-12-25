@@ -48,7 +48,7 @@ sealed class DebugGraphics
 
     public unsafe void DrawSceneTree()
     {
-        ImGui.Checkbox("仅显示 Character 类型的叶节点", ref _showGraphicsLeafCharactersOnly);
+        ImGui.Checkbox("Show only leafs of Character type", ref _showGraphicsLeafCharactersOnly);
         var root = FindSceneRoot();
         if (root != null)
         {
@@ -106,13 +106,13 @@ sealed class DebugGraphics
 
     public unsafe void DrawWatchedMods()
     {
-        if (ImGui.Button("清空监视列表"))
+        if (ImGui.Button("Clear watch list"))
         {
             _watchedRenderObjects.Clear();
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("清除修改"))
+        if (ImGui.Button("Clear modifications"))
         {
             foreach (var v in _watchedRenderObjects)
             {
@@ -323,8 +323,8 @@ sealed class DebugGraphics
             return;
         }
 
-        ImGui.TableSetupColumn("名称");
-        ImGui.TableSetupColumn("数值");
+        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("Value");
         ImGui.TableHeadersRow();
 
         ImGui.TableNextRow();
@@ -360,33 +360,33 @@ sealed class DebugGraphics
         var altitude = MathF.Asin(camera->ViewMatrix.M23);
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("镜头仰角");
+        ImGui.TextUnformatted("Camera Altitude");
         ImGui.TableNextColumn();
         ImGui.TextUnformatted(altitude.Radians().ToString());
 
         var azimuth = MathF.Atan2(camera->ViewMatrix.M13, camera->ViewMatrix.M33);
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("镜头方位角");
+        ImGui.TextUnformatted("Camera Azimuth");
         ImGui.TableNextColumn();
         ImGui.TextUnformatted(azimuth.Radians().ToString());
 
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("原点");
+        ImGui.TextUnformatted("Origin");
         ImGui.TableNextColumn();
         ImGui.TextUnformatted(Utils.Vec3String(camera->RenderCamera->Origin));
 
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("近裁剪面／远裁剪面／宽高比");
+        ImGui.TextUnformatted("Near/far/aspect");
         ImGui.TableNextColumn();
         ImGui.TextUnformatted(
             $"{camera->RenderCamera->NearPlane} / {camera->RenderCamera->FarPlane} / {camera->RenderCamera->AspectRatio}");
 
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("投影标志");
+        ImGui.TextUnformatted("Projection flags");
         ImGui.TableNextColumn();
         if (ImGui.Button(camera->RenderCamera->IsOrtho
                 ? $"ortho ({camera->RenderCamera->OrthoHeight})"
@@ -413,7 +413,7 @@ sealed class DebugGraphics
         var lz = new Vector3(view.M13, view.M23, view.M33);
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("视图坐标系方向");
+        ImGui.TextUnformatted("View handedness");
         ImGui.TableNextColumn();
         ImGui.TextUnformatted($"{Vector3.Dot(lz, Vector3.Cross(lx, ly))}");
 
@@ -428,7 +428,7 @@ sealed class DebugGraphics
         var device = FFXIVClientStructs.FFXIV.Client.Graphics.Kernel.Device.Instance();
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("视口大小");
+        ImGui.TextUnformatted("Viewport size");
         ImGui.TableNextColumn();
         ImGui.TextUnformatted($"{device->Width:f6} {device->Height:f6}");
     }
@@ -448,11 +448,11 @@ sealed class DebugGraphics
             return;
         }
 
-        ImGui.Checkbox("圆形", ref _overlayCircle);
+        ImGui.Checkbox("Circle", ref _overlayCircle);
         ImGui.DragFloat2("Center", ref _overlayCenter);
         ImGui.SameLine();
         // We can place the grid at players feet as long as we check player is not null
-        if (ImGui.Button("将圆心移至玩家位置"))
+        if (ImGui.Button("Snap center to Player Location"))
         {
             if (Service.ObjectTable.LocalPlayer != null)
             {
@@ -559,7 +559,7 @@ sealed class DebugGraphics
         Camera.Instance!.DrawWorldLine(center, outsideVec3, Colors.Danger, thickness: 3);
 
         // Show the coordinates where the outside point of the visualizer arm is.
-        ImGui.TextUnformatted("角度指示线末端的 Vec3 坐标");
+        ImGui.TextUnformatted("Vec3 coordinates at the end of angle visualizer arm : ");
         ImGui.TextUnformatted(Utils.Vec3String(outsideVec3));
     }
 
@@ -792,7 +792,7 @@ sealed class DebugGraphics
             new StringBuilder($"new Circle(new WPos({circ.Center.X:F2}f, {circ.Center.Z:F2}f), {circ.Radius:F2}f)");
         ImGui.TextUnformatted(exportedCircle.ToString());
 
-        if (ImGui.Button("复制圆形至剪贴板"))
+        if (ImGui.Button("Copy Circle To Clipboard"))
         {
             ImGui.SetClipboardText(exportedCircle.ToString());
         }
@@ -957,21 +957,21 @@ sealed class DebugGraphics
     {
         if (_unionShapes.Count > 0 || _diffShapes.Count > 0 || _additionalShapes.Count > 0)
         {
-            ImGui.Checkbox("在场地绘制图形", ref _overlayAllCustom);
+            ImGui.Checkbox("Draw Shapes on Arena", ref _overlayAllCustom);
             // Draw all custom polygon arena bounds in the world.
             DrawCameraShapes();
 
             ImGui.BeginTable("triple_list_table", 5, ImGuiTableFlags.SizingFixedFit);
-            ImGui.TableSetupColumn("并集图形", ImGuiTableColumnFlags.WidthStretch, 200f);
+            ImGui.TableSetupColumn("UnionShapes", ImGuiTableColumnFlags.WidthStretch, 200f);
             ImGui.TableSetupColumn("Buttons1", ImGuiTableColumnFlags.WidthFixed, 50f);
-            ImGui.TableSetupColumn("差集图形", ImGuiTableColumnFlags.WidthStretch, 200f);
+            ImGui.TableSetupColumn("DiffShapes", ImGuiTableColumnFlags.WidthStretch, 200f);
             ImGui.TableSetupColumn("Buttons2", ImGuiTableColumnFlags.WidthFixed, 50f);
-            ImGui.TableSetupColumn("附加图形", ImGuiTableColumnFlags.WidthStretch, 200f);
+            ImGui.TableSetupColumn("AdditionalShapes", ImGuiTableColumnFlags.WidthStretch, 200f);
             ImGui.TableNextRow();
 
             // Column 1: _unionShapes List
             ImGui.TableSetColumnIndex(0);
-            ImGui.Text("并集图形");
+            ImGui.Text("UnionShapes");
             ImGui.BeginChild("UnionRegion", new Vector2(0, 100), true);
             for (var i = 0; i < _unionShapes.Count; ++i)
             {
@@ -1009,7 +1009,7 @@ sealed class DebugGraphics
 
             // Column 3: _diffShapes List
             ImGui.TableSetColumnIndex(2);
-            ImGui.Text("差集图形");
+            ImGui.Text("DiffShapes");
             ImGui.BeginChild("DiffRegion", new Vector2(0, 100), true);
             for (var i = 0; i < _diffShapes.Count; ++i)
             {
@@ -1048,7 +1048,7 @@ sealed class DebugGraphics
 
             // Column 5: _additionalShapes List
             ImGui.TableSetColumnIndex(4);
-            ImGui.Text("附加图形");
+            ImGui.Text("AdditionalShapes");
             ImGui.BeginChild("AdditionalRegion", new Vector2(0, 100), true);
             for (var i = 0; i < _additionalShapes.Count; ++i)
             {
@@ -1067,7 +1067,7 @@ sealed class DebugGraphics
             ImGui.EndTable();
 
             // Various item deletion options from Shapes lists
-            if (ImGui.Button("移除单个图形") &&
+            if (ImGui.Button(" Remove Single Shape") &&
                 (_selectedDiffShapesIdx >= 0 && _selectedDiffShapesIdx < _diffShapes.Count ||
                  _selectedUnionShapesIdx >= 0 && _selectedUnionShapesIdx < _unionShapes.Count ||
                  _selectedAdditionalShapesIdx >= 0 && _selectedAdditionalShapesIdx < _additionalShapes.Count))
@@ -1089,13 +1089,13 @@ sealed class DebugGraphics
                 }
             }
 
-            if (ImGui.Button("清空并集列表"))
+            if (ImGui.Button("Clear Union List"))
             {
                 _unionShapes.Clear();
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("清空差集列表"))
+            if (ImGui.Button("Clear Diff List"))
             {
                 _diffShapes.Clear();
             }
@@ -1107,7 +1107,7 @@ sealed class DebugGraphics
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("清空所有图形"))
+            if (ImGui.Button("Clear All Shapes"))
             {
                 _unionShapes.Clear();
                 _selectedUnionShapesIdx = -1;

@@ -4,9 +4,9 @@
 [ConfigDisplay(Order = 0x120, Parent = typeof(DawntrailConfig))]
 public sealed class M07SBruteAbombinatorConfig() : ConfigNode()
 {
-    [PropertyDisplay("启用种子 AOE 预测")]
+    [PropertyDisplay("Enable seed AOE prediction")]
     public bool EnableSeedPrediction = true;
 
-    [PropertyDisplay("启用碎颈臂预测")]
+    [PropertyDisplay("Enable lariat prediction")]
     public bool EnableLariatPrediction = true;
 }

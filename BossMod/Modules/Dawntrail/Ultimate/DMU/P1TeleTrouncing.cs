@@ -292,7 +292,7 @@ sealed class TeleTrouncingTethers(BossModule module) : Components.UniformStackSp
         }
 
         hints.Add(dmuConfig.TeleTrouncing == DMUConfig.P1TeleTrouncingStrategy.Filipino_Box
-            ? "前往固定位置（G1 西，G2 东，坦克和远程北，治疗和近战南）"
+            ? "Go to static spot (G1 West, G2 East; Tank/Ranged North, Healer/Melee South)"
             : dmuConfig.TeleTrouncingStaticSpots
             ? "Go to static tether spot (Tank/Melee inside, Healer/Ranged outside)"
             : "Go to tether spot", false);

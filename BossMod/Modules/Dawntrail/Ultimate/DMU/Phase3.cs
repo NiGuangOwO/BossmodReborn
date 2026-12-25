@@ -272,21 +272,21 @@ sealed class Crystals(BossModule module) : BossComponent(module)
     {
         if (HasDebuff(player, resolvingSid))
         {
-            return player.Class.IsSupport() ? "在水晶后方贴墙处理元素" : "在水晶旁的场地标记外侧处理元素";
+            return player.Class.IsSupport() ? "Resolve element at the wall behind the crystal" : "Resolve element just outside the waymark next to the crystal";
         }
 
         var otherSid = resolvingSid == (uint)SID.Entropy ? (uint)SID.DynamicFluid : (uint)SID.Entropy;
         if (HasDebuff(player, otherSid))
         {
-            return "站在处理元素的 DPS 身旁，等水晶击退";
+            return "Stand beside the element DPS, get knocked back by the crystal";
         }
 
         if (HadResolvedDebuff(player))
         {
-            return "准备击退：火站正中心，水站内圈";
+            return "Get knocked back: Fire = dead center, Water = inner ring";
         }
 
-        return player.Class.IsSupport() ? "引导风：与斜角场地标记对齐" : "引导风：站在搭档坦克或治疗身后一步";
+        return player.Class.IsSupport() ? "Bait Wind: in line with the intercard waymark" : "Bait Wind: a step behind your support";
     }
 
     private readonly List<ulong> resolvedDebuffPlayers = [];
@@ -1781,16 +1781,10 @@ sealed class BlackHole(BossModule module) : Components.BaitAwayTethers(module, n
         {
             var secondIdx = AssignedTetherIndex(slot, assignedIdx + 1);
             var holdingMine = Tethers[assignedIdx].target == actor.InstanceID && (secondIdx < 0 || Tethers[secondIdx].target == actor.InstanceID);
-            var label = secondIdx >= 0 ? $"连线 #{assignedIdx + 1} + #{secondIdx + 1}" : $"连线 #{assignedIdx + 1}";
-            var aim = dmuConfig.BlackHoleAim switch
-            {
-                DMUConfig.P3BlackHoleAimStrategy.Clockwise => "顺时针",
-                DMUConfig.P3BlackHoleAimStrategy.CounterClockwise => "逆时针",
-                _ => "朝外"
-            };
+            var label = secondIdx >= 0 ? $"tethers #{assignedIdx + 1} + #{secondIdx + 1}" : $"tether #{assignedIdx + 1}";
             hints.Add(holdingMine
-                ? $"保持{label}，{aim}引导！"
-                : $"接住{label}！", !holdingMine);
+                ? $"HOLD {label}, aim {dmuConfig.BlackHoleAim}!"
+                : $"TAKE {label}!", !holdingMine);
         }
         else if (holdingAny)
         {

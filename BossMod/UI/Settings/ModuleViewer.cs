@@ -16,7 +16,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         public readonly string ConfigID;
         public readonly string PlansID;
         public readonly string PopupID;
-        public readonly string HelpText;
+        public string HelpText => BuildModuleHelpText(Info);
 
         public ModuleInfo(BossModuleRegistry.Info info, string name, int sortOrder)
         {
@@ -29,7 +29,6 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             ConfigID = $"{typeName}_cfg";
             PlansID = $"{typeName}_plans";
             PopupID = $"{typeName}_popup";
-            HelpText = BuildModuleHelpText(info);
         }
     }
 
@@ -117,10 +116,8 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         Customize(BossModuleInfo.Expansion.Shadowbringers, 61878u, exVersion.GetRow(3u).Name);
         Customize(BossModuleInfo.Expansion.Endwalker, 61879u, exVersion.GetRow(4u).Name);
         Customize(BossModuleInfo.Expansion.Dawntrail, 61880u, exVersion.GetRow(5u).Name);
-        Customize(BossModuleInfo.Expansion.Global, defaultIcon, "通用");
 
         var contentType = Service.LuminaSheet<ContentType>()!;
-        Categories[(int)BossModuleInfo.Category.Uncategorized].name = "未分类";
         Customize(BossModuleInfo.Category.Dungeon, contentType.GetRow(2u));
         Customize(BossModuleInfo.Category.Trial, contentType.GetRow(4u));
         Customize(BossModuleInfo.Category.Raid, contentType.GetRow(5u));
@@ -131,21 +128,21 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         Customize(BossModuleInfo.Category.TreasureHunt, contentType.GetRow(9u));
         Customize(BossModuleInfo.Category.GoldSaucer, contentType.GetRow(19u));
         Customize(BossModuleInfo.Category.DeepDungeon, contentType.GetRow(21u));
-        Customize(BossModuleInfo.Category.Quantum, contentType.GetRow(21u), "深想战");
+        Customize(BossModuleInfo.Category.Quantum, contentType.GetRow(21u), "Quantum");
         Customize(BossModuleInfo.Category.Ultimate, contentType.GetRow(28u));
         Customize(BossModuleInfo.Category.VariantCriterion, contentType.GetRow(30u));
-        Customize(BossModuleInfo.Category.HallOfTheNovice, contentType.GetRow(20u), "初学者学堂");
-        Customize(BossModuleInfo.Category.CrucibleOfTheUnbroken, contentType.GetRow(40u), "斗兽奇弈");
+        Customize(BossModuleInfo.Category.HallOfTheNovice, contentType.GetRow(20u), "Hall of the Novice");
+        Customize(BossModuleInfo.Category.CrucibleOfTheUnbroken, contentType.GetRow(40u), "Beastmaster");
 
         var playStyle = Service.LuminaSheet<CharaCardPlayStyle>()!;
         Customize(BossModuleInfo.Category.Foray, playStyle.GetRow(6u));
         Customize(BossModuleInfo.Category.MaskedCarnivale, playStyle.GetRow(8u));
         Customize(BossModuleInfo.Category.Hunt, playStyle.GetRow(10u));
 
-        Categories[(int)BossModuleInfo.Category.Extreme] = ("极神", Categories[(int)BossModuleInfo.Category.Trial].icon);
-        Categories[(int)BossModuleInfo.Category.Unreal] = ("幻巧战", Categories[(int)BossModuleInfo.Category.Trial].icon);
-        Categories[(int)BossModuleInfo.Category.Savage] = ("零式大型任务", Categories[(int)BossModuleInfo.Category.Raid].icon);
-        Categories[(int)BossModuleInfo.Category.Alliance] = ("团队任务", Categories[(int)BossModuleInfo.Category.Raid].icon);
+        Categories[(int)BossModuleInfo.Category.Extreme].icon = Categories[(int)BossModuleInfo.Category.Trial].icon;
+        Categories[(int)BossModuleInfo.Category.Unreal].icon = Categories[(int)BossModuleInfo.Category.Trial].icon;
+        Categories[(int)BossModuleInfo.Category.Savage].icon = Categories[(int)BossModuleInfo.Category.Raid].icon;
+        Categories[(int)BossModuleInfo.Category.Alliance].icon = Categories[(int)BossModuleInfo.Category.Raid].icon;
         //Categories[(int)BossModuleInfo.Category.Event].icon = GetIcon(61757);
 
         _iconFATE = contentType.GetRow(8u).Icon;
@@ -285,51 +282,57 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
                 groupId |= module.GroupID;
                 var mcRow = Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value;
                 var mcSort = uint.Parse(mcRow.ShortCode.ToString().AsSpan(3), CultureInfo.InvariantCulture); // 'aozNNN'
-                return new($"第{mcSort}关: {FixCase(mcRow.Name)}", groupId, mcSort);
+                return new($"Stage {mcSort}: {FixCase(mcRow.Name)}", groupId, mcSort);
             case BossModuleInfo.GroupType.CrucibleOfTheUnbroken:
                 groupId |= module.GroupID;
                 var bmRow = Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value;
                 var bmSort = uint.Parse(bmRow.ShortCode.ToString().AsSpan(3), CultureInfo.InvariantCulture);
-                return new(FixCase(bmRow.Name), groupId, bmSort);
+                var bmName = $"Crucible of the Unbroken: {FixCase(bmRow.Name)}";
+                const string suffix = " Of the Unbroken";
+                if (bmName.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                {
+                    bmName = bmName[..^suffix.Length];
+                }
+                return new(bmName, groupId, bmSort);
             case BossModuleInfo.GroupType.RemovedUnreal:
-                return new("已移除内容", groupId, groupId);
+                return new("Removed Content", groupId, groupId);
             case BossModuleInfo.GroupType.BaldesionArsenal:
-                return new("兵武塔", groupId, groupId);
+                return new("Baldesion Arsenal", groupId, groupId);
             case BossModuleInfo.GroupType.CastrumLacusLitore:
-                return new("帝国湖岸堡攻城战", groupId, groupId);
+                return new("Castrum Lacus Litore", groupId, groupId);
             case BossModuleInfo.GroupType.TheDalriada:
-                return new("旗舰达尔里阿达号攻略战", groupId, groupId);
+                return new("The Dalriada", groupId, groupId);
             case BossModuleInfo.GroupType.TheForkedTowerBlood:
-                return new("两歧塔 力之塔", groupId, groupId);
+                return new("The Forked Tower: Blood", groupId, groupId);
             case BossModuleInfo.GroupType.TheForkedTowerMagicNormal:
-                return new("两歧塔 魔之塔", groupId, groupId);
+                return new("The Forked Tower: Magic (Normal)", groupId, groupId);
             case BossModuleInfo.GroupType.TheForkedTowerMagicExtreme:
-                return new("两歧塔 超魔之塔", groupId, groupId);
+                return new("The Forked Tower: Magic (Extreme)", groupId, groupId);
             case BossModuleInfo.GroupType.ForayFATE:
                 groupId |= module.GroupID;
-                return new($"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} 危命任务", groupId, groupId);
+                return new($"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} FATE", groupId, groupId);
             case BossModuleInfo.GroupType.Quest:
                 var questRow = Service.LuminaRow<Quest>(module.GroupID)!.Value;
                 groupId |= questRow.JournalGenre.RowId;
                 return new(questRow.JournalGenre.ValueNullable?.Name.ToString() ?? "", groupId, groupId);
             case BossModuleInfo.GroupType.Fate:
-                return new($"{module.Expansion.ShortName()} 危命任务", groupId, groupId, _iconFATE);
+                return new($"{module.Expansion.ShortName()} FATE", groupId, groupId, _iconFATE);
             case BossModuleInfo.GroupType.Hunt:
                 groupId |= module.GroupID;
-                return new($"{module.Expansion.ShortName()} 狩猎 {(BossModuleInfo.HuntRank)module.GroupID}", groupId, groupId, _iconHunt);
+                return new($"{module.Expansion.ShortName()} Hunt {(BossModuleInfo.HuntRank)module.GroupID}", groupId, groupId, _iconHunt);
             case BossModuleInfo.GroupType.CriticalEngagement:
                 groupId |= module.GroupID;
-                return new($"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} 紧急遭遇战", groupId, groupId);
+                return new($"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} CE", groupId, groupId);
             case BossModuleInfo.GroupType.BozjaDuel:
                 groupId |= module.GroupID;
-                return new($"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} 单挑", groupId, groupId);
+                return new($"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} Duel", groupId, groupId);
             case BossModuleInfo.GroupType.EurekaNM:
                 groupId |= module.GroupID;
                 return new(FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name), groupId, groupId);
             case BossModuleInfo.GroupType.GoldSaucer:
-                return new("金碟游乐场", groupId, groupId);
+                return new("Gold Saucer", groupId, groupId);
             default:
-                return new("未分组", groupId, groupId);
+                return new("Uncategorized", groupId, groupId);
         }
     }
 
@@ -432,9 +435,9 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
 
     private static string BuildModuleHelpText(BossModuleRegistry.Info info)
     {
-        var planning = info.PlanLevel > 0 ? $"L{info.PlanLevel}" : "不支持";
+        var planning = info.PlanLevel > 0 ? $"L{info.PlanLevel}" : Loc.T("not supported");
         return info.Contributors.Length > 0
-            ? $"冷却规划: {planning}\n贡献者: {info.Contributors}\n"
-            : $"冷却规划: {planning}\n";
+            ? Loc.F("Cooldown planning: {0}\nContributors: {1}", planning, info.Contributors)
+            : Loc.F("Cooldown planning: {0}", planning);
     }
 }

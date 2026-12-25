@@ -38,7 +38,7 @@ public sealed class BossModuleMainWindow : UIWindow
             _lastShowZone = showZoneModule;
             _lastZoneMod = activeZoneMod;
             _lastBossMod = activeMod;
-            WindowName = (showZoneModule ? $"区域模块（{activeZoneMod?.GetType().Name}）" : activeMod != null ? $"Boss模块（{activeMod.GetType().Name}）" : "已加载的Boss模块") + _windowID;
+            WindowName = (showZoneModule ? $"Zone module ({activeZoneMod?.GetType().Name})" : activeMod != null ? $"Boss module ({activeMod.GetType().Name})" : "Loaded boss modules") + _windowID;
         }
         Flags = ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse;
         if (BossModuleManager.Config.TrishaMode)
@@ -130,7 +130,7 @@ public sealed class BossModuleMainWindow : UIWindow
                 _dragInput.SetRegion(new(ImGui.GetItemRectMin(), ImGui.GetItemRectMax()));
                 if (ImGui.BeginPopupContextWindow("RadarZoneMenu"u8))
                 {
-                    if (UIMisc.MenuItem("将雷达居中并重置大小"))
+                    if (UIMisc.MenuItem("Recenter and Resize Radar"))
                     {
                         RecenterWindow();
                     }

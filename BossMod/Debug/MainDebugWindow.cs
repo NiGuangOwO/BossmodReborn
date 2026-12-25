@@ -55,7 +55,7 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
             ImGui.TextUnformatted($"Director address: 0x{(nint)instanceDirector:X}");
         }
 
-        if (ImGui.Button("生成完整转储"))
+        if (ImGui.Button("Perform full dump"))
         {
             DebugObjects.DumpObjectTable();
             DebugGraphics.DumpScene();
@@ -83,7 +83,7 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
         {
             DrawCastingEnemiesList();
         }
-        if (ImGui.CollapsingHeader("队伍"))
+        if (ImGui.CollapsingHeader("Party"))
         {
             _debugParty.Draw(false);
         }
@@ -220,7 +220,7 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
             _debugCastMovement.Draw();
         }
 
-        if (ImGui.CollapsingHeader("场地顶点记录器"))
+        if (ImGui.CollapsingHeader("Arena vertex recorder"))
         {
             _debugArenaRecorder.Draw();
         }
@@ -231,13 +231,13 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
         ImGui.TextUnformatted($"RSR installed: {rsr.IsInstalled}");
         if (rsr.IsInstalled)
         {
-            if (ImGui.Button("暂停（NoCasting）"))
+            if (ImGui.Button("Pause (NoCasting)"))
             {
                 rsr.PauseRSR();
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("解除暂停（EndSpecial）"))
+            if (ImGui.Button("Unpause (EndSpecial)"))
             {
                 rsr.UnPauseRSR();
             }
@@ -268,24 +268,24 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
         ImGui.TextUnformatted($"AEAssist4 installed: {rsr.IsAEAssistInstalled}, autorotation active: {rsr.IsAEAssistInstalled && rsr.IsAEAssistAutorotationActive}, positional: {rsr.DesiredPositional}");
         if (rsr.IsAEAssistInstalled)
         {
-            if (ImGui.Button("暂停 AEAssist4 (7s)"))
+            if (ImGui.Button("Pause AEAssist4 (7s)"))
             {
                 rsr.TriggerAEAssistNoCasting(7f);
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("解除 AEAssist4 暂停"))
+            if (ImGui.Button("Unpause AEAssist4"))
             {
                 rsr.EndAEAssistNoCasting();
             }
 
-            if (ImGui.Button("背对 AEAssist4 (3s)"))
+            if (ImGui.Button("Face Away AEAssist4 (3s)"))
             {
                 rsr.TriggerAEAssistFaceAway(3f);
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("解除 AEAssist4 背对"))
+            if (ImGui.Button("End AEAssist4 Face Away"))
             {
                 rsr.EndAEAssistFaceAway();
             }
@@ -302,24 +302,24 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
 
         ImGui.TextUnformatted($"Forced movement direction: {MovementOverride.ForcedMovementDirection->Radians()}");
         ImGui.SameLine();
-        if (ImGui.Button("施加移动方向异常"))
+        if (ImGui.Button("Add misdirection"))
         {
             player->GetStatusManager()->SetStatus(20, 3909, 20.0f, 100, (GameObjectId)0xE0000000, true);
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("施加薄冰"))
+        if (ImGui.Button("Add thin ice"))
         {
             player->GetStatusManager()->SetStatus(20, 911, 20.0f, 50, (GameObjectId)0xE0000000, true); // param = distance * 10
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("施加旋转"))
+        if (ImGui.Button("Add spinning"))
         {
             player->GetStatusManager()->SetStatus(20, 2973, 20.0f, 7, (GameObjectId)0xE0000000, true);
         }
 
-        if (ImGui.Button("清除临时状态"))
+        if (ImGui.Button("Clear temp status"))
         {
             player->GetStatusManager()->RemoveStatus(20);
         }
@@ -350,13 +350,13 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
     private void DrawCastingEnemiesList()
     {
         ImGui.BeginTable("enemies", 7, ImGuiTableFlags.Resizable);
-        ImGui.TableSetupColumn("施法者");
-        ImGui.TableSetupColumn("目标");
-        ImGui.TableSetupColumn("技能");
-        ImGui.TableSetupColumn("时间");
-        ImGui.TableSetupColumn("地点");
-        ImGui.TableSetupColumn("坐标");
-        ImGui.TableSetupColumn("朝向");
+        ImGui.TableSetupColumn("Caster");
+        ImGui.TableSetupColumn("Target");
+        ImGui.TableSetupColumn("Action");
+        ImGui.TableSetupColumn("Time");
+        ImGui.TableSetupColumn("Location");
+        ImGui.TableSetupColumn("Position");
+        ImGui.TableSetupColumn("Rotation");
         ImGui.TableHeadersRow();
         foreach (var elem in ws.Actors)
         {
@@ -395,7 +395,7 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
         ImGui.BeginTable("items", 3, ImGuiTableFlags.Resizable | ImGuiTableFlags.RowBg);
         ImGui.TableSetupColumn("ID", ImGuiTableColumnFlags.WidthFixed, 30);
         ImGui.TableSetupColumn("Quant", ImGuiTableColumnFlags.WidthFixed, 30);
-        ImGui.TableSetupColumn("名称");
+        ImGui.TableSetupColumn("Name");
         ImGui.TableHeadersRow();
         foreach (var (k, i) in ws.Client.Inventory)
         {
@@ -430,11 +430,11 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
 
         ImGui.BeginTable("effects", 6, ImGuiTableFlags.Resizable | ImGuiTableFlags.RowBg);
         ImGui.TableSetupColumn("Seq", ImGuiTableColumnFlags.WidthFixed, 30);
-        ImGui.TableSetupColumn("索引", ImGuiTableColumnFlags.WidthFixed, 30);
-        ImGui.TableSetupColumn("技能");
-        ImGui.TableSetupColumn("来源");
-        ImGui.TableSetupColumn("目标");
-        ImGui.TableSetupColumn("效果");
+        ImGui.TableSetupColumn("Index", ImGuiTableColumnFlags.WidthFixed, 30);
+        ImGui.TableSetupColumn("Action");
+        ImGui.TableSetupColumn("Source");
+        ImGui.TableSetupColumn("Target");
+        ImGui.TableSetupColumn("Effects");
         ImGui.TableHeadersRow();
         foreach (var entry in aeh->IncomingEffects)
         {
@@ -478,9 +478,9 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
         ImGui.TextUnformatted($"StD: {overall.StdDevCurrent:f3} (current) / {overall.StdDevCurrent:f3} (predicted)");
 
         ImGui.BeginTable("partyhealth", 4, ImGuiTableFlags.Resizable);
-        ImGui.TableSetupColumn("名称");
+        ImGui.TableSetupColumn("Name");
         ImGui.TableSetupColumn("HP");
-        ImGui.TableSetupColumn("类型");
+        ImGui.TableSetupColumn("Type");
         ImGui.TableHeadersRow();
         foreach (var (_, actor) in _partyHealth.TrackedMembers)
         {
@@ -513,7 +513,7 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
         var mouseover = FFXIVClientStructs.FFXIV.Client.UI.Misc.PronounModule.Instance()->UiMouseOverTarget;
         ImGui.TextUnformatted($"UI Mouseover: {Utils.ObjectString(mouseover != null ? mouseover->EntityId : 0)}");
 
-        if (ImGui.Button("选中最近的敌人"))
+        if (ImGui.Button("Target closest enemy"))
         {
             IGameObject? closest = null;
             var closestDist = float.MaxValue;
@@ -584,7 +584,7 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
 
     private unsafe void DrawPlayerAttributes()
     {
-        if (ImGui.Button("清除试验"))
+        if (ImGui.Button("Clear trial"))
         {
             Utils.WriteField((void*)Service.Condition.Address, (int)Dalamud.Game.ClientState.Conditions.ConditionFlag.OnFreeTrial, false);
         }
@@ -606,8 +606,8 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
         }
 
         ImGui.BeginTable("attrs", 2);
-        ImGui.TableSetupColumn("索引");
-        ImGui.TableSetupColumn("数值");
+        ImGui.TableSetupColumn("Index");
+        ImGui.TableSetupColumn("Value");
         ImGui.TableHeadersRow();
         for (var i = 0; i < 74; ++i)
         {

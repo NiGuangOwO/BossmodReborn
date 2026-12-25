@@ -59,54 +59,47 @@ public enum StrategyCondition : int
 [Renderer(typeof(OffensiveStrategyRenderer))]
 public enum OffensiveStrategy
 {
-    [Option("自动")]
     Automatic,
-    [Option("延后")]
     Delay,
-    [Option("强制使用")]
     Force
 }
 
 [Renderer(typeof(TargetingRenderer))]
 public enum Targeting
 {
-    [Option("使用玩家当前目标")]
+    [Option("Use player's target")]
     Manual,
-    [Option("为所有技能自动选择最佳目标")]
+    [Option("Automatically pick best target for all actions")]
     Auto,
-    [Option("自动选择最佳目标，必须命中玩家当前目标")]
+    [Option("Automatically pick best target; player target must be hit")]
     AutoPrimary,
-    [Option("自动选择最佳目标；若玩家已选目标则命中该目标")]
+    [Option("Automatically pick best target; if player has a target, hit it")]
     AutoTryPri
 }
 
 public enum AOEStrategy
 {
-    [Option("有收益时使用群体循环")]
+    [Option("Use AOE rotation if beneficial")]
     AOE,
-    [Option("使用单体循环")]
+    [Option("Use single-target rotation")]
     ST,
-    [Option("始终使用群体循环，即使只有一个目标")]
+    [Option("Always use AOE rotation, even on one target")]
     ForceAOE,
-    [Option("使用单体循环，禁用所有可命中多个目标的技能")]
+    [Option("Use single-target rotation; do not use ANY actions that can hit multiple targets")]
     ForceST
 }
 
 [Renderer(typeof(DefaultOnRenderer))]
 public enum EnabledByDefault
 {
-    [Option("启用")]
     Enabled,
-    [Option("禁用")]
     Disabled
 }
 
 [Renderer(typeof(DefaultOffRenderer))]
 public enum DisabledByDefault
 {
-    [Option("禁用")]
     Disabled,
-    [Option("启用")]
     Enabled
 }
 

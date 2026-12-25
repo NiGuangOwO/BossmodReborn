@@ -55,18 +55,18 @@ sealed unsafe class DebugAction : IDisposable
         ImGui.TextUnformatted($"Ballista: {amr->BallistaActive} {amr->BallistaRowId} @ {amr->BallistaOrigin} a={amr->BallistaRefAngle.Radians()} r={amr->BallistaRadius} t={amr->BallistaEntityId:X8}");
         ImGui.TextUnformatted($"Last used action sequence: {amr->LastUsedActionSequence}");
         //ImGui.TextUnformatted($"GT config: 298={Framework.Instance()->SystemConfig.GetConfigOption(298)->Value.UInt}");
-        if (ImGui.Button("确认地面选点"))
+        if (ImGui.Button("GT complete"))
         {
             amr->AreaTargetingExecuteAtCursor = true;
         }
         ImGui.SameLine();
-        if (ImGui.Button("设置地面选点目标"))
+        if (ImGui.Button("GT set target"))
         {
             var target = TargetSystem.Instance()->Target;
             amr->AreaTargetingExecuteAtObject = target != null ? target->GetGameObjectId() : 0xE0000000;
         }
 
-        if (ImGui.Button("逆时针旋转 30°"))
+        if (ImGui.Button("Rotate 30 CCW"))
         {
             _amex.FaceDirection((_ws.Party.Player()?.Rotation ?? 0.Degrees()) + 30.Degrees());
         }
@@ -185,7 +185,7 @@ sealed unsafe class DebugAction : IDisposable
         }
         else
         {
-            ImGui.TextUnformatted("悬停目标：无");
+            ImGui.TextUnformatted("Hover: none");
         }
 
         foreach (var nr in _tree.Node("Player actions"))
@@ -199,7 +199,7 @@ sealed unsafe class DebugAction : IDisposable
         var cd = EventFramework.Instance()->DirectorModule.ActiveContentDirector;
         if (cd == null)
         {
-            ImGui.TextUnformatted("当前无副本控制器");
+            ImGui.TextUnformatted("Content director is unavailable");
             return;
         }
         ImGui.TextUnformatted($"Excel rows: pending={cd->DutyActionManager.PendingContentExActionRowId}, current={cd->DutyActionManager.CurrentContentExActionRowId}");

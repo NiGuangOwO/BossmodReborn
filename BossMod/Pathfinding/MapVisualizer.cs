@@ -37,8 +37,8 @@ public sealed class MapVisualizer
         }
 
         var size = new Vector2(Map.Width, Map.Height) * ScreenPixelSize;
-        ImGui.TableSetupColumn("地图", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoClip, size.X);
-        ImGui.TableSetupColumn("控制");
+        ImGui.TableSetupColumn("Map", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoClip, size.X);
+        ImGui.TableSetupColumn("Control");
 
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
@@ -152,7 +152,7 @@ public sealed class MapVisualizer
             {
                 if (Map.IsTeleShadow(hoverNode))
                 {
-                    ImGui.TextUnformatted("传送: 阴影");
+                    ImGui.TextUnformatted("Tele: shadow");
                 }
                 if (Map.HasTeleEdges(hoverNode))
                 {
@@ -183,25 +183,25 @@ public sealed class MapVisualizer
         }
 
         // pathfinding controls
-        if (ImGui.Button("重置寻路"))
+        if (ImGui.Button("Reset pf"))
         {
             ExecTimed(() => _pathfind = BuildPathfind());
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("单步寻路"))
+        if (ImGui.Button("Step pf"))
         {
             ExecTimed(() => _pathfind.ExecuteStep());
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("运行寻路"))
+        if (ImGui.Button("Run pf"))
         {
             ExecTimed(() => _pathfind.Execute());
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("回退一步") && _pathfind.NumSteps > 0)
+        if (ImGui.Button("Step back") && _pathfind.NumSteps > 0)
         {
             ExecTimed(() =>
             {
@@ -215,7 +215,7 @@ public sealed class MapVisualizer
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("运行至重新开放"))
+        if (ImGui.Button("Run until reopen"))
         {
             ExecTimed(() =>
             {
@@ -228,7 +228,7 @@ public sealed class MapVisualizer
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("单步 x100"))
+        if (ImGui.Button("Step x100"))
         {
             ExecTimed(() =>
             {
@@ -254,34 +254,34 @@ public sealed class MapVisualizer
         if (Map.HasTeleporters)
         {
             ImGui.Separator();
-            ImGui.TextUnformatted("传送点");
+            ImGui.TextUnformatted("Teleporters");
 
             var showShadow = MapVizPrefs.ShowTeleShadow;
             var showEntrances = MapVizPrefs.ShowTeleEntrances;
             var showConnections = MapVizPrefs.ShowTeleConnections;
 
-            if (ImGui.Checkbox("显示阴影###tele_shadow", ref showShadow))
+            if (ImGui.Checkbox("Show shadow###tele_shadow", ref showShadow))
             {
                 MapVizPrefs.ShowTeleShadow = showShadow;
             }
 
             ImGui.SameLine();
-            if (ImGui.Checkbox("显示入口###tele_entr", ref showEntrances))
+            if (ImGui.Checkbox("Show entrances###tele_entr", ref showEntrances))
             {
                 MapVizPrefs.ShowTeleEntrances = showEntrances;
             }
 
             ImGui.SameLine();
-            if (ImGui.Checkbox("显示连接###tele_conn", ref showConnections))
+            if (ImGui.Checkbox("Show connections###tele_conn", ref showConnections))
             {
                 MapVizPrefs.ShowTeleConnections = showConnections;
             }
 
             CountTele(out var cntShadow, out var cntEntrances, out var cntEdges);
-            ImGui.TextUnformatted($"阴影单元: {cntShadow}, 入口: {cntEntrances}, 边: {cntEdges}");
+            ImGui.TextUnformatted($"Shadow cells: {cntShadow}, Entrances: {cntEntrances}, Edges: {cntEdges}");
         }
 
-        using var n = ImRaii.TreeNode("路径点");
+        using var n = ImRaii.TreeNode("Waypoints");
         if (n)
         {
             DrawWaypoints(hoverNode >= 0 ? hoverNode : _pathfind.BestIndex());

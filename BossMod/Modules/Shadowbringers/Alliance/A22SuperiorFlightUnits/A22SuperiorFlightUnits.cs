@@ -14,7 +14,7 @@ sealed class SurfaceMissileHighOrderExplosiveBlastCircle(BossModule module) : Co
 sealed class AntiPersonnelMissile(BossModule module) : Components.SpreadFromCastTargets(module, (uint)AID.AntiPersonnelMissile, 6f);
 sealed class PrecisionGuidedMissile(BossModule module) : Components.BaitAwayCast(module, (uint)AID.PrecisionGuidedMissile, 6f, tankbuster: true, damageType: AIHints.PredictedDamageType.Tankbuster);
 sealed class ManeuverHighPoweredLaser(BossModule module) : Components.LineStack(module, aidMarker: (uint)AID.ManeuverHighPoweredLaserMarker, (uint)AID.ManeuverHighPoweredLaser, 5.3d, 80f, 7f, 8, 8);
-sealed class ManeuverMissileCommand(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.ManeuverMissileCommand, (uint)AID.BarrageImpact, 2.1d, "全屏伤害 ×3")
+sealed class ManeuverMissileCommand(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.ManeuverMissileCommand, (uint)AID.BarrageImpact, 2.1d, "Raidwide x3")
 {
     private int remaining;
 

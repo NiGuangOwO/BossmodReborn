@@ -831,7 +831,7 @@ sealed class ReplayDetailsWindow : RebornPanelWindow
         if (RadarDetached)
         {
             ImGui.Dummy(new(0f, M3.Space3));
-            if (M3Widgets.EmptyState("##replay_radar_detached", "雷达已在独立窗口中显示", "与副本中的雷达一样，使用你的雷达设置。", FontAwesomeIcon.ExternalLinkAlt, "放回雷达"))
+            if (M3Widgets.EmptyState("##replay_radar_detached", "The radar is in its own window", "It follows your radar settings, like the radar in a duty.", FontAwesomeIcon.ExternalLinkAlt, "Bring radar back"))
             {
                 _radarWindow!.IsOpen = false;
             }
@@ -907,8 +907,8 @@ sealed class ReplayDetailsWindow : RebornPanelWindow
             _showForcedMovement = !_showForcedMovement;
         }
 
-        flow.Next(M3Widgets.ChipWidth("弹出雷达", FontAwesomeIcon.ExternalLinkAlt));
-        if (M3Widgets.Chip("##popout", "弹出雷达", RadarDetached, FontAwesomeIcon.ExternalLinkAlt, "在独立窗口中显示雷达，沿用副本中的雷达设置"))
+        flow.Next(M3Widgets.ChipWidth("Pop out radar", FontAwesomeIcon.ExternalLinkAlt));
+        if (M3Widgets.Chip("##popout", "Pop out radar", RadarDetached, FontAwesomeIcon.ExternalLinkAlt, "Show the radar in its own window, using your radar settings like in a duty"))
         {
             ToggleRadarWindow();
         }
@@ -1695,12 +1695,12 @@ sealed class ReplayDetailsWindow : RebornPanelWindow
         ImGui.TableSetupColumn("X", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("Y", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("Z", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
-        ImGui.TableSetupColumn("朝向", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
+        ImGui.TableSetupColumn("Rot", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("HP", ImGuiTableColumnFlags.WidthFixed, 200f);
-        ImGui.TableSetupColumn("名称");
-        ImGui.TableSetupColumn("目标");
-        ImGui.TableSetupColumn("咏唱");
-        ImGui.TableSetupColumn("状态");
+        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("Target");
+        ImGui.TableSetupColumn("Cast");
+        ImGui.TableSetupColumn("Statuses");
     }
 
     private bool DrawPartyTable()
@@ -1712,20 +1712,20 @@ sealed class ReplayDetailsWindow : RebornPanelWindow
         {
             return false;
         }
-        ImGui.TableSetupColumn("视角", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize,
+        ImGui.TableSetupColumn("POV", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize,
             MathF.Max(M3Widgets.RadioSize().X, ImGui.CalcTextSize("POV").X));
-        ImGui.TableSetupColumn("职业", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 30f);
-        ImGui.TableSetupColumn("职责", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, M3Widgets.ComboWidthFor("Unassigned"));
+        ImGui.TableSetupColumn("Class", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 30f);
+        ImGui.TableSetupColumn("Assign", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, M3Widgets.ComboWidthFor("Unassigned"));
         ImGui.TableSetupColumn("X", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("Y", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("Z", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
-        ImGui.TableSetupColumn("朝向", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
+        ImGui.TableSetupColumn("Rot", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("HP", ImGuiTableColumnFlags.WidthFixed, 200f);
-        ImGui.TableSetupColumn("名称", ImGuiTableColumnFlags.WidthFixed, 100f);
-        ImGui.TableSetupColumn("目标", ImGuiTableColumnFlags.WidthFixed, 100f);
-        ImGui.TableSetupColumn("咏唱", ImGuiTableColumnFlags.WidthFixed, 100f);
-        ImGui.TableSetupColumn("状态", ImGuiTableColumnFlags.WidthFixed, 100f);
-        ImGui.TableSetupColumn("提示", ImGuiTableColumnFlags.WidthFixed, 250f);
+        ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthFixed, 100f);
+        ImGui.TableSetupColumn("Target", ImGuiTableColumnFlags.WidthFixed, 100f);
+        ImGui.TableSetupColumn("Cast", ImGuiTableColumnFlags.WidthFixed, 100f);
+        ImGui.TableSetupColumn("Statuses", ImGuiTableColumnFlags.WidthFixed, 100f);
+        ImGui.TableSetupColumn("Hints", ImGuiTableColumnFlags.WidthFixed, 250f);
         ImGui.TableHeadersRow();
         foreach ((var slot, var player) in _player.WorldState.Party.WithSlot(true))
         {

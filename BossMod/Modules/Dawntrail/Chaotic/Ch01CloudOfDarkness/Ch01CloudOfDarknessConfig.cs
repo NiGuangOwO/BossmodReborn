@@ -12,7 +12,7 @@ sealed class Ch01CloudOfDarknessConfig() : ConfigNode()
         [PropertyDisplay("CODCAR")]
         CODCAR,
 
-        [PropertyDisplay("HealerOut (治疗外侧)")]
+        [PropertyDisplay("HealerOut")]
         HealerOut,
 
         [PropertyDisplay("Idyll/game8")]
@@ -21,7 +21,7 @@ sealed class Ch01CloudOfDarknessConfig() : ConfigNode()
 
     public enum WTFDIGAllianceLetter
     {
-        [PropertyDisplay("自动（当前游戏内小队联盟）")]
+        [PropertyDisplay("Auto (your in-game alliance)")]
         Auto,
 
         A,
@@ -29,15 +29,15 @@ sealed class Ch01CloudOfDarknessConfig() : ConfigNode()
         C
     }
 
-    [PropertyDisplay("使用 WTFDIG 攻略站位 (wtfdig.info/71/chaotic)", tooltip: "为所选打法绘制你的站位并显示机制提示文本（Idyll 不包含 P1）。需要先在队伍职责中分配位置。")]
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/71/chaotic)", tooltip: "Draws your positions and shows hint text for the selected strat (phase 1 is not covered by Idyll). Needs party roles to be assigned.")]
     public bool UseWTFDIG;
 
-    [PropertyDisplay("WTFDIG 打法", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG strat", depends: nameof(UseWTFDIG))]
     public WTFDIGStrat WTFDIGStrategy = WTFDIGStrat.Raidplan;
 
-    [PropertyDisplay("WTFDIG 联盟小队", tooltip: "“自动”会使用游戏显示的所属联盟字母（A/B/C）。如果团队实际站位不同，或观看未记录联盟字母的旧回放，可手动指定。", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG alliance", tooltip: "Auto uses the alliance letter the game shows for your party. Pick a letter if your group plays different spots, or for replays recorded before the letter was logged.", depends: nameof(UseWTFDIG))]
     public WTFDIGAllianceLetter WTFDIGAlliance = WTFDIGAllianceLetter.Auto;
 
-    [PropertyDisplay("在雷达上显示已占用的格子", tooltip: "AI 不踩到已占用格子所必需。")]
+    [PropertyDisplay("Show occupied tiles on radar", tooltip: "Required for AI to not step on occupied tiles.")]
     public bool ShowOccupiedTiles = true;
 }

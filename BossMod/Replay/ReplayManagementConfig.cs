@@ -1,44 +1,44 @@
-using Dalamud.Interface;
+﻿using Dalamud.Interface;
 
 namespace BossMod;
 
 [ConfigKey("replays")]
-[ConfigDisplay(Name = "回放", Order = 0)]
+[ConfigDisplay(Name = "Replays", Order = 0)]
 public sealed class ReplayManagementConfig : ConfigNode
 {
-    [SectionStart("录制", icon: FontAwesomeIcon.Video)]
-    [PropertyDisplay("显示回放管理界面")]
+    [SectionStart("Recording", icon: FontAwesomeIcon.Video)]
+    [PropertyDisplay("Show replay management UI")]
     public bool ShowUI = false;
 
-    [PropertyDisplay("进入或录制没有模块的副本时显示聊天提醒")]
+    [PropertyDisplay("Show chat alert when a duty with no module is entered or recorded")]
     public bool ImportantDutyAlert = true;
 
-    [PropertyDisplay("自动录制副本、探索区战斗和野外遭遇战")]
+    [PropertyDisplay("Auto record duties, field operation combat and outdoor encounters")]
     public bool AutoRecord2 = true;
 
-    [PropertyDisplay("观看战斗回放时自动录制", depends: nameof(AutoRecord2))]
+    [PropertyDisplay("Auto record in Duty Recorder replays", depends: nameof(AutoRecord2))]
     public bool AutoARR = false;
 
-    [PropertyDisplay("匿名化回放", tooltip: "若关闭此选项，回放中将包含你及录制期间所见其他玩家的个人身份信息（姓名和内容ID）")]
+    [PropertyDisplay("Anonymize replays", tooltip: "If this option is disabled, replays will contain personally identifying information for your character and any other player you see during the recording - specifically, names and content IDs.")]
     public bool Anonymize = false;
 
-    [PropertyDisplay("保留的最大回放数量", tooltip: "0 keeps every replay.")]
+    [PropertyDisplay("Max replays to keep before removal", tooltip: "0 keeps every replay.")]
     [PropertySlider(0, 1000)]
     public int MaxReplays = 0;
 
-    [PropertyDisplay("最多保留的通关片段数", tooltip: "设为 0 则保留所有通关片段。")]
+    [PropertyDisplay("Maximum extracted clears to keep", tooltip: "0 keeps every clear.")]
     [PropertySlider(0, 1000)]
     public int MaxClears = 0;
 
-    [PropertyDisplay("最多保留的出错录像数", tooltip: "设为 0 则保留所有出错录像。")]
+    [PropertyDisplay("Maximum recordings with errors to keep", tooltip: "0 keeps every error recording.")]
     [PropertySlider(0, 1000)]
     public int MaxErrors = 0;
 
-    [PropertyDisplay("录制日志格式")]
+    [PropertyDisplay("Format for recorded logs")]
     public ReplayLogFormat WorldLogFormat = ReplayLogFormat.BinaryCompressed;
 
-    [SectionStart("上传", icon: FontAwesomeIcon.CloudUploadAlt)]
-    [PropertyDisplay("上传前将回放匿名化", tooltip: "上传的副本会替换玩家姓名和内容 ID。本地原始回放不会改变。")]
+    [SectionStart("Upload", icon: FontAwesomeIcon.CloudUploadAlt)]
+    [PropertyDisplay("Anonymize replays before uploading", tooltip: "Uploads a copy with player names and content IDs replaced. Your own replay file is not changed.")]
     public bool AnonymizeUploads = true;
 
     public string ReplayFolder = "";

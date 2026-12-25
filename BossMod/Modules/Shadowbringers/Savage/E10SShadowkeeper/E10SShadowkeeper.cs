@@ -5,7 +5,7 @@ sealed class UmbraSmash(BossModule module) : Components.SingleTargetCast(module,
 sealed class ThroneOfShadow(BossModule module) : Components.SimpleAOEs(module, (uint)AID.ThroneOfShadow, 16f);
 sealed class ShadowyEruption(BossModule module) : Components.SimpleAOEs(module, (uint)AID.ShadowyEruption, 6f);
 sealed class SwathOfSilenceTeleport(BossModule module) : Components.SimpleAOEs(module, (uint)AID.SwathOfSilenceTeleport, new AOEShapeCone(8f, 90f.Degrees()));
-sealed class DoomArc(BossModule module) : Components.CastHint(module, (uint)AID.DoomArc, "狂暴！", true);
+sealed class DoomArc(BossModule module) : Components.CastHint(module, (uint)AID.DoomArc, "Enrage!", true);
 
 sealed class Cones(BossModule module) : Components.SimpleAOEGroups(module, [(uint)AID.GigaSlash1, (uint)AID.GigaSlash2, (uint)AID.GigaSlash3,
 (uint)AID.GigaSlash4, (uint)AID.GigaSlash5, (uint)AID.GigaSlash6, (uint)AID.Implosion1, (uint)AID.Implosion2, (uint)AID.Implosion3, (uint)AID.Implosion4,

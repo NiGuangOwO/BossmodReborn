@@ -1,4 +1,4 @@
-using Dalamud.Bindings.ImGui;
+﻿using Dalamud.Bindings.ImGui;
 using System.Reflection;
 
 namespace BossMod.Shadowbringers.Foray;
@@ -14,18 +14,18 @@ public sealed class DuelAttribute(uint nameID, uint prepNameID, uint fateID = de
 }
 
 [ConfigKey("foray.duelfarm")]
-[ConfigDisplay(Name = "博兹雅单挑速刷", Parent = typeof(ShadowbringersConfig))]
+[ConfigDisplay(Name = "Bozja duel farming", Parent = typeof(ShadowbringersConfig))]
 public class DuelFarmConfig : ConfigNode
 {
-    [PropertyDisplay("寻找新怪物拉取的最大范围")]
+    [PropertyDisplay("Max range to look for new mobs to pull")]
     [PropertySlider(20, 100, Speed = 0.1f)]
     public float MaxPullDistance = 30f;
 
-    [PropertyDisplay("一次最多拉取的怪物数量（0 = 不限）")]
+    [PropertyDisplay("Max number of mobs to pull at once (0 for no limit)")]
     [PropertySlider(0, 30, Speed = 0.1f)]
     public int MaxPullCount = 10;
 
-    [PropertyDisplay("显示自动刷怪窗口")]
+    [PropertyDisplay("Show auto farm window")]
     public bool ShowAutoFarmWindow = false;
 
     public bool AssistMode;
@@ -152,7 +152,7 @@ public abstract class DuelFarm<Duel> : ZoneModule where Duel : struct, Enum
 }
 
 [ConfigKey("foray.bozjafarm")]
-[ConfigDisplay(Name = "博兹雅", Parent = typeof(DuelFarmConfig))]
+[ConfigDisplay(Name = "Bozja", Parent = typeof(DuelFarmConfig))]
 public class BozjaFarmConfig : ConfigNode
 {
     public BozjaDuel FarmTarget = BozjaDuel.None;
@@ -186,7 +186,7 @@ public class Bozja(WorldState ws) : DuelFarm<BozjaDuel>(ws, "Bozja")
 }
 
 [ConfigKey("foray.zadnorfarm")]
-[ConfigDisplay(Name = "扎杜诺尔", Parent = typeof(DuelFarmConfig))]
+[ConfigDisplay(Name = "Zadnor", Parent = typeof(DuelFarmConfig))]
 public class ZadnorFarmConfig : ConfigNode
 {
     public ZadnorDuel FarmTarget = ZadnorDuel.None;

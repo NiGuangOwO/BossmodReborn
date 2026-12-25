@@ -138,10 +138,10 @@ internal sealed record ReplaySummary
             s.Start <= 0 || s.End < s.Start || s.End > DateTime.MaxValue.Ticks || s.Errors < 0 || s.Crashes < 0 || s.Pulls < 0 || s.Wipes < 0 ||
             s.Clear != 0 && (s.Clear < s.Start || s.Clear > s.End) || s.PullStart < 0 || s.PullStart > s.Clear ||
             s.Clip && (s.Clear == 0 || s.PullStart < s.Start) || !Safe(s.Plugin) || !Safe(s.Coverage))
-            throw new InvalidDataException("回放摘要无效。");
+            throw new InvalidDataException("Invalid replay summary.");
         foreach (var fault in s.Faults)
             if (fault == null || !Safe(fault.Module) || !Safe(fault.Component) || fault.At < s.Start || fault.At > s.End)
-                throw new InvalidDataException("回放诊断信息无效。");
+                throw new InvalidDataException("Invalid replay diagnostic.");
         return s;
 
         static bool Safe(string? value) => value is { Length: > 0 and <= 100 } && Regex.IsMatch(value, @"\A[A-Za-z0-9_.]+\z");

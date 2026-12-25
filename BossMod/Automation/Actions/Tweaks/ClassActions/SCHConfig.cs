@@ -4,6 +4,6 @@
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class SCHConfig : ConfigNode
 {
-    [PropertyDisplay("预读阶段禁止过早使用死炎法", tooltip: "防止倒计时期间按下的技能过早生效。仅在启用手动技能自定义队列时生效。")]
+    [PropertyDisplay("Prevent use of 'Broil' too early when in pre-pull", tooltip: "Stops a Broil you press during the countdown from going off too early. Only works while 'Use custom queueing for manually pressed actions' is on.")]
     public bool ForbidEarlyBroil = true;
 }

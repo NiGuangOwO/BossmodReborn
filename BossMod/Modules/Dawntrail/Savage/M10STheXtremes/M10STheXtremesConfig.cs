@@ -15,15 +15,15 @@ public enum Strategy
 [ConfigDisplay(Order = 0x150, Parent = typeof(DawntrailConfig))]
 public class M10STheXtremesConfig : ConfigNode
 {
-    [PropertyDisplay("选择用于提示的策略")]
+    [PropertyDisplay("Select which strat to use for hints")]
     public Strategy HintOption = Strategy.Hector;
 
     // NA does NW - S - NW - N, drops puddle along voidzone in L-shape
     // JP does NE - NW - NE - NW, drops puddle along voidzone + wall in L-shape
-    [PropertyDisplay("显示浪顶炽火的落点")]
+    [PropertyDisplay("Show spots for Flame Floater")]
     public bool ShowFlameFloaterHints = false;
 
-    [PropertyDisplay("显示双重/交错旋水的落点")]
+    [PropertyDisplay("Show spots for Double/Reverse Alley-Oop")]
     public bool ShowWaterAlleyOopHints = false;
 
     //[GroupPreset("TTHH/MMRR", [0, 1, 2, 3, 4, 5, 6, 7])]
@@ -32,15 +32,15 @@ public class M10STheXtremesConfig : ConfigNode
     // different positions for watersnaking (3-1 instead of 2-2)
     // same spots during split arena
     // same spots after IA2
-    [PropertyDisplay("双重/交错旋水的顺序（Boss相对）")]
+    [PropertyDisplay("Order for Double/Reverse Alley-Oop (boss relative)")]
     [GroupDetails(["N", "NE", "E", "SE", "S", "SW", "W", "NW"])]
     [GroupPreset("Default", [0, 4, 6, 2, 5, 3, 7, 1])]
     public GroupAssignmentUnique WaterAlleyOopAssignment = new() { Assignments = [0, 4, 6, 2, 5, 3, 7, 1] };
 
-    [PropertyDisplay("显示空中旋火的落点")]
+    [PropertyDisplay("Show spots for Flame Alley-Oop")]
     public bool ShowFireAlleyOopHints = false;
 
-    [PropertyDisplay("提前显示浪尖转体的劈斩")]
+    [PropertyDisplay("Show Deep Varial cleave early")]
     public bool ShowDeepVarialEarly = false;
 
     public override void DrawCustom(UITree tree, WorldState ws)

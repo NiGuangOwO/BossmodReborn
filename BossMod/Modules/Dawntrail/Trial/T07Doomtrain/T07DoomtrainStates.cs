@@ -36,7 +36,7 @@ sealed class T07DoomtrainStates : StateMachineBuilder
         ComponentCondition<RunawayTrainRaidwide>(id, 4.3f, static comp => comp.Activation != default)
             .ActivateOnEnter<RunawayTrainRaidwide>()
             .SetHint(StateMachine.StateHint.DowntimeStart);
-        ComponentCondition<RunawayTrainRaidwide>(id + 0x1u, 15.2f, static comp => comp.NumCasts != 0, "全屏伤害")
+        ComponentCondition<RunawayTrainRaidwide>(id + 0x1u, 15.2f, static comp => comp.NumCasts != 0, "Raidwide")
             .DeactivateOnExit<RunawayTrainRaidwide>()
             .ExecOnExit<CarGeometry>(static comp => comp.Car = 4)
             .SetHint(StateMachine.StateHint.Raidwide);
@@ -59,7 +59,7 @@ sealed class T07DoomtrainStates : StateMachineBuilder
 
     private void Car2(uint id)
     {
-        ComponentCondition<ElectrayLong>(id, 18.4f, static comp => comp.NumCasts != 0, "直线范围攻击 1")
+        ComponentCondition<ElectrayLong>(id, 18.4f, static comp => comp.NumCasts != 0, "Line AOEs 1")
             .ActivateOnEnter<ElectrayShort>()
             .ActivateOnEnter<ElectrayMedium>()
             .ActivateOnEnter<ElectrayLong>()
@@ -68,10 +68,10 @@ sealed class T07DoomtrainStates : StateMachineBuilder
             .ActivateOnEnter<LevinSignal>();
         PlasmaBeams(id + 0x20u)
             .DeactivateOnExit<LevinSignal>();
-        ComponentCondition<ElectrayLong>(id + 0x30u, 3.1f, static comp => comp.NumCasts != 0, "直线范围攻击 2")
+        ComponentCondition<ElectrayLong>(id + 0x30u, 3.1f, static comp => comp.NumCasts != 0, "Line AOEs 2")
             .ExecOnExit<ElectrayLong>(static comp => comp.NumCasts = 0);
         Windpipe(id + 0x40u, 9.9f);
-        ComponentCondition<ElectrayLong>(id + 0x50u, 2.1f, static comp => comp.NumCasts != 0, "直线范围攻击 3")
+        ComponentCondition<ElectrayLong>(id + 0x50u, 2.1f, static comp => comp.NumCasts != 0, "Line AOEs 3")
             .DeactivateOnExit<ElectrayShort>()
             .DeactivateOnExit<ElectrayMedium>()
             .DeactivateOnExit<ElectrayLong>();
@@ -94,13 +94,13 @@ sealed class T07DoomtrainStates : StateMachineBuilder
 
     private void Car4p1(uint id)
     {
-        Cast(id, AID.RunawayTrain, 4.2f, 5f, "无尽狂奔转场");
-        Targetable(id + 0x10u, false, 3.7f, "首领不可选中");
+        Cast(id, AID.RunawayTrain, 4.2f, 5f, "Runaway Train phase transition");
+        Targetable(id + 0x10u, false, 3.7f, "Boss untargetable");
     }
 
     private void Intermission(uint id, float delay)
     {
-        Timeout(id, delay, "球体狂暴")
+        Timeout(id, delay, "Orb enrage")
             .OnEnter(() =>
             {
                 var center = new WPos(-400f, -400f);
@@ -113,17 +113,17 @@ sealed class T07DoomtrainStates : StateMachineBuilder
 
     private void Car4p2(uint id, float delay)
     {
-        Targetable(id, true, delay, "首领重新出现")
+        Targetable(id, true, delay, "Boss reappears")
             .ActivateOnEnter<Shockwave>();
-        ComponentCondition<Shockwave>(id + 0x10u, 17.9f, static comp => comp.NumCasts != 0, "全屏伤害")
+        ComponentCondition<Shockwave>(id + 0x10u, 17.9f, static comp => comp.NumCasts != 0, "Raidwide")
             .DeactivateOnExit<Shockwave>()
             .SetHint(StateMachine.StateHint.Raidwide);
         ArcaneRevelation(id + 0x20u, 5.4f);
-        ComponentCondition<DerailmentSiege>(id + 0x30u, 10.2f, static comp => comp.NumCasts != 0, "踩塔 1")
+        ComponentCondition<DerailmentSiege>(id + 0x30u, 10.2f, static comp => comp.NumCasts != 0, "Tower hit 1")
             .ActivateOnEnter<DerailmentSiege>();
-        ComponentCondition<DerailmentSiege>(id + 0x31u, 2.9f, static comp => comp.Towers.Count == 0, "踩塔结算")
+        ComponentCondition<DerailmentSiege>(id + 0x31u, 2.9f, static comp => comp.Towers.Count == 0, "Tower resolves")
             .DeactivateOnExit<DerailmentSiege>();
-        ComponentCondition<Derail>(id + 0x40u, 10.1f, static comp => comp.NumCasts != 0, "脱轨 + 前往下一节车厢")
+        ComponentCondition<Derail>(id + 0x40u, 10.1f, static comp => comp.NumCasts != 0, "Derail + next car")
             .ActivateOnEnter<Derail>()
             .DeactivateOnExit<Derail>()
             .ExecOnExit<CarGeometry>(static comp => comp.Car = 5);
@@ -155,7 +155,7 @@ sealed class T07DoomtrainStates : StateMachineBuilder
 
     private State Tankbusters(uint id, float delay)
     {
-        return ComponentCondition<LightningBurstTankBuster>(id, delay, static comp => comp.NumCasts != 0, "死刑")
+        return ComponentCondition<LightningBurstTankBuster>(id, delay, static comp => comp.NumCasts != 0, "Tankbusters")
             .ActivateOnEnter<LightningBurstTankBuster>()
             .DeactivateOnExit<LightningBurstTankBuster>()
             .SetHint(StateMachine.StateHint.Tankbuster);
@@ -163,28 +163,28 @@ sealed class T07DoomtrainStates : StateMachineBuilder
 
     private State Knockback(uint id, float delay)
     {
-        return ComponentCondition<LightningExpress>(id, delay, static comp => comp.NumCasts != 0, "击退")
+        return ComponentCondition<LightningExpress>(id, delay, static comp => comp.NumCasts != 0, "Knockback")
             .ActivateOnEnter<LightningExpress>()
             .DeactivateOnExit<LightningExpress>()
             .SetHint(StateMachine.StateHint.Knockback);
     }
 
-    private State PlasmaBeams(uint id) => ComponentCondition<LevinSignal>(id, 2.1f, static comp => comp.NumCasts != 0, "直线范围攻击");
+    private State PlasmaBeams(uint id) => ComponentCondition<LevinSignal>(id, 2.1f, static comp => comp.NumCasts != 0, "Line AOEs");
 
     private void Windpipe(uint id, float delay)
     {
-        ComponentCondition<WindpipeDrawIn>(id, delay, static comp => comp.NumCasts != 0, "吸引")
+        ComponentCondition<WindpipeDrawIn>(id, delay, static comp => comp.NumCasts != 0, "Pull")
             .ActivateOnEnter<Blastpipe>()
             .ActivateOnEnter<WindpipeDrawIn>()
             .DeactivateOnExit<WindpipeDrawIn>()
             .SetHint(StateMachine.StateHint.Knockback);
-        ComponentCondition<Blastpipe>(id + 0x1u, 2.1f, static comp => comp.NumCasts != 0, "矩形范围攻击")
+        ComponentCondition<Blastpipe>(id + 0x1u, 2.1f, static comp => comp.NumCasts != 0, "Rect AOE")
             .DeactivateOnExit<Blastpipe>();
     }
 
     private State Raidwide(uint id, float delay)
     {
-        return ComponentCondition<UnlimitedExpress>(id, delay, static comp => comp.NumCasts != 0, "全屏伤害")
+        return ComponentCondition<UnlimitedExpress>(id, delay, static comp => comp.NumCasts != 0, "Raidwide")
             .ActivateOnEnter<UnlimitedExpress>()
             .DeactivateOnExit<UnlimitedExpress>()
             .SetHint(StateMachine.StateHint.Raidwide);
@@ -192,26 +192,26 @@ sealed class T07DoomtrainStates : StateMachineBuilder
 
     private void NextCar(uint id)
     {
-        Targetable(id, false, 0.2f, "首领不可选中")
+        Targetable(id, false, 0.2f, "Boss untargetable")
             .ExecOnExit<CarGeometry>(static comp => ++comp.Car);
-        Targetable(id + 0x1u, true, 5.8f, "首领可选中");
+        Targetable(id + 0x1u, true, 5.8f, "Boss targetable");
     }
 
     private State Headlights(uint id, float delay1, float delay2)
     {
-        var state = ComponentCondition<HeadOnEmission>(id, delay1, static comp => comp.NumCasts != 0, "车灯或吐息 1")
+        var state = ComponentCondition<HeadOnEmission>(id, delay1, static comp => comp.NumCasts != 0, "Headlight/breath 1")
             .ActivateOnEnter<HeadOnEmission>();
-        ComponentCondition<HeadOnEmission>(id + 0x1u, delay2, static comp => comp.NumCasts > 1, "车灯或吐息 2")
+        ComponentCondition<HeadOnEmission>(id + 0x1u, delay2, static comp => comp.NumCasts > 1, "Headlight/breath 2")
             .DeactivateOnExit<HeadOnEmission>();
         return state;
     }
 
     private void ArcaneRevelation(uint id, float delay)
     {
-        Cast(id, AID.ArcaneRevelationVisual, delay, 2f, "魔法阵展开")
+        Cast(id, AID.ArcaneRevelationVisual, delay, 2f, "Arcane Revelation")
             .ActivateOnEnter<HailOfThunder>();
-        ComponentCondition<HailOfThunder>(id + 0x2u, 14.1f, static comp => comp.NumCasts != 0, "圆形范围攻击 1", 4f);
-        ComponentCondition<HailOfThunder>(id + 0x3u, 14f, static comp => comp.NumCasts > 1, "圆形范围攻击 2")
+        ComponentCondition<HailOfThunder>(id + 0x2u, 14.1f, static comp => comp.NumCasts != 0, "Circle AOE 1", 4f);
+        ComponentCondition<HailOfThunder>(id + 0x3u, 14f, static comp => comp.NumCasts > 1, "Circle AOE 2")
             .DeactivateOnExit<HailOfThunder>();
     }
 }

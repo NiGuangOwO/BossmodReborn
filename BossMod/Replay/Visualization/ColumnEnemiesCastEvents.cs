@@ -50,7 +50,7 @@ public sealed class ColumnEnemiesCastEvents : Timeline.ColumnGroup
 
     public void DrawConfig(UITree tree)
     {
-        if (ImGui.Button("添加新列！"))
+        if (ImGui.Button("Add new!"))
         {
             AddColumn();
         }

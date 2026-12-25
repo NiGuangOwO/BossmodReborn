@@ -1,35 +1,35 @@
-namespace BossMod.Dawntrail.Savage.M08SHowlingBlade;
+﻿namespace BossMod.Dawntrail.Savage.M08SHowlingBlade;
 
 [ConfigKey("encounter.m08showlingblade")]
 [ConfigDisplay(Order = 0x130, Parent = typeof(DawntrailConfig))]
 public sealed class M08SHowlingBladeConfig() : ConfigNode()
 {
-    [PropertyDisplay("显示平台编号")]
+    [PropertyDisplay("Show platform numbers")]
     public bool ShowPlatformNumbers = true;
 
-    [PropertyDisplay("平台编号颜色：")]
+    [PropertyDisplay("Platform number colors:")]
     [AllowTransparency]
     public Color[] PlatformNumberColors = [new(0xffffffff), new(0xffffffff), new(0xffffffff), new(0xffffffff), new(0xffffffff)];
 
-    [PropertyDisplay("平台编号字号")]
+    [PropertyDisplay("Platform number font size")]
     [PropertySlider(0.1f, 100, Speed = 1)]
     public float PlatformNumberFontSize = 22;
 
     public enum ReignStrategy
     {
-        [PropertyDisplay("显示当前职责的两个安全点")]
+        [PropertyDisplay("Show both safespots for current role")]
         Any,
-        [PropertyDisplay("从场地中心面向首领时，假设 G1 在左、G2 在右")]
+        [PropertyDisplay("Assume G1 left, G2 right when looking at boss from arena center")]
         Standard,
-        [PropertyDisplay("从场地中心面向首领时，假设 G1 在右、G2 在左")]
+        [PropertyDisplay("Assume G1 right, G2 left when looking at boss from arena center")]
         Inverse,
-        [PropertyDisplay("无")]
+        [PropertyDisplay("None")]
         Disabled
     }
 
-    [PropertyDisplay("旋击群狼剑/扫击群狼剑 站位提示")]
+    [PropertyDisplay("Revolutionary/Eminent Reign positioning hints")]
     public ReignStrategy ReignHints = ReignStrategy.Standard;
 
-    [PropertyDisplay("为独狼的诅咒显示 Rinon/Toxic Friends 塔位")]
+    [PropertyDisplay("Show Rinon/Toxic Friends tower spots for Lone Wolf's Lament")]
     public bool LoneWolfsLamentHints = true;
 }

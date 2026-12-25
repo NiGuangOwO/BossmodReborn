@@ -147,19 +147,19 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (Converter() is Actor converter)
         {
-            hints.Add($"启动{converter.Name}，否则团灭！");
+            hints.Add($"Activate the {converter.Name} or wipe!");
         }
         if (AnyAlive((uint)OID.WavetoothSahagin))
         {
-            hints.Add("击杀波齿鱼人！");
+            hints.Add("Kill the Wavetooth Sahagin!");
         }
         if (AnyAlive((uint)OID.GyreSpume))
         {
-            hints.Add("摧毁游涡泡沫！");
+            hints.Add("Destroy the Gyre Spumes!");
         }
         if (AnyAlive((uint)OID.WaveSpume))
         {
-            hints.Add("坦克：将巨浪泡沫带离人群！");
+            hints.Add("Tanks: take the Wave Spumes away from the party!");
         }
     }
 
@@ -167,17 +167,17 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (actor.Role == Role.Healer && actor.FindStatus((uint)SID.BrinyVeil) is ActorStatus veil && (veil.Extra & 0xFF) >= 10)
         {
-            hints.Add("停止治疗尾坦！（16层水镜将无法发动技能）");
+            hints.Add("Stop healing the tail tank! (healing is disabled at 16 stacks)");
         }
 
         var isMagic = Ex7Leviathan.IsMagicUser(actor);
         if (isMagic && Tail() is Actor tail && actor.TargetID == tail.InstanceID && tail.FindStatus((uint)SID.MantleOfTheWhorl) != null)
         {
-            hints.Add("攻击头部！（攻击尾巴会反弹伤害）");
+            hints.Add("Attack the head! (Attacking the tail will reflect damage onto you)");
         }
         else if (actor.Class.GetClassCategory() == ClassCategory.PhysRanged && actor.TargetID == Module.PrimaryActor.InstanceID && Module.PrimaryActor.FindStatus((uint)SID.VeilOfTheWhorl) != null)
         {
-            hints.Add("攻击尾巴！（攻击头部会反弹伤害）");
+            hints.Add("Attack the tail! (Attacking the head will reflect damage onto you)");
         }
     }
 

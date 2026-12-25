@@ -153,7 +153,7 @@ public sealed class Timeline
         if (_allFilters.Count > 0)
         {
             ImGui.AlignTextToFramePadding();
-            ImGui.Text("条件筛选:");
+            ImGui.Text("Condition filters:");
         }
         for (var i = 0; i < _allFilters.Count; ++i)
         {

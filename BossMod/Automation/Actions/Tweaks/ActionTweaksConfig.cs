@@ -1,28 +1,28 @@
-using Dalamud.Interface;
+﻿using Dalamud.Interface;
 
 namespace BossMod;
 
 [ConfigKey("actions.tweaks")]
-[ConfigDisplay(Name = "技能调整", Order = 4)]
+[ConfigDisplay(Name = "Action tweaks", Order = 4)]
 public sealed class ActionTweaksConfig : ConfigNode
 {
-    [SectionStart("技能", icon: FontAwesomeIcon.Bolt)]
-    [PropertyDisplay("移除瞬发技能因延迟引起的额外动画锁定延迟（请阅读提示！）", tooltip: "请不要与XivAlexander或NoClippy一起使用——如果检测到这些工具，它应会自动禁用，但请务必先检查！")]
+    [SectionStart("Actions", icon: FontAwesomeIcon.Bolt)]
+    [PropertyDisplay("Remove extra lag-induced animation lock delay from instant casts (read tooltip!)", tooltip: "Do NOT use with XivAlexander or NoClippy - this should automatically disable itself if they are detected, but double check first!")]
     public bool RemoveAnimationLockDelay = false;
 
-    [PropertyDisplay("最大动画锁模拟延迟（请阅读提示！）", tooltip: "移除动画锁延迟时模拟的最大延迟（毫秒），不能设为 0。20 毫秒允许在一个公共冷却内插入三个能力技，26 毫秒及以上可避免这种情况。原作者说明 FFLogs 接受的最低值为 20 毫秒。", depends: nameof(RemoveAnimationLockDelay))]
+    [PropertyDisplay("Animation lock max. simulated delay (read tooltip!)", tooltip: "Configures the maximum simulated delay in milliseconds when using animation lock removal - this is required and cannot be reduced to zero. 20ms allows triple-weaving; 26ms or more prevents it. The minimum of 20ms has been accepted by FFLogs and should not cause issues with your logs.", depends: nameof(RemoveAnimationLockDelay))]
     [PropertySlider(20, 50, Speed = 0.1f)]
     public int AnimationLockDelayMax = 20;
 
-    [PropertyDisplay("移除因帧率引起的额外冷却延迟", tooltip: "调整冷却和动画锁，使队列中的技能不受帧率影响，在可用时立即执行。")]
+    [PropertyDisplay("Remove extra framerate-induced cooldown delay", tooltip: "Adjusts cooldowns and animation locks so queued actions go off immediately, whatever your framerate")]
     public bool RemoveCooldownDelay = false;
 
-    [PropertyDisplay("为手动按下的技能使用自定义队列", tooltip: "将手动按下的技能送入 BossMod 队列，避免与冷却规划或自动移动冲突，防止一次插入三个能力技或拖延公共冷却。\n智能选目标、手动突进保护、按镜头方向突进及各职业的开怪前保护均需开启此项。\nRotation Solver Reborn 使用的技能不经过此队列。")]
+    [PropertyDisplay("Use custom queueing for manually pressed actions", tooltip: "Sends the actions you press through BossMod's own queue, so they don't clash with the actions BossMod presses itself (cooldown plans, automovement) and can't make you triple-weave or drift your GCD.\nRequired for smart ability targeting, dash safety on manual dashes, the camera-aligned dash options and the pre-pull safeguards in the job sections.\nActions pressed by Rotation Solver Reborn don't go through this queue.")]
     public bool UseManualQueue2 = false;
 
     public enum ModifierKey
     {
-        [PropertyDisplay("无")]
+        [PropertyDisplay("None")]
         None,
         [PropertyDisplay("Control")]
         Ctrl,
@@ -30,64 +30,64 @@ public sealed class ActionTweaksConfig : ConfigNode
         Alt,
         [PropertyDisplay("Shift")]
         Shift,
-        [PropertyDisplay("左右键同时按下")]
+        [PropertyDisplay("LMB + RMB")]
         M12
     }
 
-    [PropertyDisplay("自动管理自动攻击", tooltip: "此设置可防止在倒计时期间提前开启自动攻击，并在开怪时、切换目标时以及使用任何未明确取消自动攻击的技能时自动开启自动攻击。")]
+    [PropertyDisplay("Automatically manage auto attacks", tooltip: "This setting prevents starting autos early during countdown, starts them automatically at pull, when switching targets and when using any actions that don't explicitly cancel autos.")]
     public bool AutoAutos = false;
 
-    [PropertyDisplay("使用技能时自动下坐骑")]
+    [PropertyDisplay("Automatically dismount to execute actions")]
     public bool AutoDismount = true;
 
-    [PropertyDisplay("当目标死亡时自动打断读条")]
+    [PropertyDisplay("Automatically cancel a cast when target is dead")]
     public bool CancelCastOnDeadTarget = false;
 
-    [SectionStart("移动", icon: FontAwesomeIcon.Running)]
-    [PropertyDisplay("咏唱时阻止移动", tooltip: "Rotation Solver Reborn 的自动循环运行时忽略此设置", tags: ["slidecast"])]
+    [SectionStart("Movement", icon: FontAwesomeIcon.Running)]
+    [PropertyDisplay("Prevent movement while casting", tooltip: "Ignored while Rotation Solver Reborn's autorotation is active", tags: ["slidecast"])]
     public bool PreventMovingWhileCasting = false;
 
-    [PropertyDisplay("按住此键可在读条时允许移动", tooltip: "即使已开启咏唱时阻止移动，按住此键仍可移动。", tags: ["slidecast"], depends: nameof(PreventMovingWhileCasting))]
+    [PropertyDisplay("Hold to allow movement while casting", tooltip: "While this is held, you can move even though movement while casting is prevented.", tags: ["slidecast"], depends: nameof(PreventMovingWhileCasting))]
     public ModifierKey MoveEscapeHatch = ModifierKey.None;
 
-    [PropertyDisplay("热病保护阈值", tooltip: "即将出现热病类机制时阻止移动和 BossMod 执行的技能（包括自定义队列、冷却规划及自动移动）。设为 0 关闭，可根据网络延迟适当提高阈值。", format: "%.2f s")]
+    [PropertyDisplay("Pyretic safety threshold", tooltip: "Prevents movement, and the actions BossMod presses (custom queueing, cooldown plans, automovement), when pyretic-like mechanics are imminent. Set to 0 to disable, otherwise increase the threshold depending on your ping.", format: "%.2f s")]
     [PropertySlider(0, 10, Speed = 0.01f)]
     public float PyreticThreshold = 1.0f;
 
     public bool SmartTargeting = false;
 
-    [PropertyDisplay("方向偏差保护阈值", tooltip: "移动方向受干扰时，若实际方向与正常方向的夹角超过此阈值，则阻止移动。设为 180 度关闭。", format: "%.0f°")]
+    [PropertyDisplay("Auto misdirection threshold", tooltip: "Prevents movement under misdirection if the angle between normal and misdirected movement is greater than this threshold. Set to 180 to disable.", format: "%.0f°")]
     [PropertySlider(0, 180)]
     public float MisdirectionThreshold = 180f;
 
-    [PropertyDisplay("使用技能后恢复角色面向")]
+    [PropertyDisplay("Restore character orientation after action use")]
     public bool RestoreRotation = false;
 
-    [PropertyDisplay("尽量避免冲入 AOE", tooltip: "若指向目标的突进会使你进入危险区域，则阻止冷却规划或自动移动使用该技能。没有战斗模块的副本中可能无法正常生效。\n\n启用手动技能自定义队列后，也适用于手动突进。")]
+    [PropertyDisplay("Try to prevent dashing into AOEs", tooltip: "Stops BossMod from pressing a targeted dash (like WAR Onslaught) from a cooldown plan or automovement if it would move you into a dangerous area. May not work as expected in instances that do not have modules.\n\nThis option will also apply to manually pressed dashes if you have \"Use custom queueing for manually pressed actions\" enabled.")]
     public bool DashSafety = true;
 
-    [PropertyDisplay("将上一个选项应用于所有冲刺，而不仅仅是缩短距离的冲刺", tooltip: "包括后跳（例如武士的必杀剑·夜天）、瞬移（例如忍者的缩地）和固定距离的冲刺（例如龙骑士的回避跳跃）", depends: nameof(DashSafety))]
+    [PropertyDisplay("Apply to all dashes, not just gap closers", tooltip: "Includes backdashes (e.g. SAM Yaten), teleports (e.g. NIN Shukuchi), and fixed-length dashes (e.g. DRG Elusive Jump)", depends: nameof(DashSafety))]
     public bool DashSafetyExtra = true;
 
-    [SectionStart("目标选择", icon: FontAwesomeIcon.Crosshairs)]
-    [PropertyDisplay("对鼠标悬停的目标使用技能")]
+    [SectionStart("Targeting", icon: FontAwesomeIcon.Crosshairs)]
+    [PropertyDisplay("Use actions on mouseover target")]
     public bool PreferMouseover = false;
 
-    [PropertyDisplay("允许禁止选中目标", tooltip: "部分模块会禁止攻击特定目标，例如防止提前狂暴。阻止 BossMod 对这些目标使用技能（包括自定义队列），停止自动攻击并中断咏唱。自动移动期间，即使关闭此项，仍会停止自动攻击并中断咏唱。")]
+    [PropertyDisplay("Allow forbidding targets", tooltip: "Some modules want to prevent attacking certain targets, for example to prevent an early enrage. Blocks the actions BossMod presses (including custom queueing), stops auto-attacks and cancels casts at forbidden targets. Auto-attacks and cast cancelling also apply while automovement is active, even with this off.")]
     public bool PreventForbiddenTargets2 = false;
 
     public enum GroundTargetingMode
     {
-        [PropertyDisplay("通过额外点击手动选择位置（正常游戏行为）")]
+        [PropertyDisplay("Manually select position by extra click (normal game behaviour)")]
         Manual,
 
-        [PropertyDisplay("在当前鼠标位置施放")]
+        [PropertyDisplay("Cast at current mouse position")]
         AtCursor,
 
-        [PropertyDisplay("在选定目标的位置施放")]
+        [PropertyDisplay("Cast at selected target's position")]
         AtTarget
     }
-    [PropertyDisplay("地面目标技能的自动目标选择")]
+    [PropertyDisplay("Automatic target selection for ground-targeted abilities")]
     public GroundTargetingMode GTMode = GroundTargetingMode.Manual;
 
     public bool ActivateAnticheat = true;

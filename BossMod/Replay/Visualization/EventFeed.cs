@@ -141,8 +141,8 @@ sealed class EventFeed(Replay replay) : IDisposable
         }
 
         ImGui.TableSetupScrollFreeze(0, 1);
-        ImGui.TableSetupColumn("时间", ImGuiTableColumnFlags.WidthFixed, 72f * scale);
-        ImGui.TableSetupColumn("类型", ImGuiTableColumnFlags.WidthFixed, 84f * scale);
+        ImGui.TableSetupColumn("Time", ImGuiTableColumnFlags.WidthFixed, 72f * scale);
+        ImGui.TableSetupColumn("Type", ImGuiTableColumnFlags.WidthFixed, 84f * scale);
         ImGui.TableSetupColumn("Event", ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableHeadersRow();
 

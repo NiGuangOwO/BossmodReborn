@@ -46,7 +46,7 @@ sealed class A12RhalgrStates : StateMachineBuilder
 
     private void LightningReign(uint id, float delay)
     {
-        Cast(id, AID.LightningReign, delay, 5f, "全屏伤害")
+        Cast(id, AID.LightningReign, delay, 5f, "Raidwide")
             .SetHint(StateMachine.StateHint.Raidwide);
     }
 

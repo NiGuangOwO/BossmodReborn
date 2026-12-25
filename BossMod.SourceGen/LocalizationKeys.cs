@@ -209,13 +209,6 @@ public static class LocalizationKeys
 
     private static void AddText(string text, ICollection<string> output)
     {
-        // Fixed CN labels are not English source strings for Crowdin.
-        foreach (var c in text)
-        {
-            if (c is >= '\u4e00' and <= '\u9fff')
-                return;
-        }
-
         foreach (var c in text)
         {
             if (char.IsLetter(c))

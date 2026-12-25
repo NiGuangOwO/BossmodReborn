@@ -12,7 +12,7 @@ public sealed class StayWithinLeylines(IRotationModuleHost manager, Actor player
     {
         RotationModuleDefinition def = new("Misc AI: Stay within leylines when active", "Black Mage movement module.", "AI", "Taurenkey", RotationModuleQuality.Basic, BitMask.Build(Class.BLM), 1000);
 
-        def.Define(Tracks.Goal).As<EnabledByDefault>("Goal", "将黑魔纹加入自动移动的目标区域", renderer: typeof(DefaultOnRenderer))
+        def.Define(Tracks.Goal).As<EnabledByDefault>("Goal", "Add goal zone to Leylines (for AI movement)", renderer: typeof(DefaultOnRenderer))
             .AddOption(EnabledByDefault.Enabled)
             .AddOption(EnabledByDefault.Disabled);
 

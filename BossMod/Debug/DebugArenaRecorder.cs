@@ -169,54 +169,54 @@ sealed class DebugArenaRecorder
         var player = Service.ObjectTable.LocalPlayer;
         if (player != null)
         {
-            ImGui.TextUnformatted($"玩家坐标：({player.Position.X.ToString("F3", CultureInfo.InvariantCulture)}, {player.Position.Z.ToString("F3", CultureInfo.InvariantCulture)}) Y={player.Position.Y.ToString("F2", CultureInfo.InvariantCulture)}");
+            ImGui.TextUnformatted($"Player Pos: ({player.Position.X.ToString("F3", CultureInfo.InvariantCulture)}, {player.Position.Z.ToString("F3", CultureInfo.InvariantCulture)}) Y={player.Position.Y.ToString("F2", CultureInfo.InvariantCulture)}");
         }
         else
         {
-            ImGui.TextUnformatted("玩家坐标：不可用");
+            ImGui.TextUnformatted("Player Pos: <unavailable>");
         }
 
-        if (ImGui.Button("添加顶点") && player != null)
+        if (ImGui.Button("Add Vertex") && player != null)
         {
             AddVertex(player.Position);
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("撤销") && ActivePolygon.Vertices.Count > 0)
+        if (ImGui.Button("Undo") && ActivePolygon.Vertices.Count > 0)
         {
             ActivePolygon.Vertices.RemoveAt(ActivePolygon.Vertices.Count - 1);
-            MarkDirty($"已移除多边形 {_activeIndex} 的最后一个顶点");
+            MarkDirty($"Removed last vertex from polygon {_activeIndex}");
         }
         ImGui.SameLine();
-        if (ImGui.Button("清空") && ActivePolygon.Vertices.Count > 0)
+        if (ImGui.Button("Clear") && ActivePolygon.Vertices.Count > 0)
         {
             ActivePolygon.Vertices.Clear();
-            MarkDirty($"已清空多边形 {_activeIndex}");
+            MarkDirty($"Cleared polygon {_activeIndex}");
         }
         ImGui.SameLine();
-        if (ImGui.Button("反转") && ActivePolygon.Vertices.Count > 1)
+        if (ImGui.Button("Reverse") && ActivePolygon.Vertices.Count > 1)
         {
             ActivePolygon.Vertices.Reverse();
-            MarkDirty($"已反转多边形 {_activeIndex} 的顶点顺序");
+            MarkDirty($"Reversed polygon {_activeIndex}");
         }
 
         ImGui.SetNextItemWidth(90);
         ImGui.DragFloat("##simplify_tol", ref _simplifyTolerance, 0.05f, 0.05f, 5f, "%.2f");
         ImGui.SameLine();
-        if (ImGui.Button("简化") && ActivePolygon.Vertices.Count > 3)
+        if (ImGui.Button("Simplify") && ActivePolygon.Vertices.Count > 3)
         {
             SimplifyActive();
         }
 
-        ImGui.Checkbox("自动记录", ref _autoRecord);
+        ImGui.Checkbox("Auto-record", ref _autoRecord);
         ImGui.SameLine();
         ImGui.SetNextItemWidth(90);
-        ImGui.DragFloat("最小间距", ref _autoMinDist, 0.1f, 0.25f, 20f, "%.2f");
+        ImGui.DragFloat("Min dist", ref _autoMinDist, 0.1f, 0.25f, 20f, "%.2f");
         ImGui.SameLine();
         ImGui.SetNextItemWidth(90);
-        ImGui.SliderInt("小数位数", ref _decimals, 0, 3);
+        ImGui.SliderInt("Decimals", ref _decimals, 0, 3);
 
-        ImGui.Checkbox("快捷键", ref _hotkeyEnabled);
+        ImGui.Checkbox("Hotkey", ref _hotkeyEnabled);
         ImGui.SameLine();
         ImGui.SetNextItemWidth(90);
         if (ImGui.BeginCombo("##hotkey", HotkeyNames[_hotkeyIndex]))
@@ -231,15 +231,15 @@ sealed class DebugArenaRecorder
             ImGui.EndCombo();
         }
 
-        ImGui.Checkbox("三维叠加", ref _showWorldOverlay);
+        ImGui.Checkbox("3D overlay", ref _showWorldOverlay);
         ImGui.SameLine();
-        ImGui.Checkbox("合并预览", ref _showJoinedPreview);
+        ImGui.Checkbox("Joined preview", ref _showJoinedPreview);
         ImGui.SameLine();
-        ImGui.Checkbox("标签", ref _showLabels);
+        ImGui.Checkbox("Labels", ref _showLabels);
         ImGui.SameLine();
-        ImGui.Checkbox("预览线", ref _showPreviewLine);
+        ImGui.Checkbox("Preview line", ref _showPreviewLine);
         ImGui.SameLine();
-        ImGui.Checkbox("闭合轮廓", ref _closeLoop);
+        ImGui.Checkbox("Close loop", ref _closeLoop);
 
         DrawPolygonControls();
 
@@ -251,15 +251,15 @@ sealed class DebugArenaRecorder
         EnsureJoinedBounds();
         if (_joinedBounds != null)
         {
-            ImGui.TextUnformatted($"合并后的 ArenaBoundsCustom：中心=({_joinedBounds.Center.X.ToString("F2", CultureInfo.InvariantCulture)}, {_joinedBounds.Center.Z.ToString("F2", CultureInfo.InvariantCulture)})，半径={_joinedBounds.Radius.ToString("F2", CultureInfo.InvariantCulture)}，区域数={_joinedBounds.Shape.Parts.Count}");
+            ImGui.TextUnformatted($"Joined ArenaBoundsCustom: Center=({_joinedBounds.Center.X.ToString("F2", CultureInfo.InvariantCulture)}, {_joinedBounds.Center.Z.ToString("F2", CultureInfo.InvariantCulture)}), Radius={_joinedBounds.Radius.ToString("F2", CultureInfo.InvariantCulture)}, Parts={_joinedBounds.Shape.Parts.Count}");
         }
         else if (!string.IsNullOrEmpty(_joinedError))
         {
-            ImGui.TextUnformatted($"合并失败：{_joinedError}");
+            ImGui.TextUnformatted($"Join error: {_joinedError}");
         }
         else
         {
-            ImGui.TextUnformatted("参与并集的多边形至少需要 3 个顶点才能生成 ArenaBoundsCustom。");
+            ImGui.TextUnformatted("Need at least 3 vertices in a union polygon to build ArenaBoundsCustom.");
         }
 
         DrawExportControls();
@@ -272,7 +272,7 @@ sealed class DebugArenaRecorder
         ImGui.SetNextItemWidth(200);
         var active = ActivePolygon;
         var previewLabel = $"Poly {_activeIndex} ({(active.IsCutout ? "Cutout" : "Union")}, {active.Vertices.Count}v)";
-        if (ImGui.BeginCombo("当前多边形", previewLabel))
+        if (ImGui.BeginCombo("Active polygon", previewLabel))
         {
             for (var i = 0; i < _polygons.Count; ++i)
             {
@@ -287,37 +287,37 @@ sealed class DebugArenaRecorder
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("+ 并集"))
+        if (ImGui.Button("+ Union"))
         {
             _polygons.Add(new() { IsCutout = false });
             _activeIndex = _polygons.Count - 1;
-            MarkDirty($"已添加并集多边形 {_activeIndex}");
+            MarkDirty($"Added union polygon {_activeIndex}");
         }
         ImGui.SameLine();
-        if (ImGui.Button("+ 差集"))
+        if (ImGui.Button("+ Cutout"))
         {
             _polygons.Add(new() { IsCutout = true });
             _activeIndex = _polygons.Count - 1;
-            MarkDirty($"已添加差集多边形 {_activeIndex}");
+            MarkDirty($"Added cutout polygon {_activeIndex}");
         }
         ImGui.SameLine();
-        if (ImGui.Button("删除多边形") && _polygons.Count > 1)
+        if (ImGui.Button("Delete Poly") && _polygons.Count > 1)
         {
             _polygons.RemoveAt(_activeIndex);
             _activeIndex = Math.Clamp(_activeIndex, 0, _polygons.Count - 1);
-            MarkDirty("已删除当前多边形");
+            MarkDirty("Deleted active polygon");
         }
         ImGui.SameLine();
-        if (ImGui.Button("全部清空"))
+        if (ImGui.Button("Clear All"))
         {
             _polygons.Clear();
             _polygons.Add(new());
             _activeIndex = 0;
-            MarkDirty("已清空所有多边形");
+            MarkDirty("Cleared all polygons");
         }
 
         var isCutout = active.IsCutout;
-        if (ImGui.Checkbox("当前多边形用于挖空（差集）", ref isCutout))
+        if (ImGui.Checkbox("Active is cutout (difference shape)", ref isCutout))
         {
             active.IsCutout = isCutout;
             MarkDirty($"Polygon {_activeIndex} set to {(isCutout ? "cutout" : "union")}");
@@ -326,28 +326,28 @@ sealed class DebugArenaRecorder
 
     private void DrawExportControls()
     {
-        if (ImGui.Button("复制 ArenaBoundsCustom"))
+        if (ImGui.Button("Copy ArenaBoundsCustom"))
         {
             var code = BuildArenaCode();
             ImGui.SetClipboardText(code);
-            _statusMessage = "已复制 ArenaBoundsCustom 的 C# 代码。";
+            _statusMessage = "Copied ArenaBoundsCustom C# snippet to clipboard.";
         }
         ImGui.SameLine();
-        if (ImGui.Button("复制 WPos[]"))
+        if (ImGui.Button("Copy WPos[]"))
         {
             var code = BuildVerticesCode(ActivePolygon.Vertices);
             ImGui.SetClipboardText(code);
-            _statusMessage = $"已复制多边形 {_activeIndex} 的 WPos[]。";
+            _statusMessage = $"Copied Poly {_activeIndex} WPos[] to clipboard.";
         }
         ImGui.SameLine();
-        if (ImGui.Button("复制合并轮廓") && _joinedBounds != null)
+        if (ImGui.Button("Copy Joined Contour") && _joinedBounds != null)
         {
             var code = BuildJoinedContourCode(_joinedBounds);
             ImGui.SetClipboardText(code);
-            _statusMessage = "已复制合并轮廓的 WPos[]。";
+            _statusMessage = "Copied joined contour WPos[] to clipboard.";
         }
 
-        if (ImGui.TreeNode("代码预览"))
+        if (ImGui.TreeNode("Code preview"))
         {
             var code = BuildArenaCode();
             ImGui.TextUnformatted(code);
@@ -357,7 +357,7 @@ sealed class DebugArenaRecorder
 
     private void DrawPreview2D(Vector3? playerPos)
     {
-        if (!ImGui.TreeNode("二维预览"))
+        if (!ImGui.TreeNode("2D Preview"))
         {
             return;
         }
@@ -462,7 +462,7 @@ sealed class DebugArenaRecorder
     private void DrawVertexTable(Vector3? playerPos)
     {
         var verts = ActivePolygon.Vertices;
-        if (!ImGui.TreeNode($"顶点（{verts.Count}）###vertices_tree"))
+        if (!ImGui.TreeNode($"Vertices ({verts.Count})###vertices_tree"))
         {
             return;
         }
@@ -472,7 +472,7 @@ sealed class DebugArenaRecorder
             ImGui.TableSetupColumn("#");
             ImGui.TableSetupColumn("X");
             ImGui.TableSetupColumn("Z");
-            ImGui.TableSetupColumn("操作");
+            ImGui.TableSetupColumn("Actions");
             ImGui.TableHeadersRow();
 
             for (var i = 0; i < verts.Count; ++i)
@@ -510,40 +510,40 @@ sealed class DebugArenaRecorder
                 }
 
                 ImGui.TableNextColumn();
-                if (ImGui.Button("取当前坐标") && playerPos is { } p)
+                if (ImGui.Button("Set") && playerPos is { } p)
                 {
                     verts[i] = RoundXZ(p);
-                    MarkDirty($"已将顶点 {i} 更新为玩家坐标");
+                    MarkDirty($"Updated vertex {i} to player position");
                 }
                 ImGui.SameLine();
                 if (ImGui.Button("+") && playerPos is { } pIns)
                 {
                     verts.Insert(i + 1, RoundXZ(pIns));
-                    MarkDirty($"已在顶点 {i} 后插入新顶点");
+                    MarkDirty($"Inserted vertex after {i}");
                     ImGui.PopID();
                     break;
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("上移") && i > 0)
+                if (ImGui.Button("Up") && i > 0)
                 {
                     (verts[i - 1], verts[i]) = (verts[i], verts[i - 1]);
-                    MarkDirty($"已上移顶点 {i}");
+                    MarkDirty($"Moved vertex {i} up");
                     ImGui.PopID();
                     break;
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("下移") && i + 1 < verts.Count)
+                if (ImGui.Button("Dn") && i + 1 < verts.Count)
                 {
                     (verts[i + 1], verts[i]) = (verts[i], verts[i + 1]);
-                    MarkDirty($"已下移顶点 {i}");
+                    MarkDirty($"Moved vertex {i} down");
                     ImGui.PopID();
                     break;
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("删除"))
+                if (ImGui.Button("Del"))
                 {
                     verts.RemoveAt(i);
-                    MarkDirty($"已删除顶点 {i}");
+                    MarkDirty($"Deleted vertex {i}");
                     ImGui.PopID();
                     break;
                 }
@@ -567,7 +567,7 @@ sealed class DebugArenaRecorder
         }
 
         verts.Add(rounded);
-        MarkDirty($"已记录多边形 {_activeIndex} 的顶点 {verts.Count - 1}（{FormatCoord(rounded.X)}，{FormatCoord(rounded.Z)}）");
+        MarkDirty($"Recorded vertex {verts.Count - 1} in poly {_activeIndex}: ({FormatCoord(rounded.X)}, {FormatCoord(rounded.Z)})");
     }
 
     private void SimplifyActive()
@@ -579,7 +579,7 @@ sealed class DebugArenaRecorder
         {
             verts.Clear();
             verts.AddRange(simplified);
-            MarkDirty($"已简化多边形 {_activeIndex}，顶点数从 {before} 减至 {verts.Count}");
+            MarkDirty($"Simplified poly {_activeIndex}: {before} -> {verts.Count} vertices");
         }
     }
 
