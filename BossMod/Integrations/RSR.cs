@@ -15,6 +15,8 @@ public sealed class RotationSolverRebornModule : IDisposable
     private readonly ICallGateSubscriber<byte, object?> _aeDesiredPositionalChanged;
     private readonly ICallGateSubscriber<float, object?> _aeTriggerNoCasting;
     private readonly ICallGateSubscriber<object?> _aeEndNoCasting;
+    private readonly ICallGateSubscriber<float, object?> _aeTriggerFaceAway;
+    private readonly ICallGateSubscriber<object?> _aeEndFaceAway;
     private const string rsr = "Rotation Solver Reborn";
     private const string aeAssist = "AEAssist4";
     private Positional _rsrDesiredPositional = Positional.Any;
@@ -40,6 +42,8 @@ public sealed class RotationSolverRebornModule : IDisposable
         _aeDesiredPositionalChanged = pluginInterface.GetIpcSubscriber<byte, object?>("AEAssist4.DesiredPositionalChanged");
         _aeTriggerNoCasting = pluginInterface.GetIpcSubscriber<float, object?>("AEAssist4.TriggerNoCasting");
         _aeEndNoCasting = pluginInterface.GetIpcSubscriber<object?>("AEAssist4.EndNoCasting");
+        _aeTriggerFaceAway = pluginInterface.GetIpcSubscriber<float, object?>("AEAssist4.TriggerFaceAway");
+        _aeEndFaceAway = pluginInterface.GetIpcSubscriber<object?>("AEAssist4.EndFaceAway");
         try
         {
             _desiredPositionalChanged.Subscribe(OnDesiredPositionalChanged);
@@ -162,6 +166,30 @@ public sealed class RotationSolverRebornModule : IDisposable
         try
         {
             _aeEndNoCasting.InvokeAction();
+        }
+        catch
+        {
+            // ignore if AEAssist4 IPC is unavailable
+        }
+    }
+
+    public void TriggerAEAssistFaceAway(float duration)
+    {
+        try
+        {
+            _aeTriggerFaceAway.InvokeAction(duration);
+        }
+        catch
+        {
+            // ignore if AEAssist4 IPC is unavailable
+        }
+    }
+
+    public void EndAEAssistFaceAway()
+    {
+        try
+        {
+            _aeEndFaceAway.InvokeAction();
         }
         catch
         {

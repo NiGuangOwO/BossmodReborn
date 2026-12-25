@@ -24,6 +24,10 @@ public sealed class AIHintsBuilder : IDisposable
     private DateTime _rsrNoCastingExpiry;
     private DateTime _aeNoCastingUntil;
     private DateTime _aeNoCastingExpiry;
+    private DateTime _aeNoCastingGazeHoldUntil;
+    private DateTime _aeFaceAwayUntil;
+    private DateTime _aeFaceAwayExpiry;
+    private DateTime _aeFaceAwayHoldUntil;
 
     private static readonly uint[] invincibleStatuses =
     [
@@ -37,6 +41,7 @@ public sealed class AIHintsBuilder : IDisposable
     private static readonly HashSet<uint> ignore = [27503u, 33626u]; // action IDs that the AI should ignore
     private static readonly PartyRolesConfig _partyConfig = Service.Config.Get<PartyRolesConfig>();
     private static readonly ActionTweaksConfig _config = Service.Config.Get<ActionTweaksConfig>();
+    private static readonly SmartRotationConfig _smartRotationConfig = Service.Config.Get<SmartRotationConfig>();
     private static readonly Dictionary<uint, (byte, byte, byte, uint, string, string, string, int, bool, uint)> _spellCache = [];
 
     public AIHintsBuilder(WorldState ws, BossModuleManager bmm, ZoneModuleManager zmm, RotationSolverRebornModule? rsr)
@@ -58,6 +63,19 @@ public sealed class AIHintsBuilder : IDisposable
 
     public void Dispose()
     {
+        if (_rsr != null)
+        {
+            if (_aeNoCastingExpiry != default)
+            {
+                _rsr.EndAEAssistNoCasting();
+                ResetAENoCastingState();
+            }
+            if (_aeFaceAwayExpiry != default)
+            {
+                _rsr.EndAEAssistFaceAway();
+                ResetAEFaceAwayState();
+            }
+        }
         _subscriptions.Dispose();
         Obstacles.Dispose();
     }
@@ -123,60 +141,135 @@ public sealed class AIHintsBuilder : IDisposable
         }
         if (_rsr != null)
         {
+            if (_aeNoCastingExpiry != default && now >= _aeNoCastingExpiry)
+            {
+                ResetAENoCastingState();
+            }
+            if (_aeFaceAwayExpiry != default && now >= _aeFaceAwayExpiry)
+            {
+                ResetAEFaceAwayState();
+            }
+
             var rsrInstalled = _rsr.IsInstalled;
             var aeInstalled = _rsr.IsAEAssistInstalled;
             hints.RSRDesiredPositional = rsrInstalled || aeInstalled ? _rsr.DesiredPositional : Positional.Any;
-            if (rsrInstalled || aeInstalled)
-            {
-                var soon = now.AddSeconds(0.75d);
-                var hasForbiddenDirection = hints.ForbiddenDirections.Count > 0;
-                var forbiddenDirActivation = hasForbiddenDirection ? hints.ForbiddenDirections.Ref(0).activation : DateTime.MaxValue;
-                var gazeSoon = hasForbiddenDirection && forbiddenDirActivation < soon;
-                var pyreticSoon = isPyretic && pyreticActivation < soon;
 
+            var soon = now.AddSeconds(0.75d);
+            var hasForbiddenDirection = hints.ForbiddenDirections.Count > 0;
+            var forbiddenDirActivation = hasForbiddenDirection ? hints.ForbiddenDirections.Ref(0).activation : DateTime.MaxValue;
+            var gazeSoon = hasForbiddenDirection && forbiddenDirActivation < soon;
+            var pyreticSoon = isPyretic && pyreticActivation < soon;
+
+            if (rsrInstalled && (gazeSoon || pyreticSoon))
+            {
+                var duration = pyreticSoon && finish > now ? (float)(finish - now).TotalSeconds : _config.PyreticThreshold;
+                var desiredExpiry = now.AddSeconds(duration);
+                if (now >= _rsrNoCastingUntil || desiredExpiry > _rsrNoCastingExpiry.AddSeconds(0.25d))
+                {
+                    _rsr.TriggerSpecialStateWithDuration(RotationSolverRebornModule.SpecialCommandType.NoCasting, duration);
+                    _rsrNoCastingExpiry = desiredExpiry;
+                    _rsrNoCastingUntil = now.AddSeconds(Math.Clamp(duration * 0.5f, 0f, 0.25f));
+                }
+            }
+
+            if (aeInstalled)
+            {
+                var fallbackGazeDuration = _config.PyreticThreshold > 0f ? _config.PyreticThreshold : 0.75f;
+                var playerActive = player != null && !player.IsDead && player.InCombat;
+
+                // A. Trigger / renew or early-release AEAssist4 NoCasting
                 if (gazeSoon || pyreticSoon)
                 {
-                    if (rsrInstalled)
-                    {
-                        var duration = pyreticSoon && finish > now ? (float)(finish - now).TotalSeconds : _config.PyreticThreshold;
-                        var desiredExpiry = now.AddSeconds(duration);
-                        if (now >= _rsrNoCastingUntil || desiredExpiry > _rsrNoCastingExpiry.AddSeconds(0.25d))
-                        {
-                            _rsr.TriggerSpecialStateWithDuration(RotationSolverRebornModule.SpecialCommandType.NoCasting, duration);
-                            _rsrNoCastingExpiry = desiredExpiry;
-                            _rsrNoCastingUntil = now.AddSeconds(Math.Clamp(duration * 0.5f, 0f, 0.25f));
-                        }
-                    }
-
-                    if (aeInstalled)
-                    {
-                        var aeDuration = 0f;
-                        if (pyreticSoon)
-                        {
-                            aeDuration = MathF.Max(aeDuration, finish != default ? (float)(finish - now).TotalSeconds : _config.PyreticThreshold);
-                        }
-                        if (gazeSoon)
-                        {
-                            var fallbackGazeDuration = _config.PyreticThreshold > 0f ? _config.PyreticThreshold : 0.75f;
-                            aeDuration = MathF.Max(aeDuration, MathF.Max((float)(forbiddenDirActivation - now).TotalSeconds + 0.35f, fallbackGazeDuration));
-                        }
-                        if (aeDuration > 0f)
-                        {
-                            var desiredExpiry = now.AddSeconds(aeDuration);
-                            if (now >= _aeNoCastingUntil || desiredExpiry > _aeNoCastingExpiry.AddSeconds(0.25d))
-                            {
-                                _rsr.TriggerAEAssistNoCasting(aeDuration);
-                                _aeNoCastingExpiry = desiredExpiry;
-                                _aeNoCastingUntil = now.AddSeconds(Math.Clamp(aeDuration * 0.5f, 0f, 0.25f));
-                            }
-                        }
-                    }
-
+                    var aeDuration = 0f;
                     if (pyreticSoon)
                     {
-                        hints.ForceCancelCastMechanic = true;
+                        aeDuration = MathF.Max(aeDuration, finish != default ? (float)(finish - now).TotalSeconds : _config.PyreticThreshold);
+                    }
+                    if (gazeSoon)
+                    {
+                        aeDuration = MathF.Max(aeDuration, MathF.Max((float)(forbiddenDirActivation - now).TotalSeconds + 0.35f, fallbackGazeDuration));
+                        var gazeHold = forbiddenDirActivation.AddSeconds(0.25d);
+                        if (gazeHold > _aeNoCastingGazeHoldUntil)
+                        {
+                            _aeNoCastingGazeHoldUntil = gazeHold;
+                        }
+                    }
+                    if (aeDuration > 0f)
+                    {
+                        var desiredExpiry = now.AddSeconds(aeDuration);
+                        if (now >= _aeNoCastingUntil || desiredExpiry > _aeNoCastingExpiry.AddSeconds(0.25d))
+                        {
+                            _rsr.TriggerAEAssistNoCasting(aeDuration);
+                            _aeNoCastingExpiry = desiredExpiry;
+                            _aeNoCastingUntil = now.AddSeconds(Math.Clamp(aeDuration * 0.5f, 0f, 0.25f));
+                        }
                     }
                 }
+                else if (_aeNoCastingExpiry > now)
+                {
+                    if (!playerActive
+                        || _aeNoCastingGazeHoldUntil == default
+                        || now >= _aeNoCastingGazeHoldUntil
+                        || _aeNoCastingGazeHoldUntil > now.AddSeconds(0.35d))
+                    {
+                        _rsr.EndAEAssistNoCasting();
+                        ResetAENoCastingState();
+                    }
+                }
+
+                // B. Trigger / renew or early-release AEAssist4 FaceAway when BMR is not rotating for gazes itself
+                var bmrHandlesGazeRotation = (SmartRotationTweak.Enabled && _smartRotationConfig.AvoidGazes) || AI.AIManager.Instance?.Beh != null;
+                var canTriggerFaceAway = !bmrHandlesGazeRotation
+                    && gazeSoon
+                    && playerActive
+                    && IsFacingAwayFromTargetSafe(player!, hints, now.AddSeconds(1.5d));
+                if (canTriggerFaceAway)
+                {
+                    var faceAwayDuration = MathF.Max((float)(forbiddenDirActivation - now).TotalSeconds + 0.35f, fallbackGazeDuration);
+                    if (faceAwayDuration > 0f)
+                    {
+                        var gazeHold = forbiddenDirActivation.AddSeconds(0.25d);
+                        if (gazeHold > _aeFaceAwayHoldUntil)
+                        {
+                            _aeFaceAwayHoldUntil = gazeHold;
+                        }
+                        var desiredExpiry = now.AddSeconds(faceAwayDuration);
+                        if (now >= _aeFaceAwayUntil || desiredExpiry > _aeFaceAwayExpiry.AddSeconds(0.25d))
+                        {
+                            _rsr.TriggerAEAssistFaceAway(faceAwayDuration);
+                            _aeFaceAwayExpiry = desiredExpiry;
+                            _aeFaceAwayUntil = now.AddSeconds(Math.Clamp(faceAwayDuration * 0.5f, 0f, 0.25f));
+                        }
+                    }
+                }
+                else if (_aeFaceAwayExpiry > now)
+                {
+                    if (bmrHandlesGazeRotation
+                        || !playerActive
+                        || gazeSoon
+                        || now >= _aeFaceAwayHoldUntil
+                        || _aeFaceAwayHoldUntil > now.AddSeconds(0.35d))
+                    {
+                        _rsr.EndAEAssistFaceAway();
+                        ResetAEFaceAwayState();
+                    }
+                }
+            }
+            else
+            {
+                if (_aeNoCastingExpiry != default)
+                {
+                    ResetAENoCastingState();
+                }
+                if (_aeFaceAwayExpiry != default)
+                {
+                    ResetAEFaceAwayState();
+                }
+            }
+
+            if ((rsrInstalled || aeInstalled) && pyreticSoon)
+            {
+                hints.ForceCancelCastMechanic = true;
             }
         }
     }
@@ -473,5 +566,48 @@ public sealed class AIHintsBuilder : IDisposable
         var omenPath = row!.Value.Omen.Value.Path.ToString();
         data = (row.Value.CastType, row.Value.EffectRange, row.Value.XAxisModifier, row.Value.RowId, row.Value.Name.ToString(), row.Value.Omen.Value.PathAlly.ToString(), omenPath, omenPath.IndexOf("fan", StringComparison.Ordinal), row.Value.Omen.ValueNullable != null, row.Value.VFX.RowId);
         return _spellCache[actionID] = data!.Value;
+    }
+
+    private void ResetAENoCastingState()
+    {
+        _aeNoCastingUntil = default;
+        _aeNoCastingExpiry = default;
+        _aeNoCastingGazeHoldUntil = default;
+    }
+
+    private void ResetAEFaceAwayState()
+    {
+        _aeFaceAwayUntil = default;
+        _aeFaceAwayExpiry = default;
+        _aeFaceAwayHoldUntil = default;
+    }
+
+    private bool IsFacingAwayFromTargetSafe(Actor player, AIHints hints, DateTime horizon)
+    {
+        if (player.TargetID == 0)
+        {
+            return false;
+        }
+        var target = _ws.Actors.Find(player.TargetID);
+        if (target == null)
+        {
+            return false;
+        }
+        var awayVec = player.Position - target.Position;
+        if (awayVec.LengthSq() < 1e-4f)
+        {
+            return false;
+        }
+        var awayDir = Angle.FromDirection(awayVec);
+        var count = hints.ForbiddenDirections.Count;
+        for (var i = 0; i < count; ++i)
+        {
+            ref readonly var d = ref hints.ForbiddenDirections.Ref(i);
+            if (d.activation <= horizon && (awayDir - d.center).Normalized().Abs().Rad <= d.halfWidth.Rad)
+            {
+                return false;
+            }
+        }
+        return true;
     }
 }

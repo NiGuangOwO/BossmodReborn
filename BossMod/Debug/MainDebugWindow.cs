@@ -278,6 +278,17 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
             {
                 rsr.EndAEAssistNoCasting();
             }
+
+            if (ImGui.Button("背对 AEAssist4 (3s)"))
+            {
+                rsr.TriggerAEAssistFaceAway(3f);
+            }
+
+            ImGui.SameLine();
+            if (ImGui.Button("解除 AEAssist4 背对"))
+            {
+                rsr.EndAEAssistFaceAway();
+            }
         }
     }
 
