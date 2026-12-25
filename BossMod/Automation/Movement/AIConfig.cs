@@ -152,14 +152,12 @@ sealed class AIConfig : ConfigNode
         if (!j.TryGetProperty(nameof(DistanceThresholds), out _))
         {
             var legacy = TargetDistanceRange.MeleeDefault;
-            // The CN build stored the ranged maximum in MinDistance; zero inherited the melee maximum.
-            if (j.TryGetProperty("MaxDistanceToTarget", out var max) || j.TryGetProperty("MinDistance", out _))
+            var minimum = j.TryGetProperty("MinDistance", out var min) && min.ValueKind == JsonValueKind.Number && min.TryGetSingle(out var low) ? low : legacy.Minimum;
+            var maximum = j.TryGetProperty("MaxDistanceToTarget", out var max) && max.ValueKind == JsonValueKind.Number && max.TryGetSingle(out var high) ? high : legacy.Maximum;
+            var range = new TargetDistanceRange(minimum, maximum).Normalize(legacy);
+            if (range != legacy)
             {
-                var maximum = max.ValueKind == JsonValueKind.Number && max.TryGetSingle(out var high) ? high : legacy.Maximum;
-                var melee = new TargetDistanceRange(0f, maximum).Normalize(legacy);
-                var ranged = j.TryGetProperty("MinDistance", out var min) && min.ValueKind == JsonValueKind.Number && min.TryGetSingle(out var low) && low > 0f
-                    ? new TargetDistanceRange(0f, low).Normalize(melee) : melee;
-                DistanceThresholds = new(melee, ranged, melee, ranged);
+                DistanceThresholds = new(range, range, range, range);
             }
         }
 
