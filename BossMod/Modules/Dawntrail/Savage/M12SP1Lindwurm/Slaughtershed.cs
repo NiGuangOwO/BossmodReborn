@@ -44,10 +44,10 @@ sealed class SerpentineScourge(BossModule module) : Components.GenericAOEs(modul
         switch (spell.Action.ID)
         {
             case (uint)AID.SerpentineScourgeWestEast:
-                AddCleaves(90f, 110f, "半场顺劈：西 -> 东");
+                AddCleaves(90f, 110f, "Cleaves: west -> east");
                 break;
             case (uint)AID.SerpentineScourgeEastWest:
-                AddCleaves(110f, 90f, "半场顺劈：东 -> 西");
+                AddCleaves(110f, 90f, "Cleaves: east -> west");
                 break;
             case (uint)AID.SerpentineScourge:
                 ++NumCasts;
@@ -117,10 +117,10 @@ sealed class RaptorKnuckles(BossModule module) : Components.GenericKnockback(mod
         switch (spell.Action.ID)
         {
             case (uint)AID.RaptorKnucklesWestEast:
-                AddKnockbacks(82f, 118f, "击退：西 -> 东");
+                AddKnockbacks(82f, 118f, "Knockbacks: west -> east");
                 break;
             case (uint)AID.RaptorKnucklesEastWest:
-                AddKnockbacks(118f, 82f, "击退：东 -> 西");
+                AddKnockbacks(118f, 82f, "Knockbacks: east -> west");
                 break;
             case (uint)AID.RaptorKnuckles:
                 ++NumCasts;

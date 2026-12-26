@@ -176,7 +176,7 @@ sealed partial class WTFDIGPositions
         if (staging.WurmsAssigned)
         {
             AddSpot(_platformCorners[(int)assignment]);
-            return $"下一步前往{(IsGroup1(assignment) ? "西" : "东")}侧平台";
+            return $"{(IsGroup1(assignment) ? "west" : "east")} platform next";
         }
         return ResolveIdyllicTether(staging, clone);
     }
@@ -200,20 +200,20 @@ sealed partial class WTFDIGPositions
         var role = clone.WantedRole;
         if (Emergency)
         {
-            return $"{clock}分身：{((int)clone.Clock is >= 3 and <= 6 ? "核爆大圈" : "分摊")}连线";
+            return $"{clock} clone: {((int)clone.Clock is >= 3 and <= 6 ? "defamation" : "stack")} tether";
         }
         if (role is not { } wanted)
         {
-            return $"{clock}分身";
+            return $"{clock} clone";
         }
         var quadrant = ((int)wanted & 3) switch
         {
-            0 => "北/东北",
-            1 => "东/东南",
-            2 => "南/西南",
-            _ => "西/西北"
+            0 => "N/NE",
+            1 => "E/SE",
+            2 => "S/SW",
+            _ => "W/NW"
         };
-        return $"{clock}分身：来自{quadrant}的{((int)wanted < 4 ? "分摊" : "核爆大圈")}连线";
+        return $"{clock} clone: {((int)wanted < 4 ? "stack" : "defamation")} tether from {quadrant}";
     }
 
     private string ResolveStoredCones(int slot, Actor actor, Assignment assignment, IdyllicDreamPowerGusherSnakingKick gusher)
@@ -226,7 +226,7 @@ sealed partial class WTFDIGPositions
         var north = Arena.Center + new WDir(9.5f * side, -9.5f);
         var northSafe = IsSafe(north, slot, actor, 0.7f, gusher);
         AddSpot(northSafe ? north : Arena.Center + new WDir(9.5f * side, 9.5f));
-        return $"{(northSafe ? "北" : "南")}侧安全，{(side < 0f ? "西" : "东")}侧";
+        return $"{(northSafe ? "north" : "south")} is safe, {(side < 0f ? "west" : "east")} side";
     }
 
     private string ResolveBlackHoleClone(Actor actor, float side, IdyllicDreamPowerGusherSnakingKick gusher)
@@ -240,7 +240,7 @@ sealed partial class WTFDIGPositions
         if (stored.Length != 0 ? IsSafe(south, 0.7f, stored) : FiresSideways(gusher.Portaled))
         {
             AddSpot(south);
-            return "站在分身南侧";
+            return "stand south of the clone";
         }
         var offset = actor.Position.X - Arena.Center.X;
         if (Math.Abs(offset) > 3f)
@@ -250,7 +250,7 @@ sealed partial class WTFDIGPositions
         var spot = Arena.Center + new WDir(9f * side, -12.3f);
         var reach = 6d * ((gusher.ShownActivation - WorldState.CurrentTime).TotalSeconds - 1d);
         AddSpot((spot - actor.Position).Length() < reach ? spot : Arena.Center + new WDir(18.6f * side, 3f));
-        return "站在分身侧边";
+        return "stand to the side of the clone";
     }
 
     private static bool FiresSideways(ReadOnlySpan<Components.GenericAOEs.AOEInstance> cones) => cones.Length != 0 && Math.Abs(cones[0].Rotation.ToDirection().X) > 0.7f;
@@ -262,37 +262,29 @@ sealed partial class WTFDIGPositions
         if (tower < 0)
         {
             AddSpot(_platformCorners[(int)assignment]);
-            return "踩塔角落";
+            return "tower corner";
         }
         var (position, element) = _towers[tower];
         if (!resolving)
         {
             AddSpot(position);
-            var elemName = element switch
-            {
-                Element.Wind => "风",
-                Element.Dark => "暗",
-                Element.Fire => "火",
-                Element.Earth => "土",
-                _ => element.ToString()
-            };
-            return $"记住：{elemName}塔";
+            return $"remember: {element} tower";
         }
         var platform = new WPos(position.X < Arena.Center.X ? 86f : 114f, 100f);
         switch (element)
         {
             case Element.Wind:
                 AddSpot(position + 1.5f * (new WPos(200f - platform.X, 100f) - position).Normalized());
-                return "风塔，击退到对面平台";
+                return "wind tower, get knocked to the other platform";
             case Element.Dark:
                 AddSpot(position + 1.8f * (position - platform).Normalized());
-                return "暗塔，将直线朝场外引导";
+                return "doom tower, point the line outside";
             case Element.Fire:
                 AddSpot(position);
-                return "火塔，随后保持静止";
+                return "fire tower, then don't move";
             default:
                 AddSpot(position);
-                return "土塔，随后离开旋风";
+                return "earth tower, then leave the twister";
         }
     }
 
@@ -305,7 +297,7 @@ sealed partial class WTFDIGPositions
         }
         if (actor.FindStatus((uint)SID.HotBlooded) != null)
         {
-            return "保持静止";
+            return "don't move";
         }
         var west = actor.Position.X < Arena.Center.X;
         var near = CaroFamily ? element == Element.Earth : Emergency ? element == Element.Fire : !_farTowers[slot];
@@ -319,9 +311,9 @@ sealed partial class WTFDIGPositions
         AddSpot(NearestSafe(Arena.Center + new WDir(west ? -offset.X : offset.X, offset.Z), slot, actor, 0.5f, Module.FindComponent<LindwurmsStoneIII>()));
         return element switch
         {
-            Element.Wind => "风：远扇形点你",
-            Element.Dark => "暗：近扇形点你",
-            _ => near ? "接取近扇形" : "接取远扇形"
+            Element.Wind => "wind: far cone on you",
+            Element.Dark => "doom: near cone on you",
+            _ => near ? "take the near cone" : "take the far cone"
         };
     }
 
@@ -344,7 +336,7 @@ sealed partial class WTFDIGPositions
             AddSpot((spreads ? own ? plan.Defamation : plan.Wait : plan.Stack)[group]);
         }
         var stack = Direction(plan.Stack[group]);
-        return spreads ? own ? $"大圈核爆在{Direction(plan.Defamation[group])}" : $"等待大圈核爆，随后在{stack}分摊" : $"在{stack}分摊";
+        return spreads ? own ? $"defamation {Direction(plan.Defamation[group])}" : $"wait for defamations, then stack {stack}" : $"stack {stack}";
     }
 
     private string SafePlatform(IdyllicDreamPowerGusherSnakingKick gusher)
@@ -356,7 +348,7 @@ sealed partial class WTFDIGPositions
             var x = stored[i].Origin.X - Arena.Center.X;
             if (stored[i].Shape is AOEShapeCircle && Math.Abs(x) > 8f)
             {
-                return x < 0f ? "东侧平台" : "西侧平台";
+                return x < 0f ? "east platform" : "west platform";
             }
         }
         return "";
@@ -369,7 +361,7 @@ sealed partial class WTFDIGPositions
         {
             return "";
         }
-        return gusher.Portaled.Length != 0 ? $"记住：{platform}安全，随后站在黑洞分身{(FiresSideways(gusher.Portaled) ? "南" : "两")}侧" : $"记住：{platform}安全";
+        return gusher.Portaled.Length != 0 ? $"remember: {platform} safe, then {(FiresSideways(gusher.Portaled) ? "south" : "sides")} of the black hole clone" : $"remember: {platform} safe";
     }
 
     private string ResolveReplay(int slot, Actor actor, Assignment assignment, IdyllicDreamArena arena, IdyllicDreamStaging staging, IdyllicDreamPowerGusherSnakingKick? gusher, IdyllicDreamManaBurstPlayer defamations)
@@ -383,7 +375,7 @@ sealed partial class WTFDIGPositions
                 if (IsSafe(position, 0.7f, gusher.Stored))
                 {
                     AddSpot(position);
-                    return $"{(position.X < Arena.Center.X ? "西" : "东")}侧平台，{(i < 2 ? "内侧" : i < 4 ? "北侧" : "南侧")}";
+                    return $"{(position.X < Arena.Center.X ? "west" : "east")} platform, {(i < 2 ? "inner side" : i < 4 ? "north side" : "south side")}";
                 }
             }
             return "";
@@ -414,7 +406,7 @@ sealed partial class WTFDIGPositions
                 spot = best + 4f * (best - Arena.Center).Normalized();
             }
         }
-        var hint = $"{(cardinals ? "正点" : "斜点")}分身，在{Direction(spot - Arena.Center)}分摊";
+        var hint = $"{(cardinals ? "cardinal" : "intercardinal")} clones, stack {Direction(spot - Arena.Center)}";
         var goal = NearestSafe(spot, slot, actor, 0.5f, defamations);
         if (arena.State == 0)
         {
@@ -426,7 +418,7 @@ sealed partial class WTFDIGPositions
             AddSpot(goal);
         }
         var platform = gusher != null ? SafePlatform(gusher) : "";
-        return platform.Length != 0 ? $"下一轮：{hint}，随后{platform}" : $"下一轮：{hint}";
+        return platform.Length != 0 ? $"next: {hint}, then {platform}" : $"next: {hint}";
     }
 
     private WDir ReplaySpot(Assignment assignment, bool cardinals)

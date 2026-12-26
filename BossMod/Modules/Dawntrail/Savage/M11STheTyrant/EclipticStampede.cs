@@ -153,7 +153,7 @@ sealed class MajesticMeteowrath(BossModule module) : Components.GenericBaitAway(
         base.AddHints(slot, actor, hints);
         if (CurrentBaits.Count != 0 && Tethered[slot])
         {
-            hints.Add("拉长连线！", _short[slot]);
+            hints.Add("Stretch tether!", _short[slot]);
         }
     }
 }

@@ -97,7 +97,7 @@ sealed class MightyMagicTopTierSlamFirstBait(BossModule module)
         }
         if (isSpread)
         {
-            hints.Add("分散！", otherBaiter);
+            hints.Add("Spread!", otherBaiter);
         }
         else
         {

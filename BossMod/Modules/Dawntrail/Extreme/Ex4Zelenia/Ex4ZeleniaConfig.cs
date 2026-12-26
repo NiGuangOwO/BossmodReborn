@@ -6,7 +6,7 @@ public sealed class Ex4ZeleniaConfig() : ConfigNode()
 {
     public enum WTFDIGStrat
     {
-        [PropertyDisplay("Raidplan（-Wj9 & k9Vc）")]
+        [PropertyDisplay("Raidplan (-Wj9 & k9Vc)")]
         Raidplan,
 
         [PropertyDisplay("Hector")]
@@ -15,98 +15,98 @@ public sealed class Ex4ZeleniaConfig() : ConfigNode()
         [PropertyDisplay("Mrhappy")]
         Mrhappy,
 
-        [PropertyDisplay("Yukizuri（ST 东，H2 南）")]
+        [PropertyDisplay("Yukizuri (OT east, H2 south)")]
         Yukizuri
     }
 
     public enum WTFDIGWitchHunt
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
 
-        [PropertyDisplay("T奶先引导")]
+        [PropertyDisplay("Supports bait first")]
         SupportsFirst,
 
-        [PropertyDisplay("DPS 先引导")]
+        [PropertyDisplay("DPS bait first")]
         DPSFirst,
 
-        [PropertyDisplay("DPS 先站内圈")]
+        [PropertyDisplay("DPS in first")]
         DPSIn
     }
 
     public enum WTFDIGBloom3
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
 
-        [PropertyDisplay("相对北（单个内圈格子为新正北）")]
+        [PropertyDisplay("Relative (single inner slice is new north)")]
         Relative,
 
-        [PropertyDisplay("颜色分组（真北）")]
+        [PropertyDisplay("Colors (true north)")]
         Colors
     }
 
     public enum WTFDIGEscelonsFall2
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
 
-        [PropertyDisplay("脑死（八方站位）")]
+        [PropertyDisplay("Braindead (clock spots)")]
         Clocks,
 
-        [PropertyDisplay("T奶北，DPS 南")]
+        [PropertyDisplay("Supports north, DPS south")]
         NorthSouth,
 
-        [PropertyDisplay("T奶西，DPS 东")]
+        [PropertyDisplay("Supports west, DPS east")]
         WestEast
     }
 
     public enum WTFDIGBloom4
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
 
-        [PropertyDisplay("相对北（四个空格子为新正南）")]
+        [PropertyDisplay("Relative (four empty tiles are new south)")]
         Relative,
 
-        [PropertyDisplay("真北")]
+        [PropertyDisplay("True north")]
         TrueNorth
     }
 
     public enum WTFDIGBloom6
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
 
-        [PropertyDisplay("坦克 3 段极限技")]
+        [PropertyDisplay("Tank LB3")]
         TankLB3,
 
-        [PropertyDisplay("1 队北，2 队南")]
+        [PropertyDisplay("G1 north, G2 south")]
         NorthSouth,
 
-        [PropertyDisplay("1 队西，2 队东")]
+        [PropertyDisplay("G1 west, G2 east")]
         WestEast
     }
 
-    [PropertyDisplay("使用 WTFDIG 攻略站位（wtfdig.info/72/ex4）", tooltip: "为你绘制所选攻略的站位并显示文字提示。需要先分配小队职能。")]
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/72/ex4)", tooltip: "Draws your positions and shows hint text for the selected strat. Needs party roles to be assigned.")]
     public bool UseWTFDIG;
 
-    [PropertyDisplay("WTFDIG 攻略", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG strat", depends: nameof(UseWTFDIG))]
     public WTFDIGStrat WTFDIGStrategy = WTFDIGStrat.Raidplan;
 
-    [PropertyDisplay("WTFDIG 凌空错 1/3", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Escelons' Fall 1/3", depends: nameof(UseWTFDIG))]
     public WTFDIGWitchHunt WTFDIGWitchHuntStrategy = WTFDIGWitchHunt.Default;
 
-    [PropertyDisplay("WTFDIG 魔法阵展开·三式", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Bloom 3", depends: nameof(UseWTFDIG))]
     public WTFDIGBloom3 WTFDIGBloom3Strategy = WTFDIGBloom3.Default;
 
-    [PropertyDisplay("WTFDIG 凌空错 2", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Escelons' Fall 2", depends: nameof(UseWTFDIG))]
     public WTFDIGEscelonsFall2 WTFDIGEscelonsFall2Strategy = WTFDIGEscelonsFall2.Default;
 
-    [PropertyDisplay("WTFDIG 魔法阵展开·四式", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Bloom 4", depends: nameof(UseWTFDIG))]
     public WTFDIGBloom4 WTFDIGBloom4Strategy = WTFDIGBloom4.Default;
 
-    [PropertyDisplay("WTFDIG 魔法阵展开·六式", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Bloom 6", depends: nameof(UseWTFDIG))]
     public WTFDIGBloom6 WTFDIGBloom6Strategy = WTFDIGBloom6.Default;
 
     [PropertyDisplay("Dangerous rose tile color:")]

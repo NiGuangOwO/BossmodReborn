@@ -141,7 +141,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (!_handsBaited && Module.FindComponent<ChokingGraspBait1>() != null && _hands[(int)assignment] is var hand && hand != default)
         {
             AddSpot(hand + _handBaits[(int)assignment]);
-            return "将死灵之手引导远离人群";
+            return "bait your hand away from the party";
         }
         return _grandCross != GrandCrossStage.None ? GrandCross(slot, assignment) : Reaping(assignment);
     }
@@ -161,24 +161,24 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 if (tower.Position.AlmostEqual(position, 1f))
                 {
                     AddSpot(position);
-                    return $"前往{Quadrant(order[i])}踩 {tower.MinSoakers} 人塔{(tower.ForbiddenSoakers[slot] ? "，等待易伤消失" : "")}";
+                    return $"take the {tower.MinSoakers}-player tower {Quadrant(order[i])}{(tower.ForbiddenSoakers[slot] ? ", wait for the vulnerability to drop" : "")}";
                 }
             }
         }
         return IsTank(assignment) ? TankSwap(assignment) : "";
     }
 
-    private static string Quadrant(WDir offset) => $"{(offset.Z < 0f ? "北" : "南")}{(offset.X == 0f ? "" : offset.X < 0f ? "西" : "东")}";
+    private static string Quadrant(WDir offset) => $"{(offset.Z < 0f ? "N" : "S")}{(offset.X == 0f ? "" : offset.X < 0f ? "W" : "E")}";
 
     private string TankSwap(PartyRolesConfig.Assignment assignment)
     {
         if (IsTank(assignment))
         {
             AddSpot(Side(assignment, 17.3f, -14.3f));
-            return assignment == PartyRolesConfig.Assignment.MT ? "去西北角接第一下死刑" : "去东北角接第二下死刑";
+            return assignment == PartyRolesConfig.Assignment.MT ? "take the first buster NW" : "take the second buster NE";
         }
         AddSpot(new WDir(0f, 2f));
-        return "待在中场，远离坦克";
+        return "stay mid, away from tanks";
     }
 
     private string MementoMoriSpreads(int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -227,7 +227,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                     break;
                 }
             }
-            return $"暗侧（{(goEast ? "东" : "西")}），向{(IsGroup1(assignment) ? "左" : "右")}分散";
+            return $"dark side ({(goEast ? "east" : "west")}), spread {(IsGroup1(assignment) ? "left" : "right")}";
         }
 
         var blocked = (darkEast ? west : east).LowestSetBit();
@@ -244,7 +244,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 => middle,
             _ => back
         }));
-        return $"光侧（{(goEast ? "东" : "西")}），分散";
+        return $"light side ({(goEast ? "east" : "west")}), spread";
     }
 
     private string EndsEmbrace(int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -268,13 +268,13 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var spread = _spreads[index];
             AddSpot(new WDir(spread.X, -10f + 10f * _safeLane + 2.8f * spread.Z));
-            return "将地面圈排在安全通道";
+            return "drop your puddle in the safe lane";
         }
         if (_hands[index] is var hand && hand != default)
         {
             AddSpot(hand);
         }
-        return "将地面圈排在先前手部所在位置";
+        return "drop your puddle where your hand was";
     }
 
     private string GrandCross(int slot, PartyRolesConfig.Assignment assignment)
@@ -287,10 +287,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             case GrandCrossStage.Bait1:
             case GrandCrossStage.Bait2:
                 AddSpot(Arena.Center);
-                return $"中场集合，随后向{Direction(intercard)}边移动边引导地面圈";
+                return $"stack mid, then bait puddles while moving {Direction(intercard)}";
             case GrandCrossStage.Proximity:
                 AddSpot(8.2f * intercard);
-                return $"停留在{Direction(intercard)}躲避距离衰减 AOE";
+                return $"stay {Direction(intercard)} for the proximity AOE";
         }
 
         var first = _grandCross == GrandCrossStage.Towers1;
@@ -302,10 +302,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             var lasers = Module.FindComponent<GrandCrossRect>();
             var ready = lasers == null || lasers.NumCasts >= (first ? 2 : 5);
             AddSpot(ready ? 5.5f * tower : 7.6f * wait);
-            return ready ? $"踩{Direction(tower)}侧塔" : $"在{Direction(wait)}等待激光结束后踩{Direction(tower)}侧塔";
+            return ready ? $"soak the {Direction(tower)} tower" : $"wait {Direction(wait)} for the lasers, then soak the {Direction(tower)} tower";
         }
         AddSpot(7.8f * wait);
-        return soaking ? $"带分散点名停在{Direction(wait)}" : $"在{Direction(wait)}等待";
+        return soaking ? $"stay {Direction(wait)} with your spread" : $"wait {Direction(wait)}";
     }
 
     private string Reaping(PartyRolesConfig.Assignment assignment)
@@ -325,10 +325,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (last && stacks > 2)
         {
             AddSpot((close ? _pairsIn : _pairsOut)[index]);
-            return $"{(close ? "内" : "外")}侧，与 {(PartyRolesConfig.Assignment)(index ^ 4)} 双人分摊";
+            return $"{(close ? "in" : "out")}, pair with {(PartyRolesConfig.Assignment)(index ^ 4)}";
         }
         var lightParty = close ? _lightPartyIn : _lightPartyOut;
         AddSpot(Side(assignment, lightParty.X, lightParty.Z));
-        return $"{(close ? "内" : "外")}侧{(last ? $"，{(IsGroup1(assignment) ? "西" : "东")}侧 4 人分摊" : "")}";
+        return $"{(close ? "in" : "out")}{(last ? $", light party stack {(IsGroup1(assignment) ? "west" : "east")}" : "")}";
     }
 }

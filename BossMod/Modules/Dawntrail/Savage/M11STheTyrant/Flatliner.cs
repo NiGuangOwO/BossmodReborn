@@ -210,7 +210,7 @@ sealed class FireBreathMeteowrath : Components.GenericBaitAway
         base.AddHints(slot, actor, hints);
         if (CurrentBaits.Count != 0 && TetherSource(actor) is { } source)
         {
-            hints.Add("拉长连线！", actor.Position.InCircle(source.Position, StretchDistance));
+            hints.Add("Stretch tether!", actor.Position.InCircle(source.Position, StretchDistance));
         }
     }
 

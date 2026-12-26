@@ -31,7 +31,7 @@ sealed class Act2Assignments(BossModule module) : BossComponent(module)
         if (Assigned(slot))
         {
             var alpha = Alpha[slot];
-            hints.Add($"第 {Order[slot]} 组连线 {(alpha ? "外侧" : "内侧")}，{(alpha ? "细胞" : "锁链")}塔 {TowerOrder(Order[slot])}", false);
+            hints.Add($"Chain {Order[slot]} {(alpha ? "outside" : "inside")}, {(alpha ? "blob" : "chain")} tower {TowerOrder(Order[slot])}", false);
         }
     }
 
@@ -135,12 +135,12 @@ sealed class RoilingMass(BossModule module) : Components.GenericTowers(module)
             {
                 if (inside)
                 {
-                    hints.Add("离开塔范围！");
+                    hints.Add("GTFO from tower!");
                 }
             }
             else
             {
-                hints.Add("踩塔！", !inside);
+                hints.Add("Soak the tower!", !inside);
             }
         }
     }
@@ -256,11 +256,11 @@ sealed class CellChains(BossModule module) : Components.Chains(module, (uint)Tet
     {
         if (Partner(slot, 4d) is { } partner)
         {
-            hints.Add("与搭档分摊！", !actor.Position.InCircle(partner.Position, 2f));
+            hints.Add("Stack with partner!", !actor.Position.InCircle(partner.Position, 2f));
         }
         else if (_chained[slot])
         {
-            hints.Add(_assignments.Alpha[slot] ? "拉断连线：跑出蛇环！" : "拉断连线：留在蛇环内，站在开口对侧！");
+            hints.Add(_assignments.Alpha[slot] ? "Break the chain: run out of the coil!" : "Break the chain: stay inside, opposite of the opening!");
         }
     }
 

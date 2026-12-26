@@ -16,14 +16,14 @@ sealed class IntegrityNotice : UIWindow
     private readonly string? _internalName;
 
     public IntegrityNotice(IDalamudPluginInterface dalamud, Integrity.Violation violation)
-        : base($"{Loc.T("另一个插件正在修改 BossMod Reborn")}###bmr-integrity", true, new(480f, 160f), ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse)
+        : base($"{Loc.T("Another plugin is changing BossMod Reborn")}###bmr-integrity", true, new(480f, 160f), ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse)
     {
         _dalamud = dalamud;
         _violation = violation;
         (_name, _internalName) = Modifier(dalamud, violation);
     }
 
-    public string Message => Loc.F("{0} 正在运行期间修改 BossMod Reborn。BossMod Reborn 已尽可能还原相关改动，但在禁用该插件前，机制提示、目标选择与自动移动仍可能出错。", _name);
+    public string Message => Loc.F("{0} is changing BossMod Reborn while it runs. BossMod Reborn undoes what it can, but hints, targeting and automovement may still be wrong until it is disabled.", _name);
 
     public override bool DrawConditions() => !Service.Condition[ConditionFlag.InCombat];
 
@@ -44,12 +44,12 @@ sealed class IntegrityNotice : UIWindow
 
         if (_internalName != null)
         {
-            if (ImGui.Button(Loc.F("禁用 {0}", _name)))
+            if (ImGui.Button(Loc.F("Disable {0}", _name)))
             {
                 Service.CommandManager.ProcessCommand($"/xldisableplugin {_internalName}");
             }
         }
-        else if (ImGui.Button(Loc.T("打开插件安装器")))
+        else if (ImGui.Button(Loc.T("Open plugin installer")))
         {
             _dalamud.OpenPluginInstallerTo(PluginInstallerOpenKind.InstalledPlugins);
         }
@@ -72,7 +72,7 @@ sealed class IntegrityNotice : UIWindow
                 return (plugin.Name, plugin.InternalName);
             }
         }
-        return (Loc.T("其他插件"), null);
+        return (Loc.T("Another plugin"), null);
     }
 
     private bool IsLoaded(string internalName)

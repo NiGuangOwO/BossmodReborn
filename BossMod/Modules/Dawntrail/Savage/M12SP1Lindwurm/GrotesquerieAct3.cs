@@ -30,7 +30,7 @@ sealed class BringDownTheHouse(BossModule module) : Components.GenericAOEs(modul
     {
         if (_aoes.Length != 0 || Platforms)
         {
-            hints.Add(Safe == Pattern.Cardinals ? "正点安全" : "斜点安全");
+            hints.Add(Safe == Pattern.Cardinals ? "Cardinals safe" : "Intercardinals safe");
         }
     }
 
@@ -107,7 +107,7 @@ sealed class MetamitosisPreview(BossModule module) : BossComponent(module)
 
     public static WPos TowerSpot(WPos position, WDir direction) => position + (direction.X != 0f ? 30f : 20f) * direction;
 
-    private static string Name(WDir direction) => direction.X != 0f ? direction.X > 0f ? "东" : "西" : direction.Z > 0f ? "南" : "北";
+    private static string Name(WDir direction) => direction.X != 0f ? direction.X > 0f ? "east" : "west" : direction.Z > 0f ? "south" : "north";
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
@@ -116,10 +116,10 @@ sealed class MetamitosisPreview(BossModule module) : BossComponent(module)
         {
             return;
         }
-        hints.Add($"你的塔飞向{Name(direction)}", false);
+        hints.Add($"Your tower flies {Name(direction)}", false);
         if (_house.Platforms && !Arena.InBounds(TowerSpot(actor.Position, direction)))
         {
-            hints.Add("你的塔将飞出平台！");
+            hints.Add("Your tower misses the platforms!");
         }
     }
 

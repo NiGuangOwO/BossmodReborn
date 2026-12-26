@@ -11,11 +11,11 @@ sealed class CurtainCallSpread(BossModule module) : Components.UniformStackSprea
     {
         if (Safe[slot])
         {
-            hints.Add("分散并躲避扇形！", false);
+            hints.Add("Spread and avoid the cone!", false);
         }
         else if (Soak[slot])
         {
-            hints.Add("分散并吃扇形！", false);
+            hints.Add("Spread and get hit by the cone!", false);
         }
         if (Draw)
         {
@@ -79,7 +79,7 @@ sealed class CurtainCallChains(BossModule module) : Components.Chains(module, (u
         base.AddHints(slot, actor, hints);
         if (Gathering)
         {
-            hints.Add("中场集合拉断连线！", !actor.Position.InCircle(Arena.Center, 3f));
+            hints.Add("Stack middle for chains!", !actor.Position.InCircle(Arena.Center, 3f));
         }
     }
 

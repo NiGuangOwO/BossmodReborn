@@ -6,7 +6,7 @@ sealed class Forsaken(BossModule module) : Components.RaidwideCast(module, (uint
 
 sealed class LightOfJudgmentP2(BossModule module) : Components.RaidwideCast(module, (uint)AID.LightOfJudgmentP2);
 
-sealed class P2Enrage(BossModule module) : Components.RaidwideCast(module, (uint)AID.LightOfJudgmentP2Enrage, "狂暴");
+sealed class P2Enrage(BossModule module) : Components.RaidwideCast(module, (uint)AID.LightOfJudgmentP2Enrage, "Enrage");
 
 // Used for towers' spawn locations and marking them as SW or SE depending on the spawn point.
 sealed class PathOfLight(BossModule module) : Components.GenericTowers(module, (uint)AID.ThePathOfLight)

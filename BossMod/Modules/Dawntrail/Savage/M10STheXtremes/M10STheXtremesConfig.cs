@@ -19,15 +19,15 @@ public class M10STheXtremesConfig : ConfigNode
     {
         [PropertyDisplay("Toxic Friends")]
         Toxic,
-        [PropertyDisplay("Hector（美/欧服）")]
+        [PropertyDisplay("Hector (NA/EU)")]
         Hector,
-        [PropertyDisplay("MR（澳服）")]
+        [PropertyDisplay("MR (OCE)")]
         OCE
     }
 
     public enum WTFDIGSnaking
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
         [PropertyDisplay("Toxic")]
         Toxic,
@@ -37,13 +37,13 @@ public class M10STheXtremesConfig : ConfigNode
         OCE
     }
 
-    [PropertyDisplay("使用 WTFDIG 攻略站位（wtfdig.info/74/m10s）", tooltip: "为你绘制所选攻略的站位并显示文字提示。需要先分配小队职能。")]
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/74/m10s)", tooltip: "Draws your positions and shows hint text for the selected strat. Needs party roles to be assigned.")]
     public bool UseWTFDIG;
 
-    [PropertyDisplay("WTFDIG 攻略", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG strat", depends: nameof(UseWTFDIG))]
     public WTFDIGStrat WTFDIGStrategy = WTFDIGStrat.Hector;
 
-    [PropertyDisplay("WTFDIG 火/水蛇夺浪", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Fire/Watersnaking", depends: nameof(UseWTFDIG))]
     public WTFDIGSnaking WTFDIGSnakingStrategy = WTFDIGSnaking.Default;
 
     public WTFDIGSnaking Snaking => WTFDIGSnakingStrategy != WTFDIGSnaking.Default ? WTFDIGSnakingStrategy : WTFDIGStrategy switch

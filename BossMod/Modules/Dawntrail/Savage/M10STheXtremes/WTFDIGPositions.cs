@@ -19,9 +19,9 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     private BitMask _airWater;
 
     private static readonly int[] _clock = [0, 4, 6, 2, 5, 3, 7, 1];
-    private static readonly string[] _clockNames = ["前", "右前", "右", "右后", "后", "左后", "左", "左前"];
-    private static readonly string[] _compass = ["北", "东北", "东", "东南", "南", "西南", "西", "西北"];
-    private static readonly string[] _ordinals = ["第 1 次", "第 2 次", "第 3 次", "第 4 次"];
+    private static readonly string[] _clockNames = ["front", "front right", "right", "back right", "back", "back left", "left", "front left"];
+    private static readonly string[] _compass = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+    private static readonly string[] _ordinals = ["1st", "2nd", "3rd", "4th"];
     private static readonly WDir[] _infernoToxic = [new(4.9f, 12.4f), new(13.9f, -1f), new(-4f, 14.2f), new(15.7f, -6.6f), new(10.2f, 10.4f), new(12.2f, 4.6f), new(-16.3f, 14.4f), new(-9.9f, 14.2f)];
     private static readonly WDir[] _infernoOCE = [new(0f, -19.3f), new(7.4f, -19.3f), new(9.1f, 11.6f), new(9.1f, 3.5f), new(9.1f, -14.1f), new(9.1f, -8.7f), new(-8.7f, -19.3f), new(9.1f, -3.2f)];
     private static readonly WDir[] _firePuddles = [new(13f, 3f), new(19f, 3f), new(13f, -3f), new(19f, -3f)];
@@ -148,7 +148,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             away = away.LengthSq() > 1f ? away.Normalized() : new(-1f, 0f);
             var group1 = IsGroup1(assignment);
             AddSpot(group1 ? blue.Position + 4.5f * away : Module.PrimaryActor.Position - 4.5f * away);
-            return group1 ? "1 队靠近蓝色 Boss 处理 debuff" : "2 队靠近红色 Boss 处理 debuff";
+            return group1 ? "group 1 next to the blue boss for the debuffs" : "group 2 next to the red boss for the debuffs";
         }
 
         if (Module.FindComponent<FlameFloater>() is { Active: true } floater)
@@ -173,7 +173,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             {
                 AddSpot(Arena.Center);
             }
-            return healer ? "治疗去踩塔" : "把塔让给治疗";
+            return healer ? "healers take the tower" : "leave the tower to the healers";
         }
 
         if (Module.FindComponent<RedTether>() is { } redTether && Module.FindComponent<BlueTether>() is { } blueTether)
@@ -203,7 +203,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var spot = _splitPairs[(int)assignment];
             AddSpot(spot);
-            return $"与 {(assignment switch
+            return $"pair stack {Direction(spot)} with {assignment switch
             {
                 PartyRolesConfig.Assignment.MT => "R1",
                 PartyRolesConfig.Assignment.OT => "R2",
@@ -213,7 +213,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 PartyRolesConfig.Assignment.M2 => "H2",
                 PartyRolesConfig.Assignment.R1 => "MT",
                 _ => "OT"
-            })} 在{Direction(spot)}双人分摊";
+            }}";
         }
 
         if (Module.FindComponent<FlameFloaterSplit>()?.Casters.Count > 0)
@@ -234,7 +234,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (Module.FindComponent<HotAerial>() is { } jumps)
         {
             return Fire(slot) ? jumps.NumJumps < 4 || _wave ? Jumps(jumps, slot, actor, assignment) : Cutback(slot, actor, assignment)
-                : _wave ? "" : jumps.NumJumps < 4 ? "留在场中附近躲避海浪" : Cutback(slot, actor, assignment);
+                : _wave ? "" : jumps.NumJumps < 4 ? "stay near the middle for the wave" : Cutback(slot, actor, assignment);
         }
 
         if (Module.FindComponent<DeepImpact>() != null)
@@ -250,7 +250,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         var order = floater.BaitOrder(slot);
         if (order < 0)
         {
-            return "留在内侧，避开冲锋";
+            return "stay inside, out of the charges";
         }
         var (wall, side) = FloaterFrame();
         var spot = _config.WTFDIGStrategy == WTFDIGStrat.OCE ? order switch
@@ -267,18 +267,18 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             _ => 19f * wall - 1.7f * side
         };
         AddSpot(NearestSafe(Arena.Center + spot, slot, actor, 0.3f, floater, Module.FindComponent<FlameFloaterPuddle>()));
-        return $"{(order == floater.NumCasts ? "当前轮到你冲锋" : $"{_ordinals[order]}冲锋")}：{(_config.WTFDIGStrategy == WTFDIGStrat.OCE ? order switch
+        return $"{(order == floater.NumCasts ? "your charge now" : $"{_ordinals[order]} charge")}: {(_config.WTFDIGStrategy == WTFDIGStrat.OCE ? order switch
         {
-            0 => "逆时针角落",
-            1 => "Boss 起始位置后方",
-            2 => "同一角落，紧贴火墙",
-            _ => "Boss 起始位置，紧贴火墙"
+            0 => "counterclockwise corner",
+            1 => "back where the boss started",
+            2 => "same corner, next to the fire",
+            _ => "where the boss started, next to the fire"
         } : order switch
         {
-            0 => "逆时针角落",
-            1 => "沿逆时针侧墙壁",
-            2 => "回到角落，火圈内",
-            _ => "Boss 起始位置后方"
+            0 => "counterclockwise corner",
+            1 => "along the counterclockwise wall",
+            2 => "back in the corner, inside the fire",
+            _ => "back where the boss started"
         })}";
     }
 
@@ -296,7 +296,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var spot = (oce ? _infernoOCE : _infernoToxic)[(int)assignment];
             AddSpot(NearestSafe(Arena.Center + spot.X * wall + spot.Z * side, slot, actor, 0.3f, Module.FindComponent<FlameFloaterPuddle>()));
-            return $"沿火线排圈，{(IsTank(assignment) || IsMelee(assignment) ? "靠近" : "远离")} Boss";
+            return $"drop your puddle along the fire, {(IsTank(assignment) || IsMelee(assignment) ? "close to" : "far from")} the boss";
         }
 
         if (Module.FindComponent<Pyrorotation>() is { } pyro)
@@ -306,7 +306,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 return "";
             }
             AddSpot(NearestSafe(slice.Apex + (3.5f + 5f * pyro.CastCounter) * slice.Direction, slot, actor, 0.3f, Module.FindComponent<CutbackBlazePuddle>(), Module.FindComponent<PyrorotationPuddle>()));
-            return "安全扇区小队分摊，每次命中后退一步";
+            return "party stack in the safe slice, step back after each hit";
         }
 
         if (Slice() != null)
@@ -315,7 +315,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         }
 
         AddSpot(NearestSafe(Module.PrimaryActor.Position + 4.5f * (oce ? wall - side : wall + side).Normalized(), slot, actor, 0.3f, Module.FindComponent<FlameFloaterPuddle>(), Module.FindComponent<AlleyOopInfernoPuddle>()));
-        return "在 Boss 与火线之间集合，Boss 身后扇区安全";
+        return "stack between the boss and the fire, the slice behind the boss is safe";
     }
 
     private (WPos Apex, WDir Direction)? Slice()
@@ -342,14 +342,14 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 return "";
             }
             AddSpot(new WDir(group1 ? -10.5f : 10.5f, 0f) + (_waveHit ? 5f : -5f) * _waveRotation.ToDirection());
-            return $"躲避海浪，然后在{(group1 ? "西" : "东")}半场 4 人分摊";
+            return $"wave, then light party stack in the {(group1 ? "west" : "east")} half";
         }
 
         var snaking = _debuffs.WaterPlayers.Any();
-        var name = stack ? snaking ? "水属性分摊" : "4 人分摊" : "分散";
+        var name = stack ? snaking ? "water stack" : "light party stacks" : "spread";
         if (!_wave)
         {
-            return snaking ? $"躲避海浪，随后{name}" : $"躲避海浪，随后{name}：面向 Boss {(group1 ? "左" : "右")}侧";
+            return snaking ? $"wave, then {name}" : $"wave, then {name}: {(group1 ? "left" : "right")} side facing the boss";
         }
 
         var away = _waveRotation.ToDirection();
@@ -386,7 +386,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 along += role < 2 ? 4f : -4f;
             }
             AddSpot(new WDir(across, 0f) + (_waveHit ? 10f - along : -along) * away);
-            return $"躲避海浪，随后{name}";
+            return $"wave, then {name}";
         }
 
         if (stack)
@@ -414,7 +414,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             };
         }
         AddSpot(across * right + (_waveHit ? 10f - along : -along) * away);
-        return $"躲避海浪，随后{name}：面向 Boss {(group1 ? "左" : "右")}侧";
+        return $"wave, then {name}: {(group1 ? "left" : "right")} side facing the boss";
     }
 
     private string Proteans(Actor blue, int slot, PartyRolesConfig.Assignment assignment)
@@ -423,7 +423,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var spot = _firePuddles[Role(assignment)];
             AddSpot(spot);
-            return $"在东墙方格处排火圈：{Direction(new(spot.X - 16f, spot.Z))}角";
+            return $"fire puddles in a box on the east wall: {Direction(new(spot.X - 16f, spot.Z))} corner";
         }
 
         if (_alley == AlleyOopWater.State.SplitArena && Module.FindComponent<AlleyOopInferno>() != null)
@@ -433,15 +433,15 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
 
         if (ProteanSpot(blue, assignment) is not { } position)
         {
-            return _alley == AlleyOopWater.State.Snaking ? "等待蓝色 Boss 跳往西侧角落" : "";
+            return _alley == AlleyOopWater.State.Snaking ? "wait for the blue boss to jump to a west corner" : "";
         }
         AddSpot(position);
         return _alley switch
         {
-            AlleyOopWater.State.Snaking => IsTank(assignment) || _config.Snaking == WTFDIGSnaking.Nomnom && IsSupport(assignment) ? "紧贴扇形分散，靠向场中" : "紧贴扇形分散，靠向角落",
-            AlleyOopWater.State.SplitArena => $"扇形分散，{(position.X < Arena.Center.X ? "西" : "东")}半场",
-            AlleyOopWater.State.PostInsane => $"在{_compass[_clock[(int)assignment]]}墙边排圈并引导扇形",
-            _ => $"扇形分散，Boss {_clockNames[_clock[(int)assignment]]}方"
+            AlleyOopWater.State.Snaking => IsTank(assignment) || _config.Snaking == WTFDIGSnaking.Nomnom && IsSupport(assignment) ? "tight cone spread, towards the middle" : "tight cone spread, in the corner",
+            AlleyOopWater.State.SplitArena => $"cone spread, {(position.X < Arena.Center.X ? "west" : "east")} half",
+            AlleyOopWater.State.PostInsane => $"puddle and cone at the {_compass[_clock[(int)assignment]]} wall",
+            _ => $"cone spread, {_clockNames[_clock[(int)assignment]]} of the boss"
         };
     }
 
@@ -485,7 +485,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             spot = origin + (spot - origin).Rotate(-22.5f.Degrees());
         }
         AddSpot(NearestSafe(spot, slot, actor, 0.3f, after, Module.FindComponent<AlleyOopInfernoPuddle>(), Module.FindComponent<FlameFloaterPuddle>()));
-        return _reverse ? "反转：留在原扇形区" : "二连：跨入相邻扇形缝隙";
+        return _reverse ? "reverse: stay in your cone" : "double-dip: step into the gap next to your cone";
     }
 
     private string Varial(int slot, PartyRolesConfig.Assignment assignment)
@@ -494,21 +494,21 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             return "";
         }
-        var wall = _varialZ > 0f ? "南" : "北";
+        var wall = _varialZ > 0f ? "south" : "north";
         if (Fire(slot))
         {
             var fire = _varial[Role(assignment)];
             AddSpot(new WDir(fire.X, _varialZ * fire.Z));
-            return $"沿{wall}墙东半侧排地面圈分散";
+            return $"puddle spread along the {wall} wall, east half";
         }
         if (water.Stacks.Count != 0)
         {
             AddSpot(new WDir(-13.5f, 17f * _varialZ));
-            return $"在{wall}墙西半侧水属性分摊";
+            return $"water stack at the {wall} wall, west half";
         }
         var spot = _varial[Role(assignment)];
         AddSpot(new WDir(-spot.X, _varialZ * spot.Z));
-        return $"沿{wall}墙西半侧水属性分散";
+        return $"water spread along the {wall} wall, west half";
     }
 
     private string Jumps(HotAerial jumps, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -520,12 +520,12 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (jumps.NumJumps >= 4)
         {
             AddSpot(!middle ? new(toxic ? lane < 0f ? 7f : -9f : 3f, 0f) : _waveHit ? new(3f, 0f) : toxic ? new(-9f, 0f) : new WDir(-8.5f, 7f * _waveRotation.ToDirection().Z));
-            return "避开海浪并远离水属性玩家";
+            return "stay out of the wave and away from the water players";
         }
         if (order != jumps.NumJumps)
         {
             AddSpot(middle ? new(8.1f, -_varialZ) : new WDir(3f, 0f));
-            return order < jumps.NumJumps ? "已引导跳跃，回场中" : $"你引导{_ordinals[order]}跳跃，在场中附近等待";
+            return order < jumps.NumJumps ? "jump baited, back to the middle" : $"you bait the {_ordinals[order]} jump, wait near the middle";
         }
         var spot = toxic ? _jumpsToxic[order] : _config.Snaking == WTFDIGSnaking.OCE ? _jumpsOCE[order] : _jumpsNomnom[order];
         if (order == 3 && middle && _config.Snaking == WTFDIGSnaking.Nomnom)
@@ -533,7 +533,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             spot = new(8.3f, 6.8f);
         }
         AddSpot(NearestSafe(Arena.Center + (toxic ? spot : new WDir(spot.X, _varialZ * spot.Z)), slot, actor, 0.5f, Module.FindComponent<SickestTakeOff>(), Module.FindComponent<AlleyOopInfernoPuddle>(), Module.FindComponent<PyrorotationPuddle>()));
-        return $"引导{_ordinals[order]}跳跃{(toxic ? $"（{Direction(spot)}标点）" : order is 0 or 2 ? "（远离角落圈）" : "（靠近角落圈）")}";
+        return $"bait the {_ordinals[order]} jump {(toxic ? $"on the {Direction(spot)} marker" : order is 0 or 2 ? "far from the corner puddles" : "close to the corner puddles")}";
     }
 
     private string Cutback(int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -545,22 +545,22 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (_config.Snaking != WTFDIGSnaking.Nomnom)
         {
             offset = new(0f, fire ? 4.5f : -3.5f);
-            hint = fire ? "在红色 Boss 南侧集合，随后进入北侧安全扇区" : "留在红色 Boss 北侧安全扇区";
+            hint = fire ? "stack south of the red boss, then into the slice north" : "north of the red boss, in the safe slice";
         }
         else if (!fire)
         {
             offset = new(-6f, 0f);
-            hint = "在红色 Boss 西侧安全扇区";
+            hint = "west of the red boss, in the safe slice";
         }
         else if (IsTank(assignment))
         {
             offset = new(7.5f, 0f);
-            hint = "远去东侧将安全扇区引向西侧";
+            hint = "go far east to aim the safe slice west";
         }
         else
         {
             offset = new(1f, 0f);
-            hint = "紧贴红色 Boss 脚下集合";
+            hint = "stack tight under the red boss";
         }
         AddSpot(NearestSafe(red + offset, slot, actor, 0.3f, Module.FindComponent<SickestTakeOff>(), Module.FindComponent<AlleyOopInfernoPuddle>(), Module.FindComponent<PyrorotationPuddle>()));
         return hint;
@@ -576,7 +576,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             }
             var bait = IsTank(assignment) && !Fire(slot);
             AddSpot(slice.Apex + (bait ? 14f : 3f) * slice.Direction);
-            return bait ? "在安全扇区远处引导死刑" : "留在安全扇区靠近 Boss";
+            return bait ? "bait the tankbuster far away in the safe slice" : "stay close to the boss in the safe slice";
         }
 
         var offset = Arena.Center - blue.Position;
@@ -584,10 +584,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (assignment == PartyRolesConfig.Assignment.MT)
         {
             AddSpot(blue.Position + 9.5f * direction);
-            return "站最远处引导死刑";
+            return "be the furthest for the tankbuster";
         }
         AddSpot(blue.Position - 2f * direction);
-        return "靠近 Boss，远离死刑";
+        return "stay close to the boss, away from the tankbuster";
     }
 
     private string FinalStacks(Pyrorotation pyro, Actor blue, PartyRolesConfig.Assignment assignment)
@@ -598,17 +598,17 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (assignment == PartyRolesConfig.Assignment.OT && Module.FindComponent<DeepImpact>() is { NumCasts: 0 })
         {
             AddSpot(blue.Position + 9.5f * (22.5f + 45f * MathF.Floor(direction.OrthoL().ToAngle().Deg / 45f)).Degrees().ToDirection());
-            return "远离人群引导死刑";
+            return "bait the tankbuster far from the party";
         }
         AddSpot(red + Math.Max(offset.Length(), 6f) * direction.Rotate((-70f * pyro.CastCounter).Degrees()));
-        return "在蓝色 Boss 脚下小队分摊，随后绕红色 Boss 顺时针旋转";
+        return "party stack under the blue boss, then rotate clockwise around the red boss";
     }
 
     private string SplitPuddles(PartyRolesConfig.Assignment assignment)
     {
         var spot = _splitPuddles[(int)assignment];
         AddSpot(spot);
-        return $"{(IsGroup1(assignment) ? "西" : "东")}半场，{(spot.Z < 0f ? "北" : "南")}角排圈";
+        return $"{(IsGroup1(assignment) ? "west" : "east")} half, puddle at the {(spot.Z < 0f ? "north" : "south")} corner";
     }
 
     private string Aerial(RedTether redTether, BlueTether blueTether, Actor blue, Actor actor)
@@ -624,22 +624,22 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var north = red.Z > 0f;
             AddSpot(new WDir(first ? -1.5f * Math.Sign(red.X) : 0f, north ? -19f : 19f));
-            return $"火连线：向{(north ? "北" : "南")}拉，穿过水泡";
+            return $"fire tether: {(north ? "north" : "south")}, through the orb";
         }
         if (blueTether.IsBaitTarget(actor))
         {
             var north = blue.Position.Z > Arena.Center.Z;
             AddSpot(new WDir(10f * side, north ? -16.5f : 16.5f));
-            return $"水连线：直奔{(north ? "北" : "南")}侧，与火线平行";
+            return $"water tether: straight {(north ? "north" : "south")}, parallel to the fire";
         }
         AddSpot(first ? new(1.5f * side, red.Z > 0f ? 6.5f : -6.5f) : new WDir(-7f * side, 0f));
-        return "击打水泡，避开直线冲锋路径";
+        return "hit the orb, stay out of the lanes";
     }
 
     private string InsaneAir(InsaneAirTest air, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
     {
         var blue = InsaneAirBlue(air, slot, assignment);
-        var color = blue ? "蓝色" : "红色";
+        var color = blue ? "blue" : "red";
         if (air.Current(blue) is not { } board)
         {
             if (air.Abilities.Count != 0)
@@ -647,7 +647,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 return "";
             }
             AddSpot(blue ? new WDir(-7f, -14.5f) : new WDir(7f, 14.5f));
-            return $"起手找{color} Boss";
+            return $"start with the {color} boss";
         }
 
         var offset = board.Position - Arena.Center;
@@ -659,7 +659,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             case InsaneAirTest.Mechanic.Spread:
                 AddSpot(BoardSpot(board.Position, outward.Rotate((blue ? _boardAnglesBlue : _boardAnglesRed)[Role(assignment)].Degrees()), slot, actor, cones, circles) ?? board.Position);
-                return $"在{color}冲浪板周围顺时针按 近-坦-奶-远 引导扇形";
+                return $"cones around the {color} board, M-T-H-R clockwise";
             case InsaneAirTest.Mechanic.Stack:
                 for (var i = 0; i < 8; ++i)
                 {
@@ -669,15 +669,15 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                         break;
                     }
                 }
-                return $"在{color}冲浪板后方 4 人分摊";
+                return $"light party stack behind the {color} board";
             default:
                 if (IsTank(assignment))
                 {
                     AddSpot(board.Position);
-                    return $"在{color}冲浪板处接死刑";
+                    return $"take the tankbuster on the {color} board";
                 }
                 AddSpot(NearestSafe(board.Position + 9.5f * (center ? outward : -outward), slot, actor, 0.5f, cones, circles));
-                return $"远离{color}冲浪板（死刑）";
+                return $"stay away from the {color} board, it is a tankbuster";
         }
     }
 

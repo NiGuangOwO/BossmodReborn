@@ -130,11 +130,11 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (_landingBlasts >= 3)
             {
                 AddSpot(_center + 18f * third);
-                return "移动至第三次落点内，贴墙站位";
+                return "move into the third landing, stay by the wall";
             }
             var turn = (Angle.FromDirection(_landings[1] - _center) - Angle.FromDirection(third)).Normalized();
             AddSpot(_center + 18f * third.Rotate((turn.Rad >= 0f ? 33f : -33f).Degrees()));
-            return "在第三次落点旁的墙边等待";
+            return "wait by the wall next to the third landing";
         }
 
         if (Module.FindComponent<GuardianResonanceTowers>() is { } towers && towers.Towers.Count != 0)
@@ -147,7 +147,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             return Laser(actor, assignment);
         }
 
-        return Module.FindComponent<ChainbladeCharge>()?.Stacks.Count > 0 ? "在目标圈边缘分摊" : "";
+        return Module.FindComponent<ChainbladeCharge>()?.Stacks.Count > 0 ? "stack at the edge of the hitbox" : "";
     }
 
     private string Dash(int resolved, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -156,7 +156,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         var forward = _dash.ToDirection();
         var right = forward.OrthoR();
         var side = PartyOffset().Dot(right) < -0.5f ? -right : right;
-        var where = close ? "靠近 Boss" : "远离 Boss";
+        var where = close ? "close to the boss" : "far from the boss";
         var depth = _safeMiddle ? (close ? 15.6f : 3.5f) : close ? 12.8f : 1.8f;
         var behind = depth;
         var exaflare = Module.FindComponent<WyvernsRadianceExaflare1>();
@@ -174,11 +174,11 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 behind = Math.Max(depth, next + 0.7f);
             }
         }
-        var prefix = behind != depth ? "跟着直线走，" : "";
+        var prefix = behind != depth ? "follow the lines, " : "";
         var sideways = !_safeMiddle ? (close ? 12.9f : 17.8f) : resolved == 0 ? 6.5f : 0f;
         AddSpot(NearestSafe(_center + behind * forward + sideways * side, slot, actor, 0.5f, Module.FindComponent<WyvernsRadianceGuardianResonanceCircle>(), exaflare));
-        return !_safeMiddle ? $"{prefix}留在侧边，{where}分摊"
-            : resolved == 0 ? $"{prefix}躲避冲锋，随后在场中{where}分摊" : $"{prefix}在场中{where}分摊";
+        return !_safeMiddle ? $"{prefix}stay on the side, stack {where}"
+            : resolved == 0 ? $"{prefix}dodge the dash, then stack in the middle {where}" : $"{prefix}stack in the middle {where}";
     }
 
     private string Puddles(Components.Exaflare.Line line, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -190,12 +190,12 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (_puddleWaves >= 2 && next > -5f)
         {
             AddSpot(NearestSafe(_center + (next - 1f) * forward + (_puddlesFromOutside ? 14f : 5.5f) * side, slot, actor, 0.5f, Module.FindComponent<WyvernsRadianceGuardianResonanceCircle>()));
-            return "离开第二轮地面圈，留在直线后方准备躲避冲锋";
+            return "leave the second puddles, stay behind the lines and get ready for the dash";
         }
         var outside = _puddlesFromOutside ? _puddleWaves == 0 : _puddleWaves != 0;
         var depth = !close ? -2.8f : _puddleWaves != 0 && next > -13f ? -14.3f : -10.8f;
         AddSpot(_center + depth * forward + (close ? (outside ? 10.5f : 2.5f) : outside ? 15.6f : 6.7f) * side);
-        return _puddleWaves == 0 ? "引导第一轮地面圈" : $"引导第二轮地面圈，站{(outside ? "更靠外" : "更靠内")}{(close ? "，在第一道直线后方" : "")}";
+        return _puddleWaves == 0 ? "bait the first puddles" : $"bait the second puddles {(outside ? "further out" : "further in")}{(close ? ", behind the first line" : "")}";
     }
 
     private WDir PartyOffset()
@@ -218,7 +218,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (stage == 0)
         {
             AddSpot(_center);
-            return "在场中引导第一轮地面圈";
+            return "bait the first puddles in the middle";
         }
 
         if (assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2)
@@ -228,12 +228,12 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             {
                 case 1:
                     AddSpot(_center + 10f * outside);
-                    return "在中场外侧引导第二轮地面圈";
+                    return "bait the second puddles off the middle";
                 case 2:
                     AddSpot(_center + WallSpot(component, Angle.FromDirection(outside)));
-                    return "在墙边远离塔的位置引导第三轮地面圈";
+                    return "bait the third puddles by the wall, away from the towers";
                 default:
-                    return "远离地面圈，如有人缺席请补踩塔";
+                    return "stay out of the puddles, help with a tower if someone is missing";
             }
         }
 
@@ -270,20 +270,20 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (soak)
         {
             AddSpot(_center + offset);
-            return $"踩{direction}方向的塔";
+            return $"soak the {direction} tower";
         }
         if (stage == 1)
         {
             AddSpot(_center + offset - 2.5f * outward);
-            return $"在你的{direction}方向塔旁引导第二轮地面圈";
+            return $"bait the second puddles near your {direction} tower";
         }
         if (!staysMelee)
         {
             AddSpot(_center + WallSpot(component, Angle.FromDirection(offset)));
-            return $"在墙边引导第三轮地面圈，随后踩{direction}方向的塔";
+            return $"bait the third puddles by the wall, then soak the {direction} tower";
         }
         AddSpot(_center);
-        return $"在场中引导第三轮地面圈，随后踩{direction}方向的塔";
+        return $"bait the third puddles in the middle, then soak the {direction} tower";
     }
 
     private static WDir WallSpot(GuardianResonanceTowers component, Angle around)
@@ -318,17 +318,17 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (_laserStarts == 0 && actor.InstanceID == _laserTarget)
         {
             AddSpot(_center + 15.7f * forward + 10.5f * _laserSide * right);
-            return "在大水晶一侧引导激光，水晶出现后归队";
+            return "bait the laser on the side of the big crystal, join the group once it appears";
         }
         var side = _laserStarts == 2 ? _laserSide : -_laserSide;
         if (_laserStarts == 2)
         {
             var close = IsClose(assignment);
             AddSpot(_center + (close ? 15.7f : 9.3f) * forward + (close ? 8.9f : 14.2f) * side * right);
-            return $"换边，{(close ? "靠近 Boss" : "远离 Boss")} 4 人分摊";
+            return $"switch sides, light party stack {(close ? "close to the boss" : "far from the boss")}";
         }
         AddSpot(_center + 16.4f * forward + 8.5f * side * right);
-        return _laserStarts >= 3 ? "再次换边，激光后分散" : "在无激光的一侧分摊";
+        return _laserStarts >= 3 ? "switch sides again, spread after the laser" : "stack on the side without the laser";
     }
 
     private WDir BossDirection()

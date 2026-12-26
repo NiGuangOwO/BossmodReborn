@@ -4,6 +4,6 @@ namespace BossMod.Dawntrail.Extreme.Ex1Valigarmanda;
 [ConfigDisplay(Order = 0x008, Parent = typeof(DawntrailConfig))]
 sealed class Ex1ValigarmandaConfig() : ConfigNode()
 {
-    [PropertyDisplay("使用 WTFDIG 攻略站位（Hector，wtfdig.info/70/ex1）", tooltip: "为你绘制对应职能的站位并显示文字提示。需要先分配小队职能。")]
+    [PropertyDisplay("Use WTFDIG strats (Hector, wtfdig.info/70/ex1)", tooltip: "Draws your positions and shows hint text for your role. Needs party roles to be assigned.")]
     public bool UseWTFDIG;
 }

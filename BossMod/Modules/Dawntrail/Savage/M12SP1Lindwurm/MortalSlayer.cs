@@ -127,11 +127,11 @@ sealed class MortalSlayer(BossModule module) : Components.GenericStackSpread(mod
         var pair = CurrentPair * 2;
         for (var i = pair; i < pair + 4 && i + 1 < Orbs.Count; i += 2)
         {
-            hints.Add($"{(i == pair ? "下一波" : "之后")}：{Describe(Orbs[i])}，{Describe(Orbs[i + 1])}");
+            hints.Add($"{(i == pair ? "Next" : "Then")}: {Describe(Orbs[i])}, {Describe(Orbs[i + 1])}");
         }
     }
 
-    private static string Describe(Orb orb) => $"{(orb.West ? "西" : "东")}{(orb.Tank ? "坦克" : "分散")}";
+    private static string Describe(Orb orb) => $"{(orb.West ? "west" : "east")} {(orb.Tank ? "tank" : "spread")}";
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
@@ -139,12 +139,12 @@ sealed class MortalSlayer(BossModule module) : Components.GenericStackSpread(mod
         {
             if (_poisoned[slot] > NextHit)
             {
-                hints.Add("避开引导！");
+                hints.Add("Avoid baiting!");
                 return;
             }
             if (_tankTargets[slot] != (actor.Role == Role.Tank))
             {
-                hints.Add(_tankTargets[slot] ? "你正在引导坦克球！" : "远离绿球！");
+                hints.Add(_tankTargets[slot] ? "You are baiting a tank orb!" : "Leave the green orb!");
                 return;
             }
         }
@@ -241,7 +241,7 @@ sealed class MortalSlayerRoleHints(BossModule module) : BossComponent(module)
         var side = support ? purple : -purple;
         if (side * (actor.Position.X - Arena.Center.X) < 0f)
         {
-            hints.Add($"去{(side < 0f ? "西" : "东")}侧！");
+            hints.Add($"Go {(side < 0f ? "west" : "east")}!");
         }
 
         var tank = assignment != Assignment.Unassigned ? assignment <= Assignment.OT : actor.Role == Role.Tank;
@@ -257,7 +257,7 @@ sealed class MortalSlayerRoleHints(BossModule module) : BossComponent(module)
         }
         if (order.Length != 0)
         {
-            hints.Add($"顺序：{order}", false);
+            hints.Add($"Order: {order}", false);
         }
     }
 }

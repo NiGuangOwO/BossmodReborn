@@ -596,7 +596,7 @@ public sealed class ReplayUploader : IDisposable
             return Loc.T("Only original recordings of a single duty can be submitted.");
         var duty = ReplayDuty.Get(s.Duty).ForFate(s.Fate);
         if (duty.Excluded)
-            return Loc.T("不需要提交特殊场景探索和行会令的回放记录。");
+            return Loc.T("Field operation and guildhest recordings are not needed.");
         if (!s.HasErrors && !duty.Eligible)
             return Loc.T("Only Ultimates, current high-end duties, incomplete modules and module errors are needed.");
         if (Redundant(s))

@@ -12,7 +12,7 @@ public class Ex6GuardianArkveldConfig : ConfigNode
         EvenNorth,
     }
 
-    [PropertyDisplay("使用 WTFDIG 攻略站位（Hector，wtfdig.info/73/ex6）", tooltip: "为你绘制对应职能的站位并显示文字提示。需要先分配小队职能。启用时麻将机制固定采用正点打法。")]
+    [PropertyDisplay("Use WTFDIG strats (Hector, wtfdig.info/73/ex6)", tooltip: "Draws your positions and shows hint text for your role. Needs party roles to be assigned. Limit cut always uses the cardinals strat while this is enabled.")]
     public bool UseWTFDIG;
 
     [PropertyDisplay("Limit cut positioning hints")]

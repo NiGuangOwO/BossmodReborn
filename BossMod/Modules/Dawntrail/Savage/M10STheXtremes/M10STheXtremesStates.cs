@@ -189,11 +189,11 @@ sealed class M10STheXtremesStates : StateMachineBuilder
         // change deep varial activation earlier for early detection using action timeline
         ActorCast(id + 0x40u, _module.DeepBlue, AID.DeepVarialCast, 1.1f, 5.3f, true) // 270.52 - 277.3
             .ActivateOnEnter<SteamBurst>();
-        ComponentCondition<DeepVarial>(id + 0x48u, 1.6f, static comp => comp.NumCasts != 0, "大扇形 AOE")
+        ComponentCondition<DeepVarial>(id + 0x48u, 1.6f, static comp => comp.NumCasts != 0, "Big cone AOE")
             .DeactivateOnExit<DeepVarial>();
 
         // inferno resolve 0.3s after stack/spread; use fire for state
-        ComponentCondition<AlleyOopInferno>(id + 0x50u, 3.2f, static comp => comp.NumFinishedSpreads > 0, "分摊/分散") // inferno start 275.54 - water stack/spread 280.32 - fire spread 280.61 - steam burst 281.61
+        ComponentCondition<AlleyOopInferno>(id + 0x50u, 3.2f, static comp => comp.NumFinishedSpreads > 0, "Stack/spreads") // inferno start 275.54 - water stack/spread 280.32 - fire spread 280.61 - steam burst 281.61
             .ActivateOnEnter<FreakyPyrotation>() // use to hide takeoff LP stack until after freaky
             .ActivateOnEnter<AwesomeSplashSlab>()
             .DeactivateOnExit<AlleyOopInferno>()
@@ -293,7 +293,7 @@ sealed class M10STheXtremesStates : StateMachineBuilder
             .ActivateOnExit<AlleyOopWaterAfter>()
             .DeactivateOnExit<AlleyOopInferno>();
 
-        ComponentCondition<AlleyOopWater>(id + 0x20u, 6.1f, static comp => comp.NumCasts > 0, "扇形") // cast start 425.4 - 431.06
+        ComponentCondition<AlleyOopWater>(id + 0x20u, 6.1f, static comp => comp.NumCasts > 0, "Cones") // cast start 425.4 - 431.06
             .ExecOnEnter<AlleyOopWater>(static comp => comp.CurrentState = AlleyOopWater.State.SplitArena)
             .ActivateOnEnter<FreakyPyrotation>() // use to hide takeoff LP stack until after freaky
             .ActivateOnEnter<PyrorotationPuddle>()
@@ -339,7 +339,7 @@ sealed class M10STheXtremesStates : StateMachineBuilder
             .ActivateOnEnter<PyrorotationPuddle>()
             .DeactivateOnExit<InsaneAirTest>();
 
-        Cast(id + 0x30u, AID.DiversDareRed, 4.7f, 5f, "全屏AOE")
+        Cast(id + 0x30u, AID.DiversDareRed, 4.7f, 5f, "Raidwide")
             .ActivateOnEnter<DiversDareRed>()
             .ActivateOnEnter<DiversDareBlue>()
             .ActivateOnExit<AlleyOopWater>()

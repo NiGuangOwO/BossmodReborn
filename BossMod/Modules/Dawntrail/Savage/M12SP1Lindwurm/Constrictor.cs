@@ -1,6 +1,6 @@
 namespace BossMod.Dawntrail.Savage.M12SLindwurm;
 
-sealed class Constrictor(BossModule module) : Components.GenericAOEs(module, (uint)AID.Constrictor, "离开蛇环范围！")
+sealed class Constrictor(BossModule module) : Components.GenericAOEs(module, (uint)AID.Constrictor, "GTFO from the coil!")
 {
     private static readonly AOEShapeCircle _circle = new(13f);
     private AOEInstance[] _aoe = [];

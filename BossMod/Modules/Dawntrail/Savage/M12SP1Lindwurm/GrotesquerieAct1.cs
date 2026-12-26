@@ -105,7 +105,7 @@ sealed class Act1Assignments(BossModule module) : BossComponent(module)
     {
         if (Assigned)
         {
-            hints.Add(Spreads[slot] ? "下一轮：分散" : "下一轮：分摊", false);
+            hints.Add(Spreads[slot] ? "Next: spread" : "Next: stack", false);
         }
     }
 
@@ -166,7 +166,7 @@ sealed class DirectedGrotesquerie(BossModule module) : Components.GenericBaitAwa
 {
     private const uint Front = 0x40Cu;
     private const uint Left = 0x40Fu;
-    private static readonly string[] _sides = ["前", "右", "后", "左"];
+    private static readonly string[] _sides = ["front", "right", "back", "left"];
     private readonly int[] _side = [-1, -1, -1, -1, -1, -1, -1, -1];
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -174,7 +174,7 @@ sealed class DirectedGrotesquerie(BossModule module) : Components.GenericBaitAwa
         base.AddHints(slot, actor, hints);
         if (_side[slot] is >= 0 and var side)
         {
-            hints.Add($"将你{_sides[side]}侧的扇形朝外引导！", false);
+            hints.Add($"Aim the cone at your {_sides[side]} away!", false);
         }
     }
 
@@ -293,7 +293,7 @@ sealed class VisceralBurst(BossModule module) : Components.BaitAwayIcon(module, 
         }
         else if (danger)
         {
-            hints.Add("远离死刑！");
+            hints.Add("GTFO from tankbuster!");
         }
     }
 

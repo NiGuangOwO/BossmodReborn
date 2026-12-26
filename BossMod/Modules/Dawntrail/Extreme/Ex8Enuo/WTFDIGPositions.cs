@@ -30,7 +30,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     private static readonly int[] _orderACW = [0, 3, 1, 2, 1, 2, 0, 3];
     private static readonly WDir[] _quadrants = [new(-7.2f, -7.2f), new(-7.2f, 7.2f), new(7.2f, -7.2f), new(7.2f, 7.2f)];
     private static readonly WDir[] _quadrantsCW = [new(7.2f, -7.2f), new(7.2f, 7.2f), new(-7.2f, 7.2f), new(-7.2f, -7.2f)];
-    private static readonly string[] _slots = ["北偏东", "东偏北", "东偏南", "南偏东", "南偏西", "西偏南", "西偏北", "北偏西"];
+    private static readonly string[] _slots = ["NNE", "ENE", "ESE", "SSE", "SSW", "WSW", "WNW", "NNW"];
 
     protected override bool Enabled => _config.UseWTFDIG;
 
@@ -144,14 +144,14 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     protected override string Resolve(int slot, Actor actor, PartyRolesConfig.Assignment assignment)
     {
         var index = (int)assignment;
-        var group = IsGroup1(assignment) ? "西" : "东";
+        var group = IsGroup1(assignment) ? "west" : "east";
 
         if (Module.FindComponent<LoomingEmptinessKB>()?.Casters.Count > 0)
         {
             var clockwise = _config.Intermission == WTFDIGIntermission.ACW;
             var start = clockwise ? _quadrantsCW[_orderACW[index]] : _quadrants[(_config.Intermission == WTFDIGIntermission.Snake ? _sideSnake : _sideHector)[index]];
             AddSpot(start);
-            return $"与搭档在{Direction(start)}等待，使用防击退";
+            return $"wait {Direction(start)} with your pair, use knockback immunity";
         }
 
         if (Module.FindComponent<EmptyShadowTower>() is { } towers && towers.Towers.Count != 0 && Module.FindComponent<VoidalTurbulanceCone>() is { } cones && cones.CurrentBaits.Count != 0)
@@ -169,21 +169,21 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             var spot = _clocks[index];
             if (WorldState.CurrentTime < _spreadStart || Module.FindComponent<MeltdownWait>()?.PlayerStates[slot].Requirement == Components.StayMove.Requirement.Stay2)
             {
-                return $"保持静止，随后向{Direction(spot)}分散";
+                return $"stand still, then spread {Direction(spot)}";
             }
             AddSpot(spot);
-            return $"向{Direction(spot)}分散";
+            return $"spread {Direction(spot)}";
         }
 
         if (WorldState.CurrentTime < _vacuumEnd)
         {
-            return _meltdown ? "内侧安全区，随后保持静止" : "内侧安全区，避开短弧线";
+            return _meltdown ? "inner safe spot, then stand still" : "inner safe spot, away from the short arcs";
         }
 
         if (_meltdown)
         {
             AddSpot(Arena.Center);
-            return "Boss 脚下集合，随后保持静止";
+            return "stack under the boss, then stand still";
         }
 
         if (Module.FindComponent<DenseAiryEmptiness>()?.CurrentBaits.Count > 0)
@@ -191,12 +191,12 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (!_airy)
             {
                 AddSpot(Side(assignment, 6f, 0f));
-                return $"{group}侧 4 人分摊";
+                return $"light party stack {group}";
             }
             var cardinal = _config.WTFDIGStrategy == WTFDIGStrat.Modified;
             var spot = (cardinal ? _pairsCardinal : _pairsIntercard)[index];
             AddSpot(spot);
-            return $"与 {(cardinal ? _partnersCardinal : _partnersIntercard)[index]} 在{Direction(spot)}分摊";
+            return $"stack {Direction(spot)} with {(cardinal ? _partnersCardinal : _partnersIntercard)[index]}";
         }
 
         if (Module.FindComponent<GazeOfTheVoidSoaks>() is { } soaks && soaks.TryGetOrb(index >> 1, out var orb, out var first))
@@ -204,7 +204,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             var offset = orb - Arena.Center;
             var distance = offset.Length();
             AddSpot(Math.Min(8.5f, distance) / distance * offset);
-            return first ? "与同职能搭档撞黄球" : $"与同职能搭档撞紫球{(soaks.IsVulnerable(slot) ? "，等待易伤消失" : "")}";
+            return first ? "pop your yellow orb with your role partner" : $"pop your purple orb with your role partner{(soaks.IsVulnerable(slot) ? ", wait for the vulnerability to drop" : "")}";
         }
 
         if (Module.FindComponent<DeepFreezeFlares>()?.Spreads.Count > 0)
@@ -212,16 +212,16 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (IsTank(assignment))
             {
                 AddSpot(Side(assignment, 10f, -10f));
-                return $"将核爆带向{(IsGroup1(assignment) ? "西北" : "东北")}，随后保持移动";
+                return $"take the flare {(IsGroup1(assignment) ? "NW" : "NE")}, then keep moving";
             }
             AddSpot(new WDir(0f, 13.5f));
-            return "前往南侧，读条结束时保持移动";
+            return "go south, then keep moving when the cast ends";
         }
 
         if (Module.FindComponent<ShroudedHoly>()?.Stacks.Count > 0)
         {
             AddSpot(Side(assignment, 8f, 0f));
-            return $"{group}侧 4 人分摊";
+            return $"light party stack {group}";
         }
 
         return NaughtHunts(actor);
@@ -239,21 +239,21 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (_growsCharges == 1)
         {
             AddSpot(distance * _growsSafe);
-            return $"{Direction(_growsSafe)}方向直线分摊，{(tank ? "与另一名坦克站最前面" : "站双坦身后")}";
+            return $"line stack {Direction(_growsSafe)}, {(tank ? "in front with the other tank" : "behind both tanks")}";
         }
 
         var a = distance * _growsSafe.Rotate(40f.Degrees());
         var b = distance * _growsSafe.Rotate(-40f.Degrees());
-        var role = tank ? "站最前面" : "站坦克身后";
+        var role = tank ? "in front" : "behind your tank";
         if (Math.Abs(a.X - b.X) < 1f)
         {
             AddSpot(a);
             AddSpot(b);
-            return $"{Direction(_growsSafe)}方向 4 人直线分摊，{role}";
+            return $"light party line stacks {Direction(_growsSafe)}, {role}";
         }
         var spot = a.X < b.X == IsGroup1(assignment) ? a : b;
         AddSpot(spot);
-        return $"{Direction(spot)}方向 4 人直线分摊，{role}";
+        return $"light party line stack {Direction(spot)}, {role}";
     }
 
     private string IntermissionTowers(EmptyShadowTower component, bool cone, int index)
@@ -304,7 +304,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             return "";
         }
         AddSpot((cone ? 14.5f : 25f) * (157.5f - 45f * slot).Degrees().ToDirection());
-        return cone ? $"将扇形引导向{_slots[slot]}（两塔之间）" : $"踩{_slots[slot]}方向的塔";
+        return cone ? $"point your cone {_slots[slot]}, between the towers" : $"soak the {_slots[slot]} tower";
     }
 
     private string NaughtHunts(Actor actor)
@@ -318,16 +318,16 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var (chaser, target, second) = _hunts[i];
             var reverse = second && ccw;
-            var direction = reverse ? "逆时针" : "顺时针";
+            var direction = reverse ? "counterclockwise" : "clockwise";
             if (target == id)
             {
                 if (!_huntsRunning)
                 {
                     AddSpot(5f * (Angle.FromDirection(chaser.Position - center) - 60f.Degrees()).ToDirection());
-                    return "在场中等待传送门判定，随后顺时针奔跑";
+                    return "stay middle until the portals fire, then run clockwise";
                 }
                 AddSpot(16.5f * (Angle.FromDirection(actor.Position - center) + (reverse ? 25f : -25f).Degrees()).ToDirection());
-                return $"沿场边{direction}奔跑";
+                return $"run {direction} along the wall";
             }
             for (var j = 0; j < countJ; ++j)
             {
@@ -335,10 +335,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 if (next == id && current == target)
                 {
                     AddSpot(16.5f * (Angle.FromDirection(chaser.Position - center) + (ccw ? 70f : -70f).Degrees()).ToDirection());
-                    return $"下一个是你，抢在追踪者前方{(ccw ? "逆时针" : "顺时针")}奔跑";
+                    return $"you are next, get ahead of the chaser and run {(ccw ? "counterclockwise" : "clockwise")}";
                 }
             }
         }
-        return count != 0 && !_huntsRunning ? "在场中等待传送门判定" : "";
+        return count != 0 && !_huntsRunning ? "stay middle until the portals fire" : "";
     }
 }

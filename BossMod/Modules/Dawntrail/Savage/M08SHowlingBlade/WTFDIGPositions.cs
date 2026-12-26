@@ -28,7 +28,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     private int _howlPlatform = -1;
 
     private static readonly int[] _colors = [0, 2, 3, 1, 3, 2, 0, 1];
-    private static readonly string[] _colorNames = ["红", "黄", "蓝", "紫"];
+    private static readonly string[] _colorNames = ["red", "yellow", "blue", "purple"];
     private static readonly float[] _colorAngles = [180f, 90f, 0f, -90f];
     private static readonly float[] _clockCardinals = [180f, 0f, -90f, 90f, -90f, 0f, 180f, 90f];
     private static readonly float[] _toxicCardinals = [45f, -135f, 135f, -45f, 135f, -135f, 45f, -45f];
@@ -42,7 +42,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     private static readonly int[] _tethersEast = [Southeast, Northeast, Northwest, Southwest];
     private static readonly int[] _linesWest = [Northeast, Southeast, Southwest, Northwest];
     private static readonly int[] _linesEast = [Northwest, Southwest, Southeast, Northeast];
-    private static readonly string[] _platforms = ["南", "西南", "西北", "东北", "东南"];
+    private static readonly string[] _platforms = ["south", "southwest", "northwest", "northeast", "southeast"];
     private static readonly WDir[] _quadrants = [new(0.7071f, 0.7071f), new(-0.7071f, 0.7071f), new(0.7071f, -0.7071f), new(-0.7071f, -0.7071f)];
 
     protected override bool Enabled => _config.UseWTFDIG;
@@ -201,7 +201,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var island = IsGroup1(assignment) ? Southwest : Southeast;
             AddSpot(Platform(island));
-            return $"{_platforms[island]}平台 4 人分摊";
+            return $"light party stack on the {_platforms[island]} platform";
         }
 
         if (Module.FindComponent<UltraviolentRay>() != null)
@@ -218,13 +218,13 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 _ => South
             };
             AddSpot(Platform(island));
-            return $"{(IsTank(assignment) ? "单独吃死刑" : "留在")}（{_platforms[island]}平台）";
+            return $"{(IsTank(assignment) ? "tankbuster alone" : "stay")} on the {_platforms[island]} platform";
         }
 
         if (Module.FindComponent<HerosBlow>() is { } blow)
         {
             AddSpot(NearestSafe(Platform(South), slot, actor, 0.7f, blow));
-            return "在南平台躲避";
+            return "dodge on the south platform";
         }
 
         if (Module.FindComponent<HuntersHarvestBait>() != null)
@@ -239,14 +239,14 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 return ElementalPurge(assignment);
             }
             AddSpot(Platform(South));
-            return "在南平台引导";
+            return "bait on the south platform";
         }
 
         if (Module.FindComponent<ProwlingGaleP2>() != null)
         {
             var island = Pair(assignment);
             AddSpot(Platform(island));
-            return $"{_platforms[island]}塔";
+            return $"{_platforms[island]} tower";
         }
 
         if (Module.FindComponent<TwofoldTempestRect>() is { } lines)
@@ -257,7 +257,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (Module.FindComponent<ChampionsCircuit>() is { } circuit)
         {
             AddSpot(NearestSafe(Platform(South), slot, actor, 0.7f, circuit, Module.FindComponent<GleamingBarrage>()));
-            return "在南平台躲避";
+            return "dodge on the south platform";
         }
 
         if (Module.FindComponent<HowlingEight>() != null)
@@ -284,7 +284,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             }
         }
         var color = _colorNames[_colors[(int)assignment]];
-        return pairs ? $"前往{color}标点内侧双人分摊" : $"前往{color}标点{(IsSupport(assignment) ? "左" : "右")}侧分散";
+        return pairs ? $"pair stack in at the {color} marker" : $"spread out {(IsSupport(assignment) ? "left" : "right")} of the {color} marker";
     }
 
     private string Reign(WolvesReignConeCircle reign, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -295,8 +295,8 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             AddSpot(spots[i]);
         }
-        var side = IsGroup1(assignment) != (_config.ReignHints == ReignStrategy.Inverse) ? "左" : "右";
-        return IsTank(assignment) ? reign.IsCone ? $"Boss 身后{side}侧" : $"远端{side}侧" : $"{side}侧 4 人分摊";
+        var side = IsGroup1(assignment) != (_config.ReignHints == ReignStrategy.Inverse) ? "left" : "right";
+        return IsTank(assignment) ? reign.IsCone ? $"{side} behind the boss" : $"far {side}" : $"{side} light party stack";
     }
 
     private string Decay(Gust gust, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -321,30 +321,30 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             var frame = Math.Clamp(breath?.NumCasts ?? 0, 0, 4);
             offset = new WDir(east ? offset.X : -offset.X, group1 ? -offset.Z : offset.Z).Rotate((36f * _breathSign * frame).Degrees());
             AddSpot(BeforeKnockback(offset, slot));
-            return $"{(marked ? "分散" : "停留")}（{(close ? "近" : "远")}），{(second ? "随直线旋转" : east ? "东" : "西")}";
+            return $"{(marked ? "spread" : "stay")} {(close ? "close" : "far")}, {(second ? "rotate with the lines" : east ? "east" : "west")}";
         }
 
         var side = group1 ? -90f : 90f;
         if (len == 0)
         {
-            return $"{(group1 ? "西" : "东")}侧分组";
+            return $"group {(group1 ? "west" : "east")}";
         }
         if (!second)
         {
             var angle = marked ? _colorAngles[_colors[(int)assignment]] + 45f : side;
             var offset = (marked ? 10.7f : 10f) * angle.Degrees().ToDirection();
             AddSpot(BeforeKnockback(offset, slot));
-            return marked ? $"击退至{Direction(offset)}并分散" : $"击退至{Direction(offset)}";
+            return marked ? $"knockback to {Direction(offset)}, spread" : $"knockback to {Direction(offset)}";
         }
         var far = IsTank(assignment) || IsMelee(assignment);
         var target = (side + _breathSign * (marked ? far ? 135f : 45f : 90f)).Degrees().ToDirection() * (marked ? 10.7f : 5.5f);
         if ((!marked || far) && breath is { NumCasts: < 2 })
         {
             AddSpot(5.5f * side.Degrees().ToDirection());
-            return $"躲避第 2 道直线，随后{(marked ? "分散前往" : "前往")}{Direction(target)}";
+            return $"dodge the 2nd line, then {(marked ? "spread" : "go")} {Direction(target)}";
         }
         AddSpot(target);
-        return marked ? $"前往{Direction(target)}分散" : "远离分散点名";
+        return marked ? $"spread {Direction(target)}" : "stay away from the spreads";
     }
 
     private string DecayTowers(ProwlingGale gale, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -358,7 +358,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             {
                 var offset = 11f * (Arena.Center - bait.Source.Position).Normalized();
                 AddSpot(BeforeKnockback(offset, slot));
-                return $"向{Direction(offset)}拉断连线";
+                return $"stretch the tether {Direction(offset)}";
             }
         }
         if (gale.Towers.Count == 0 || len == 0)
@@ -367,7 +367,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         }
         var tower = (int)MathF.Round(Angle.FromDirection(gale.Towers.Ref(0).Position - Arena.Center).Deg / 45f);
         AddSpot(BeforeKnockback(10f * ColorDirection(assignment, (tower & 1) != 0), slot));
-        return $"{_colorNames[_colors[(int)assignment]]}色塔";
+        return $"{_colorNames[_colors[(int)assignment]]} tower";
     }
 
     private string Lasers(HeavensearthSuspendedStone stones, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -381,7 +381,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (!stones.IsSpreadTarget(actor))
         {
             AddSpot((rinon ? -9f : 2f) * _newNorth);
-            return rinon ? "在场边激光南侧集合分摊" : "在场中集合分摊";
+            return rinon ? "stack south of the wall laser" : "stack in the middle";
         }
 
         var left = _newNorth.OrthoL();
@@ -390,19 +390,19 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (rinon)
         {
             AddSpot(3f * _newNorth + side * (close ? 3.5f : 10.5f) * left);
-            return $"{(side > 0f ? "左" : "右")}侧{(close ? "内" : "外")}圈分散";
+            return $"spread {(side > 0f ? "left" : "right")} {(close ? "inner" : "outer")}";
         }
         if (strat == WTFDIGTerrestrial.DN)
         {
             AddSpot(close ? 3f * _newNorth + 8f * side * left : -8.6f * _newNorth + 7.5f * side * left);
-            return $"{(side > 0f ? "左" : "右")}侧{(close ? "近" : "远")}端分散";
+            return $"spread {(side > 0f ? "left" : "right")} {(close ? "close" : "far")}";
         }
         var angle = strat == WTFDIGTerrestrial.Clock ? _clockCardinals[(int)assignment].Degrees()
             : Angle.FromDirection(_newNorth.Z < 0f ? _newNorth : -_newNorth) + _toxicCardinals[(int)assignment].Degrees();
         var cardinal = angle.ToDirection();
         var lateral = cardinal.Dot(left) > 0f ? 1f : -1f;
         AddSpot(cardinal.Dot(_newNorth) > 0f ? 3f * _newNorth + 7.5f * lateral * left : -8.6f * _newNorth + 4.5f * lateral * left);
-        return $"向{Direction(cardinal)}分散";
+        return $"spread {Direction(cardinal)}";
     }
 
     private string Clones(HeavensearthSuspendedStone stones, Shadowchase shadows, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -434,7 +434,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (!stones.IsSpreadTarget(actor))
         {
             AddSpot(10f * stack.ToDirection());
-            return $"在{Direction(stack.ToDirection())}侧分身背后分摊";
+            return $"stack {Direction(stack.ToDirection())} behind the clone";
         }
         var step = (_config.Terrestrial switch
         {
@@ -443,7 +443,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             _ => _cloneSteps
         })[(int)assignment];
         AddSpot(10f * (stack + (72f * step).Degrees()).ToDirection());
-        return $"在分摊位{(step > 0 ? "逆时针" : "顺时针")}第 {(Math.Abs(step) == 1 ? "1" : "2")} 个分身背后分散";
+        return $"spread behind the {(Math.Abs(step) == 1 ? "1st" : "2nd")} clone {(step > 0 ? "counterclockwise" : "clockwise")} from the stack";
     }
 
     private string Moonlight(HeavensearthSuspendedStone stones, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -457,14 +457,14 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (stones.Spreads.Count == 0)
         {
             AddSpot(5f * safe);
-            return $"{Direction(safe)}安全";
+            return $"{Direction(safe)} is safe";
         }
 
         var quad = _config.Moonlight == WTFDIGMoonlight.Quad;
         if (!stones.IsSpreadTarget(actor))
         {
             AddSpot((quad ? 10.6f : 2.5f) * safe);
-            return $"在{Direction(safe)}{(quad ? "标点处" : "靠近 Boss ")}分摊";
+            return $"stack {Direction(safe)} {(quad ? "on the marker" : "close to the boss")}";
         }
 
         var side = (-safe).OrthoL();
@@ -475,7 +475,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             var close = IsTank(assignment) || IsMelee(assignment);
             var (own, other) = IsGroup1(assignment) ? (left, right) : (right, left);
             AddSpot((close ? 5.15f : 11.6f) * own + 0.4f * other);
-            return $"{(IsGroup1(assignment) ? "左" : "右")}侧{(close ? "近" : "远")}端分散";
+            return $"spread {(IsGroup1(assignment) ? "left" : "right")} {(close ? "close" : "far")}";
         }
 
         switch (assignment)
@@ -483,24 +483,24 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             case PartyRolesConfig.Assignment.H2:
             case PartyRolesConfig.Assignment.M2:
                 AddSpot(10.7f * left + 0.7f * right);
-                return "左侧分散";
+                return "spread left";
             case PartyRolesConfig.Assignment.H1:
             case PartyRolesConfig.Assignment.M1:
                 AddSpot(10.5f * safe);
-                return "中间分散";
+                return "spread in the middle";
             case PartyRolesConfig.Assignment.MT:
             case PartyRolesConfig.Assignment.R2:
                 AddSpot(10.7f * right + 0.7f * left);
-                return "右侧分散";
+                return "spread right";
             default:
                 var flex = second ? _secondFlex : _firstFlex;
                 if (second && Module.FindComponent<MoonbeamsBite>() is { NumCasts: < 3 })
                 {
                     AddSpot(3f * safe);
-                    return $"第 3 次半场刀后前往{Direction(flex)}";
+                    return $"go {Direction(flex)} after the 3rd cleave";
                 }
                 AddSpot(10.5f * flex);
-                return $"在{Direction(flex)}分散";
+                return $"spread {Direction(flex)}";
         }
     }
 
@@ -512,7 +512,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (_rays == default)
         {
             AddSpot(Platform(island) + new WDir(0f, 3.3f * order - 5f));
-            return $"{_platforms[island]}平台，由北到南按 坦-奶-远-近 排队";
+            return $"{_platforms[island]} platform, tank-healer-ranged-melee north to south";
         }
 
         var before = 0;
@@ -543,9 +543,9 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (_rays == default)
             {
                 AddSpot(Platform(home));
-                return $"回{_platforms[home]}平台";
+                return $"back to the {_platforms[home]} platform";
             }
-            return "每个平台 1 个点名，临场调整";
+            return "one marker per platform, adjust on the spot";
         }
 
         var north = IsNorth(slot, assignment);
@@ -562,7 +562,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             }
             var x = IsSupport(assignment) ? IsGroup1(assignment) ? -5f : 5f : rank == 0 ? -1.7f : 1.7f;
             AddSpot(Platform(island) + new WDir(x, 0f));
-            return $"{_platforms[island]}平台，T奶站外侧";
+            return $"{_platforms[island]} platform, supports on the outside";
         }
         if (_rays[slot])
         {
@@ -592,7 +592,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     private string RaySpot(int island, int slot, Actor actor)
     {
         AddSpot(NearestSafe(Platform(island), slot, actor, 0.7f, Module.FindComponent<GleamingBeam>()));
-        return $"{(_rays[slot] ? "带点名去" : "留在")}{_platforms[island]}平台";
+        return $"{(_rays[slot] ? "marker on" : "stay on")} the {_platforms[island]} platform";
     }
 
     private string ElementalPurge(PartyRolesConfig.Assignment assignment)
@@ -602,17 +602,17 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var home = assignment == PartyRolesConfig.Assignment.MT ? Southwest : Southeast;
             AddSpot(Platform(home));
-            return $"{_platforms[home]}平台，未被点名坦克接仇恨";
+            return $"{_platforms[home]} platform, the unmarked tank takes aggro";
         }
         if (baits.Length == 0)
         {
             AddSpot(Platform(Northwest));
             AddSpot(Platform(Northeast));
-            return "西北或东北平台";
+            return "northwest or northeast platform";
         }
         var island = baits[0].Target.Position.X < 100f ? Northwest : Northeast;
         AddSpot(Platform(island));
-        return $"前往{_platforms[island]}平台与被点名坦克分摊";
+        return $"stack on the {_platforms[island]} platform next to the marked tank";
     }
 
     private string Twofold(TwofoldTempestRect lines, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -622,7 +622,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (_tetherSide == 0 || step > 3)
         {
             AddSpot(Platform(home));
-            return $"{_platforms[home]}平台";
+            return $"{_platforms[home]} platform";
         }
 
         var tethers = _tetherSide < 0 ? _tethersWest : _tethersEast;
@@ -632,18 +632,18 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (!IsSupport(assignment) && Module.FindComponent<TwofoldTempestTetherAOE>()?.Tethers is { Count: > 0 } active && active[0].Player is var holder && holder != actor)
             {
                 AddSpot(Center + 11f * (holder.Position - Center).Normalized());
-                return "接取连线";
+                return "take the tether";
             }
             AddSpot(Center + 24.8f * direction);
-            return IsSupport(assignment) ? "远端边缘，与连线玩家分摊" : $"将连线拉至{_platforms[home]}平台远端边缘";
+            return IsSupport(assignment) ? "far edge, stack with the tether" : $"tether to the far edge of the {_platforms[home]} platform";
         }
         if ((_tetherSide < 0 ? _linesWest : _linesEast)[step] == home)
         {
             AddSpot(Center + 10.8f * direction);
-            return "靠近 Boss，引导直线";
+            return "close to the boss, bait the line";
         }
         AddSpot(NearestSafe(Center + 18.5f * direction, slot, actor, 0.5f, Module.FindComponent<TwofoldTempestVoidzone>()));
-        return step < 3 && tethers[step + 1] == home ? $"{_platforms[home]}平台，下一轮到你接连线" : $"{_platforms[home]}平台，靠后等待";
+        return step < 3 && tethers[step + 1] == home ? $"{_platforms[home]} platform, your tether is next" : $"{_platforms[home]} platform, stay back";
     }
 
     private string Lament(LamentOfTheCloseDistant lament, int slot, PartyRolesConfig.Assignment assignment)
@@ -658,24 +658,24 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             }
             var start = IsTank(assignment) ? Northwest : support ? South : Southeast;
             AddSpot(Platform(start));
-            return $"起始位置：{_platforms[start]}平台";
+            return $"start {_platforms[start]}";
         }
 
-        var color = close ? "绿线" : "蓝线";
+        var color = close ? "green" : "blue";
         if (support && !IsTank(assignment) || !support && close && partner.Role == Role.Healer)
         {
             AddSpot(Platform(South));
-            return $"{color}：南平台 3 人塔";
+            return $"{color}: 3-person tower south";
         }
         if (IsTank(assignment) && !close)
         {
             AddSpot(Platform(Southwest));
-            return $"{color}：西南平台单人塔";
+            return $"{color}: solo tower southwest";
         }
         if (!support && !close && partner.Role == Role.Tank)
         {
             AddSpot(Platform(Southeast));
-            return $"{color}：东南平台单人塔";
+            return $"{color}: solo tower southeast";
         }
 
         var soakers = close ? 2 : 1;
@@ -687,7 +687,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (tower.Position.Z < 95f && tower.MinSoakers == soakers)
             {
                 AddSpot(tower.Position);
-                return $"{color}：{(tower.Position.X < 100f ? "西北" : "东北")} {(close ? "2 人塔" : "单人塔")}";
+                return $"{color}: {(close ? "2-person" : "solo")} tower {(tower.Position.X < 100f ? "northwest" : "northeast")}";
             }
         }
         AddSpot(Platform(Northeast));
@@ -695,7 +695,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             AddSpot(Platform(Northwest));
         }
-        return $"{color}：西北或东北 {(close ? "2 人塔" : "单人塔")}";
+        return $"{color}: {(close ? "2-person" : "solo")} tower northwest or northeast";
     }
 
     private string Enrage(PartyRolesConfig.Assignment assignment)
@@ -710,11 +710,11 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             AddSpot(Platform(island));
         }
-        return $"{_platforms[island]}塔：{(tower switch
+        return $"{_platforms[island]} tower: {(tower switch
         {
-            0 or 4 => "全员分摊",
-            2 => "双坦分摊",
-            _ => "单坦开无敌"
+            0 or 4 => "everyone stacks",
+            2 => "both tanks",
+            _ => "one tank with invulnerability"
         })}";
     }
 

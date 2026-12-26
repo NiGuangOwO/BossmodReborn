@@ -27,7 +27,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     private static readonly WDir[] _intercardSoak = [new(0f, -4.3f), new(7f, 0f), new(0f, 4.3f), new(-7.2f, 0f)];
     private static readonly WDir[] _chainRows = [new(19f, -14f), new(19f, -6f), new(19f, 4.1f), new(19f, 14f)];
     private static readonly WDir[] _slaughterSpread = [new(11.1f, -13.9f), new(12f, -6.3f), new(19f, -13.9f), new(18.9f, -6.1f)];
-    private static readonly string[] _corners = ["西北", "东北", "西南", "东南"];
+    private static readonly string[] _corners = ["northwest", "northeast", "southwest", "southeast"];
 
     protected override bool Enabled => _config.UseWTFDIG;
 
@@ -35,7 +35,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
 
     private static WDir Flip(WDir offset, float side) => new(side * offset.X, offset.Z);
 
-    private static string East(float side) => side < 0f ? "西" : "东";
+    private static string East(float side) => side < 0f ? "west" : "east";
 
     public override void Update()
     {
@@ -128,7 +128,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var baits = Cardinals ? _cardinalBaits : _intercardBaits;
             AddSpot(baits[(int)assignment]);
-            return IsTank(assignment) ? "留在场中" : $"引导{(IsGroup1(assignment) ? "西" : "东")}侧 AOE";
+            return IsTank(assignment) ? "stay in the middle" : $"bait the {(IsGroup1(assignment) ? "west" : "east")} AOE";
         }
         if (Module.FindComponent<RavenousReach>() != null)
         {
@@ -163,20 +163,20 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (i < pair)
             {
                 AddSpot(new WDir(4f * side, -1.5f));
-                return "光球已处理，靠后站";
+                return "orb done, stay back";
             }
             if (i >= pair + 2 || (i ^ 1) >= count)
             {
                 AddSpot(new WDir(4f * side, -1.5f));
-                return $"在{East(side)}侧等待，第 {i / 2 + 1} 轮光球归你";
+                return $"wait {East(side)}, orbs {i / 2 + 1} are yours";
             }
             var shared = slayer.Orbs[i ^ 1].West == orb.West;
             var far = (i & 1) != 0;
             AddSpot(new WDir(side * (shared ? far ? 9.4f : 2.4f : 5.4f), -10.6f));
-            return $"在{East(side)}侧接{(orb.Tank ? "紫" : "绿")}球{(shared ? far ? "（第二近）" : "（最近）" : "")}";
+            return $"take the {(orb.Tank ? "purple" : "green")} orb {East(side)}{(shared ? far ? ", second closest to the boss" : ", closest to the boss" : "")}";
         }
         AddSpot(new WDir(0f, -1.5f));
-        return "靠后等待你的光球";
+        return "wait back for your orb";
     }
 
     private string ResolveAct1(int slot, Actor actor, Assignment assignment, Act1Assignments act1)
@@ -187,9 +187,9 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             AddSpot(_act1Puddles[puddles.NumBaits]);
             return puddles.NumBaits switch
             {
-                0 => "西北集合引导地面圈",
-                1 or 2 => "引导地面圈，向 A 点移动",
-                _ => "将最后一个地面圈引导向场中"
+                0 => "stack northwest, bait puddles",
+                1 or 2 => "bait puddles, move towards A",
+                _ => "bait the last puddle towards the middle"
             };
         }
         if (!act1.Assigned)
@@ -198,7 +198,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         }
         var spread = act1.Spreads[slot];
         AddSpot(NearestSafe(Arena.Center + Flip((spread ? _act1Spread : _act1Stack)[Row(assignment)], _reachSide), slot, actor, 0.5f, puddles));
-        return $"蛇头后方{East(_reachSide)}侧，{(spread ? "分散" : "分摊")}，扇形朝外";
+        return $"behind the head {East(_reachSide)}, {(spread ? "spread" : "stack")}, cone out";
     }
 
     private string ResolveAct1Busters(Assignment assignment)
@@ -215,7 +215,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             var best = _clearance[north] >= Math.Min(_clearance[north + 2], 1.5f) ? north : north + 2;
             AddSpot(_quadrants[best]);
         }
-        return tank ? $"在{East(side)}侧接死刑" : $"在{East(side)}侧小队分摊";
+        return tank ? $"take the tankbuster {East(side)}" : $"party stack {East(side)}";
     }
 
     private string ResolveAct2(int slot, Actor actor, Act2Assignments act2)
@@ -242,7 +242,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             {
                 AddSpot(chains.BreakSpot(gap, alpha));
             }
-            return alpha ? "跑出蛇环拉断连线" : "留在蛇环内出口对侧拉断连线";
+            return alpha ? "run out to break the chain" : "stay inside opposite of the exit, break the chain";
         }
 
         if (!alpha && Module.FindComponent<Constrictor>()?.ActiveAOEs(slot, actor).Length > 0)
@@ -256,23 +256,23 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             return LeaveCoil(slot, actor, coil, chains);
         }
-        var towerName = $"{(alpha ? "细胞" : "锁链")}塔 {towerOrder}";
+        var towerName = $"{(alpha ? "blob" : "chain")} tower {towerOrder}";
         if (!towerDone && (broken || chains.NumChains >= towerOrder) && towers.TowerFor(slot) is { } tower)
         {
             AddSpot(tower.Position);
-            return $"踩{towerName}";
+            return $"take {towerName}";
         }
         if (!broken || !alpha && (!towerDone || chains.NumChains < 4 || !chains.AllBroken))
         {
             AddSpot(default(WDir));
-            return broken ? towerDone ? "留在场中" : $"留在场中，然后踩{towerName}" : towerDone || chains.NumChains >= order ? $"留在场中准备第 {order} 组连线" : $"留在场中，第 {order} 组连线，{towerName}";
+            return broken ? towerDone ? "stay middle" : $"stay middle, then {towerName}" : towerDone || chains.NumChains >= order ? $"stay middle for chain {order}" : $"stay middle, chain {order}, {towerName}";
         }
         if (!alpha)
         {
             return LeaveCoil(slot, actor, coil, chains);
         }
         AddSpot(RestSpot(actorBlob: order <= 2 ? towers.BlobPosition(towerOrder) : null, towers.BlobPosition(3), towers.BlobPosition(4)));
-        return "留在外侧";
+        return "stay outside";
     }
 
     private bool Outside(int slot, Actor actor)
@@ -293,15 +293,15 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     {
         if (Outside(slot, actor))
         {
-            return "留在蛇环外";
+            return "stay outside of the coil";
         }
         if (coil.Gap is { } gap && chains.BreakSpot(gap, true) is var exit && (exit - actor.Position).Length() < 6d * (coil.NextHit - WorldState.CurrentTime).TotalSeconds)
         {
             AddSpot(exit);
-            return "跑出蛇环";
+            return "run out of the coil";
         }
         AddSpot(default(WDir));
-        return "等待开口后跑出蛇环";
+        return "wait for the opening, then run out of the coil";
     }
 
     private WPos RestSpot(WPos? actorBlob, WPos? blob3, WPos? blob4)
@@ -326,7 +326,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         AddSpot(spot);
         var cardinals = house.Safe == BringDownTheHouse.Pattern.Cardinals;
         var platform = cardinals ? -direction : new WDir(direction.Z - direction.X, -direction.X - direction.Z);
-        return $"{Direction(platform)}平台，{(IsSupport(assignment) ? "T奶" : "DPS")}角";
+        return $"{Direction(platform)} platform, {(IsSupport(assignment) ? "support" : "DPS")} corner";
     }
 
     private string ResolveSnakeBusters(Assignment assignment, SplitScourge scourge)
@@ -349,7 +349,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             AddSpot(_intercardBuster[(int)assignment]);
         }
-        return tank ? $"将{(IsGroup1(assignment) ? "西" : "东")}侧蛇头引向北" : "远离蛇头";
+        return tank ? $"bait the {(IsGroup1(assignment) ? "west" : "east")} snake north" : "stay away from the snakes";
     }
 
     private string ResolveCurtainCall(int slot, Actor actor, Assignment assignment)
@@ -359,12 +359,12 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (puddles != null && puddles.NumBaits < 5)
         {
             AddSpot((cardinals ? _cardinalPuddles : _intercardPuddles)[puddles.NumBaits]);
-            return cardinals ? "沿北侧边缘引导地面圈" : "绕西北平台引导地面圈";
+            return cardinals ? "bait puddles along the north edge" : "bait puddles around the northwest platform";
         }
         var safe = _curtainSpread[slot];
         var spot = Arena.Center + Flip((cardinals ? safe ? _cardinalSafe : _cardinalSoak : safe ? _intercardSafe : _intercardSoak)[Row(assignment)], _reachSide);
         AddSpot(NearestSafe(spot, slot, actor, 0.5f, puddles));
-        return safe ? $"在蛇头后方{East(_reachSide)}侧分散" : "在扇形范围内分散";
+        return safe ? $"spread behind the head {East(_reachSide)}" : "spread inside the cone";
     }
 
     private string ResolveCurtainChains(int slot, Assignment assignment, CurtainCallChains chains)
@@ -372,19 +372,19 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (!chains.TethersAssigned)
         {
             AddSpot(default(WDir));
-            return "场中集合准备拉断连线";
+            return "stack middle for chains";
         }
         var side = IsSupport(assignment) ? -1f : 1f;
         if (chains.Chained(slot) || _bursts.Count == 0)
         {
             AddSpot(Flip(_chainRows[Row(assignment)], side));
-            return $"向{East(side)}侧拉断连线";
+            return $"break the chain {East(side)}";
         }
         var northWest = _clearance[0] > _clearance[1];
         var ownNorth = northWest == side < 0f;
         var corner = IsTank(assignment) || IsMelee(assignment) || ownNorth ? northWest ? 0 : 1 : northWest ? 3 : 2;
         AddSpot(_quadrants[corner]);
-        return $"躲向{_corners[corner]}角";
+        return $"dodge {_corners[corner]}";
     }
 
     private string ResolveSlaughtershed(int slot, Assignment assignment)
@@ -394,16 +394,16 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (_bursts.Count == 0 || !stackSpread.Active)
             {
                 AddSpot(new WDir(0f, -3f));
-                return "场中集合，等待点名";
+                return "stack middle, wait for the markers";
             }
             var side = BurstClearanceCorner(-1f) > BurstClearanceCorner(1f) ? -1f : 1f;
             if (stackSpread.SpreadTargets[slot])
             {
                 AddSpot(Flip(_slaughterSpread[Row(assignment)], side));
-                return $"在北{East(side)}空角分散";
+                return $"spread in the empty corner, north{East(side)}";
             }
             AddSpot(new WDir(-18.9f * side, -13.8f));
-            return $"在北{East(-side)}细胞角分摊";
+            return $"stack in the blob corner, north{East(-side)}";
         }
         if (Module.FindComponent<Burst>() != null)
         {
@@ -413,12 +413,12 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var side = cleave.X < 100f ? 1f : -1f;
             AddSpot(new WDir(2.5f * side, -3.5f));
-            return $"{East(-side)}侧半场顺劈，站{East(side)}侧";
+            return $"cleave {East(-side)}, stand {East(side)}";
         }
         if (Module.FindComponent<RaptorKnuckles>()?.NextOrigin is { } fist)
         {
             AddSpot(RaptorKnuckles.StandSpot(fist));
-            return $"从{East(fist.X - 100f)}侧击退，贴近手部站位";
+            return $"knockback from the {East(fist.X - 100f)}, stand next to the hand";
         }
         return "";
     }

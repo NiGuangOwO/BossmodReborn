@@ -33,18 +33,18 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     protected override string Resolve(int slot, Actor actor, PartyRolesConfig.Assignment assignment)
     {
         var index = (int)assignment;
-        var group = IsGroup1(assignment) ? "西" : "东";
+        var group = IsGroup1(assignment) ? "west" : "east";
 
         if (Module.FindComponent<CharringCataclysm>()?.Stacks.Count > 0)
         {
             var (spots, dodge) = _stance switch
             {
-                (uint)AID.SusurrantBreathAOE => (_pairsCone, "躲避扇形"),
-                (uint)AID.SlitheringStrikeAOE => (_pairsOut, "远离"),
-                _ => (_pairsDonut, "靠近月环")
+                (uint)AID.SusurrantBreathAOE => (_pairsCone, "cone"),
+                (uint)AID.SlitheringStrikeAOE => (_pairsOut, "out"),
+                _ => (_pairsDonut, "in")
             };
             AddSpot(spots[index]);
-            return $"{dodge}，与 {(PartyRolesConfig.Assignment)(index ^ 4)} 双人分摊";
+            return $"{dodge}, pair with {(PartyRolesConfig.Assignment)(index ^ 4)}";
         }
 
         if (Module.FindComponent<FireScourgeOfFire>() is { } inferno && inferno.Stacks.Count != 0)
@@ -56,7 +56,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 2 => -3f,
                 _ => -10.5f
             }));
-            return $"{group}侧 4 人分摊，每次命中后向北移动";
+            return $"light party stack {group}, walk north after each hit";
         }
 
         if (Module.FindComponent<IceScourgeOfFireIce>() is { Active: true } fireIce)
@@ -64,22 +64,22 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (fireIce.IsSpreadTarget(actor))
             {
                 AddSpot(Side(assignment, 13f, -13.6f));
-                return $"将冰点名带到北侧偏{group}角落";
+                return $"take ice to the north {group} corner";
             }
             AddSpot(Side(assignment, 4.3f, 6.5f));
-            return $"{group}侧分摊";
+            return $"stack {group}";
         }
 
         if (Module.FindComponent<ThunderScourgeOfFire>()?.Stacks.Count > 0)
         {
             AddSpot(Side(assignment, 4.5f, 7f));
-            return $"{group}侧 4 人分摊，与分摊目标同高";
+            return $"light party stack {group}, same height as your stack";
         }
 
         if (Module.FindComponent<FireIceScourgeOfThunder>()?.Spreads.Count > 0)
         {
             AddSpot(_spreads[index]);
-            return "分散";
+            return "spread";
         }
 
         if (Module.FindComponent<MountainFire>() is { } tower && tower.Towers.Count != 0)
@@ -87,19 +87,19 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (IsTank(assignment) && !tower.Towers.Ref(0).ForbiddenSoakers[slot] && (tower.NumCasts != 0 || assignment == PartyRolesConfig.Assignment.MT))
             {
                 AddSpot(_mountainFire);
-                return "踩塔";
+                return "soak the tower";
             }
             AddSpot(_mountainFire - 6f * _mountainFireRotation.ToDirection());
-            return "紧贴踩塔坦克正后方躲避";
+            return "hide directly behind the soaking tank";
         }
 
         if (Module.FindComponent<CalamitousCry>()?.Source is { } source)
         {
             AddSpot(source.Position + (IsTank(assignment) ? 10f : 14f) * LineStackAngle(assignment).ToDirection());
-            return $"{group}侧直线分摊，{(IsTank(assignment) ? "站最前面" : "站坦克身后")}";
+            return $"line stack {group}, {(IsTank(assignment) ? "in front" : "behind tank")}";
         }
 
-        return Module.FindComponent<RuinfallTower>()?.Towers.Count > 0 ? IsTank(assignment) ? "开防击退，双坦一起踩塔" : "使用防击退" : "";
+        return Module.FindComponent<RuinfallTower>()?.Towers.Count > 0 ? IsTank(assignment) ? "knockback immunity, soak the tower with both tanks" : "use knockback immunity" : "";
     }
 
     private Angle LineStackAngle(PartyRolesConfig.Assignment assignment)

@@ -20,7 +20,7 @@ abstract class WTFDIGSpots(BossModule module) : BossComponent(module)
         var hint = UpdateSpots(slot, actor);
         if (hint.Length != 0)
         {
-            hints.Add($"WTFDIG：{hint}", false);
+            hints.Add($"WTFDIG: {hint}", false);
         }
     }
 
@@ -312,13 +312,13 @@ abstract class WTFDIGSpots(BossModule module) : BossComponent(module)
 
     protected static string Direction(WDir offset) => ((int)MathF.Round(Angle.FromDirection(offset).Deg / 45f) & 7) switch
     {
-        0 => "南",
-        1 => "东南",
-        2 => "东",
-        3 => "东北",
-        4 => "北",
-        5 => "西北",
-        6 => "西",
-        _ => "西南"
+        0 => "S",
+        1 => "SE",
+        2 => "E",
+        3 => "NE",
+        4 => "N",
+        5 => "NW",
+        6 => "W",
+        _ => "SW"
     };
 }

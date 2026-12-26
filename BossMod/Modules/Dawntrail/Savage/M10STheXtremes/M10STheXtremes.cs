@@ -35,7 +35,7 @@ sealed class XtremeSpectacularLast(BossModule module) : Components.CastCounter(m
     {
         if (_activation != default)
         {
-            hints.Add("连续全屏AOE");
+            hints.Add("Raidwides");
         }
     }
 

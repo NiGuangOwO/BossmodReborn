@@ -76,7 +76,7 @@ sealed class DeepFreeze(BossModule module) : Components.StayMove(module)
     }
 }
 
-sealed class LightlessWorld(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.LightlessWorldCastbar, (uint)AID.LightlessWorld2, 1.1d, "6连全屏AOE")
+sealed class LightlessWorld(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.LightlessWorldCastbar, (uint)AID.LightlessWorld2, 1.1d, "Raidwide x6")
 {
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {

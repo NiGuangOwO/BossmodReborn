@@ -20,4 +20,4 @@ class LightningSafeSpots : Components.SimpleAOEGroups
 
 sealed class LightOfJudgment(BossModule module) : Components.RaidwideCast(module, (uint)AID.P1LightOfJudgment);
 
-sealed class P1Enrage(BossModule module) : Components.RaidwideCast(module, (uint)AID.P1LightOfJudgmentEnrage, "狂暴");
+sealed class P1Enrage(BossModule module) : Components.RaidwideCast(module, (uint)AID.P1LightOfJudgmentEnrage, "Enrage");

@@ -17,7 +17,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     private static readonly WDir[] _towers = Mirror(new(-6f, -12f), new(-6f, 0f), new(-10f, -12f), new(-10f, 0f));
     private static readonly WDir[] _meteors = Mirror(new(-5.8f, -10f), new(-5.8f, -4.2f), new(-10.2f, -10f), new(-10.2f, -4.2f));
     private static readonly WDir[] _radicalShift = Mirror(new(-8.4f, -13.3f), new(-4.3f, -5.7f), new(-8.1f, -2f), new(-11.85f, 1.85f));
-    private static readonly string[] _corners = ["东北", "西北", "东南", "西南", "西北", "东北", "西南", "东南"];
+    private static readonly string[] _corners = ["NE", "NW", "SE", "SW", "NW", "NE", "SW", "SE"];
     private static readonly int[] _westToEast = [0, 7, 3, 4, 1, 6, 2, 5];
     private static readonly int[] _northToSouth = [0, 1, 6, 7, 2, 3, 4, 5];
 
@@ -79,26 +79,26 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     protected override string Resolve(int slot, Actor actor, PartyRolesConfig.Assignment assignment)
     {
         var index = (int)assignment;
-        var group = IsGroup1(assignment) ? "西" : "东";
+        var group = IsGroup1(assignment) ? "west" : "east";
 
         if (Module.FindComponent<Retribute>() != null && _titheCone is { } cone)
         {
             var coneSide = Math.Sign((int)cone.Deg);
             var middle = coneSide == (IsGroup1(assignment) ? -1 : 1);
             AddSpot(_center + (middle ? new(-0.9f * coneSide, -5.7f) : Side(assignment, 12.5f, -8.8f)));
-            return $"{(middle ? "中场" : group + "侧")} 4 人直线分摊";
+            return $"light party line stack {(middle ? "middle" : group)}";
         }
 
         if (Module.FindComponent<Aeroquell>()?.Active == true)
         {
             AddSpot(_windCenter + (IsGroup1(assignment) ? new WDir(-5.6f, -4.4f) : new WDir(5.6f, 4.4f)));
-            return $"{(IsGroup1(assignment) ? "西北" : "东南")} 4 人分摊";
+            return $"light party stack {(IsGroup1(assignment) ? "northwest" : "southeast")}";
         }
 
         if (Module.FindComponent<MissingLink>() != null && IsTethered(actor, (uint)TetherID.MissingLink))
         {
             AddSpot(_center + (IsSupport(assignment) ? new WDir(-10f, 2.7f) : new WDir(9.3f, -18f)));
-            return $"向{(IsSupport(assignment) ? "西南" : "东北")}拉断锁链";
+            return $"stretch the chains {(IsSupport(assignment) ? "southwest" : "northeast")}";
         }
 
         if (Module.FindComponent<WindOfChange>() != null)
@@ -109,24 +109,24 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 return "";
             }
             AddSpot(_center + new WDir(pushedEast ? -11.3f : 11.3f, IsSupport(assignment) ? 2.5f : -17.5f));
-            return $"从{(IsSupport(assignment) ? "南" : "北")}侧{(pushedEast ? "西" : "东")}边缘向{(pushedEast ? "东" : "西")}击退";
+            return $"get knocked {(pushedEast ? "east" : "west")} from the {(IsSupport(assignment) ? "south" : "north")} {(pushedEast ? "west" : "east")} edge";
         }
 
         if (!_chainsAssigned && Module.FindComponent<AeroquellTwister>() != null)
         {
             AddSpot(_windCenter);
-            return "在场中等待锁链判定";
+            return "wait in the middle for the chains";
         }
 
         if (Module.FindComponent<DivideAndConquerBait>() != null)
         {
             AddSpot(_center + _proteans[index]);
-            return "扇形分散站位";
+            return "fan spread";
         }
 
         if (Module.FindComponent<DivideAndConquerAOE>() != null)
         {
-            return "在直线缝隙间躲避";
+            return "dodge between the lines";
         }
 
         if (Module.FindComponent<VirtualShiftEarth>() is { } earth)
@@ -142,19 +142,19 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (Module.PrimaryActor.CastInfo?.Action.ID == (uint)AID.AbsoluteAuthorityPuddles)
         {
             AddSpot(_center + new WDir(-17.5f, -18.5f));
-            return "西北角集合";
+            return "stack northwest";
         }
 
         if (Module.FindComponent<AbsoluteAuthorityPuddles>() != null || Module.FindComponent<AbsoluteAuthorityHeel>() != null)
         {
             var progress = (float)Math.Clamp((WorldState.CurrentTime - _authorityStart).TotalSeconds / 8.5d, 0d, 1d);
             AddSpot(_center + new WDir(-17.5f + 36f * progress, -18.5f));
-            return progress < 1f ? "沿北墙走向东北角，将地面圈排在身后" : "留在东北角集合并开启减伤";
+            return progress < 1f ? "walk along the north wall to the northeast corner, drop puddles behind you" : "stay stacked in the northeast corner and mitigate";
         }
 
         if (Module.FindComponent<AbsoluteAuthorityKnockback>() != null)
         {
-            return "使用防击退";
+            return "use knockback immunity";
         }
 
         if (Module.FindComponent<Rush>() is { } rush)
@@ -171,7 +171,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             spread.ExtraAISpreadThreshold = 0f;
             AddSpot(_center + _radicalShift[index]);
-            return "留在当前点位，该位置在所有平台均安全";
+            return "stay on your spot, it is safe on every platform";
         }
         return "";
     }
@@ -179,12 +179,12 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     private string Earth(VirtualShiftEarth earth, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
     {
         var index = (int)assignment;
-        var group = IsGroup1(assignment) ? "西" : "东";
+        var group = IsGroup1(assignment) ? "west" : "east";
 
         if (Module.FindComponent<LawsOfEarthBurst1>() != null)
         {
             AddSpot(_center + _towers[index]);
-            return $"落地踩{group}侧平台{_corners[index]}角的塔";
+            return $"land and take the {_corners[index]} tower on the {group} platform";
         }
 
         if (Module.FindComponent<LawsOfEarthBurst2>() != null)
@@ -197,10 +197,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (_firstMeteorsPlaced)
             {
                 AddFloatingSpot(earth, slot, new(0f, -7.5f));
-                return "浮空并将陨石放到场地缺口";
+                return "float and drop your meteor in the gap";
             }
             AddSpot(_center + _meteors[index]);
-            return $"浮空，将陨石放在{group}侧平台的{_corners[index]}角";
+            return $"float, meteor on the {_corners[index]} of the {group} platform";
         }
 
         if (Module.FindComponent<WeightyBlow>() is { } blow)
@@ -210,13 +210,13 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             {
                 AddSpot(cover);
             }
-            return "落地躲在陨石后";
+            return "land and hide behind a meteor";
         }
 
         if (!_earthTowersResolved)
         {
             AddFloatingSpot(earth, slot, new(0f, -7.5f));
-            return "浮空前往中场";
+            return "float to the middle";
         }
         return "";
     }
@@ -227,13 +227,13 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var west = TakesWest(_pillars, slot, assignment);
             AddFloatingSpot(earth, slot, new(west ? -19.2f : 19.2f, -2.4f));
-            return $"带着 AOE 浮空前往{(west ? "西" : "东")}侧";
+            return $"float {(west ? "west" : "east")} with your AOE";
         }
         if (_rays[slot])
         {
             var west = TakesWest(_rays, slot, assignment);
             AddFloatingSpot(earth, slot, new(west ? -18.5f : 18.5f, -18.5f));
-            return $"带着连线浮空前往{(west ? "西北" : "东北")}角";
+            return $"float to the {(west ? "northwest" : "northeast")} corner with your tether";
         }
         if (_pillars == default || _rays == default)
         {
@@ -272,7 +272,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             }
         }
         AddSpot(_center + new WDir(westTower ? -8f : 8f, north ? -11f : -1f));
-        return $"保持落地，踩{(westTower ? "西" : "东")}侧平台{(north ? "北" : "南")}边的塔";
+        return $"stay grounded, take the {(north ? "north" : "south")} tower on the {(westTower ? "west" : "east")} platform";
     }
 
     private bool IsTowerSoaker(int slot) => !_pillars[slot] && !_rays[slot] && AssignmentOf(slot) < PartyRolesConfig.Assignment.Unassigned;
@@ -340,7 +340,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             {
                 AddSpot(_center + 18.7f * edge);
                 AddSpot(_center + 18.7f * corner);
-                return $"一人去{Direction(edge)}，另一人去{Direction(corner)}角";
+                return $"one of you {Direction(edge)}, the other in the {Direction(corner)} corner";
             }
             var takesEdge = Raid.FindSlot(partner.InstanceID) is not (>= 0 and < PartyState.MaxPartySize and var other) || AssignmentOf(slot) < AssignmentOf(other);
             var own = _center + 18.7f * (takesEdge ? edge : corner);
@@ -349,7 +349,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 takesEdge = !takesEdge;
             }
             AddSpot(_center + 18.7f * (takesEdge ? edge : corner));
-            return takesEdge ? $"{Direction(edge)}，搭档去{Direction(corner)}角" : $"{Direction(corner)}角，搭档去{Direction(edge)}";
+            return takesEdge ? $"{Direction(edge)}, your partner in the {Direction(corner)} corner" : $"{Direction(corner)} corner, your partner {Direction(edge)}";
         }
         return "";
     }
@@ -365,8 +365,8 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 continue;
             }
             var source = bait.Source.Position;
-            return source.Z > 110f ? $"通过{(Math.Abs(source.X - _center.X) < 6f ? "南" : "北")}桥拉断连线，每次过桥仅限一人"
-                : "等待第一批人过桥后再拉线，每座桥每次仅限一人";
+            return source.Z > 110f ? $"stretch over the {(Math.Abs(source.X - _center.X) < 6f ? "south" : "north")} bridge, one player at a time"
+                : "stretch after the first set crossed, one player at a time per bridge";
         }
         return "";
     }
@@ -377,15 +377,15 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (set == 0 ? melee : IsTank(assignment))
         {
             AddSpot(_center + Side(assignment, 14.5f, -18.5f));
-            var corner = IsGroup1(assignment) ? "西北" : "东北";
+            var corner = IsGroup1(assignment) ? "northwest" : "northeast";
             return set switch
             {
-                0 => $"经北桥接连线拉到{corner}角",
-                1 => $"接连线拉到{corner}角",
-                _ => $"开无敌，将连线保持在{corner}角"
+                0 => $"take a tether over the north bridge to the {corner} corner",
+                1 => $"take a tether to the {corner} corner",
+                _ => $"invulnerability, keep the tether in the {corner} corner"
             };
         }
         AddSpot(_center + new WDir(0f, melee || IsTank(assignment) ? -3f : 3.5f));
-        return "中场直线分摊";
+        return "line stack in the middle";
     }
 }

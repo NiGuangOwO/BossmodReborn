@@ -56,10 +56,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             var pairs = overdraught.Stacks.Count != 0;
             if (Module.FindComponent<DeadMansExpress>()?.ActiveKnockbacks(slot, actor).Length > 0 || Module.FindComponent<DeadMansWindpipe>()?.ActiveKnockbacks(slot, actor).Length > 0)
             {
-                return pairs ? "击退后双人分摊" : "击退后分散";
+                return pairs ? "pairs after the knockback" : "spread after the knockback";
             }
             AddSpot((pairs ? Game8 ? _pairsGame8 : _pairsHector : Game8 ? _spreadsGame8 : _spreadsHector)[index]);
-            return pairs ? $"与 {(PartyRolesConfig.Assignment)(index ^ 4)} 双人分摊" : "分散";
+            return pairs ? $"pair with {(PartyRolesConfig.Assignment)(index ^ 4)}" : "spread";
         }
 
         if (Module.FindComponent<Plummet>() is { } plummet && plummet.Spreads.Count is var spreads && spreads != 0)
@@ -71,14 +71,14 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                     return "";
                 }
                 AddSpot(Side(assignment, 8f, -13.5f));
-                return $"{(IsGroup1(assignment) ? "西北" : "东北")} 4 人分摊";
+                return $"light party {(IsGroup1(assignment) ? "NW" : "NE")}";
             }
             if (spreads < 4)
             {
                 return "";
             }
             AddSpot((car == 5u ? _bigSpreadsCar5 : _bigSpreads)[index]);
-            return "大圈分散";
+            return "big spread";
         }
 
         if (Module.FindComponent<LightningBurst>()?.CurrentBaits.Count > 0)
@@ -86,9 +86,9 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (IsTank(assignment))
             {
                 AddSpot(Side(assignment, 8.4f, -13.4f));
-                return $"前往{(IsGroup1(assignment) ? "西北" : "东北")}接取死刑";
+                return $"take your buster {(IsGroup1(assignment) ? "NW" : "NE")}";
             }
-            return "远离坦克";
+            return "stay away from the tanks";
         }
 
         if (Module.FindComponent<DerailmentSiege>()?.Towers.Count > 0)
@@ -106,8 +106,8 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             5u => PartyRolesConfig.Assignment.OT,
             _ => PartyRolesConfig.Assignment.Unassigned
         };
-        return soaker == PartyRolesConfig.Assignment.Unassigned ? car == 3u ? "全员进塔分摊" : ""
-            : assignment == soaker ? "开无敌单踩塔" : $"出塔，由 {soaker} 开无敌单吃";
+        return soaker == PartyRolesConfig.Assignment.Unassigned ? car == 3u ? "everyone stacks in the tower" : ""
+            : assignment == soaker ? "invuln and soak the tower alone" : $"stay out, {soaker} invulns the tower";
     }
 
     private string Intermission(WPos train, PartyRolesConfig.Assignment assignment)
@@ -139,10 +139,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             offset = -offset.Z * north + offset.X * north.OrthoR();
         }
         AddSpot(offset);
-        return tank ? $"面向格莱杨拉波{(IsGroup1(assignment) ? "左" : "右")}侧接死刑"
-            : spreads ? isStatic ? "分散（固定站位）" : "分散"
-            : isStatic ? $"{Direction(offset)}分摊"
-            : $"{(offset.Dot(train - Arena.Center) > 0f ? "靠近" : "远离")}格莱杨拉波分摊";
+        return tank ? $"buster {(IsGroup1(assignment) ? "left" : "right")} facing the ghost train"
+            : spreads ? isStatic ? "spread (static spot)" : "spread"
+            : isStatic ? $"stack {Direction(offset)}"
+            : $"{(offset.Dot(train - Arena.Center) > 0f ? "stack close to" : "stack away from")} the ghost train";
     }
 
     private string ArcaneRevelation(HailOfThunder arcane, PartyRolesConfig.Assignment assignment, uint car)
@@ -151,7 +151,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (car == 4u ? _config.ArcaneCheese : Game8)
         {
             AddSpot(new WDir(tank ? -8.3f : 8.3f, -13.5f));
-            return tank ? "与另一名坦克在西北分摊，无视移动 AOE" : "在东北分摊，无视移动 AOE";
+            return tank ? "stack NW with the other tank, ignore the moving AOE" : "stack NE, ignore the moving AOE";
         }
 
         var next = arcane.NextPosition;
@@ -162,6 +162,6 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         var front = assignment is <= PartyRolesConfig.Assignment.OT or PartyRolesConfig.Assignment.M1 or PartyRolesConfig.Assignment.M2;
         var spot = (car == 4u ? front ? _arcaneTanksMelees4 : _arcaneHealersRanged4 : front ? _arcaneTanksMelees6 : _arcaneHealersRanged6)[next];
         AddSpot(spot.Offset);
-        return $"与{(front ? "坦克和近战" : "治疗和远程")}在{Direction(spot.Offset)}{(spot.Platform ? "平台上" : "")}分摊";
+        return $"stack {Direction(spot.Offset)} with {(front ? "tanks and melees" : "healers and ranged")}{(spot.Platform ? " on the platform" : "")}";
     }
 }

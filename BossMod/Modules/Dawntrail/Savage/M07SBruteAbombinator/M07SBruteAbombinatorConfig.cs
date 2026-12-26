@@ -6,51 +6,51 @@ public sealed class M07SBruteAbombinatorConfig() : ConfigNode()
 {
     public enum WTFDIGStrat
     {
-        [PropertyDisplay("Toxic Friends（美/欧服）")]
+        [PropertyDisplay("Toxic Friends (NA/EU)")]
         Toxic,
-        [PropertyDisplay("Kindred（近战贪输出种子）")]
+        [PropertyDisplay("Kindred (uptime seeds)")]
         Kindred,
-        [PropertyDisplay("Game8（日服）")]
+        [PropertyDisplay("Game8 (JP)")]
         Game8,
-        [PropertyDisplay("MR（澳服）")]
+        [PropertyDisplay("MR (OCE)")]
         MR
     }
 
     public enum WTFDIGPhase2
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
-        [PropertyDisplay("锁定位置（美/欧服）")]
+        [PropertyDisplay("Locked (NA/EU)")]
         Locked,
-        [PropertyDisplay("固定站位")]
+        [PropertyDisplay("Fixed")]
         Fixed,
-        [PropertyDisplay("Game8（日服）")]
+        [PropertyDisplay("Game8 (JP)")]
         Game8,
-        [PropertyDisplay("MR（澳服）")]
+        [PropertyDisplay("MR (OCE)")]
         MR
     }
 
     public enum WTFDIGPhase3
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
-        [PropertyDisplay("Toxic Friends（美/欧服）")]
+        [PropertyDisplay("Toxic Friends (NA/EU)")]
         Toxic,
         [PropertyDisplay("Hector")]
         Hector,
-        [PropertyDisplay("Game8（日服）")]
+        [PropertyDisplay("Game8 (JP)")]
         Game8,
-        [PropertyDisplay("MR（澳服）")]
+        [PropertyDisplay("MR (OCE)")]
         MR
     }
 
-    [PropertyDisplay("使用 WTFDIG 攻略站位（wtfdig.info/72/m7s）", tooltip: "为你绘制所选攻略的站位并显示文字提示。需要先分配小队职能。")]
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/72/m7s)", tooltip: "Draws your positions and shows hint text for the selected strat. Needs party roles to be assigned.")]
     public bool UseWTFDIG;
 
-    [PropertyDisplay("WTFDIG 攻略", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG strat", depends: nameof(UseWTFDIG))]
     public WTFDIGStrat WTFDIGStrategy = WTFDIGStrat.Toxic;
 
-    [PropertyDisplay("WTFDIG P2/种子", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG P2/Seeds", depends: nameof(UseWTFDIG))]
     public WTFDIGPhase2 WTFDIGPhase2Strategy = WTFDIGPhase2.Default;
 
     [PropertyDisplay("WTFDIG P3", depends: nameof(UseWTFDIG))]

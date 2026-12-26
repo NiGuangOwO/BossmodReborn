@@ -172,7 +172,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (!Phase1 && WorldState.CurrentTime > _seedStart.AddSeconds(20d))
             {
                 AddSpot(PuddlePath(0, assignment, _southeastSafe));
-                return IsClose(assignment) ? "在 Boss 西北侧准备" : "在所负责墙壁的左侧准备";
+                return IsClose(assignment) ? "get ready at the northwest of the boss" : "get ready on the left side of your wall";
             }
         }
 
@@ -191,7 +191,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var southwest = !Phase1 && _rangedSeeds;
             AddSpot(NextSafe(Arena.Center + (southwest ? new WDir(-12.5f, 12.5f) : default), slot, actor, DateTime.MaxValue, puddles, Module.FindComponent<TendrilsOfTerrorPrediction>(), Module.FindComponent<TendrilsOfTerror>(), Module.FindComponent<RootsOfEvil>()));
-            return $"在{(southwest ? "西南" : "场中")}集合，随后八方站位";
+            return $"stack {(southwest ? "southwest" : "in the middle")}, then clock spots";
         }
 
         return !Phase1 && !LongArena && Module.FindComponent<ThornsOfDeath>() != null && (Module.FindComponent<SporeSac>() != null || Module.FindComponent<Pollen>() != null) ? WallTether(slot, actor, assignment) : "";
@@ -207,7 +207,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             spot = 0.5f * (first + second);
         }
         AddSpot(NearestSafe(Arena.Center + spot, slot, actor, 0.4f, Module.FindComponent<SporeSac>()));
-        return $"在{Direction(spot)}等待，随后出现安全区";
+        return $"wait {Direction(spot)}, the safe spots show up next";
     }
 
     private string PollenSpot(PartyRolesConfig.Assignment assignment)
@@ -218,15 +218,15 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (close)
             {
                 AddSpot(Arena.Center + (_southeastSafe ? -5.5f : 5.5f) * new WDir(1f, _southeastSafe ? 1f : -1f));
-                return "Boss 身旁安全区";
+                return "safe spot next to the boss";
             }
             var wall = _cardinals[(int)assignment];
             var corner = wall.X != 0f ? new WDir(wall.X, _southeastSafe ? -wall.X : wall.X) : new WDir(_southeastSafe ? -wall.Z : wall.Z, wall.Z);
             AddSpot(Arena.Center + 17f * corner);
-            return $"所负责墙壁的安全角落（{Direction(corner)}）";
+            return $"safe corner of your wall, {Direction(corner)}";
         }
         AddSpot(PuddlePath(0, assignment, _southeastSafe));
-        return close ? "Boss 身旁安全区" : _config.WTFDIGStrategy == WTFDIGStrat.Toxic ? "安全区，站得比近战更远离 Boss" : "远离 Boss 的安全角落";
+        return close ? "safe spot next to the boss" : _config.WTFDIGStrategy == WTFDIGStrat.Toxic ? "safe spot, further away from the boss than the melee" : "safe corner away from the boss";
     }
 
     private WPos PuddlePath(int step, PartyRolesConfig.Assignment assignment, bool southeastSafe)
@@ -302,7 +302,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         var wall = (alongX ? square ? 20f : 12.5f : square ? 20f : 25f) * -forward;
         var origin = alongX ? new WPos(Arena.Center.X + wall.X, boss.Z) : new WPos(boss.X, Arena.Center.Z + wall.Z);
         var left = (-forward).OrthoL();
-        var group = IsGroup1(assignment) ? "左" : "右";
+        var group = IsGroup1(assignment) ? "left" : "right";
 
         WDir spot;
         if (square)
@@ -320,7 +320,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         else
         {
             spot = (_config.P2 == WTFDIGPhase2.MR ? _swingMR : _swingAlpha)[index];
-            group = spot.X < 0f ? "窄侧" : "宽侧";
+            group = spot.X < 0f ? "on the small side" : "on the large side";
             var toEdge = new WDir(0f, boss.Z > Arena.Center.Z ? 1f : -1f);
             if (left.Dot(toEdge) < 0f)
             {
@@ -328,7 +328,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             }
         }
         AddSpot(NextSafe(origin + spot.Z * forward - spot.X * left, slot, actor, DateTime.MaxValue, Module.FindComponent<BrutalSwing>(), Module.FindComponent<TendrilsOfTerror>(), Module.FindComponent<Sporesplosion>()));
-        return $"在{(group is "左" or "右" ? $"面向 Boss 的{group}侧" : group)}分散";
+        return $"spread {group}{(group is "left" or "right" ? " facing the boss" : "")}";
     }
 
     private string Flare(bool marked, PartyRolesConfig.Assignment assignment)
@@ -344,10 +344,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (marked)
         {
             AddSpot(Arena.Center + new WDir(11.7f * side, (game8 ? -24.3f : 24.3f) * end));
-            return game8 ? "将核爆带到远端角落" : "将核爆带到 Boss 身旁的角落";
+            return game8 ? "take the flare to the far corner" : "take the flare to the corner next to the boss";
         }
         AddSpot(Arena.Center + new WDir(game8 ? 8f * side : 0f, (game8 ? 11f : -5f) * end));
-        return IsTank(assignment) ? "若另一名坦克有核爆则挑衅换仇" : game8 ? "靠近 Boss" : "远离核爆角落";
+        return IsTank(assignment) ? "provoke if the other tank has the flare" : game8 ? "stay close to the boss" : "stay away from the flare corner";
     }
 
     private WPos LongSpot(WDir fromCorner)
@@ -381,7 +381,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 }
             }
             AddSpot(NearestSafe(LongSpot(_fixedSpots[(int)assignment]), 0.4f, CollectionsMarshal.AsSpan(_danger)));
-            return marked ? "将种子放到自己点位" : _danger.Count != 0 ? "躲避藤蔓，随后回自己点位" : "留在自己点位";
+            return marked ? "drop the seed on your spot" : _danger.Count != 0 ? "dodge the vines, then back to your spot" : "stay on your spot";
         }
 
         var green = (strange.NumFinishedSpreads / 2 & 1) == 0;
@@ -407,7 +407,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             spot = marked ? corner ? green ? new(1f, 1f) : new(3.9f, 7.9f) : green ? new(25f, 1f) : new(22f, 8.3f) : new(12.9f, 4f);
         }
         AddSpot(NextSafe(LongSpot(spot), slot, actor, DateTime.MaxValue, Module.FindComponent<TendrilsOfTerrorPrediction>(), Module.FindComponent<TendrilsOfTerror>()));
-        return marked ? $"将种子放到{(green ? "墙边" : "内侧一格")}" : shortWall || longWall ? "保持墙壁连线缩短，跟随放种子位置" : "留在 Boss 身前（无种子）";
+        return marked ? $"drop the seed {(green ? "at the wall" : "one step inside")}" : shortWall || longWall ? "keep your wall tether short, follow the seed spots" : "stay in front of the boss, no seed on you";
     }
 
     private string Pairs(int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -416,7 +416,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var direction = _cardinals[(int)assignment];
             AddSpot(Arena.Center + (_config.P3 is WTFDIGPhase3.Hector or WTFDIGPhase3.Game8 ? 18.7f : 15f) * direction);
-            return $"在{Direction(direction)}方向{(_config.P3 is WTFDIGPhase3.Hector or WTFDIGPhase3.Game8 ? "贴墙" : "距墙一格")}两人分摊";
+            return $"pair {Direction(direction)} {(_config.P3 is WTFDIGPhase3.Hector or WTFDIGPhase3.Game8 ? "on the wall" : "one tile from the wall")}";
         }
 
         WDir northCorner = BossNorth ? new(1.2f, 23.8f) : new(48.8f, 1.2f);
@@ -426,10 +426,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             (spot, where) = assignment switch
             {
-                PartyRolesConfig.Assignment.OT or PartyRolesConfig.Assignment.M1 => (new(1.2f, 1.2f), "Boss 身旁角落"),
-                PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.M2 => (new(25f, 1.2f), "Boss 侧墙壁中段"),
-                PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.R1 => (new(25f, 23.8f), "对面墙壁中段"),
-                _ => (new WDir(48.8f, 1.2f), "Boss 侧远处角落")
+                PartyRolesConfig.Assignment.OT or PartyRolesConfig.Assignment.M1 => (new(1.2f, 1.2f), "corner next to the boss"),
+                PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.M2 => (new(25f, 1.2f), "middle of the boss wall"),
+                PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.R1 => (new(25f, 23.8f), "middle of the opposite wall"),
+                _ => (new WDir(48.8f, 1.2f), "far corner of the boss wall")
             };
         }
         else
@@ -437,13 +437,13 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             var corner = _config.P2 == WTFDIGPhase2.Locked ? assignment == PartyRolesConfig.Assignment.R2 || slot == _tetheredHealer : assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.R1;
             (spot, where) = assignment switch
             {
-                PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.M1 => (new(1.2f, 1.2f), "Boss 身旁角落"),
-                PartyRolesConfig.Assignment.OT or PartyRolesConfig.Assignment.M2 => (new(25f, 1.2f), "Boss 侧墙壁中段"),
-                _ => corner ? (northCorner, "西北角") : (new WDir(25f, 23.8f), "对面墙壁中段")
+                PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.M1 => (new(1.2f, 1.2f), "corner next to the boss"),
+                PartyRolesConfig.Assignment.OT or PartyRolesConfig.Assignment.M2 => (new(25f, 1.2f), "middle of the boss wall"),
+                _ => corner ? (northCorner, "northwest corner") : (new WDir(25f, 23.8f), "middle of the opposite wall")
             };
         }
         AddSpot(NextSafe(LongSpot(spot), slot, actor, DateTime.MaxValue, Module.FindComponent<TendrilsOfTerrorPrediction>(), Module.FindComponent<TendrilsOfTerror>()));
-        return $"两人分摊，{where}";
+        return $"pair, {where}";
     }
 
     private string ColorSeeds(StrangeSeeds strange, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -456,7 +456,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         var spot = drops ? (waiting ? 6.5f : 9.9f) * direction : IsClose(assignment) && toBoss.LengthSq() > 225f ? 11f * toBoss.Normalized() : default;
         AddSpot(NextSafe(Arena.Center + spot, slot, actor, active ? strange.Spreads.Ref(0).Activation : DateTime.MaxValue,
             Module.FindComponent<LashingLariat>(), Module.FindComponent<BrutalSwing>(), Module.FindComponent<TendrilsOfTerrorPrediction>(), Module.FindComponent<TendrilsOfTerror>()));
-        return drops ? $"{(active ? "放种子于" : "前往对应颜色点位准备：")}{Direction(direction)}" : active ? "无种子，待在种子标记之间" : "已放完种子，远离对应颜色点位";
+        return drops ? $"{(active ? "drop the seed" : "get ready at your color spot,")} {Direction(direction)}" : active ? "no seed on you, stay between the seed markers" : "you already dropped your seed, stay away from the color spots";
     }
 
     private string SinisterSeeds(bool marked, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -468,12 +468,12 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (!marked)
             {
                 AddPuddleSpot();
-                return _rangedSeeds ? "绕 Boss 顺时针引导地面圈" : "沿墙壁逆时针引导地面圈";
+                return _rangedSeeds ? "bait the puddles clockwise around the boss" : "bait the puddles along your wall, counterclockwise";
             }
             var wall = _rangedSeeds || _config.P3 == WTFDIGPhase3.Game8;
             var seed = wall ? _cardinals[index] : _intercardSeeds[index];
             AddSpot(NearestSafe(Arena.Center + (_rangedSeeds ? 18.7f : 9.9f) * seed, slot, actor, 0.3f, puddles));
-            return $"将种子放到{Direction(seed)}{(_rangedSeeds ? "墙边" : "")}";
+            return $"drop the seed {Direction(seed)}{(_rangedSeeds ? " at the wall" : "")}";
         }
 
         var strat = _config.WTFDIGStrategy;
@@ -482,10 +482,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             AddPuddleSpot();
             return strat switch
             {
-                WTFDIGStrat.Toxic => $"角落引导第 1 圈，随后{(IsGroup1(assignment) ? "顺时针" : "逆时针")}走",
-                WTFDIGStrat.Kindred => "顺时针引导地面圈",
-                WTFDIGStrat.MR when _rangedSeeds => "北 -> 中 -> 南引导地面圈",
-                _ => _rangedSeeds ? "在场中贴紧顺时针引导地面圈" : $"在{(assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 ? "南" : "北")}侧引导地面圈，随后进场中"
+                WTFDIGStrat.Toxic => $"bait one puddle to the corner, then go {(IsGroup1(assignment) ? "clockwise" : "counterclockwise")}",
+                WTFDIGStrat.Kindred => "bait the puddles clockwise",
+                WTFDIGStrat.MR when _rangedSeeds => "bait the puddles north, into the middle, then south",
+                _ => _rangedSeeds ? "bait the puddles clockwise, tight in the middle" : $"bait the puddles {(assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 ? "south" : "north")}, then come in"
             };
         }
         if (strat == WTFDIGStrat.Kindred && _rangedSeeds)
@@ -494,7 +494,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             var direction = KindredCorner(assignment);
             direction = clockwise == direction.X * direction.Z > 0f ? new(0f, direction.Z) : new WDir(direction.X, 0f);
             AddSpot(NearestSafe(Arena.Center + 18.7f * direction, slot, actor, 0.3f, puddles));
-            return $"将种子放到{Direction(direction)}墙边";
+            return $"drop the seed {Direction(direction)} at the wall";
         }
         var toxic = strat == WTFDIGStrat.Toxic;
         var corner = (toxic ? _toxicSeeds : _intercardSeeds)[index];
@@ -504,7 +504,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             spot = Arena.Center + (9.2f - 0.92f * i) * corner;
         }
         AddSpot(NearestSafe(spot, slot, actor, 0.3f, puddles));
-        return $"将种子放到{Direction(corner)}";
+        return $"drop the seed {Direction(corner)}";
 
         void AddPuddleSpot()
         {
@@ -532,7 +532,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     {
         var spot = ImpactSpot(assignment);
         AddSpot(NextSafe(spot, slot, actor, DateTime.MaxValue, Module.FindComponent<SinisterSeedsAOE>(), Module.FindComponent<TendrilsOfTerrorPrediction>(), Module.FindComponent<TendrilsOfTerror>()));
-        return $"{Direction(spot - Arena.Center)}侧 4 人分摊";
+        return $"light party stack {Direction(spot - Arena.Center)}";
     }
 
     private string Clock(PartyRolesConfig.Assignment assignment)
@@ -542,7 +542,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         var front = corner && _config.P3 == WTFDIGPhase3.MR ? -45f.Degrees() : game8 || corner ? Module.PrimaryActor.Rotation : 180f.Degrees();
         var direction = (front + _clocks[(int)assignment].Degrees()).ToDirection();
         AddSpot(Module.PrimaryActor.Position + 8.5f * direction);
-        return $"八方站位：{Direction(direction)}";
+        return $"clock spot {Direction(direction)}";
     }
 
     private string WallTether(int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -553,6 +553,6 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         }
         var direction = _cardinals[(int)assignment];
         AddSpot(NextSafe(Arena.Center + 17.5f * direction, slot, actor, DateTime.MaxValue, Module.FindComponent<SporeSac>()));
-        return $"接取{Direction(direction)}墙壁连线";
+        return $"take the {Direction(direction)} wall tether";
     }
 }

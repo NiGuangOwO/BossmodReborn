@@ -8,13 +8,13 @@ public sealed class M06SSugarRiotConfig() : ConfigNode
 {
     public enum WTFDIGStrat
     {
-        [PropertyDisplay("Hector（美/欧服）")]
+        [PropertyDisplay("Hector (NA/EU)")]
         Hector,
-        [PropertyDisplay("Toxic Friends（美/欧服）")]
+        [PropertyDisplay("Toxic Friends (NA/EU)")]
         Toxic,
-        [PropertyDisplay("Game8（日服）")]
+        [PropertyDisplay("Game8 (JP)")]
         Game8,
-        [PropertyDisplay("MR（澳服）")]
+        [PropertyDisplay("MR (OCE)")]
         MR,
         [PropertyDisplay("Latte")]
         Latte
@@ -22,13 +22,13 @@ public sealed class M06SSugarRiotConfig() : ConfigNode
 
     public enum WTFDIGAdds
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
-        [PropertyDisplay("Cleavemaxxing（美/欧服）")]
+        [PropertyDisplay("Cleavemaxxing (NA/EU)")]
         Cleave,
-        [PropertyDisplay("Game8（日服）")]
+        [PropertyDisplay("Game8 (JP)")]
         Game8,
-        [PropertyDisplay("MR（澳服）")]
+        [PropertyDisplay("MR (OCE)")]
         MR,
         [PropertyDisplay("Hector/Toxic")]
         Toxic,
@@ -38,13 +38,13 @@ public sealed class M06SSugarRiotConfig() : ConfigNode
         Yukizuri
     }
 
-    [PropertyDisplay("使用 WTFDIG 攻略站位（wtfdig.info/72/m6s）", tooltip: "为你绘制所选攻略的站位并显示文字提示。需要先分配小队职能。")]
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/72/m6s)", tooltip: "Draws your positions and shows hint text for the selected strat. Needs party roles to be assigned.")]
     public bool UseWTFDIG;
 
-    [PropertyDisplay("WTFDIG 攻略", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG strat", depends: nameof(UseWTFDIG))]
     public WTFDIGStrat WTFDIGStrategy = WTFDIGStrat.Hector;
 
-    [PropertyDisplay("WTFDIG 小怪阶段", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Adds", depends: nameof(UseWTFDIG))]
     public WTFDIGAdds WTFDIGAddsStrategy = WTFDIGAdds.Default;
 
     public WTFDIGAdds Adds => WTFDIGAddsStrategy != WTFDIGAdds.Default ? WTFDIGAddsStrategy : WTFDIGStrategy switch

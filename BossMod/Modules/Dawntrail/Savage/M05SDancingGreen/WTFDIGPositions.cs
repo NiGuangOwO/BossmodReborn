@@ -92,7 +92,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         }
         else if (Module.FindComponent<QuarterBeats>() != null && Module.FindComponent<FunkyFloor>() is { NumCasts: < 2 or 5 or 6 } floor && !(Module.FindComponent<InsideOutOutsideIn>()?.AOEs.Count > 0))
         {
-            return Floor(floor, true, slot, actor, assignment).Length != 0 ? "在点位附近等待分摊或分散" : "";
+            return Floor(floor, true, slot, actor, assignment).Length != 0 ? "wait near your spot for stacks or spreads" : "";
         }
 
         if (Module.FindComponent<Spotlights2>() is { } spotlights2)
@@ -125,12 +125,12 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         };
         var angle = angles[index].Degrees();
         var radius = outside ? 8.2f : 4f;
-        var where = outside ? "外" : "内";
+        var where = outside ? "out" : "in";
         var spot = _center + radius * angle.ToDirection();
         if (Module.FindComponent<GetDownBait>()?.IsBaitTarget(actor) ?? false)
         {
             AddSpot(spot);
-            return $"分散，{where}侧";
+            return $"spread, {where}";
         }
 
         var cones = Module.FindComponent<GetDownCone>() is { } repeat ? repeat.ActiveAOEs(slot, actor) : [];
@@ -142,11 +142,11 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             {
                 var turn = CanBeNext(angles, angle, 45f, actor) && !CanBeNext(angles, angle, -45f, actor) ? -30f : 30f;
                 AddSpot(_center + radius * (angle + turn.Degrees()).ToDirection());
-                return $"躲出扇形，{where}侧";
+                return $"dodge out of your cone, {where}";
             }
         }
         AddSpot(spot);
-        return $"回自己点位，{where}侧";
+        return $"back to your spot, {where}";
     }
 
     private bool CanBeNext(float[] angles, Angle own, float offset, Actor actor)
@@ -177,19 +177,19 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var next = !done && debuffs.Remaining(slot) < 5d;
             AddSpot(_center + new WDir(1.5f * _safeSide, next ? -6f : 6f));
-            return next ? "前往北侧与搭档消线" : "南侧集合";
+            return next ? "meet your partner north" : "stack south";
         }
         AddSpot(_center + new WDir(1.5f * _safeSide, -12.5f + 5f * order));
         if (done)
         {
-            return "继续躲避半场顺劈";
+            return "keep dodging the cleaves";
         }
         return order switch
         {
-            1 => "排队：第 1 对，最北端",
-            2 => "排队：第 2 对",
-            3 => "排队：第 3 对",
-            _ => "排队：最后一对，最南端"
+            1 => "conga: first pair, furthest north",
+            2 => "conga: second pair",
+            3 => "conga: third pair",
+            _ => "conga: last pair, furthest south"
         };
     }
 
@@ -211,10 +211,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (hold && row < 2)
         {
             AddSpot(new WPos(x, row == 0 ? 87.5f : 93f));
-            return "在所在跑道内分散";
+            return "spread in your lane";
         }
         AddSpot(new WPos(x, stacks ? row < 2 ? late ? 88f : 88.5f : late ? 107f : 104f : late ? RowLate(row) : RowEarly(row)));
-        return !beats ? $"进入所在跑道的{(row < 2 ? "北" : "南")}侧" : stacks ? $"{(row < 2 ? "北" : "南")}侧两人分摊，与 {Partner(assignment, true)} 分摊" : "在所在跑道内分散";
+        return !beats ? $"get into your lane, {(row < 2 ? "north" : "south")} side" : stacks ? $"{(row < 2 ? "north" : "south")} pair, stack with {Partner(assignment, true)}" : "spread in your lane";
 
         static float RowEarly(int row) => row switch
         {
@@ -253,7 +253,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             side = (left ? 1f : -1f) * (-outward).OrthoL();
             AddSpot(_center + (close ? 12f : 18.5f) * outward + (stacks ? default : 3.6f * side));
         }
-        return stacks ? $"{Direction(outward)}，与 {Partner(assignment, Strat == WTFDIGStrat.MR)} 分摊" : $"{Direction(outward)}，{(close ? "靠近 Boss" : "远离 Boss")}分散";
+        return stacks ? $"{Direction(outward)}, stack with {Partner(assignment, Strat == WTFDIGStrat.MR)}" : $"{Direction(outward)}, spread {(close ? "close to" : "far from")} the boss";
     }
 
     private string Floor(FunkyFloor floor, bool stacks, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -268,7 +268,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var x = Side(assignment, close ? 2.5f : 12.5f, 0f).X;
             AddSpot(SafeTile(aoes, new(x, -2.5f), new(x, 2.5f)));
-            return $"与 {Partner(assignment, false)} 分摊，{(close ? "靠近 Boss" : "远离 Boss")}";
+            return $"stack with {Partner(assignment, false)}, {(close ? "close to" : "away from")} the boss";
         }
         if (Strat == WTFDIGStrat.MR || stacks && Strat == WTFDIGStrat.Game8)
         {
@@ -278,16 +278,16 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             var x = corner.X * (stacks || close ? inner ? 7.5f : 2.5f : 12.5f);
             var z = stacks || close ? corner.Z < 0f ? -2.5f : 7.5f : corner.Z * (corner.Z < 0f == inner ? 7.5f : 12.5f);
             AddSpot(_center + new WDir(x, z));
-            return stacks ? $"与 {(Strat == WTFDIGStrat.MR ? Partner(assignment, true) : ColorPartner(assignment))} 在{Direction(corner)}分摊" : $"在{Direction(corner)}分散，{(close ? "靠近" : "远离")}";
+            return stacks ? $"stack with {(Strat == WTFDIGStrat.MR ? Partner(assignment, true) : ColorPartner(assignment))}, {Direction(corner)}" : $"spread {Direction(corner)}, {(close ? "close" : "far")}";
         }
         if (!stacks && Strat is WTFDIGStrat.Game8 or WTFDIGStrat.Latte or WTFDIGStrat.Toxic)
         {
-            return $"{(close ? "靠近 Boss" : "远离 Boss")}分散";
+            return $"spread {(close ? "close to" : "far from")} the boss";
         }
         var direction = _colorDirections[Color(assignment, true)].ToDirection();
         var offset = (stacks || close ? 7.5f : 12.5f) * direction;
         AddSpot(SafeTile(aoes, offset + 2.5f * direction.OrthoL(), offset + 2.5f * direction.OrthoR()));
-        return stacks ? $"与 {ColorPartner(assignment)} 在{Direction(direction)}分摊" : $"在{Direction(direction)}分散，{(close ? "靠近" : "远离")}";
+        return stacks ? $"stack with {ColorPartner(assignment)}, {Direction(direction)}" : $"spread {Direction(direction)}, {(close ? "close" : "far")}";
     }
 
     private static WPos SafeTile(ReadOnlySpan<Components.GenericAOEs.AOEInstance> aoes, WDir first, WDir second)
@@ -326,11 +326,11 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 return "";
             }
             AddSpot(_center + (corner ? 21.2f : 15f) * spotlight);
-            return $"前往{Direction(spotlight)}聚光灯";
+            return $"take the {Direction(spotlight)} spotlight";
         }
         var bait = (corner ? color : color + 45f.Degrees()).ToDirection();
         AddSpot(ClosestFrog(frogs, spotlight) + 2.5f * bait);
-        return $"将青蛙引导向{Direction(bait)}";
+        return $"bait the frog {Direction(bait)}";
     }
 
     private static WPos ClosestFrog(BackUpDance frogs, WDir direction)
@@ -362,10 +362,10 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (IsSupport(assignment) == frogs.NumCasts < 4)
         {
             AddSpot(_center + (outerZ ? new WDir(7.5f * x, 12f * z) : outerX ? new WDir(12f * x, 7.5f * z) : stripX ? new WDir(4.3f * x, 8.5f * z) : new WDir(8.5f * x, 4.3f * z)));
-            return $"引导{Direction(corner)}方青蛙";
+            return $"bait the {Direction(corner)} frog";
         }
         AddSpot(_center + (outerZ ? new WDir(0f, 14f * z) : outerX ? new WDir(14f * x, 0f) : default));
-        return "避开青蛙引导范围";
+        return "stay out of the frog baits";
     }
 
     private string Spotlight(Spotlights1 spotlights, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -402,8 +402,8 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         var spotlight = _center + offset;
         var safe = NextSafe(spotlight, slot, actor, DateTime.MaxValue, Module.FindComponent<FunkyFloor>());
         AddSpot(safe);
-        var where = $"{Direction(offset)}聚光灯（{(close ? "靠近 Boss" : "远离 Boss")}）";
-        return safe == spotlight ? $"踩{where}" : $"在{where}旁等待地板判定结束后进入";
+        var where = $"the {Direction(offset)} spotlight {(close ? "close to" : "far from")} the boss";
+        return safe == spotlight ? $"take {where}" : $"wait next to {where} until the floor has gone off";
     }
 
     private string Flip(FlipToABSide flip, Actor source, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -416,25 +416,25 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         }
         UpdateSafeSide(cleaves);
         var origin = source.Position;
-        var stack = flip.LightParty ? "4 人分摊" : "职能分摊";
+        var stack = flip.LightParty ? "light party stack" : "role stack";
+        if (early)
+        {
+            stack += " next, go";
+        }
         if (Strat is WTFDIGStrat.Game8 or WTFDIGStrat.MR)
         {
             var spot = (Strat == WTFDIGStrat.Game8 ? _fixedGame8 : _fixedMR)[(int)assignment];
             AddFlipSpot(origin + (cleaves.Length != 0 ? new(1.5f * _safeSide, spot.Z) : spot), slot, actor);
-            return cleaves.Length != 0 ? $"躲避顺劈，然后去固定点位准备{stack}" : early ? $"前往固定点位准备下一轮{stack}" : $"{stack}，回固定点位";
-        }
-        if (early)
-        {
-            stack += "（下一轮），前往";
+            return cleaves.Length != 0 ? $"dodge the cleaves, then your fixed spot for the {stack}" : early ? $"{stack} to your fixed spot" : $"{stack}, fixed spot";
         }
         if (flip.LightParty)
         {
             AddFlipSpot(origin + new WDir(2f * _safeSide, IsGroup1(assignment) ? -6.6f : 6.6f), slot, actor);
-            return $"{stack}{(IsGroup1(assignment) ? "北侧" : "南侧")}";
+            return $"{stack} {(IsGroup1(assignment) ? "north" : "south")}";
         }
         var healer = !IsTank(assignment) && IsSupport(assignment);
         AddFlipSpot(origin + (IsTank(assignment) ? new(1.5f * _safeSide, -7.3f) : healer ? new(4.6f * _safeSide, 0f) : new WDir(1.8f * _safeSide, 6.2f)), slot, actor);
-        return $"{stack}{(IsTank(assignment) ? "北侧" : healer ? _safeSide > 0f ? "东侧" : "西侧" : "南侧")}";
+        return $"{stack} {(IsTank(assignment) ? "north" : healer ? _safeSide > 0f ? "east" : "west" : "south")}";
     }
 
     private void AddFlipSpot(WPos spot, int slot, Actor actor)

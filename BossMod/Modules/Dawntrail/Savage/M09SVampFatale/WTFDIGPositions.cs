@@ -12,8 +12,8 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     private static readonly WDir[] _stompToxic = [new(0f, -12f), new(0f, 12f), new(-13.5f, 13.5f), new(13.5f, 13.5f), new(-12f, 0f), new(12f, 0f), new(-13.5f, -13.5f), new(13.5f, -13.5f)];
     private static readonly WDir[] _stompGame8 = [new(0f, -8.8f), new(0f, 8.8f), new(-14.5f, 14.5f), new(14.5f, 14.5f), new(-8.8f, 0f), new(8.8f, 0f), new(-14.5f, -14.5f), new(14.5f, -14.5f)];
     private static readonly Angle[] _puddles = [-157.5f.Degrees(), 22.5f.Degrees(), -67.5f.Degrees(), 112.5f.Degrees(), -22.5f.Degrees(), 67.5f.Degrees(), -112.5f.Degrees(), 157.5f.Degrees()];
-    private static readonly string[] _puddleNames = ["北偏西", "南偏东", "西偏南", "东偏北", "南偏西", "东偏南", "西偏北", "北偏东"];
-    private static readonly string[] _ordinals = ["第 1 座", "第 2 座", "第 3 座", "第 4 座"];
+    private static readonly string[] _puddleNames = ["NNW", "SSE", "WSW", "ENE", "SSW", "ESE", "WNW", "NNE"];
+    private static readonly string[] _ordinals = ["1st", "2nd", "3rd", "4th"];
 
     protected override bool Enabled => _config.UseWTFDIG;
 
@@ -97,7 +97,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (Module.FindComponent<AetherlettingCross>() is { } crosses)
         {
             AddSpot(NearestSafe(Arena.Center, slot, actor, 0.5f, crosses));
-            return "留在场中附近躲避十字";
+            return "stay near the middle for the crosses";
         }
 
         if (Module.FindComponent<Plummet>() is { } plummet && plummet.Towers.Count != 0)
@@ -107,8 +107,8 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
 
         if (Module.FindComponent<FatalFlail>() is { ActiveActorsCount: > 0 } || Module.FindComponent<DeadlyDoornail>() is { ActiveActorsCount: > 0 })
         {
-            return IsTank(assignment) || Game8 && IsMelee(assignment) ? $"击杀{(IsGroup1(assignment) ? "北" : "南")}侧致命刺锤"
-                : IsMelee(assignment) ? "击杀致命电杖，若致命刺锤圆圈过大则转火" : "击杀致命电杖";
+            return IsTank(assignment) || Game8 && IsMelee(assignment) ? $"kill the {(IsGroup1(assignment) ? "north" : "south")} flail"
+                : IsMelee(assignment) ? "kill the doornail, switch to a flail if its circle gets too big" : "kill the doornail";
         }
 
         if (Module.FindComponent<BloodyBondage>()?.Towers.Count > 0 && _cells.Count == 4)
@@ -116,11 +116,11 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (!OwnCells(assignment))
             {
                 AddSpot(Arena.Center + 4f * GapDirection(WideGap()));
-                return "不是你的塔，靠近 Boss 准备引导扇形";
+                return "not your towers, stay close to the boss for the cleaves";
             }
             var index = TowerOrder(assignment);
             AddSpot(_cells[index].Position);
-            return $"从正北起顺时针{_ordinals[index]}塔";
+            return $"{_ordinals[index]} tower clockwise from north";
         }
 
         var amp = Module.FindComponent<UltrasonicAmp>()?.CurrentBaits.Count > 0;
@@ -143,7 +143,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                     AddSpot(tower.Position);
                 }
             }
-            return $"{(group1 ? "北/西" : "南/东")}侧 4 人塔";
+            return $"light party tower {(group1 ? "north/west" : "south/east")}";
         }
 
         return "";
@@ -161,7 +161,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         var bats = Module.FindComponent<BlastBeat>();
         var position = NearestSafe(Arena.Center + spot, slot, actor, 0.5f, stomp, bats);
         AddSpot(IsSafe(position, slot, actor, 0.5f, stomp, bats) ? position : NextSafe(position, slot, actor, DateTime.MaxValue, stomp, bats));
-        return Game8 ? close ? $"躲避第一波蝙蝠，随后在{Direction(spot)}近端引爆" : $"躲避蝙蝠，在{Direction(spot)}远端引爆" : $"在{Direction(spot)}点位附近躲避";
+        return Game8 ? close ? $"dodge the first bats, then pop close {Direction(spot)}" : $"dodge the bats and pop far {Direction(spot)}" : $"dodge near your {Direction(spot)} spot";
     }
 
     private string Aetherletting(AetherlettingPuddle puddles, int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -185,18 +185,18 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         if (dropped)
         {
             AddSpot(len != 0 ? Arena.Center + 4f * angle.ToDirection() : Arena.Center);
-            return "回场中";
+            return "back to the middle";
         }
         var target = puddles.IsSpreadTarget(actor);
         AddSpot(Arena.Center + (target ? 19f : 14f) * angle.ToDirection());
-        return target ? $"在{name}场边放圈" : $"在{name}等待，轮到你时再去场边放圈";
+        return target ? $"drop your puddle {name} at the edge" : $"wait {name}, drop your puddle at the edge when it is your turn";
     }
 
     private string Plummet(Plummet plummet, PartyRolesConfig.Assignment assignment)
     {
         if (!IsTank(assignment))
         {
-            return "远离红圈";
+            return "stay out of the red circle";
         }
         var north = assignment == PartyRolesConfig.Assignment.MT;
         var towers = CollectionsMarshal.AsSpan(plummet.Towers);
@@ -210,7 +210,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             }
         }
         AddSpot(best);
-        return $"踩{(north ? "北" : "南")}侧的塔";
+        return $"take the {(north ? "north" : "south")} tower";
     }
 
     private string Cleaves(bool amp, PartyRolesConfig.Assignment assignment)
@@ -221,14 +221,14 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         }
         if (OwnCells(assignment))
         {
-            return "击杀你的牢房";
+            return "kill your cell";
         }
 
         var wide = WideGap();
         if (amp || IsTank(assignment))
         {
             AddSpot(Arena.Center + 6f * GapDirection(wide));
-            return amp ? "在宽阔缺口 4 人分摊" : "在宽阔缺口引导扇形";
+            return amp ? "light party stack in the wide gap" : "cleave in the wide gap";
         }
 
         var healer = IsSupport(assignment);
@@ -248,8 +248,8 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             return "";
         }
         AddSpot(Arena.Center + 6f * GapDirection(healer != Game8 ? first : last));
-        return Game8 ? healer ? "在宽阔缺口顺时针第 2 个缺口引导扇形" : "在宽阔缺口顺时针第 1 个缺口分摊"
-            : healer ? "在坦克顺时针相邻缺口引导扇形" : "在坦克逆时针相邻缺口分摊";
+        return Game8 ? healer ? "cleave in the 2nd gap clockwise of the wide gap" : "stack in the 1st gap clockwise of the wide gap"
+            : healer ? "cleave in the next gap clockwise of the tank" : "stack in the next gap counterclockwise of the tank";
     }
 
     private int WideGap()

@@ -6,11 +6,11 @@ public sealed class M05SDancingGreenConfig() : ConfigNode()
 {
     public enum WTFDIGStrat
     {
-        [PropertyDisplay("Hector（美/欧服）")]
+        [PropertyDisplay("Hector (NA/EU)")]
         Hector,
-        [PropertyDisplay("Game8/Nukemaru（日服）")]
+        [PropertyDisplay("Game8/Nukemaru (JP)")]
         Game8,
-        [PropertyDisplay("MR（澳服）")]
+        [PropertyDisplay("MR (OCE)")]
         MR,
         [PropertyDisplay("Latte")]
         Latte,
@@ -18,10 +18,10 @@ public sealed class M05SDancingGreenConfig() : ConfigNode()
         Toxic
     }
 
-    [PropertyDisplay("使用 WTFDIG 攻略站位（wtfdig.info/72/m5s）", tooltip: "为你绘制所选攻略的站位并显示文字提示。需要先分配小队职能。")]
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/72/m5s)", tooltip: "Draws your positions and shows hint text for the selected strat. Needs party roles to be assigned.")]
     public bool UseWTFDIG;
 
-    [PropertyDisplay("WTFDIG 攻略", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG strat", depends: nameof(UseWTFDIG))]
     public WTFDIGStrat WTFDIGStrategy = WTFDIGStrat.Hector;
 
     [PropertyDisplay("Draw moving exaflare pattern", tooltip: "If disabled the full Ride the Waves exaflare pattern is drawn from the beginning. Otherwise it will move like in normal mode.")]

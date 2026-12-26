@@ -78,7 +78,7 @@ sealed class GreatWallOfFire(BossModule module) : Components.GenericWildCharge(m
     }
 }
 
-sealed class MaelstromVoidZones(BossModule module) : Components.GenericAOEs(module, default, "远离龙卷风！")
+sealed class MaelstromVoidZones(BossModule module) : Components.GenericAOEs(module, default, "GTFO from tornado!")
 {
     private static readonly AOEShapeCircle _circle = new(4f);
     private readonly List<AOEInstance> _aoes = [with(4)];

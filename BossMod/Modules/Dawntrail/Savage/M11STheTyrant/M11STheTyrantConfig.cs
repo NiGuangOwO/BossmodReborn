@@ -6,9 +6,9 @@ public sealed class M11STheTyrantConfig : ConfigNode
 {
     public enum WTFDIGStrat
     {
-        [PropertyDisplay("Hector（美服）")]
+        [PropertyDisplay("Hector (NA)")]
         Hector,
-        [PropertyDisplay("USB + WdZ + 固定（欧服）")]
+        [PropertyDisplay("USB + WdZ + Fixed (EU)")]
         USBWdZ,
         [PropertyDisplay("Toxic Friends")]
         Toxic
@@ -16,7 +16,7 @@ public sealed class M11STheTyrantConfig : ConfigNode
 
     public enum WTFDIGSplit
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
         [PropertyDisplay("Toxic")]
         Toxic,
@@ -24,32 +24,32 @@ public sealed class M11STheTyrantConfig : ConfigNode
         NoBuddies,
         [PropertyDisplay("Hector No Buddies")]
         Hector,
-        [PropertyDisplay("Honeyburger（WdZ）")]
+        [PropertyDisplay("Honeyburger (WdZ)")]
         WdZ
     }
 
     public enum WTFDIGEcliptic
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
         [PropertyDisplay("Toxic")]
         Toxic,
-        [PropertyDisplay("近战贪输出（IEH）")]
+        [PropertyDisplay("Uptime (IEH)")]
         Uptime,
-        [PropertyDisplay("固定站位（3CJ）")]
+        [PropertyDisplay("Fixed (3CJ)")]
         Fixed
     }
 
-    [PropertyDisplay("使用 WTFDIG 攻略站位（wtfdig.info/74/m11s）", tooltip: "为你绘制所选攻略的站位并显示文字提示。需要先分配小队职能。")]
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/74/m11s)", tooltip: "Draws your positions and shows hint text for the selected strat. Needs party roles to be assigned.")]
     public bool UseWTFDIG;
 
-    [PropertyDisplay("WTFDIG 攻略", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG strat", depends: nameof(UseWTFDIG))]
     public WTFDIGStrat WTFDIGStrategy = WTFDIGStrat.Hector;
 
-    [PropertyDisplay("WTFDIG 场地分裂", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Arena Split", depends: nameof(UseWTFDIG))]
     public WTFDIGSplit WTFDIGSplitStrategy = WTFDIGSplit.Default;
 
-    [PropertyDisplay("WTFDIG 陨石狂奔", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Ecliptic Stampede", depends: nameof(UseWTFDIG))]
     public WTFDIGEcliptic WTFDIGEclipticStrategy = WTFDIGEcliptic.Default;
 
     public WTFDIGSplit Split => WTFDIGSplitStrategy != WTFDIGSplit.Default ? WTFDIGSplitStrategy : WTFDIGStrategy switch

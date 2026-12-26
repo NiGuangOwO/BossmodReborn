@@ -6,11 +6,11 @@ public sealed class M08SHowlingBladeConfig() : ConfigNode()
 {
     public enum WTFDIGStrat
     {
-        [PropertyDisplay("Pastebin + Rinon（美服）")]
+        [PropertyDisplay("Pastebin + Rinon (NA)")]
         PastebinRinon,
         [PropertyDisplay("Pastebin")]
         Pastebin,
-        [PropertyDisplay("84d + DOG（欧服）")]
+        [PropertyDisplay("84d + DOG (EU)")]
         Dog,
         [PropertyDisplay("Toxic Friends")]
         Toxic
@@ -18,25 +18,25 @@ public sealed class M08SHowlingBladeConfig() : ConfigNode()
 
     public enum WTFDIGDecay
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
-        [PropertyDisplay("Fering（美服）")]
+        [PropertyDisplay("Fering (NA)")]
         Fering,
-        [PropertyDisplay("Toxic Friends（欧服）")]
+        [PropertyDisplay("Toxic Friends (EU)")]
         Toxic
     }
 
     public enum WTFDIGTerrestrial
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
-        [PropertyDisplay("八方站位（美服）")]
+        [PropertyDisplay("Clock (NA)")]
         Clock,
         [PropertyDisplay("Toxic Friends")]
         Toxic,
         [PropertyDisplay("DN")]
         DN,
-        [PropertyDisplay("Full Rinon（欧服）")]
+        [PropertyDisplay("Full Rinon (EU)")]
         FullRinon,
         [PropertyDisplay("Half Rinon")]
         HalfRinon
@@ -44,9 +44,9 @@ public sealed class M08SHowlingBladeConfig() : ConfigNode()
 
     public enum WTFDIGMoonlight
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
-        [PropertyDisplay("Quad（美/欧服）")]
+        [PropertyDisplay("Quad (NA/EU)")]
         Quad,
         [PropertyDisplay("Toxic Friends")]
         Toxic
@@ -54,56 +54,56 @@ public sealed class M08SHowlingBladeConfig() : ConfigNode()
 
     public enum WTFDIGTwofold
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
-        [PropertyDisplay("原版")]
+        [PropertyDisplay("Original")]
         Original,
-        [PropertyDisplay("法系东南（欧服）")]
+        [PropertyDisplay("Caster southeast (EU)")]
         CasterSE
     }
 
     public enum WTFDIGLament
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
-        [PropertyDisplay("Rinon（美服）")]
+        [PropertyDisplay("Rinon (NA)")]
         Rinon,
-        [PropertyDisplay("Toxic Friends（欧服）")]
+        [PropertyDisplay("Toxic Friends (EU)")]
         Toxic
     }
 
     public enum WTFDIGLastRay
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
-        [PropertyDisplay("Rinon（美服）")]
+        [PropertyDisplay("Rinon (NA)")]
         Rinon,
-        [PropertyDisplay("Toxic Friends（欧服）")]
+        [PropertyDisplay("Toxic Friends (EU)")]
         Toxic
     }
 
-    [PropertyDisplay("使用 WTFDIG 攻略站位（wtfdig.info/72/m8s）", tooltip: "为你绘制所选攻略的站位并显示文字提示。需要先分配小队职能。")]
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/72/m8s)", tooltip: "Draws your positions and shows hint text for the selected strat. Needs party roles to be assigned.")]
     public bool UseWTFDIG;
 
-    [PropertyDisplay("WTFDIG 攻略", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG strat", depends: nameof(UseWTFDIG))]
     public WTFDIGStrat WTFDIGStrategy = WTFDIGStrat.PastebinRinon;
 
-    [PropertyDisplay("WTFDIG 千年风化", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Millennial Decay", depends: nameof(UseWTFDIG))]
     public WTFDIGDecay WTFDIGDecayStrategy = WTFDIGDecay.Default;
 
-    [PropertyDisplay("WTFDIG 大地之怒", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Terrestrial Rage", depends: nameof(UseWTFDIG))]
     public WTFDIGTerrestrial WTFDIGTerrestrialStrategy = WTFDIGTerrestrial.Default;
 
-    [PropertyDisplay("WTFDIG 幻狼召唤", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Beckon Moonlight", depends: nameof(UseWTFDIG))]
     public WTFDIGMoonlight WTFDIGMoonlightStrategy = WTFDIGMoonlight.Default;
 
-    [PropertyDisplay("WTFDIG 双牙暴风击", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Twofold Tempest", depends: nameof(UseWTFDIG))]
     public WTFDIGTwofold WTFDIGTwofoldStrategy = WTFDIGTwofold.Default;
 
-    [PropertyDisplay("WTFDIG 独狼的诅咒", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Lone Wolf's Lament", depends: nameof(UseWTFDIG))]
     public WTFDIGLament WTFDIGLamentStrategy = WTFDIGLament.Default;
 
-    [PropertyDisplay("WTFDIG 魔光 4", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Ultraviolent Ray 4", depends: nameof(UseWTFDIG))]
     public WTFDIGLastRay WTFDIGLastRayStrategy = WTFDIGLastRay.Default;
 
     public WTFDIGDecay Decay => WTFDIGDecayStrategy != WTFDIGDecay.Default ? WTFDIGDecayStrategy : WTFDIGStrategy is WTFDIGStrat.PastebinRinon or WTFDIGStrat.Pastebin ? WTFDIGDecay.Fering : WTFDIGDecay.Toxic;

@@ -6,50 +6,50 @@ sealed class Ex8EnuoConfig() : ConfigNode()
 {
     public enum WTFDIGStrat
     {
-        [PropertyDisplay("Hector（双人分摊在斜点）")]
+        [PropertyDisplay("Hector (color pairs on intercards)")]
         Hector,
 
-        [PropertyDisplay("魔改版（1L_，双人分摊在正点）")]
+        [PropertyDisplay("Modified (1L_, color pairs on cardinals)")]
         Modified
     }
 
     public enum WTFDIGIntermission
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
 
-        [PropertyDisplay("Hector（原配对，同侧最北/最南）")]
+        [PropertyDisplay("Hector (original pairs, northmost/southmost on your side)")]
         Hector,
 
-        [PropertyDisplay("Snake（1 队西，2 队东）")]
+        [PropertyDisplay("Snake (G1 west, G2 east)")]
         Snake,
 
-        [PropertyDisplay("A-CW（从正北起顺时针）")]
+        [PropertyDisplay("A-CW (clockwise from north)")]
         ACW
     }
 
     public enum WTFDIGHunts
     {
-        [PropertyDisplay("随所选攻略默认")]
+        [PropertyDisplay("Default for the selected strat")]
         Default,
 
-        [PropertyDisplay("顺时针接顺时针")]
+        [PropertyDisplay("CW to CW")]
         CWCW,
 
-        [PropertyDisplay("顺时针接逆时针")]
+        [PropertyDisplay("CW to CCW")]
         CWCCW
     }
 
-    [PropertyDisplay("使用 WTFDIG 攻略站位（wtfdig.info/75/ex8）", tooltip: "为你绘制所选攻略的站位并显示文字提示。需要先分配小队职能。")]
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/75/ex8)", tooltip: "Draws your positions and shows hint text for the selected strat. Needs party roles to be assigned.")]
     public bool UseWTFDIG;
 
-    [PropertyDisplay("WTFDIG 攻略", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG strat", depends: nameof(UseWTFDIG))]
     public WTFDIGStrat WTFDIGStrategy = WTFDIGStrat.Hector;
 
-    [PropertyDisplay("WTFDIG 转场阶段", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Intermission", depends: nameof(UseWTFDIG))]
     public WTFDIGIntermission WTFDIGIntermissionStrategy = WTFDIGIntermission.Default;
 
-    [PropertyDisplay("WTFDIG 无之追踪", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Naught Hunts", depends: nameof(UseWTFDIG))]
     public WTFDIGHunts WTFDIGHuntsStrategy = WTFDIGHunts.Default;
 
     public WTFDIGIntermission Intermission => WTFDIGIntermissionStrategy != WTFDIGIntermission.Default ? WTFDIGIntermissionStrategy

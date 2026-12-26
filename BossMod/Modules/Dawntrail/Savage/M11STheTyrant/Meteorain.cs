@@ -65,7 +65,7 @@ sealed class CosmicKiss(BossModule module) : Components.BaitAwayIcon(module, 4f,
         {
             if (actor.Position.InCircle(comets[i].Position, 2f * MeteorainComets.TriggerRadius))
             {
-                hints.Add("将陨石放到远离其他陨石的位置！");
+                hints.Add("Drop your meteor away from the others!");
                 return;
             }
         }
@@ -151,7 +151,7 @@ sealed class FearsomeFireballRest(BossModule module) : FearsomeFireball(module)
         {
             if (Blocker(aoe) is not { } blocker || (actor.Position - aoe.origin).Dot(aoe.dir) < (blocker.Position - aoe.origin).Dot(aoe.dir))
             {
-                hints.Add("躲到陨石后！");
+                hints.Add("Hide behind meteor!");
                 return;
             }
         }
@@ -235,7 +235,7 @@ sealed class CometTethers(BossModule module) : Components.TankbusterTether(modul
         base.AddHints(slot, actor, hints);
         if (!Active && Tethers.Count != 0 && actor.Role == Role.Tank)
         {
-            hints.Add("接取连线！");
+            hints.Add("Grab the tether!");
         }
     }
 

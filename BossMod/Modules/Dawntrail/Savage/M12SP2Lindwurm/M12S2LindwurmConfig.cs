@@ -75,7 +75,7 @@ public sealed class M12S2LindwurmConfig : ConfigNode
     [PropertyDisplay("Show Lindwurm's Portent positional hints based on towers taken")]
     public bool ShowLindwurmsPortentHints = true;
 
-    [PropertyDisplay("使用 WTFDIG 攻略站位（wtfdig.info/74/m12s）", tooltip: "为你绘制上方所选的自我复制 1、2 攻略与下方境中奇梦攻略的站位并显示文字提示，代替默认站位提示。需要先分配小队职能。")]
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/74/m12s)", tooltip: "Draws your positions and shows hint text for the Replication 1 and 2 strategies selected above and the Idyllic Dream strategy below, in place of the default position hints. Needs party roles to be assigned.")]
     public bool UseWTFDIG;
 
     public enum IdyllicStrategy
@@ -83,7 +83,7 @@ public sealed class M12S2LindwurmConfig : ConfigNode
         [PropertyDisplay("DN")]
         DN,
 
-        [PropertyDisplay("DN 近战贪输出")]
+        [PropertyDisplay("DN Uptime")]
         DNUptime,
 
         [PropertyDisplay("DN + Cozy Clone")]
@@ -92,14 +92,14 @@ public sealed class M12S2LindwurmConfig : ConfigNode
         [PropertyDisplay("Caro")]
         Caro,
 
-        [PropertyDisplay("Caro 近战贪输出（Hector）")]
+        [PropertyDisplay("Caro Uptime (Hector)")]
         CaroUptime,
 
         [PropertyDisplay("Emergency Meeting")]
         EmergencyMeeting
     }
 
-    [PropertyDisplay("WTFDIG 境中奇梦（替换上方的八方职能配置）", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Idyllic Dream (replaces the clockspot roles above)", depends: nameof(UseWTFDIG))]
     public IdyllicStrategy WTFDIGIdyllic = IdyllicStrategy.DN;
 
     // ============================================================
@@ -135,7 +135,7 @@ public enum Replication2Strategy
     [PropertyDisplay("Banana Codex (west = north)")]
     BananaCodex,
 
-    [PropertyDisplay("Clone Zone/Caro（连线方式同 DN）")]
+    [PropertyDisplay("Clone Zone/Caro (same tethers as DN)")]
     CloneZone
 }
 

@@ -25,7 +25,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     private static readonly int[] _roses6 = [4, 3, 7, 0, 4, 3, 7, 0];
     private static readonly int[] _roses6Hector = [7, 3, 4, 0, 4, 3, 7, 0];
     private static readonly int[] _roses6NorthSouth = [4, 0, 7, 3, 4, 0, 7, 3];
-    private static readonly string[] _tiles = ["北偏东", "东偏北", "东偏南", "南偏东", "南偏西", "西偏南", "西偏北", "北偏西"];
+    private static readonly string[] _tiles = ["NNE", "ENE", "ESE", "SSE", "SSW", "WSW", "WNW", "NNW"];
 
     protected override bool Enabled => _config.UseWTFDIG;
 
@@ -139,19 +139,19 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             case WTFDIGEscelonsFall2.NorthSouth:
                 AddSpot(new WDir(0f, support ? -6.5f : 6.5f));
-                return $"目标圈{(support ? "北" : "南")}侧分摊，随后扇形分散";
+                return $"stack {(support ? "north" : "south")} on the hitbox, then fan out";
             case WTFDIGEscelonsFall2.WestEast:
                 AddSpot(new WDir(support ? -6.5f : 6.5f, 0f));
-                return $"目标圈{(support ? "西" : "东")}侧分摊，随后扇形分散";
+                return $"stack {(support ? "west" : "east")} on the hitbox, then fan out";
         }
         if (_donuts[slot])
         {
             var spot = 13f * ClockSpot(assignment);
             AddSpot(spot);
-            return $"将月环带出至{Direction(spot)}";
+            return $"take your donut out {Direction(spot)}";
         }
         AddSpot(Arena.Center);
-        return "场中分摊";
+        return "stack center";
     }
 
     private string WitchHunt(EscelonsFall fall, int slot, PartyRolesConfig.Assignment assignment)
@@ -179,13 +179,13 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         var bait = first == ((fall.NumWaves & 1) == 0);
         var close = bait == (fall.CurMechanic == EscelonsFall.Mechanic.Near);
         AddSpot((close ? 3.6f : 9f) * direction);
-        return $"{(bait ? "引导" : "躲避")}，{(close ? "靠近" : "远离")}";
+        return $"{(bait ? "bait" : "avoid")}, go {(close ? "in" : "out")}";
     }
 
     private string Adds(int slot, PartyRolesConfig.Assignment assignment)
     {
         var support = IsSupport(assignment);
-        var hint = support ? "T奶西侧" : "DPS 东侧";
+        var hint = support ? "supports west" : "DPS east";
         if (Module.FindComponent<Towers2>() is { } component)
         {
             var towers = CollectionsMarshal.AsSpan(component.Towers);
@@ -196,7 +196,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 if (tower.Position.X < Arena.Center.X == support && !tower.ForbiddenSoakers[slot])
                 {
                     AddSpot(tower.Position);
-                    return $"{hint}，踩你的塔";
+                    return $"{hint}, soak your tower";
                 }
             }
         }
@@ -227,7 +227,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var tower = (_newNorth + 2 * pair) & 7;
             AddSpot(Tile(tower, false));
-            return $"踩外圈{_tiles[tower]}方向的塔";
+            return $"soak the outer {_tiles[tower]} tower";
         }
         if (Module.FindComponent<Emblazon>() is not { NumCasts: 0 })
         {
@@ -235,7 +235,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         }
         var rose = (_newNorth + _roseOffsets[pair]) & 7;
         AddSpot(Tile(rose, true));
-        return $"将玫瑰放到内圈{_tiles[rose]}格子";
+        return $"drop your rose on the inner {_tiles[rose]} tile";
     }
 
     private string Bloom4(int slot, PartyRolesConfig.Assignment assignment)
@@ -251,12 +251,12 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             if (!chains.TethersAssigned)
             {
                 AddSpot(-5f * _wedge);
-                return "集合准备拉断荆棘";
+                return "meet for chains";
             }
             var support = IsSupport(assignment);
             var direction = trueNorth ? new WDir(support ? -1f : 1f, 0f) : support ? _wedge.OrthoL() : _wedge.OrthoR();
             AddSpot(14.5f * ActiveSide(direction));
-            return $"向{Direction(direction)}拉断锁链，停在玫瑰格上";
+            return $"stretch chains {Direction(direction)}, end on a rose tile";
         }
 
         if (!_roses[slot] || Module.FindComponent<Emblazon>() is not { NumCasts: 0 })
@@ -275,7 +275,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         var tile = TileIndex(goLeft ? left : right);
         var inner = IsInner(assignment);
         AddSpot(Tile(tile, inner));
-        return $"将玫瑰放到{(inner ? "内" : "外")}圈{_tiles[tile]}格子";
+        return $"drop your rose on the {(inner ? "inner" : "outer")} {_tiles[tile]} tile";
     }
 
     private string Bloom6(int slot, PartyRolesConfig.Assignment assignment)
@@ -287,7 +287,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
 
         var strat = _config.Bloom6;
         var inner = IsInner(assignment);
-        var lb = strat == WTFDIGBloom6.TankLB3 && IsTank(assignment) ? "，使用坦克 3 段极限技" : "";
+        var lb = strat == WTFDIGBloom6.TankLB3 && IsTank(assignment) ? ", use tank LB3" : "";
         if (!_roses[slot])
         {
             var tiles = inner ? _innerTowers : _outerTowers;
@@ -298,7 +298,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
                 if ((strat == WTFDIGBloom6.NorthSouth ? direction.Z : direction.X) < 0f == IsGroup1(assignment))
                 {
                     AddSpot(Tile(tiles[i], inner));
-                    return $"踩{(inner ? "内" : "外")}圈{_tiles[tiles[i]]}的塔{lb}";
+                    return $"soak the {(inner ? "inner" : "outer")} {_tiles[tiles[i]]} tower{lb}";
                 }
             }
             return "";
@@ -314,12 +314,12 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             if (emblazon.Towers.Count == 0)
             {
-                return $"准备将玫瑰放到{_tiles[tile]}方向";
+                return $"get ready to drop your rose {_tiles[tile]}";
             }
             innerRing = emblazon.Towers.Ref(0).Shape == FloorTiles.DonutSIn;
         }
         AddSpot(Tile(tile, innerRing));
-        return $"将玫瑰放到{(innerRing ? "内" : "外")}圈{_tiles[tile]}格子{lb}";
+        return $"drop your rose on the {(innerRing ? "inner" : "outer")} {_tiles[tile]} tile{lb}";
     }
 
     private WDir ActiveSide(WDir direction)

@@ -9,7 +9,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
     private const float HalfSqrt2 = 0.70710677f;
     private static readonly WPos _mainPlatform = new(100f, 100f);
     private static readonly WDir[] _conga = [new(-5.5f, -21.2f), new(5.5f, -21.2f), new(0f, -1.7f), new(0f, 4.6f), new(0f, -14.8f), new(0f, -8.3f), new(0f, 11.4f), new(0f, 17.4f)];
-    private static readonly string[] _congaHints = ["西北独自吃第一击", "东北独自吃第一击", "队列第 3 位", "队列第 4 位", "队列第 1 位", "队列第 2 位", "队列第 5 位", "队列最后一位"];
+    private static readonly string[] _congaHints = ["take the first hit solo, northwest", "take the first hit solo, northeast", "3rd in line", "4th in line", "1st in line", "2nd in line", "5th in line", "last in line"];
     private static readonly float[] _drumRows = [2.5f, -2.5f, 7.5f, -7.5f, 2.5f, -2.5f, 7.5f, -7.5f];
 
     protected override bool Enabled => _config.UseWTFDIG;
@@ -36,7 +36,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         {
             var behindZ = Module.PrimaryActor.Rotation.ToDirection().Z >= 0f ? -9f : 9f;
             AddSpot(NearestSafe(_mainPlatform + (IsTank(assignment) ? Side(assignment, 12f, -2.5f) : new(0f, behindZ)), slot, actor, 1f, Module.FindComponent<MultidirectionalDivideMain>(), Module.FindComponent<MultidirectionalDivideExtra>()));
-            return IsTank(assignment) ? $"接取连线并拉向{(IsGroup1(assignment) ? "西" : "东")}侧" : "Boss 身后集合分摊，远离坦克";
+            return IsTank(assignment) ? $"grab a tether, take it {(IsGroup1(assignment) ? "west" : "east")}" : "stack behind the boss, away from the tanks";
         }
 
         if (Module.FindComponent<ProjectionOfTurmoil>() != null && Module.FindComponent<BitterWhirlwind>() == null)
@@ -54,7 +54,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             return Tile(swords, actor, assignment);
         }
 
-        return Module.FindComponent<BurningChains>() != null && IsTethered(actor, (uint)TetherID.BurningChains) ? "拉断锁链，若未使用过龙卷风请借其过桥" : "";
+        return Module.FindComponent<BurningChains>() != null && IsTethered(actor, (uint)TetherID.BurningChains) ? "break the chains, cross with the tornado if you have not used it" : "";
     }
 
     private string Conga(int slot, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -69,7 +69,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             return "";
         }
         AddSpot(OutsideCleave(new(_mainPlatform.X, _line[0].Position.Z - 2f)));
-        return "跟随分摊线并分摊下一击";
+        return "follow the line and share the next hit";
     }
 
     private string Drum(DrumOfVollok drum, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -87,7 +87,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
         var (across, north) = PlatformAxes();
         AddSpot(_mainPlatform + (marked ? 1.25f : 4f) * across + _drumRows[(int)assignment] * north);
         var partner = (PartyRolesConfig.Assignment)((int)assignment ^ 4);
-        return marked ? $"与 {partner} 配对，站在其身后" : $"与 {partner} 配对，被击退到对面平台";
+        return marked ? $"pair with {partner}, stay behind them" : $"pair with {partner}, get knocked to the other platform";
     }
 
     private string Tile(ChasmOfVollokFangLarge swords, Actor actor, PartyRolesConfig.Assignment assignment)
@@ -106,7 +106,7 @@ sealed class WTFDIGPositions(BossModule module) : WTFDIGSpots(module)
             var innerTile = assignment is PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.OT or PartyRolesConfig.Assignment.M1 or PartyRolesConfig.Assignment.M2;
             var northTile = assignment is PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.M2 or PartyRolesConfig.Assignment.R2;
             AddSpot(quadrant + (innerTile ? 2.5f : -2.5f) * inner + (northTile ? 2.5f : -2.5f) * north);
-            return $"站到自己的格子：{(innerTile ? "内圈" : "外圈")}{(northTile ? "北侧" : "南侧")}";
+            return $"take your own tile, {(innerTile ? "inner" : "outer")} {(northTile ? "north" : "south")}";
         }
         return "";
     }

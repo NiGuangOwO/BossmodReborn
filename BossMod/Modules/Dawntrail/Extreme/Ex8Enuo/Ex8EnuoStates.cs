@@ -96,8 +96,8 @@ sealed class Ex8EnuoStates : StateMachineBuilder
     {
         Cast(id, AID.AllForNaught, 0f, 5f, "Add Transition");
         ActorCast(id + 0x010000u, _module.CastingAdd, AID.LoomingEmptinessCastbar, 14.2f, 5.0f, false, "Knockback");
-        ActorCast(id + 0x020000u, _module.CastingAdd, AID.VoidalTurbulenceCastBar, 3.2f, 6f, false, "扇形 + 踩塔");
-        ActorCast(id + 0x030000u, _module.CastingAdd, AID.VoidalTurbulenceCastBar, 30f, 6f, false, "扇形 + 踩塔（再次）"); // Timing on this one could be 'fun'
+        ActorCast(id + 0x020000u, _module.CastingAdd, AID.VoidalTurbulenceCastBar, 3.2f, 6f, false, "Cones + Towers");
+        ActorCast(id + 0x030000u, _module.CastingAdd, AID.VoidalTurbulenceCastBar, 30f, 6f, false, "Cones + Towers (again)"); // Timing on this one could be 'fun'
         SimpleState(id + 0x040000u, 60f, "Add Enrage?"); // I have no idea when this would actually go off.
     }
 
@@ -180,7 +180,7 @@ sealed class Ex8EnuoStates : StateMachineBuilder
 
     private void DoubleNaughtGrows(uint id, float delay)
     {
-        Cast(id, AID.NaughtGrowsDoubleCast, delay, 7f, "双重无之膨胀");
+        Cast(id, AID.NaughtGrowsDoubleCast, delay, 7f, "Double Naught Grows");
     }
 
     private void NaughtWakesActive(uint id, float delay)
@@ -190,7 +190,7 @@ sealed class Ex8EnuoStates : StateMachineBuilder
 
     private void ShroudedHoly(uint id, float delay)
     {
-        Cast(id, AID.ShroudedHolyCastbar, delay, 5f, "暗影神圣");
+        Cast(id, AID.ShroudedHolyCastbar, delay, 5f, "Shrouded Holy");
     }
 
     private void DimensionZero(uint id, float delay)
@@ -200,13 +200,13 @@ sealed class Ex8EnuoStates : StateMachineBuilder
 
     private void VacuumMeltdown(uint id, float delay)
     {
-        Cast(id, AID.Vacuum, delay, 2f, "无之漩涡/核心熔毁");
+        Cast(id, AID.Vacuum, delay, 2f, "Vacuum/Meltdown");
         Cast(id + 0x1u, AID.Meltdown, 2.21f, 4f, "Meltdown");
     }
 
     private void NaughtHunts(uint id, float delay)
     {
-        Cast(id, AID.NaughtHunts, delay, 6f, "无之追踪");
+        Cast(id, AID.NaughtHunts, delay, 6f, "Naught Hunts");
     }
 
     //private void XXX(uint id, float delay)

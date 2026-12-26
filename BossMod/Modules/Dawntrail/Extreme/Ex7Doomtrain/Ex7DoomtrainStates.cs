@@ -59,7 +59,7 @@ sealed class Ex7DoomtrainStates : StateMachineBuilder
             .DeactivateOnExit<PlasmaBeam>();
         ComponentCondition<DeadMansOverdraught>(id + 0x30u, 3.1f, static comp => comp.Counter == 1u, "Spread/stack resolves");
         CastMulti(id + 0x40u, [AID.DeadMansOverdraughtSpread, AID.DeadMansOverdraughtStack], 2f, 4f, "Select spread/stack");
-        ComponentCondition<DeadMansWindpipe>(id + 0x50u, 9f, static comp => comp.NumCasts != 0, "吸引")
+        ComponentCondition<DeadMansWindpipe>(id + 0x50u, 9f, static comp => comp.NumCasts != 0, "Pull")
             .ActivateOnEnter<DeadMansBlastpipe>()
             .ActivateOnEnter<DeadMansWindpipe>()
             .DeactivateOnExit<DeadMansWindpipe>()

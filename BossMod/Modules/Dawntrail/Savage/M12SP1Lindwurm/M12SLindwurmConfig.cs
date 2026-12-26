@@ -6,15 +6,15 @@ public sealed class M12SLindwurmConfig : ConfigNode
 {
     public enum WTFDIGMortal
     {
-        [PropertyDisplay("职能分组（T奶站紫球侧）")]
+        [PropertyDisplay("Roles (supports on the purple orb side)")]
         Roles,
-        [PropertyDisplay("Toxic Friends（排队优先级）")]
+        [PropertyDisplay("Toxic Friends (conga priority)")]
         Toxic
     }
 
-    [PropertyDisplay("使用 WTFDIG 攻略站位（wtfdig.info/74/m12s）", tooltip: "为你绘制所选攻略的站位并显示文字提示。需要先分配小队职能。")]
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/74/m12s)", tooltip: "Draws your positions and shows hint text for the selected strat. Needs party roles to be assigned.")]
     public bool UseWTFDIG;
 
-    [PropertyDisplay("WTFDIG 致命灾变", depends: nameof(UseWTFDIG))]
+    [PropertyDisplay("WTFDIG Mortal Slayer", depends: nameof(UseWTFDIG))]
     public WTFDIGMortal WTFDIGMortalSlayer = WTFDIGMortal.Roles;
 }
