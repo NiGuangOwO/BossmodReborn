@@ -78,18 +78,6 @@ sealed partial class IPCProvider
         Register("Hints.NextTankbusterDamageIn", () => NextDamageIn(hints, AIHints.PredictedDamageType.Tankbuster));
         Register("Hints.NextSharedDamageIn", () => NextDamageIn(hints, AIHints.PredictedDamageType.Shared));
         Register("Hints.PredictedDamagePlayers", () => hints.PredictedDamage.Count == 0 ? 0ul : hints.PredictedDamage[0].Players.Raw);
-        Register("Hints.NextTankbusterDamagePlayers", () =>
-        {
-            var predicted = hints.PredictedDamage;
-            for (var i = 0; i < predicted.Count; ++i)
-            {
-                if (predicted[i].Type == AIHints.PredictedDamageType.Tankbuster)
-                {
-                    return predicted[i].Players.Raw;
-                }
-            }
-            return 0ul;
-        });
         Register("Hints.GetPredictedDamage", () =>
         {
             List<PredictedDamage> result = [with(hints.PredictedDamage.Count)];
@@ -113,46 +101,6 @@ sealed partial class IPCProvider
         Register("Hints.PositionSafeFor", (Vector3 position) => PositionSafeFor(hints, new(position.X, position.Z)));
 
         Register("Hints.ForbiddenDirectionsCount", () => hints.ForbiddenDirections.Count);
-        Register("Hints.ForbiddenDirectionsNextActivation", () => hints.ForbiddenDirections.Count == 0 ? float.MaxValue : SecondsUntil(hints.ForbiddenDirections[0].activation));
-        Register("Hints.NextKnockbackIn", () =>
-        {
-            var module = _bossmod.ActiveModule;
-            var player = Player;
-            if (module == null || player == null)
-            {
-                return float.MaxValue;
-            }
-
-            var earliest = DateTime.MaxValue;
-            var components = module.Components;
-            for (var i = 0; i < components.Count; ++i)
-            {
-                if (components[i] is not Components.GenericKnockback kb || kb.MaxCasts <= 0)
-                {
-                    continue;
-                }
-
-                var sources = kb.ActiveKnockbacks(PartyState.PlayerSlot, player);
-                for (var j = 0; j < sources.Length; ++j)
-                {
-                    ref readonly var s = ref sources[j];
-                    if (s.IgnoreImmunes || s.Activation == default)
-                    {
-                        continue;
-                    }
-                    if (s.Shape != null && !s.Shape.Check(player.Position, s.Origin, s.Direction))
-                    {
-                        continue;
-                    }
-                    if (s.Activation < earliest)
-                    {
-                        earliest = s.Activation;
-                    }
-                }
-            }
-
-            return SecondsUntil(earliest);
-        });
         Register("Hints.GetForbiddenDirections", () =>
         {
             List<ForbiddenDirection> result = [with(hints.ForbiddenDirections.Count)];

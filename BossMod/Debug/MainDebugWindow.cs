@@ -229,67 +229,42 @@ sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManag
     private void DrawRSR()
     {
         ImGui.TextUnformatted($"RSR installed: {rsr.IsInstalled}");
-        if (rsr.IsInstalled)
+        if (!rsr.IsInstalled)
         {
-            if (ImGui.Button("Pause (NoCasting)"))
-            {
-                rsr.PauseRSR();
-            }
+            return;
+        }
 
-            ImGui.SameLine();
-            if (ImGui.Button("Unpause (EndSpecial)"))
-            {
-                rsr.UnPauseRSR();
-            }
+        if (ImGui.Button("Pause (NoCasting)"))
+        {
+            rsr.PauseRSR();
+        }
 
-            ImGui.Separator();
-            ImGui.TextUnformatted("TriggerSpecialStateWithDuration:");
-            var cmds = GeneratedEnumMetadata.Values<RotationSolverRebornModule.SpecialCommandType>();
-            var len = cmds.Length;
-            for (var i = 0; i < len; ++i)
-            {
-                var cmd = cmds[i];
-                if (cmd == RotationSolverRebornModule.SpecialCommandType.EndSpecial)
-                {
-                    continue;
-                }
-
-                if (ImGui.Button($"{cmd}##rsr"))
-                {
-                    rsr.TriggerSpecialStateWithDuration(cmd, 7f);
-                }
-
-                ImGui.SameLine();
-            }
-            ImGui.NewLine();
+        ImGui.SameLine();
+        if (ImGui.Button("Unpause (EndSpecial)"))
+        {
+            rsr.UnPauseRSR();
         }
 
         ImGui.Separator();
-        ImGui.TextUnformatted($"AEAssist4 installed: {rsr.IsAEAssistInstalled}, autorotation active: {rsr.IsAEAssistInstalled && rsr.IsAEAssistAutorotationActive}, positional: {rsr.DesiredPositional}");
-        if (rsr.IsAEAssistInstalled)
+        ImGui.TextUnformatted("TriggerSpecialStateWithDuration:");
+        var cmds = GeneratedEnumMetadata.Values<RotationSolverRebornModule.SpecialCommandType>();
+        var len = cmds.Length;
+        for (var i = 0; i < len; ++i)
         {
-            if (ImGui.Button("Pause AEAssist4 (7s)"))
+            var cmd = cmds[i];
+            if (cmd == RotationSolverRebornModule.SpecialCommandType.EndSpecial)
             {
-                rsr.TriggerAEAssistNoCasting(7f);
+                continue;
+            }
+
+            if (ImGui.Button($"{cmd}##rsr"))
+            {
+                rsr.TriggerSpecialStateWithDuration(cmd, 7f);
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("Unpause AEAssist4"))
-            {
-                rsr.EndAEAssistNoCasting();
-            }
-
-            if (ImGui.Button("Face Away AEAssist4 (3s)"))
-            {
-                rsr.TriggerAEAssistFaceAway(3f);
-            }
-
-            ImGui.SameLine();
-            if (ImGui.Button("End AEAssist4 Face Away"))
-            {
-                rsr.EndAEAssistFaceAway();
-            }
         }
+        ImGui.NewLine();
     }
 
     private unsafe void DrawStatuses()
